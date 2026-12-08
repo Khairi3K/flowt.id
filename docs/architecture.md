@@ -4,6 +4,8 @@
 
 `UI → hooks TanStack Query → interface Repository → LocalRepository (localStorage)`. Fase 14 akan menambah implementasi API tanpa mengganti komponen. Komponen tidak membaca seed ataupun localStorage secara langsung.
 
+Autentikasi memakai hooks TanStack Query yang memanggil interface `AuthClient`; `LocalAuthClient` menyimpan sesi/profil demo di localStorage untuk Fase 4. `AuthRouteGuard` mengarahkan pengguna sesuai sesi dan status onboarding. Fase 14 mengganti adapter ini dengan autentikasi backend.
+
 `src/domain/` berisi tipe, schema, dan fungsi murni tanpa React atau I/O. `src/data/seed/` menyimpan seluruh data demo. `src/data/repositories/` mengimplementasikan penyimpanan lokal dan menjadi batas integrasi backend. `src/lib/` memuat helper uang, tanggal, dan random deterministik.
 
 ## Peta folder
@@ -18,10 +20,13 @@ src/
     illustrations/       ilustrasi vektor Flowt
     dev/                 galeri komponen untuk development
   data/
+    auth/                 interface AuthClient dan adapter local
     repositories/        interface dan local adapter
     seed/                institutions, categories, demo
   domain/               types, schemas, perhitungan murni
-  features/              logika dan UI per fitur (mulai fase 4)
+  features/              UI, hooks, dan logika per fitur
+    auth/                 form login/daftar, lupa kata sandi, hooks
+    onboarding/           alur perkenalan produk
   i18n/                  pesan id/en dan helper terjemahan
   lib/                   format uang, tanggal, random
   providers/             provider React Query dan repository
@@ -44,8 +49,9 @@ docs/design/
 
 ## Route
 
-- `/` memilih `/welcome` atau `/home` berdasar `profile.onboardedAt`.
-- `/welcome`, `/login` adalah entry onboarding.
+- `/` dan `AuthRouteGuard` memilih `/onboarding`, `/masuk`, atau `/home` berdasar status onboarding dan sesi.
+- `/onboarding`, `/masuk`, `/daftar`, `/lupa-password` adalah route publik tanpa shell navigasi utama; `/welcome` dan `/login` mengarah ke route Bahasa Indonesia.
+- Route privat diarahkan ke onboarding atau login ketika sesi belum tersedia. Pengaturan menyediakan logout demo.
 - `(main)` memakai bottom navigation pada layar kecil dan sidebar mulai 1024px.
 - `(focus)` untuk `/add`, `/assistant`, dan `/accounts/new`, tanpa navigasi utama.
 - Route fitur berikutnya tersedia sebagai stub sesuai nomor fase di tabel fase `AGENTS.md`.
@@ -53,4 +59,4 @@ docs/design/
 
 ## Batas berikutnya
 
-Fase 2 menyiapkan shell, fondasi domain, route, dan data. Fase 3 menambah token desain, primitif, pola, ilustrasi, dan galeri dev. Halaman bisnis, autentikasi, sinkronisasi API, service worker offline, serta integrasi Gemini tetap dibangun pada fasenya masing-masing.
+Fase 2 menyiapkan shell, fondasi domain, route, dan data. Fase 3 menambah token desain, primitif, pola, ilustrasi, dan galeri dev. Fase 4 menambah onboarding dan autentikasi tiruan melalui adapter lokal. Halaman bisnis, autentikasi server, service worker offline, serta integrasi Gemini tetap dibangun pada fasenya masing-masing.

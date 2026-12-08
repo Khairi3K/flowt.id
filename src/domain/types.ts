@@ -14,6 +14,16 @@ export interface UserProfile {
   name: string;
   onboardedAt: string | null;
 }
+export interface AuthUser {
+  id: string;
+  name: string;
+  email: string;
+}
+export interface AuthSession {
+  id: string;
+  user: AuthUser;
+  createdAt: string;
+}
 export interface Account {
   id: string;
   name: string;

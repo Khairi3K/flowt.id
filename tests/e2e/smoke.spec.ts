@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
 
-test("welcome demo flow and mobile shell", async ({ page }) => {
+test("onboarding demo entry and mobile shell", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => {
@@ -10,8 +10,10 @@ test("welcome demo flow and mobile shell", async ({ page }) => {
   });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await expect(page).toHaveURL(/welcome/);
-  await page.getByRole("button", { name: "Mulai dengan data demo" }).click();
+  await expect(page).toHaveURL(/onboarding/);
+  await page.getByRole("button", { name: "Lewati" }).click();
+  await expect(page).toHaveURL(/masuk/);
+  await page.getByRole("button", { name: "Coba akun demo" }).click();
   await expect(page).toHaveURL(/home/);
   await expect(page.getByRole("heading", { name: "Home" })).toBeVisible();
   await expect(
@@ -37,6 +39,12 @@ test("desktop navigation and phase routes", async ({ page }) => {
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
   });
+  await page.goto("/");
+  await expect(page).toHaveURL(/onboarding/);
+  await page.getByRole("button", { name: "Lewati" }).click();
+  await expect(page).toHaveURL(/masuk/);
+  await page.getByRole("button", { name: "Coba akun demo" }).click();
+  await expect(page).toHaveURL(/home/);
   for (const route of [
     "/welcome",
     "/login",

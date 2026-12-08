@@ -1,4 +1,5 @@
-import { PageStub } from "@/components/layout/page-stub";
-export default function LoginPage() {
-  return <PageStub title="Masuk" phase={4} />;
+import { redirect } from "next/navigation";
+
+export default function LegacyLoginPage() {
+  redirect("/masuk");
 }

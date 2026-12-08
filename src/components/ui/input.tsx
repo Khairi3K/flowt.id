@@ -5,6 +5,7 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   error?: string;
   startIcon?: ReactNode;
   endIcon?: ReactNode;
+  endAccessory?: ReactNode;
   labelVisibility?: "visible" | "hidden";
 }
 export function Input({
@@ -13,6 +14,7 @@ export function Input({
   error,
   startIcon,
   endIcon,
+  endAccessory,
   labelVisibility = "visible",
   id,
   className = "",
@@ -59,6 +61,7 @@ export function Input({
             {endIcon}
           </span>
         )}
+        {endAccessory}
       </div>
       {(error || helperText) && (
         <p

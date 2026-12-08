@@ -18,20 +18,32 @@
 - Sembilan crop referensi, ADR stack, dokumen arsitektur, design system awal, matriks fitur, dan konfigurasi Playwright/Vitest.
 - Versi stack utama: Node 26.10.0, pnpm 10.12.4, Next 16.5.1, React 19.3.1, TypeScript 6.0.3, Tailwind 4.3.5.
 - Verifikasi: typecheck, lint, build, unit 15/15, E2E 2/2. Screenshot 390×844 dan 1280×800 tersimpan di `docs/design/screens/phase-02/`; sweep brand pada `src/` dan `public/` bersih.
-- Commit fase tertunda karena identitas Git (`user.name`/`user.email`) belum dikonfigurasi pada repo maupun global.
+- Fondasi Fase 2 dan design system Fase 3 tersedia dalam commit `dee95f6`.
 
 ## Fase 3 - selesai (2026-12-08)
 
 - Menambah token warna semantik dan 12 kategori, skala teks, kontrol/ikon, radius, bayangan, dan gerak; utility Tailwind v4 memetakan semua token.
-- Membuat 18 primitif UI Radix dan 16 pola lintas fitur, papan angka nominal opsional, dua ilustrasi vektor orisinal, serta gallery-only route `/dev/components` yang 404 di produksi.
+- Membuat 18 primitif UI Radix dan 16 pola lintas fitur, papan angka nominal opsional, dua ilustrasi vektor orisinal, serta gallery-only route `/dev/components` yang menampilkan halaman not-found di produksi (status HTTP 200 karena App Router streaming).
 - Menambahkan 36 section galeri (seluruh komponen dan dua komposisi seeded), 36 screenshot pada 390x844 dan 36 screenshot pada 1280x800.
 - Kontras: 30 pasangan WCAG 2.2 AA lulus (0 gagal); Axe serious/critical: 0; brand sweep `src/` dan `public/`: bersih.
 - Verifikasi: `pnpm typecheck`, `pnpm lint`, `pnpm test` (26/26), `pnpm build`, `pnpm test:e2e` dan `pnpm test:e2e:production`.
 - Perbandingan spesimen visual menghasilkan skor layout 19.9 (akun) dan 27.1 (transaksi); spesimen belum merupakan halaman produk lengkap. Detail gambar dan perbedaan ada di `docs/design/screens/phase-03/diff/`.
 - Paket baru: Radix UI, Sonner, dan axe-core/playwright; rincian versi dicatat di ADR stack.
 
+## Fase 4 - selesai (2026-12-08)
+
+- Membuat empat langkah onboarding dengan ilustrasi vektor orisinal, Skip/lanjut, indikator langkah, dan status selesai yang persisten.
+- Menambahkan `/onboarding`, `/masuk`, `/daftar`, `/lupa-password`; form React Hook Form + Zod, login demo, simulasi lupa kata sandi, dan copy Bahasa Indonesia/English.
+- Menambahkan `AuthClient` lokal dan hooks TanStack Query; penyimpanan hanya berisi profil/sesi dan flag onboarding. Password tidak disimpan; digest kredensial registrasi hanya hidup dalam memori proses mock.
+- Menjaga route privat dengan guard, mengarahkan halaman auth saat sesi aktif ke `/home`, dan menyediakan logout di Pengaturan.
+- Menambah unit test schema, routing, adapter auth, serta E2E auth termasuk onboarding, demo login, registrasi, error, logout, sesi reload, axe, dan viewport 360–1440px. Screenshot 390×844 tersimpan di `docs/design/screens/phase-04/`.
+- Verifikasi: `pnpm typecheck`, `pnpm lint`, `pnpm test` (34/34), `pnpm build`, `pnpm test:e2e` (8/8), `pnpm test:e2e:production` (1/1); sweep brand `src/` dan `public/` bersih.
+- Paket form: React Hook Form 7.93.0 dan @hookform/resolvers 7.0.12.
+
 ## Utang teknis
 
+- Akun registrasi pada mock kehilangan kredensial verifikasi setelah reload atau logout karena password/digest tidak dipersist; gunakan login demo sampai autentikasi backend Fase 14.
+- Galeri production dirender sebagai halaman not-found tetapi Next App Router mengirim status HTTP 200 untuk response streaming.
 - Restart Codex agar skill project-local dan MCP REA dimuat ulang.
 - Beberapa repo sumber Vercel/OpenReview tidak menyediakan file LICENSE pada checkout; lisensi MIT dinyatakan di metadata atau README dan dicatat di `docs/skills.md`.
 - Screenshot masih berupa shell/stub dan perlu dibandingkan ulang saat halaman tiap fitur dibangun.
