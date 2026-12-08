@@ -1,0 +1,25 @@
+import Link from "next/link";
+import { ArrowDownLeft, ArrowLeftRight, ArrowUpRight, BriefcaseBusiness, CarFront, Ellipsis, HeartPulse, House, ReceiptText, ShoppingBag, Utensils } from "lucide-react";
+import type { Account, Category, Transaction } from "@/domain/types";
+import { formatMoney } from "@/lib/money";
+
+const categoryIcons = { briefcase: BriefcaseBusiness, car: CarFront, ellipsis: Ellipsis, heart: HeartPulse, house: House, receipt: ReceiptText, "shopping-bag": ShoppingBag, utensils: Utensils };
+export function TransactionRow({ transaction, accounts, categories }: { transaction: Transaction; accounts: readonly Account[]; categories: readonly Category[] }) {
+  const category = categories.find((item) => item.id === transaction.categoryId);
+  const Icon = transaction.type === "transfer" ? ArrowLeftRight : transaction.type === "income" ? ArrowDownLeft : categoryIcons[category?.icon as keyof typeof categoryIcons] ?? ArrowUpRight;
+  const merchant = transaction.type === "transfer"
+    ? `${accounts.find((item) => item.id === transaction.fromAccountId)?.name ?? "Akun dihapus"} → ${accounts.find((item) => item.id === transaction.toAccountId)?.name ?? "Akun dihapus"}`
+    : transaction.merchant || transaction.note || "Transaksi tanpa keterangan";
+  const account = transaction.type === "transfer" ? "Transfer" : accounts.find((item) => item.id === transaction.accountId)?.name ?? "Akun dihapus";
+  const amount = transaction.type === "expense" ? -transaction.amountMinor : transaction.amountMinor;
+  const color = transaction.type === "income" ? "text-income" : transaction.type === "expense" ? "text-expense" : "text-ink";
+  return (
+    <li>
+      <Link href={`/transactions/${transaction.id}`} className="focus-visible:ring-focus hover:bg-canvas flex min-h-[68px] w-full min-w-0 items-center gap-3 rounded-control px-3 py-2 focus-visible:ring-2">
+        <span className={`bg-canvas grid size-11 shrink-0 place-items-center rounded-full ${color}`} aria-hidden="true"><Icon size={19} /></span>
+        <span className="min-w-0 flex-1"><span className="block truncate text-body-sm font-title text-ink">{merchant}</span><span className="text-caption mt-1 block truncate text-muted">{transaction.type === "transfer" ? account : `${account} · ${category?.name ?? "Tanpa kategori"}`}</span></span>
+        <span className={`shrink-0 text-right text-body-sm font-title tabular-nums ${color}`}>{transaction.type === "transfer" ? "" : transaction.type === "income" ? "+" : "−"}{formatMoney(Math.abs(amount), transaction.currency)}</span>
+      </Link>
+    </li>
+  );
+}

@@ -25,10 +25,10 @@ export function BottomNav() {
               variant={href === "/add" ? "accent" : "ghost"}
               size="sm"
               aria-label={label}
-              className={`text-caption font-caption flex min-h-11 min-w-11 flex-col gap-1 px-1 ${pathname === href ? "text-primary" : "text-muted"} ${href === "/add" ? "shadow-card -translate-y-2 rounded-full" : "rounded-control"}`}
+              className={`text-caption font-caption flex min-h-11 min-w-11 flex-col gap-1 px-1 ${pathname === href || (href === "/transactions" && pathname.startsWith("/transactions/")) ? "text-primary" : "text-muted"} ${href === "/add" ? "shadow-card -translate-y-2 rounded-full" : "rounded-control"}`}
             >
               <Link
-                aria-current={pathname === href ? "page" : undefined}
+                aria-current={pathname === href || (href === "/transactions" && pathname.startsWith("/transactions/")) ? "page" : undefined}
                 href={href}
               >
                 <Icon size={href === "/add" ? 22 : 20} aria-hidden="true" />

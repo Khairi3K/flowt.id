@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm, Controller, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { AppData, TransactionType } from "@/domain/types";
+import type { AppData, Transaction, TransactionType } from "@/domain/types";
 import { manualTransactionSchema, type ManualTransactionForm } from "@/domain/schemas";
-import { useSaveManualTransaction } from "@/data/repositories/hooks";
+import { useSaveManualTransaction, useUpdateTransaction } from "@/data/repositories/hooks";
 import { formatLocalDate } from "@/lib/dates";
 import { AmountInput } from "@/components/patterns/amount-input";
 import { Button } from "@/components/ui/button";
@@ -21,24 +21,21 @@ const types: { value: TransactionType; label: string }[] = [
   { value: "transfer", label: "Transfer" },
 ];
 
-export function ManualTransactionForm({ data, today }: { data: AppData; today: string }) {
+export function ManualTransactionForm({ data, today, transaction, relatedFee, onSaved, onCancel, embedded = false }: { data: AppData; today: string; transaction?: Transaction; relatedFee?: Transaction; onSaved?: () => void; onCancel?: () => void; embedded?: boolean }) {
   const router = useRouter();
   const saveTransaction = useSaveManualTransaction();
+  const updateTransaction = useUpdateTransaction();
   const categoriesFor = (type: "expense" | "income") => data.categories.filter((category) => category.kind === type);
   const defaultCategory = categoriesFor("expense")[0]?.id ?? "";
+  const initialValues: ManualTransactionForm = transaction?.type === "transfer"
+    ? { type: "transfer", amountMinor: transaction.amountMinor, fromAccountId: transaction.fromAccountId ?? transaction.accountId, toAccountId: transaction.toAccountId ?? "", feeAmountMinor: relatedFee?.amountMinor ?? 0, date: transaction.date, note: transaction.note }
+    : transaction
+      ? { type: transaction.type, amountMinor: transaction.amountMinor, accountId: transaction.accountId, categoryId: transaction.categoryId ?? "", merchant: transaction.merchant, ...(transaction.type === "expense" ? { billId: transaction.billId ?? "" } : {}), date: transaction.date, note: transaction.note }
+      : { type: "expense", amountMinor: 0, accountId: data.accounts[0]?.id ?? "", categoryId: defaultCategory, merchant: "", billId: "", date: today, note: "" };
   const form = useForm<ManualTransactionForm>({
     resolver: zodResolver(manualTransactionSchema),
     mode: "onChange",
-    defaultValues: {
-      type: "expense",
-      amountMinor: 0,
-      accountId: data.accounts[0]?.id ?? "",
-      categoryId: defaultCategory,
-      merchant: "",
-      billId: "",
-      date: today,
-      note: "",
-    },
+    defaultValues: initialValues,
   });
   const type = useWatch({ control: form.control, name: "type" });
   const fromAccountId = useWatch({ control: form.control, name: "fromAccountId" });
@@ -48,7 +45,7 @@ export function ManualTransactionForm({ data, today }: { data: AppData; today: s
   const accountId = type === "transfer" ? fromAccountId : selectedAccountId;
   const account = data.accounts.find((item) => item.id === accountId);
   const currency = account?.currency ?? "IDR";
-  const availableBills = data.bills.filter((bill) => !bill.paid);
+  const availableBills = data.bills.filter((bill) => !bill.paid || bill.id === transaction?.billId);
   const error = form.formState.errors.root?.server?.message;
   const errors = form.formState.errors as Record<string, { message?: string } | undefined>;
   const toAccount = type === "transfer" ? data.accounts.find((item) => item.id === toAccountId) : undefined;
@@ -76,9 +73,11 @@ export function ManualTransactionForm({ data, today }: { data: AppData; today: s
 
   async function onSubmit(values: ManualTransactionForm) {
     try {
-      await saveTransaction.mutateAsync(values);
-      toast.success("Transaksi berhasil disimpan.");
-      router.back();
+      if (transaction) await updateTransaction.mutateAsync({ id: transaction.id, input: values });
+      else await saveTransaction.mutateAsync(values);
+      toast.success(transaction ? "Perubahan transaksi disimpan." : "Transaksi berhasil disimpan.");
+      if (onSaved) onSaved();
+      else router.back();
     } catch (submitError) {
       form.setError("root.server", {
         type: "server",
@@ -100,16 +99,16 @@ export function ManualTransactionForm({ data, today }: { data: AppData; today: s
   }
 
   return (
-    <div className="min-h-dvh w-full bg-canvas">
-      <header className="bg-primary text-on-primary px-4 pb-8 pt-3 sm:mx-auto sm:max-w-2xl sm:rounded-b-card sm:px-6">
+    <div className={embedded ? "w-full" : "min-h-dvh w-full bg-canvas"}>
+      {!embedded && <header className="bg-primary text-on-primary px-4 pb-8 pt-3 sm:mx-auto sm:max-w-2xl sm:rounded-b-card sm:px-6">
         <div className="flex items-center justify-between gap-3">
           <Link href="/home" className="inline-flex min-h-11 items-center rounded-row px-3 font-title text-on-primary focus-visible:outline-on-primary focus-visible:outline-2">Kembali</Link>
-          <h1 className="text-title font-title">Tambah transaksi</h1>
+          <h1 className="text-title font-title">{transaction ? "Ubah transaksi" : "Tambah transaksi"}</h1>
           <span aria-hidden="true" className="size-11" />
         </div>
-      </header>
-      <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="relative mx-auto -mt-4 grid w-full max-w-2xl gap-5 rounded-t-panel bg-surface px-4 pb-8 pt-5 shadow-card sm:rounded-panel sm:p-6">
-        <div role="group" aria-label="Jenis transaksi" className="grid grid-cols-3 gap-2 rounded-control bg-canvas p-1">
+      </header>}
+      <form onSubmit={form.handleSubmit(onSubmit)} noValidate className={embedded ? "grid gap-5" : "relative mx-auto -mt-4 grid w-full max-w-2xl gap-5 rounded-t-panel bg-surface px-4 pb-8 pt-5 shadow-card sm:rounded-panel sm:p-6"}>
+        {!transaction && <div role="group" aria-label="Jenis transaksi" className="grid grid-cols-3 gap-2 rounded-control bg-canvas p-1">
           {types.map(({ value, label }) => (
             <button
               key={value}
@@ -121,7 +120,8 @@ export function ManualTransactionForm({ data, today }: { data: AppData; today: s
               {label}
             </button>
           ))}
-        </div>
+        </div>}
+        {transaction && <p className="text-body-sm text-muted">Jenis transaksi tidak dapat diubah setelah dibuat.</p>}
 
         <Controller
           control={form.control}
@@ -206,8 +206,8 @@ export function ManualTransactionForm({ data, today }: { data: AppData; today: s
         </div>
         {error && <p role="alert" className="text-body-sm text-danger">{error}</p>}
         <div className="grid grid-cols-2 gap-3">
-          <Button type="button" variant="outline" onClick={() => router.back()}>Batal</Button>
-          <Button type="submit" loading={saveTransaction.isPending} disabled={!form.formState.isValid || currencyMismatch}>Simpan</Button>
+          <Button type="button" variant="outline" onClick={() => onCancel ? onCancel() : router.back()}>Batal</Button>
+          <Button type="submit" loading={saveTransaction.isPending || updateTransaction.isPending} disabled={!form.formState.isValid || currencyMismatch}>{transaction ? "Simpan perubahan" : "Simpan"}</Button>
         </div>
         {type !== "transfer" && !account && <p className="text-caption text-danger">Pilih akun untuk melihat mata uangnya.</p>}
         {type === "transfer" && fromAccountId && toAccountId && <p className="sr-only">Akun transfer harus memakai mata uang yang sama.</p>}

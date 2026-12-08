@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   BarChart3,
   Bot,
@@ -26,6 +29,7 @@ const links = [
   ["/settings", "Pengaturan", Settings],
 ] as const;
 export function SideNav() {
+  const pathname = usePathname();
   return (
     <aside className="border-line bg-surface fixed inset-y-0 left-0 hidden w-64 flex-col border-r p-5 lg:flex">
       <Link
@@ -46,7 +50,8 @@ export function SideNav() {
           <Link
             key={href}
             href={href}
-            className="rounded-control text-muted hover:bg-canvas hover:text-ink text-body-sm flex min-h-11 items-center gap-3 px-3"
+            aria-current={pathname === href || (href === "/transactions" && pathname.startsWith("/transactions/")) ? "page" : undefined}
+            className={`rounded-control hover:bg-canvas hover:text-ink text-body-sm flex min-h-11 items-center gap-3 px-3 ${pathname === href || (href === "/transactions" && pathname.startsWith("/transactions/")) ? "bg-surface-tint text-primary" : "text-muted"}`}
           >
             <Icon size={19} aria-hidden="true" />
             {label}

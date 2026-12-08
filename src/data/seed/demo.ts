@@ -99,6 +99,7 @@ function buildTransactions(): Transaction[] {
             : accounts[1]!;
       const kind = kinds[Math.floor(random() * kinds.length)]!;
       const amount = Math.round((35_000 + random() * 410_000) / 1_000) * 1_000;
+      const merchant = merchants[Math.floor(random() * merchants.length)]!;
       result.push({
         id: `tx-${iso}-${result.length}`,
         accountId: account.id,
@@ -107,9 +108,28 @@ function buildTransactions(): Transaction[] {
         currency: account.currency,
         date: iso,
         createdAt: `${iso}T12:00:00.000+07:00`,
-        merchant: merchants[Math.floor(random() * merchants.length)]!,
+        merchant: result.length % 31 === 0 ? "" : merchant,
         categoryId: kind,
         note: "",
+      });
+    }
+    if (date.getUTCDate() === 8 || date.getUTCDate() === 22) {
+      const iso = date.toISOString().slice(0, 10);
+      const from = date.getUTCDate() === 8 ? accounts[0]! : accounts[1]!;
+      const to = date.getUTCDate() === 8 ? accounts[1]! : accounts[2]!;
+      result.push({
+        id: `transfer-${iso}`,
+        accountId: from.id,
+        type: "transfer",
+        amountMinor: 150_000,
+        currency: from.currency,
+        date: iso,
+        createdAt: `${iso}T16:30:00.000+07:00`,
+        merchant: "Transfer",
+        categoryId: null,
+        note: "Pindah saldo",
+        fromAccountId: from.id,
+        toAccountId: to.id,
       });
     }
     if (date.getUTCDate() === 25) {
