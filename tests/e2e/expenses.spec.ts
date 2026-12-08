@@ -25,7 +25,7 @@ async function loginDemo(page: Page) {
 }
 
 async function readData(page: Page): Promise<AppData> {
-  return page.evaluate(() => JSON.parse(localStorage.getItem("flowt:data:v1") ?? "{}") as AppData);
+  return page.evaluate(() => JSON.parse(localStorage.getItem("flowt:data:v2") ?? "{}") as AppData);
 }
 
 async function noSeriousA11y(page: Page) {

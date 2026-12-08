@@ -38,7 +38,7 @@ test("login demo menampilkan Home dan navigasi sesuai lebar layar", async ({ pag
   await expect(page.getByRole("region", { name: "Total saldo" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Transaksi terbaru" })).toBeVisible();
   const latestMerchant = await page.evaluate(() => {
-    const data = JSON.parse(localStorage.getItem("flowt:data:v1") ?? "{}");
+    const data = JSON.parse(localStorage.getItem("flowt:data:v2") ?? "{}");
     return data.transactions
       .toSorted((a: { date: string; createdAt: string }, b: { date: string; createdAt: string }) =>
         b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt),

@@ -17,7 +17,7 @@ async function loginDemo(page: Page) {
   await expect(page).toHaveURL(/\/home$/);
 }
 async function readData(page: Page): Promise<AppData> {
-  return page.evaluate(() => JSON.parse(localStorage.getItem("flowt:data:v1") ?? "{}") as AppData);
+  return page.evaluate(() => JSON.parse(localStorage.getItem("flowt:data:v2") ?? "{}") as AppData);
 }
 function sortedTransactions(data: AppData) {
   return data.transactions.toSorted((a, b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt) || b.id.localeCompare(a.id));
@@ -204,9 +204,9 @@ test("transaksi pada akun lama yang sudah hilang tetap bisa dilihat dan dihapus"
   const data = await readData(page);
   const transaction = data.transactions.find((item) => item.accountId === "acc-bca" && item.type === "expense")!;
   await page.evaluate(() => {
-    const data = JSON.parse(localStorage.getItem("flowt:data:v1") ?? "{}");
+    const data = JSON.parse(localStorage.getItem("flowt:data:v2") ?? "{}");
     data.accounts = data.accounts.filter((account: { id: string }) => account.id !== "acc-bca");
-    localStorage.setItem("flowt:data:v1", JSON.stringify(data));
+    localStorage.setItem("flowt:data:v2", JSON.stringify(data));
   });
   await page.goto(`/transactions/${transaction.id}`);
   await expect(page.getByText("Akun dihapus")).toBeVisible();
