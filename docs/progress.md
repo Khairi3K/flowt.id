@@ -59,6 +59,18 @@
 - Verifikasi: typecheck, lint, unit 65/65, build, E2E Fase 6 9/9, suite E2E penuh 20/20 (2 worker), dan E2E produksi 1/1.
 - Tanpa paket baru. Fase 7 tetap berikutnya; daftar/detail transaksi belum dibangun.
 
+## Fase 7 - selesai (2026-12-08)
+
+- Mengganti stub `/transactions` dan `/transactions/[id]` dengan daftar berkelompok per tanggal Jakarta, total bersih harian IDR, detail transaksi semua jenis, pencarian, filter jenis/akun/kategori/rentang tanggal, chip yang bisa dilepas, dan parameter URL tervalidasi.
+- Menambahkan pagination repository 20 item per halaman melalui TanStack Query, loading/error/empty/no-results, preview state development, serta screenshot 390×844 di `docs/design/screens/phase-07/`.
+- Menambahkan aturan domain update, delete, dan restore. Form edit memakai form Fase 6 dan jenis transaksi terkunci. Perubahan menginvalidasi data Home, akun, daftar, dan detail.
+- Menambah transfer serta merchant kosong deterministik pada seed tanpa mengubah urutan generator acak; test seed memastikan ketiga jenis dan merchant kosong tersedia.
+- Keputusan hapus: transfer dan biaya admin tertaut dihapus/dipulihkan bersama; pembayaran tagihan membuat tagihan kembali belum dibayar saat dihapus; transaksi yang merujuk akun yang telah hilang tetap dapat dibaca dan dihapus, tetapi tidak dapat diedit. Toast Urungkan berlaku 5 detik.
+- Pemeriksaan responsif 360, 390, 768, 1024, dan 1440px, serta Axe serious/critical lulus. Detail ditumpuk di layar sempit agar judul dan tombol aksi tetap terlihat. Referensi tidak memiliki halaman daftar/detail tersendiri; komposisi diturunkan dari design system Fase 3 dan baris transaksi pada screenshot laporan Fase 2.
+- Verifikasi: `pnpm typecheck`, `pnpm lint`, unit 81/81, `pnpm build`, E2E penuh 32/32 (2 worker), E2E produksi 1/1; brand sweep `src/` dan `public/` bersih.
+- Utang teknis: pagination lokal masih membaca `AppData` dari localStorage untuk tiap halaman sebelum memotong hasil; implementasi API Fase 14 perlu mendorong filter dan limit ke query backend. Preview state daftar hanya tersedia saat development.
+- Tanpa paket baru. Fase 8 berikutnya.
+
 ## Utang teknis
 
 - Akun registrasi pada mock kehilangan kredensial verifikasi setelah reload atau logout karena password/digest tidak dipersist; gunakan login demo sampai autentikasi backend Fase 14.
