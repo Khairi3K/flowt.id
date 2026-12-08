@@ -71,6 +71,17 @@
 - Utang teknis: pagination lokal masih membaca `AppData` dari localStorage untuk tiap halaman sebelum memotong hasil; implementasi API Fase 14 perlu mendorong filter dan limit ke query backend. Preview state daftar hanya tersedia saat development.
 - Tanpa paket baru. Fase 8 berikutnya.
 
+## Fase 8 - selesai (2026-12-09)
+
+- Mengganti stub `/expenses` dengan pemilih bulan, total periode, tren enam bulan, filter akun, serta rincian donat dan daftar per kategori/akun/merchant. Filter URL membuka `/transactions` untuk periode dan baris terkait; transfer tidak dihitung dan biaya transfer tetap masuk sebagai expense terpisah.
+- Agregasi murni di `src/domain/expense-analytics.ts`: rentang bulan (termasuk tahun kabisat), saldo/persentase integer dengan largest remainder, mata uang gabungan IDR, bucket enam bulan, pengelompokan irisan di bawah 4% ke `Lainnya`, serta perbandingan periode dengan keadaan `Baru` atau `—` jika periode sebelumnya nol.
+- Recharts 3.11.3 dibungkus client-only di `src/components/charts/`. Ringkasan screen reader dan daftar data tersedia; animasi grafik mati. Ditambahkan state loading/error/empty serta route preview khusus development.
+- Seed menambahkan transaksi Spotify USD bulanan di akun Wise supaya alur kurs dan filter satu akun asing terisi. Ini mengunci mata uang akun tersebut karena kini memiliki riwayat; unit test akun diperbarui memakai akun tanpa aktivitas untuk kasus ganti mata uang.
+- Viewport 360/390/768/1024/1440 tidak overflow; E2E juga memastikan kolom total dan rincian berdampingan pada desktop 1280. Screenshot 390x844 untuk kategori, akun USD, merchant USD, loading, error, dan empty ada di `docs/design/screens/phase-08/`.
+- Diff layout terhadap `02-expenses.png`: skor 9.8 (berbeda, tinggi layar clone 20.1% lebih kecil setelah normalisasi lebar); referensi menunjukkan chart donat besar tanpa shell produk, sedangkan flowt memakai navigasi aplikasi. Perbedaan dicatat untuk pass desain Fase 13.
+- Verifikasi: `pnpm typecheck`, `pnpm lint`, unit 93/93, build produksi, E2E Fase 8 7/7, E2E penuh 39/39 (2 worker), E2E produksi 1/1; brand sweep `src/` dan `public/` bersih.
+- Fase 9 (Budget) tetap berikutnya. Tidak ada implementasi backend.
+
 ## Utang teknis
 
 - Akun registrasi pada mock kehilangan kredensial verifikasi setelah reload atau logout karena password/digest tidak dipersist; gunakan login demo sampai autentikasi backend Fase 14.

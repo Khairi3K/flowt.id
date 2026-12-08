@@ -10,6 +10,8 @@ Transaksi manual dan manajemen akun memakai hooks di `src/data/repositories/hook
 
 Daftar transaksi memakai `useInfiniteQuery` dan `Repository.listTransactions` untuk filter, pencarian, serta halaman berukuran tetap. URL menyimpan filter yang tervalidasi. Aturan pengelompokan tanggal Jakarta, total harian IDR, serta update/delete/restore berada di `src/domain/transaction-list.ts` dan `transaction-mutations.ts`. Penghapusan menginvalidasi cache Home, akun, daftar, dan detail; snapshot sementara mendukung aksi Urungkan. Menghapus transfer juga menghapus biaya admin tertaut, sedangkan menghapus pembayaran tagihan membatalkan status lunasnya.
 
+Pengeluaran memakai `useRepositoryData` dan agregasi murni `src/domain/expense-analytics.ts`; filter periode, akun, dan tab rincian disimpan di URL. Recharts hanya berada pada client-only wrappers di `src/components/charts/`; breakdown dan grafik dapat dipilih untuk membuka `/transactions` dengan filter tanggal serta kategori, akun, atau merchant. `/dev/expenses-preview` menyediakan loading/error/empty selama development.
+
 Autentikasi memakai hooks TanStack Query yang memanggil interface `AuthClient`; `LocalAuthClient` menyimpan sesi/profil demo di localStorage untuk Fase 4. `AuthRouteGuard` mengarahkan pengguna sesuai sesi dan status onboarding. Fase 14 mengganti adapter ini dengan autentikasi backend.
 
 `src/domain/` berisi tipe, schema, dan fungsi murni tanpa React atau I/O. `src/data/seed/` menyimpan seluruh data demo. `src/data/repositories/` mengimplementasikan penyimpanan lokal dan menjadi batas integrasi backend. `src/lib/` memuat helper uang, tanggal, dan random deterministik.
@@ -21,6 +23,7 @@ src/
   app/                 App Router, route groups onboarding/main/focus/dev
   components/
     ui/                 primitif UI tanpa logika bisnis
+    charts/             pembungkus client-side Recharts
     patterns/            pola komposisi lintas fitur
     layout/              shell, navigasi, stub halaman
     illustrations/       ilustrasi vektor Flowt
@@ -35,6 +38,7 @@ src/
     home/                 ringkasan saldo, akun, shortcut, transaksi terbaru
     accounts/             daftar, form, detail, saldo dan aktivitas akun
     transactions/         daftar/filter/detail, form manual, hapus dan urungkan
+    expenses/             tren dan breakdown pengeluaran per kategori/akun/merchant
     onboarding/           alur perkenalan produk
   i18n/                  pesan id/en dan helper terjemahan
   lib/                   format uang, tanggal, random
@@ -67,6 +71,7 @@ docs/design/
 - `/dev/components` hanya untuk pratinjau desain selama development.
 - `/dev/home-preview` hanya untuk memeriksa state loading/error/empty Home selama development.
 - `/dev/transactions-preview` hanya untuk memeriksa state loading/error/empty daftar transaksi selama development.
+- `/dev/expenses-preview` hanya untuk memeriksa state loading/error/empty pengeluaran selama development.
 
 ## Batas berikutnya
 

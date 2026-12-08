@@ -6,7 +6,7 @@
 | Home dan ringkasan saldo                | `/home`                                    |    5 | Stub tersedia |
 | Transaksi manual dan akun               | `/add`, `/accounts`, `/accounts/new`       |    6 | Stub tersedia |
 | Daftar dan detail transaksi             | `/transactions`, `/transactions/[id]`      |    7 | Selesai       |
-| Pengeluaran                             | `/expenses`                                |    8 | Stub tersedia |
+| Pengeluaran                             | `/expenses`                                |    8 | Selesai       |
 | Budget                                  | `/budget`                                  |    9 | Stub tersedia |
 | Laporan, tagihan, target                | `/reports`, `/bills`, `/targets`           |   10 | Stub tersedia |
 | Flowt AI dan upload                     | `/assistant`                               |   11 | Stub tersedia |
