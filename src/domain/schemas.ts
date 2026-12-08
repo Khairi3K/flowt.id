@@ -15,6 +15,7 @@ export const transactionSchema = z.object({
   fromAccountId: z.string().optional(),
   toAccountId: z.string().optional(),
   billId: z.string().optional(),
+  relatedTransactionId: z.string().optional(),
 });
 export const accountSchema = z.object({
   id: z.string().min(1),

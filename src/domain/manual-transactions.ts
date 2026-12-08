@@ -66,6 +66,7 @@ export function createManualTransactions(
         merchant: "Biaya admin transfer",
         categoryId: feeCategory.id,
         note: value.note,
+        relatedTransactionId: transfer.id,
       },
     ];
   }

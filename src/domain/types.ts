@@ -53,6 +53,7 @@ export interface Transaction {
   fromAccountId?: string;
   toAccountId?: string;
   billId?: string;
+  relatedTransactionId?: string;
 }
 export interface Budget {
   id: string;
