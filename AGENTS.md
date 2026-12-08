@@ -42,8 +42,8 @@ Kerjakan **hanya** fase yang diminta di prompt. Jangan mengerjakan fase berikutn
 | 2    | Scaffold Next.js + struktur folder + fondasi (token, shell, domain, data dummy)    | selesai    |
 | 3    | Design system + komponen UI dasar                                                  | selesai    |
 | 4    | Onboarding + login (UI, auth tiruan)                                               | selesai    |
-| 5    | Home                                                                               | berikutnya |
-| 6    | Tambah transaksi (manual) + akun (tambah, detail, saldo terpisah)                  | —          |
+| 5    | Home                                                                               | selesai    |
+| 6    | Tambah transaksi (manual) + akun (tambah, detail, saldo terpisah)                  | berikutnya |
 | 7    | Daftar & detail transaksi                                                          | —          |
 | 8    | Halaman Pengeluaran (grafik, per kategori/akun/merchant)                           | —          |
 | 9    | Budget                                                                             | —          |

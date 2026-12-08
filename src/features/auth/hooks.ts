@@ -4,6 +4,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { OnboardingRouteState } from "@/domain/auth-routing";
 import type { AuthSession } from "@/domain/types";
 import { useAuthClient } from "@/data/auth/provider";
+import { useRepository } from "@/data/repositories/provider";
+import { queryKeys } from "@/data/repositories/query-keys";
 import type { LoginInput, RegisterInput } from "@/data/auth/types";
 
 export const authQueryKeys = {
@@ -66,10 +68,21 @@ export function useLogin() {
 
 export function useDemoLogin() {
   const client = useAuthClient();
+  const repository = useRepository();
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: () => client.loginDemo(),
-    onSuccess: (session: AuthSession) => queryClient.setQueryData(authQueryKeys.session, session),
+    mutationFn: async () => {
+      const session = await client.loginDemo();
+      const currentData = await repository.getData();
+      const data = currentData.accounts.length > 0
+        ? currentData
+        : await repository.loadDemo();
+      return { session, data };
+    },
+    onSuccess: ({ session, data }) => {
+      queryClient.setQueryData(authQueryKeys.session, session);
+      queryClient.setQueryData(queryKeys.data(), data);
+    },
   });
 }
 

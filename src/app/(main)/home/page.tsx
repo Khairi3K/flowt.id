@@ -1,4 +1,5 @@
-import { PageStub } from "@/components/layout/page-stub";
+import { HomeDashboard } from "@/features/home/components/home-dashboard";
+
 export default function HomePage() {
-  return <PageStub title="Home" phase={5} />;
+  return <HomeDashboard />;
 }

@@ -4,6 +4,8 @@
 
 `UI → hooks TanStack Query → interface Repository → LocalRepository (localStorage)`. Fase 14 akan menambah implementasi API tanpa mengganti komponen. Komponen tidak membaca seed ataupun localStorage secara langsung.
 
+Home mengambil `AppData` melalui `useRepositoryData`; mutasi untuk memuat dan mengosongkan data demo memperbarui cache Query. Perhitungan saldo per akun, total IDR, ringkasan bulan, dan tagihan terdekat berada di `src/domain/`. Route `/dev/home-preview` menyediakan state pratinjau Home hanya selama development.
+
 Autentikasi memakai hooks TanStack Query yang memanggil interface `AuthClient`; `LocalAuthClient` menyimpan sesi/profil demo di localStorage untuk Fase 4. `AuthRouteGuard` mengarahkan pengguna sesuai sesi dan status onboarding. Fase 14 mengganti adapter ini dengan autentikasi backend.
 
 `src/domain/` berisi tipe, schema, dan fungsi murni tanpa React atau I/O. `src/data/seed/` menyimpan seluruh data demo. `src/data/repositories/` mengimplementasikan penyimpanan lokal dan menjadi batas integrasi backend. `src/lib/` memuat helper uang, tanggal, dan random deterministik.
@@ -26,6 +28,7 @@ src/
   domain/               types, schemas, perhitungan murni
   features/              UI, hooks, dan logika per fitur
     auth/                 form login/daftar, lupa kata sandi, hooks
+    home/                 ringkasan saldo, akun, shortcut, transaksi terbaru
     onboarding/           alur perkenalan produk
   i18n/                  pesan id/en dan helper terjemahan
   lib/                   format uang, tanggal, random
@@ -56,7 +59,8 @@ docs/design/
 - `(focus)` untuk `/add`, `/assistant`, dan `/accounts/new`, tanpa navigasi utama.
 - Route fitur berikutnya tersedia sebagai stub sesuai nomor fase di tabel fase `AGENTS.md`.
 - `/dev/components` hanya untuk pratinjau desain selama development.
+- `/dev/home-preview` hanya untuk memeriksa state loading/error/empty Home selama development.
 
 ## Batas berikutnya
 
-Fase 2 menyiapkan shell, fondasi domain, route, dan data. Fase 3 menambah token desain, primitif, pola, ilustrasi, dan galeri dev. Fase 4 menambah onboarding dan autentikasi tiruan melalui adapter lokal. Halaman bisnis, autentikasi server, service worker offline, serta integrasi Gemini tetap dibangun pada fasenya masing-masing.
+Fase 2 menyiapkan shell, fondasi domain, route, dan data. Fase 3 menambah token desain, primitif, pola, ilustrasi, dan galeri dev. Fase 4 menambah onboarding dan autentikasi tiruan melalui adapter lokal. Fase 5 membangun Home lewat repository lokal dan domain murni. Halaman bisnis berikutnya, autentikasi server, service worker offline, serta integrasi Gemini tetap dibangun pada fasenya masing-masing.

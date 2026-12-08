@@ -5,8 +5,8 @@ import { useUiStore } from "@/stores/ui-store";
 interface MoneyProps {
   amountMinor: number;
   currency?: Currency;
-  size?: "display" | "h1" | "h2" | "title" | "body";
-  tone?: "normal" | "income" | "expense";
+  size?: "display" | "h1" | "h2" | "title" | "body" | "body-sm";
+  tone?: "normal" | "income" | "expense" | "inverse";
   className?: string;
 }
 const scale = {
@@ -15,6 +15,7 @@ const scale = {
   h2: "text-h2 font-h2",
   title: "text-title font-title",
   body: "text-body font-body",
+  "body-sm": "text-body-sm font-body-sm",
 };
 export function Money({
   amountMinor,
@@ -25,7 +26,9 @@ export function Money({
 }: MoneyProps) {
   const hidden = useUiStore((state) => state.balancesHidden);
   const color =
-    tone === "income"
+    tone === "inverse"
+      ? "text-on-primary"
+      : tone === "income"
       ? "text-success"
       : tone === "expense"
         ? "text-danger"

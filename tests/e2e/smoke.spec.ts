@@ -15,7 +15,7 @@ test("onboarding demo entry and mobile shell", async ({ page }) => {
   await expect(page).toHaveURL(/masuk/);
   await page.getByRole("button", { name: "Coba akun demo" }).click();
   await expect(page).toHaveURL(/home/);
-  await expect(page.getByRole("heading", { name: "Home" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Transaksi terbaru" })).toBeVisible();
   await expect(
     page.getByRole("navigation", { name: "Navigasi utama" }),
   ).toBeVisible();

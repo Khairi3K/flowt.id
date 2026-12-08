@@ -1,0 +1,107 @@
+import { mkdir } from "node:fs/promises";
+import { resolve } from "node:path";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+
+const screenshots = resolve("docs/design/screens/phase-05");
+
+async function save(page: Page, name: string) {
+  await mkdir(screenshots, { recursive: true });
+  await page.screenshot({
+    path: resolve(screenshots, name),
+    animations: "disabled",
+  });
+}
+
+async function loginDemo(page: Page) {
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/onboarding$/);
+  await page.getByRole("button", { name: "Lewati" }).click();
+  await page.getByRole("button", { name: "Coba akun demo" }).click();
+  await expect(page).toHaveURL(/\/home$/);
+}
+
+async function expectNoHorizontalOverflow(page: Page, width: number) {
+  const dimensions = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    content: document.documentElement.scrollWidth,
+  }));
+  expect(dimensions.content, `Home overflow pada ${width}px`).toBeLessThanOrEqual(
+    dimensions.viewport,
+  );
+}
+
+test("login demo menampilkan Home dan navigasi sesuai lebar layar", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await loginDemo(page);
+  await expect(page.getByRole("heading", { name: /Hai, Dita/ })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Total saldo" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Transaksi terbaru" })).toBeVisible();
+  const latestMerchant = await page.evaluate(() => {
+    const data = JSON.parse(localStorage.getItem("flowt:data:v1") ?? "{}");
+    return data.transactions
+      .toSorted((a: { date: string; createdAt: string }, b: { date: string; createdAt: string }) =>
+        b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt),
+      )[0]?.merchant;
+  });
+  await expect(page.getByText(latestMerchant).first()).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Lihat semua" }).last(),
+  ).toHaveAttribute("href", "/transactions");
+  await expect(page.getByRole("link", { name: "Tambah" })).toHaveAttribute("href", "/add");
+  await save(page, "home-filled.png");
+  await page.getByRole("button", { name: "Tampilkan akun" }).click();
+  await expect(page.getByRole("heading", { name: "Akun" })).toBeVisible();
+  await expect(page.locator('a[href="/accounts/acc-bca"]')).toBeVisible();
+  await page.getByRole("button", { name: "Tampilkan ringkasan saldo" }).click();
+
+  for (const width of [360, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    await expectNoHorizontalOverflow(page, width);
+    const navigation = page.getByRole("navigation", { name: "Navigasi utama" });
+    await expect(navigation).toBeVisible();
+    if (width < 1024) {
+      await expect(page.getByRole("link", { name: "Tambah" })).toBeVisible();
+    } else {
+      await expect(page.getByRole("link", { name: "Tambah transaksi" })).toBeVisible();
+    }
+  }
+
+  const axe = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+    .analyze();
+  expect(axe.violations.filter(({ impact }) => ["serious", "critical"].includes(impact ?? ""))).toEqual([]);
+});
+
+test("Home bisa dikosongkan lalu diisi kembali dengan data demo", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await loginDemo(page);
+  await page.goto("/settings");
+  await page.getByRole("button", { name: "Kosongkan data" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Kosongkan data" }).click();
+  await expect(page.getByRole("status")).toHaveText("Data demo dikosongkan.");
+  await page.goto("/home");
+  await expect(page.getByRole("heading", { name: "Belum ada data keuangan" })).toBeVisible();
+  await save(page, "home-empty.png");
+  await page.getByRole("button", { name: "Muat data demo" }).click();
+  await expect(page.getByRole("heading", { name: "Transaksi terbaru" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Hai, Dita" })).toBeVisible();
+});
+
+test("Home menampilkan loading, error, dan respons tombol coba lagi", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+
+  await page.goto("/dev/home-preview?state=loading");
+  await expect(page.getByRole("status", { name: "Memuat ringkasan keuangan" })).toBeVisible();
+  await save(page, "home-loading.png");
+
+  await page.goto("/dev/home-preview?state=error");
+  await expect(page.getByRole("alert").filter({ hasText: "Ringkasan belum bisa dimuat" })).toBeVisible();
+  await save(page, "home-error.png");
+  await page.getByRole("button", { name: "Coba lagi" }).click();
+  await expect(page.getByRole("heading", { name: "Transaksi terbaru" })).toBeVisible();
+
+  await page.goto("/dev/home-preview?state=empty");
+  await expect(page.getByRole("heading", { name: "Belum ada data keuangan" })).toBeVisible();
+  await expectNoHorizontalOverflow(page, 390);
+});

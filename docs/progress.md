@@ -40,11 +40,22 @@
 - Verifikasi: `pnpm typecheck`, `pnpm lint`, `pnpm test` (34/34), `pnpm build`, `pnpm test:e2e` (8/8), `pnpm test:e2e:production` (1/1); sweep brand `src/` dan `public/` bersih.
 - Paket form: React Hook Form 7.93.0 dan @hookform/resolvers 7.0.12.
 
+## Fase 5 — selesai (2026-12-08)
+
+- Mengganti stub `/home` dengan sapaan berbasis sesi, saldo gabungan IDR, kurs bertanggal untuk akun asing, pemasukan/pengeluaran bulan ini, carousel akun, pintu masuk fitur, dan empat transaksi terbaru.
+- Memakai repository lokal melalui hooks TanStack Query; login demo memuat seed bila akun belum ada. Pengaturan menyediakan kontrol muat/kosongkan data demo dengan konfirmasi.
+- Menambah perhitungan domain dan unit test untuk konversi uang integer, saldo akun/gabungan, ringkasan bulan tanpa transfer, budget termasuk pergantian bulan/hari terakhir, dan tagihan terdekat.
+- Menambah loading skeleton, error/retry, empty state, route pratinjau state development, tes komponen, dan E2E untuk alur demo, clear/reload, navigasi, axe, serta viewport 360/390/768/1024/1440.
+- Screenshot state Home 390×844: `docs/design/screens/phase-05/`. Diff layout terhadap `04-home.png`: skor 18.4 (berbeda; clone terukur 22% lebih tinggi). Home menampilkan transaksi seeded alih-alih ilustrasi empty pada referensi.
+- Verifikasi: typecheck, lint, unit 46/46, build, E2E 11/11, E2E produksi 1/1; brand sweep `src/` dan `public/` bersih.
+- Keputusan: komponen budget dan tagihan tidak ditampilkan karena blok tersebut tidak terdapat pada screenshot Home; domainnya tetap dites sesuai aturan produk.
+
 ## Utang teknis
 
 - Akun registrasi pada mock kehilangan kredensial verifikasi setelah reload atau logout karena password/digest tidak dipersist; gunakan login demo sampai autentikasi backend Fase 14.
 - Galeri production dirender sebagai halaman not-found tetapi Next App Router mengirim status HTTP 200 untuk response streaming.
 - Restart Codex agar skill project-local dan MCP REA dimuat ulang.
 - Beberapa repo sumber Vercel/OpenReview tidak menyediakan file LICENSE pada checkout; lisensi MIT dinyatakan di metadata atau README dan dicatat di `docs/skills.md`.
-- Screenshot masih berupa shell/stub dan perlu dibandingkan ulang saat halaman tiap fitur dibangun.
+- Kecocokan layout Home dengan referensi masih perlu dipoles; replica-diff mengukur perbedaan tinggi dan area transaksi.
+- Pratinjau state Home hanya tersedia saat development; galeri production tetap not-found dengan status HTTP 200 akibat streaming App Router.
 - `npx anti-yapping doctor --target .` memverifikasi file dan hash, tetapi tetap gagal pada pemeriksaan nama karena CLI 0.2.18 mewajibkan `hahahah-terse`; skill project memakai nama folder dan frontmatter `anti-yapping` sesuai prompt.
