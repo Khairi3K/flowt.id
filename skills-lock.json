@@ -1,0 +1,189 @@
+{
+  "skills": {
+    "find-skills": {
+      "commit": "fc1cc73bceaeba2ffa1d1d8f8a0096663f504c6b",
+      "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f",
+      "installMode": "copy",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "installMode": "copy",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "gemini-api-dev": {
+      "commit": "4f9ba8fd7796074d3818b8f4bd16891687e89c09",
+      "computedHash": "e882ae401ab5a1f55044b810320a43a00c986d43c807d761ae8a7c91297f623a",
+      "installMode": "copy",
+      "skillPath": "skills/gemini-api-dev/SKILL.md",
+      "source": "google-gemini/gemini-skills",
+      "sourceType": "github"
+    },
+    "humanizer": {
+      "commit": "a32f24407364c74c812b43c15926d638bee1e072",
+      "computedHash": "6da5d71e32eb66770b4c1ebe38b7e5c271bfca6290c9248aeb8449a84dbfe914",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "blader/humanizer",
+      "sourceType": "github"
+    },
+    "last30days": {
+      "commit": "7b4eb89f74979945734c6c8601ef25f78e5ce476",
+      "computedHash": "c7a8f4128398e3a6184bd43a8e383fb2fdf8e8016d69878d559a2ca32bcd0f1e",
+      "installMode": "copy",
+      "skillPath": "skills/last30days/SKILL.md",
+      "source": "mvanhorn/last30days-skill",
+      "sourceType": "github"
+    },
+    "next-best-practices": {
+      "commit": "672deb21e70e471e0536d5ad7a67c14b8359e97e",
+      "computedHash": "9ea546a01ce0f1e93a6d3895b8f1d81177ec08257457d6a3848060b50b203191",
+      "installMode": "copy",
+      "skillPath": ".agents/skills/next-best-practices/SKILL.md",
+      "source": "vercel-labs/openreview",
+      "sourceType": "github"
+    },
+    "replica-architect": {
+      "commit": "77c9436fb3d18c3d58169efb8caf4fe906b0dc51",
+      "computedHash": "b22c7752870e96bd05801f85248f323b53f9c85e7efd010c72699bfa9f0bfa00",
+      "installMode": "copy",
+      "skillPath": "replica-architect/SKILL.md",
+      "source": "Jakeschincariol/replica-skill",
+      "sourceType": "github"
+    },
+    "replica-backend": {
+      "commit": "77c9436fb3d18c3d58169efb8caf4fe906b0dc51",
+      "computedHash": "c7aaf489062f7eeea7aeb9711ad2a95a48cd20077166cbf8f19a76d4461b5685",
+      "installMode": "copy",
+      "skillPath": "replica-backend/SKILL.md",
+      "source": "Jakeschincariol/replica-skill",
+      "sourceType": "github"
+    },
+    "replica-brand": {
+      "commit": "77c9436fb3d18c3d58169efb8caf4fe906b0dc51",
+      "computedHash": "a85c9a1640824f6acde7abcb6017701be4604d17fa0ede7895fb6bc90260a8ba",
+      "installMode": "copy",
+      "skillPath": "replica-brand/SKILL.md",
+      "source": "Jakeschincariol/replica-skill",
+      "sourceType": "github"
+    },
+    "replica-build": {
+      "commit": "77c9436fb3d18c3d58169efb8caf4fe906b0dc51",
+      "computedHash": "2e7aa6c6e9c7142c153e86725a4d4d3c93cc96e2807ab011a4c37dffcb558a2d",
+      "installMode": "copy",
+      "skillPath": "replica-build/SKILL.md",
+      "source": "Jakeschincariol/replica-skill",
+      "sourceType": "github"
+    },
+    "replica-deploy": {
+      "commit": "77c9436fb3d18c3d58169efb8caf4fe906b0dc51",
+      "computedHash": "7a54eb7a2edb1ddb8da6bc4c33326f56559b221f7b742a2a5b850168117be8ad",
+      "installMode": "copy",
+      "skillPath": "replica-deploy/SKILL.md",
+      "source": "Jakeschincariol/replica-skill",
+      "sourceType": "github"
+    },
+    "replica-design": {
+      "commit": "77c9436fb3d18c3d58169efb8caf4fe906b0dc51",
+      "computedHash": "c0651070059f16cde5b0abb960dea3f987de8ac8bece280baa167afa0addf06d",
+      "installMode": "copy",
+      "skillPath": "replica-design/SKILL.md",
+      "source": "Jakeschincariol/replica-skill",
+      "sourceType": "github"
+    },
+    "replica-diff": {
+      "commit": "77c9436fb3d18c3d58169efb8caf4fe906b0dc51",
+      "computedHash": "cbfbf3e32f36c03422f7d361903218637558e5fa738dd400ed98ec30387ab67f",
+      "installMode": "copy",
+      "skillPath": "replica-diff/SKILL.md",
+      "source": "Jakeschincariol/replica-skill",
+      "sourceType": "github"
+    },
+    "replica-entrepreneur": {
+      "commit": "77c9436fb3d18c3d58169efb8caf4fe906b0dc51",
+      "computedHash": "ee97952f5e72674cc32d5cd8bb85c307606ab3082d4efa5a3cef5a8751d9dbdd",
+      "installMode": "copy",
+      "skillPath": "replica-entrepreneur/SKILL.md",
+      "source": "Jakeschincariol/replica-skill",
+      "sourceType": "github"
+    },
+    "replica-launch": {
+      "commit": "77c9436fb3d18c3d58169efb8caf4fe906b0dc51",
+      "computedHash": "7e5b403610907db5be579a15e48f0d63ecdbd922ea2c951a58ec84e0b45ef1a6",
+      "installMode": "copy",
+      "skillPath": "replica-launch/SKILL.md",
+      "source": "Jakeschincariol/replica-skill",
+      "sourceType": "github"
+    },
+    "replica-recon": {
+      "commit": "77c9436fb3d18c3d58169efb8caf4fe906b0dc51",
+      "computedHash": "43368432d335e4185c9f3b36399c8da15762bdc36b71aa875f8bb5d24514f06c",
+      "installMode": "copy",
+      "skillPath": "replica-recon/SKILL.md",
+      "source": "Jakeschincariol/replica-skill",
+      "sourceType": "github"
+    },
+    "replica-test": {
+      "commit": "77c9436fb3d18c3d58169efb8caf4fe906b0dc51",
+      "computedHash": "7758b962a73793b4ce497a27267b22abd887f7fa695336ffaac13e8e037430ec",
+      "installMode": "copy",
+      "skillPath": "replica-test/SKILL.md",
+      "source": "Jakeschincariol/replica-skill",
+      "sourceType": "github"
+    },
+    "systematic-debugging": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "computedHash": "79ff0583175346e39431b0dc713b223edd1bd7a7ea2b6c8b78b2fb9a3fed6782",
+      "installMode": "copy",
+      "skillPath": "skills/systematic-debugging/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "vercel-composition-patterns": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "f711ed8b16162eaa712abbcdbbae6c926f86c57e60127735fecc3ad0dd85b3fa",
+      "installMode": "copy",
+      "skillPath": "skills/composition-patterns/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "vercel-react-best-practices": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "7991ed4fbecdac23f47c1a40c243e00a212a9e7f3604db93959b3ae11dffe299",
+      "installMode": "copy",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "verification-before-completion": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "computedHash": "09b0e3a4689c1c38a3b8fc6ef57a1d4165aa33c0013d546dbde9dd348941a319",
+      "installMode": "copy",
+      "skillPath": "skills/verification-before-completion/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "installMode": "copy",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "webapp-testing": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "48cd9a742a59250edec6db89cf081ef5465f365e2133f6d6c5e29c380b754b7d",
+      "installMode": "copy",
+      "skillPath": "skills/webapp-testing/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

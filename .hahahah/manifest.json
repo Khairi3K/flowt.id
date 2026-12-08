@@ -1,0 +1,50 @@
+{
+  "schema": "hahahah.install/v1",
+  "generated_by": "hahahah@0.2.18",
+  "profile": "anti-yapping",
+  "persona": "terse",
+  "adapter": "agents-md",
+  "installed_at": "2026-12-08T12:18:53.859Z",
+  "files": [
+    {
+      "path": ".agents/skills/anti-yapping/SKILL.md",
+      "sha256": "4c3e75b8297bd0444546aad1bcbd0371da25965b5907d0aa50de674658528334",
+      "tokens": 1
+    },
+    {
+      "path": ".agents/skills/anti-yapping/references/core/00-identity.md",
+      "sha256": "40042e860d977318babc4c51d5fbf63e66ba96a92d721fed6fe9773c32da0e85",
+      "tokens": 1
+    },
+    {
+      "path": ".agents/skills/anti-yapping/references/core/10-safety.md",
+      "sha256": "239700201fba55a92f1701594ffd8bae290858a11d07270f137b6a5c99191077",
+      "tokens": 1
+    },
+    {
+      "path": ".agents/skills/anti-yapping/references/core/20-decision.md",
+      "sha256": "c6999c97ba811c754298e945a24145f0b2b1d5c5e3087d13b5e438866baf2fba",
+      "tokens": 1
+    },
+    {
+      "path": ".agents/skills/anti-yapping/references/core/30-efficiency.md",
+      "sha256": "f449c19556c07e6f320615a57666c2aa94d79482406c8efa273a468eec94e6fa",
+      "tokens": 1
+    },
+    {
+      "path": ".agents/skills/anti-yapping/references/culture/id/terse-lexicon.yaml",
+      "sha256": "740451045f3170dea71b4eb385b2345fd69797b5ec20971446e0908850fa92b1",
+      "tokens": 1
+    },
+    {
+      "path": ".agents/skills/anti-yapping/references/lexicon.md",
+      "sha256": "b9bebf919a7061814144afdab8d8f8d8a234bc410bcdca9770096413303a531e",
+      "tokens": 1
+    }
+  ],
+  "block": {
+    "path": ".agents/skills/anti-yapping/SKILL.md",
+    "sha256": "b20f0e040f59cac8faf3c150a7677a7bc697818851ea9445ab785f7950f7988e"
+  },
+  "created_claude_md": false
+}
