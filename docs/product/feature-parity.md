@@ -7,7 +7,7 @@
 | Transaksi manual dan akun               | `/add`, `/accounts`, `/accounts/new`       |    6 | Stub tersedia |
 | Daftar dan detail transaksi             | `/transactions`, `/transactions/[id]`      |    7 | Selesai       |
 | Pengeluaran                             | `/expenses`                                |    8 | Selesai       |
-| Budget                                  | `/budget`                                  |    9 | Stub tersedia |
+| Budget bulanan, alokasi, sisa per hari, saran, dan detail | `/budget`, `/budget/[budgetId]` |    9 | Selesai |
 | Laporan, tagihan, target                | `/reports`, `/bills`, `/targets`           |   10 | Stub tersedia |
 | Flowt AI dan upload                     | `/assistant`                               |   11 | Stub tersedia |
 | Ringkasan, premium, pengaturan, bantuan | `/recap`, `/premium`, `/settings`, `/help` |   12 | Stub tersedia |

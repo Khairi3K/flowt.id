@@ -12,6 +12,8 @@ Daftar transaksi memakai `useInfiniteQuery` dan `Repository.listTransactions` un
 
 Pengeluaran memakai `useRepositoryData` dan agregasi murni `src/domain/expense-analytics.ts`; filter periode, akun, dan tab rincian disimpan di URL. Recharts hanya berada pada client-only wrappers di `src/components/charts/`; breakdown dan grafik dapat dipilih untuk membuka `/transactions` dengan filter tanggal serta kategori, akun, atau merchant. `/dev/expenses-preview` menyediakan loading/error/empty selama development.
 
+Budget memakai `useRepositoryData` dan mutasi TanStack Query di `src/data/repositories/hooks.ts`. `src/domain/budget.ts` menghitung total IDR, alokasi per kategori, baris tanpa kategori, status laju belanja, sisa harian, salinan bulan, saran tiga bulan, serta ambang notifikasi dengan aritmetika integer. Penyimpanan lokal memakai `flowt:data:v2`; `migrations.ts` mengonversi data `v1`, mempertahankan domain lain, dan menormalkan budget lama ke total + alokasi. `/budget` memakai query bulan di URL; `/budget/[budgetId]` menampilkan transaksi yang terkait dengan alokasi atau kelompok tanpa kategori.
+
 Autentikasi memakai hooks TanStack Query yang memanggil interface `AuthClient`; `LocalAuthClient` menyimpan sesi/profil demo di localStorage untuk Fase 4. `AuthRouteGuard` mengarahkan pengguna sesuai sesi dan status onboarding. Fase 14 mengganti adapter ini dengan autentikasi backend.
 
 `src/domain/` berisi tipe, schema, dan fungsi murni tanpa React atau I/O. `src/data/seed/` menyimpan seluruh data demo. `src/data/repositories/` mengimplementasikan penyimpanan lokal dan menjadi batas integrasi backend. `src/lib/` memuat helper uang, tanggal, dan random deterministik.
@@ -39,6 +41,7 @@ src/
     accounts/             daftar, form, detail, saldo dan aktivitas akun
     transactions/         daftar/filter/detail, form manual, hapus dan urungkan
     expenses/             tren dan breakdown pengeluaran per kategori/akun/merchant
+    budget/                total bulanan, alokasi kategori, saran, dan detail pengeluaran
     onboarding/           alur perkenalan produk
   i18n/                  pesan id/en dan helper terjemahan
   lib/                   format uang, tanggal, random

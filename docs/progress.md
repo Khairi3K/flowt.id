@@ -82,6 +82,17 @@
 - Verifikasi: `pnpm typecheck`, `pnpm lint`, unit 93/93, build produksi, E2E Fase 8 7/7, E2E penuh 39/39 (2 worker), E2E produksi 1/1; brand sweep `src/` dan `public/` bersih.
 - Fase 9 (Budget) tetap berikutnya. Tidak ada implementasi backend.
 
+## Fase 9 — selesai (2026-12-09)
+
+- Mengganti stub `/budget` dengan total bulanan, sisa dan sisa aman per hari, insight status, prompt Flowt AI, alokasi kategori terurut, serta baris tanpa kategori. `/budget/[budgetId]` menampilkan transaksi yang masuk ke alokasi; hapus alokasi memindahkan limit dan pengeluarannya ke kelompok tanpa kategori.
+- Model domain menjaga total = seluruh alokasi + limit tanpa kategori, mengabaikan pemasukan/transfer, mengonversi mata uang asing ke IDR, mendukung status on-track/watch/over, salin bulan, saran rata-rata tiga bulan penuh, dan ambang 80/100%. Mutasi total, alokasi, salin, saran, edit, dan hapus melalui repository/TanStack Query.
+- Keputusan model ada di `docs/adr/0002-budget-model.md`. Key localStorage naik dari `flowt:data:v1` ke `flowt:data:v2`; data lama dipertahankan, kategori duplikat dijumlahkan, dan total dinaikkan bila perlu agar alokasi lama tidak berkurang. Key v1 disimpan sebagai cadangan sampai pengguna mengosongkan data.
+- Seed deterministik kini berisi total dan lima alokasi aktif berstatus beragam, belanja tanpa kategori, serta budget tiga bulan sebelumnya. Fixture referensi: Rp1.000.000, tanpa transaksi/alokasi, dengan tanggal E2E 8 Desember 2026.
+- Aksesibilitas axe di overview/detail/dialog tambah alokasi dan layout tanpa overflow pada 360, 390, 768, 1024, 1280, dan 1440px. Screenshot ada di `docs/design/screens/phase-09/`. Diff ke `03-budget.png`: 19,1 (berbeda), clone ~20% lebih tinggi; perbedaan utama shell aplikasi dan pemilih bulan dibanding crop referensi. Rinciannya dan audit unslop ada di `budget-review.md`.
+- Verifikasi: typecheck, lint, build, unit 106/106, E2E penuh 45/45; brand sweep `src/` dan `public/` bersih. Tanpa paket baru.
+- Keputusan: karena profil belum memiliki mata uang dasar pilihan, budget dan saran disimpan dalam IDR. Integrasi prompt AI tetap memakai halaman stub dan dilanjutkan di Fase 11.
+- Fase 10 (Laporan keuangan, Tagihan, Target) berikutnya. Tab Budget pada Laporan dapat memakai `getMonthBudget` agar angka laporan konsisten dengan `/budget`.
+
 ## Utang teknis
 
 - Akun registrasi pada mock kehilangan kredensial verifikasi setelah reload atau logout karena password/digest tidak dipersist; gunakan login demo sampai autentikasi backend Fase 14.

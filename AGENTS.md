@@ -46,8 +46,8 @@ Kerjakan **hanya** fase yang diminta di prompt. Jangan mengerjakan fase berikutn
 | 6    | Tambah transaksi (manual) + akun (tambah, detail, saldo terpisah)                  | selesai    |
 | 7    | Daftar & detail transaksi                                                          | selesai    |
 | 8    | Halaman Pengeluaran (grafik, per kategori/akun/merchant)                           | selesai    |
-| 9    | Budget                                                                             | berikutnya |
-| 10   | Laporan keuangan + Tagihan + Target                                                | —          |
+| 9    | Budget                                                                             | selesai    |
+| 10   | Laporan keuangan + Tagihan + Target                                                | berikutnya |
 | 11   | Flowt AI chat (UI + adapter tiruan) + alur Upload                                  | —          |
 | 12   | Weekly Recap, Shared View, Premium, Pengaturan, Pusat Bantuan                      | —          |
 | 13   | Responsif tablet/desktop, aksesibilitas, pass unslop, PWA                          | —          |
