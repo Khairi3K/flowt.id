@@ -22,7 +22,11 @@ export function TransactionFiltersBar({ filters, accounts, categories, onApply, 
   const chips = [
     filters.type && { key: "type", label: types.find((item) => item.value === filters.type)?.label },
     filters.account && { key: "account", label: accountName(filters.account) },
+    filters.accounts && { key: "accounts", label: "Akun lain" },
     filters.category && { key: "category", label: categoryName(filters.category) },
+    filters.categories && { key: "categories", label: "Kategori lain" },
+    filters.merchant && { key: "merchant", label: filters.merchant === "__empty__" ? "Tanpa merchant" : filters.merchant },
+    filters.merchants && { key: "merchants", label: "Merchant lain" },
     filters.from && { key: "from", label: `Dari ${filters.from}` },
     filters.to && { key: "to", label: `Sampai ${filters.to}` },
   ].filter((item): item is { key: string; label: string } => Boolean(item));

@@ -13,6 +13,7 @@ describe("demo seed", () => {
     expect(first.accounts.some((account) => account.currency === "USD")).toBe(
       true,
     );
+    expect(first.transactions.some((transaction) => transaction.accountId === "acc-wise" && transaction.type === "expense" && transaction.currency === "USD")).toBe(true);
   });
   it("has more than forty supported institutions", () =>
     expect(institutions.length).toBeGreaterThanOrEqual(40));

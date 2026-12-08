@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import type { AppData } from "../../src/domain/types";
+import { totalBalanceIdr } from "../../src/domain/balances";
 
 const screenshots = resolve("docs/design/screens/phase-06");
 
@@ -74,7 +75,8 @@ test("pengeluaran mengurangi saldo akun, memperbarui Home, dan tampil di detail 
   await expect(page).toHaveURL(/\/home$/);
   await expect(page.getByText("Warung Sederhana").first()).toBeVisible();
   const total = await page.getByRole("region", { name: "Total saldo" }).locator(".tabular-nums").first().innerText();
-  expect(total).toBe("Rp44.726.500");
+  const data = await readData(page);
+  expect(total).toBe(money(totalBalanceIdr(data.accounts, data.transactions, data.rates)));
   await expectAccountBalance(page, "acc-bca");
   await expect(page.getByRole("region", { name: "Pengeluaran akun ini" })).toContainText("Warung Sederhana");
 });

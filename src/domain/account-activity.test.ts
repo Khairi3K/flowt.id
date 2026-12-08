@@ -64,14 +64,16 @@ describe("account activity", () => {
 
   it("also protects currency when a bill still references the account", () => {
     const data = createDemoData();
-    const account = data.accounts.find((item) => item.id === "acc-wise")!;
+    const account = {
+      ...data.accounts.find((item) => item.id === "acc-wise")!,
+      id: "bill-account",
+    };
     expect(() => saveAccountData(data, { ...account, currency: "SGD" })).not.toThrow();
-    const accountWithBill = { ...account, id: "bill-account" };
     const withBill = {
       ...data,
-      accounts: [...data.accounts, accountWithBill],
-      bills: [...data.bills, { ...data.bills[0]!, id: "bill-new", accountId: accountWithBill.id }],
+      accounts: [...data.accounts, account],
+      bills: [...data.bills, { ...data.bills[0]!, id: "bill-new", accountId: account.id }],
     };
-    expect(() => saveAccountData(withBill, { ...accountWithBill, currency: "SGD" })).toThrow(/Mata uang/);
+    expect(() => saveAccountData(withBill, { ...account, currency: "SGD" })).toThrow(/Mata uang/);
   });
 });

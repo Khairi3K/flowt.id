@@ -113,6 +113,21 @@ function buildTransactions(): Transaction[] {
         note: "",
       });
     }
+    if (date.getUTCDate() === 6) {
+      const iso = date.toISOString().slice(0, 10);
+      result.push({
+        id: "expense-usd-" + iso,
+        accountId: accounts[4]!.id,
+        type: "expense",
+        amountMinor: 1_250,
+        currency: "USD",
+        date: iso,
+        createdAt: iso + "T18:00:00.000+07:00",
+        merchant: "Spotify",
+        categoryId: "entertainment",
+        note: "",
+      });
+    }
     if (date.getUTCDate() === 8 || date.getUTCDate() === 22) {
       const iso = date.toISOString().slice(0, 10);
       const from = date.getUTCDate() === 8 ? accounts[0]! : accounts[1]!;

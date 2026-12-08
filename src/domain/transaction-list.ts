@@ -9,7 +9,11 @@ export const transactionFiltersSchema = z.object({
   q: z.string().trim().max(100).optional(),
   type: z.enum(["expense", "income", "transfer"]).optional(),
   account: idFilter.optional(),
+  accounts: z.string().max(600).regex(/^[\w,-]+$/).optional(),
   category: idFilter.optional(),
+  categories: z.string().max(600).regex(/^[\w,-]+$/).optional(),
+  merchant: z.string().trim().min(1).max(100).optional(),
+  merchants: z.string().max(1200).regex(/^[\w,-]+$/).optional(),
   from: dateFilter.optional(),
   to: dateFilter.optional(),
 }).refine((filters) => !filters.from || !filters.to || filters.from <= filters.to, {
@@ -21,7 +25,7 @@ export type TransactionFilters = z.infer<typeof transactionFiltersSchema>;
 export function parseTransactionFilters(input: Record<string, string | string[] | undefined>): TransactionFilters {
   const single = Object.fromEntries(Object.entries(input).map(([key, value]) => [key, Array.isArray(value) ? value[0] : value]));
   const result: TransactionFilters = {};
-  for (const key of ["q", "type", "account", "category", "from", "to"] as const) {
+  for (const key of ["q", "type", "account", "accounts", "category", "categories", "merchant", "merchants", "from", "to"] as const) {
     const value = transactionFiltersSchema.shape[key].safeParse(single[key]);
     if (value.success && value.data !== undefined && value.data !== "") {
       Object.assign(result, { [key]: value.data });
@@ -44,10 +48,17 @@ export function filterTransactions(
 ): Transaction[] {
   const query = filters.q?.toLocaleLowerCase("id-ID");
   const names = new Map(categories.map((category) => [category.id, category.name.toLocaleLowerCase("id-ID")]));
+  const accountIds = filters.accounts?.split(",").filter(Boolean);
+  const categoryIds = filters.categories?.split(",").filter(Boolean);
+  const merchantIds = filters.merchants?.split(",").filter(Boolean);
   return transactions.filter((transaction) => {
     if (filters.type && transaction.type !== filters.type) return false;
     if (filters.account && transaction.accountId !== filters.account && transaction.fromAccountId !== filters.account && transaction.toAccountId !== filters.account) return false;
-    if (filters.category && transaction.categoryId !== filters.category) return false;
+    if (accountIds?.length && !accountIds.some((id) => transaction.accountId === id || transaction.fromAccountId === id || transaction.toAccountId === id)) return false;
+    if (filters.category && (filters.category === "__none__" ? transaction.categoryId !== null : transaction.categoryId !== filters.category)) return false;
+    if (categoryIds?.length && !categoryIds.includes(transaction.categoryId ?? "__none__")) return false;
+    if (filters.merchant && (filters.merchant === "__empty__" ? transaction.merchant.trim() !== "" : transaction.merchant.trim().toLocaleLowerCase("id-ID") !== filters.merchant.toLocaleLowerCase("id-ID"))) return false;
+    if (merchantIds?.length && !merchantIds.includes(transaction.merchant.trim() ? transaction.merchant.trim().toLocaleLowerCase("id-ID") : "__empty__")) return false;
     if (filters.from && transaction.date < filters.from) return false;
     if (filters.to && transaction.date > filters.to) return false;
     if (query) {

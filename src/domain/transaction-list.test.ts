@@ -13,6 +13,16 @@ describe("transaction list domain", () => {
     expect(filterTransactions(data.transactions, { q: target.merchant }, data.categories)).toContainEqual(target);
   });
 
+  it("filters exact merchants, empty merchants, and multiple categories", () => {
+    const emptyMerchant = data.transactions.find((item) => item.type === "expense" && item.merchant === "")!;
+    expect(filterTransactions(data.transactions, { merchant: "__empty__", from: emptyMerchant.date, to: emptyMerchant.date }, data.categories)).toContainEqual(emptyMerchant);
+    expect(filterTransactions(data.transactions, { categories: "food,transport" }, data.categories).every((item) => ["food", "transport"].includes(item.categoryId ?? ""))).toBe(true);
+    expect(filterTransactions(data.transactions, { merchant: "spotify" }, data.categories).every((item) => item.merchant.toLowerCase() === "spotify")).toBe(true);
+    expect(filterTransactions(data.transactions, { accounts: "acc-wise,acc-bca" }, data.categories).every((item) => ["acc-wise", "acc-bca"].includes(item.accountId))).toBe(true);
+    expect(filterTransactions(data.transactions, { merchants: "spotify,__empty__" }, data.categories).every((item) => ["spotify", ""].includes(item.merchant.toLowerCase()))).toBe(true);
+    expect(parseTransactionFilters({ categories: "food,transport", accounts: "acc-bca,acc-wise", merchants: "spotify,__empty__" })).toEqual({ categories: "food,transport", accounts: "acc-bca,acc-wise", merchants: "spotify,__empty__" });
+  });
+
   it("parses URL filters safely and ignores invalid values individually", () => {
     expect(parseTransactionFilters({ q: " GoFood ", type: "transfer", account: "bad/ id", from: "2026-12-31", to: "2026-12-01", limit: "999999" })).toEqual({ q: "GoFood", type: "transfer", from: "2026-12-31" });
     expect(parseTransactionFilters({ type: ["income", "expense"], q: "x" })).toEqual({ type: "income", q: "x" });
