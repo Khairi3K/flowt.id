@@ -98,8 +98,10 @@ test("parameter URL tidak valid diabaikan dan pagination memuat halaman sampai a
   await expect(page.locator('a[href^="/transactions/"]').first()).toBeVisible();
   const before = await page.locator('a[href^="/transactions/"]').count();
   expect(before).toBe(20);
-  while (await page.getByRole("button", { name: "Muat transaksi berikutnya" }).count()) {
-    await page.getByRole("button", { name: "Muat transaksi berikutnya" }).click();
+  const nextPage = page.getByRole("button", { name: "Muat transaksi berikutnya" });
+  while (await nextPage.count()) {
+    await nextPage.click();
+    await expect.poll(async () => (await nextPage.count()) === 0 || await nextPage.isEnabled()).toBe(true);
   }
   const data = await readData(page);
   await expect(page.getByText(`Semua ${data.transactions.length} transaksi sudah ditampilkan`)).toBeVisible();
