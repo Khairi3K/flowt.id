@@ -2,16 +2,17 @@ import { useId, type SelectHTMLAttributes } from "react";
 
 interface SelectFieldProps extends SelectHTMLAttributes<HTMLSelectElement> {
   label: string;
+  labelClassName?: string;
   error?: string;
 }
 
-export function SelectField({ label, error, id, children, className = "", ...props }: SelectFieldProps) {
+export function SelectField({ label, labelClassName = "", error, id, children, className = "", ...props }: SelectFieldProps) {
   const generatedId = useId();
   const selectId = id ?? generatedId;
   const errorId = `${selectId}-error`;
   return (
     <div className="grid gap-2">
-      <label htmlFor={selectId} className="text-body-sm font-title text-ink">{label}</label>
+      <label htmlFor={selectId} className={`text-body-sm font-title text-ink ${labelClassName}`}>{label}</label>
       <select
         id={selectId}
         aria-invalid={Boolean(error)}

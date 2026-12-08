@@ -1,4 +1,7 @@
-﻿import { PageStub } from "@/components/layout/page-stub";
+import { Suspense } from "react";
+import { ExpensesDashboard } from "@/features/expenses/components/expenses-dashboard";
 export default function Page() {
-  return <PageStub title="Pengeluaran" phase={8} />;
+  return <Suspense fallback={<main role="status" aria-label="Memuat pengeluaran" className="grid gap-4 p-4"><div className="h-28 animate-pulse rounded-card bg-status-bg" /><div className="h-56 animate-pulse rounded-card bg-status-bg" /></main>}>
+    <ExpensesDashboard />
+  </Suspense>;
 }

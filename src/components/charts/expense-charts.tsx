@@ -1,0 +1,140 @@
+"use client";
+
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  Pie,
+  PieChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
+import type { ExpenseBreakdown, ExpenseTrendPoint } from "@/domain/expense-analytics";
+import type { Currency } from "@/domain/types";
+import { formatMoney } from "@/lib/money";
+
+const sliceColors = [
+  "var(--color-primary)",
+  "var(--color-accent)",
+  "var(--color-success)",
+  "var(--color-danger)",
+  "var(--color-category-food-ink)",
+  "var(--color-category-transport-ink)",
+  "var(--color-category-shopping-ink)",
+  "var(--color-category-home-ink)",
+];
+
+function compact(value: number, currency: Currency) {
+  return new Intl.NumberFormat("id-ID", {
+    notation: "compact",
+    maximumFractionDigits: 1,
+  }).format(value / 10 ** (currency === "IDR" ? 0 : 2));
+}
+
+export function ExpenseTrendChart({
+  data,
+  currency,
+}: {
+  data: ExpenseTrendPoint[];
+  currency: Currency;
+}) {
+  return (
+    <div className="h-52 min-w-0" role="img" aria-label="Grafik tren pengeluaran per bulan">
+      <ResponsiveContainer width="100%" height="100%">
+        <BarChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -16 }}>
+          <CartesianGrid vertical={false} stroke="var(--color-line)" />
+          <XAxis
+            dataKey="label"
+            tick={{ fill: "var(--color-muted)", fontSize: 12 }}
+            tickLine={false}
+            axisLine={false}
+            interval="preserveStartEnd"
+          />
+          <YAxis
+            tickFormatter={(value: number) => compact(value, currency)}
+            tick={{ fill: "var(--color-muted)", fontSize: 11 }}
+            tickLine={false}
+            axisLine={false}
+            width={48}
+            tickCount={4}
+          />
+          <Tooltip
+            formatter={(value) => [formatMoney(Number(value), currency), "Pengeluaran"]}
+            labelFormatter={(_, payload) => payload[0]?.payload?.month ?? ""}
+            contentStyle={{
+              borderColor: "var(--color-line)",
+              borderRadius: "var(--radius-control)",
+              color: "var(--color-ink)",
+              fontSize: 12,
+            }}
+          />
+          <Bar dataKey="amountMinor" fill="var(--color-status)" radius={[8, 8, 0, 0]} isAnimationActive={false} />
+        </BarChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}
+
+export function ExpenseDonutChart({
+  data,
+  currency,
+  centerLabel,
+  onSelect,
+}: {
+  data: ExpenseBreakdown[];
+  currency: Currency;
+  centerLabel: string;
+  onSelect?: (item: ExpenseBreakdown) => void;
+}) {
+  return (
+    <div className="relative h-64 min-w-0" role="img" aria-label="Diagram donat rincian pengeluaran">
+      {data.length > 0 ? (
+        <ResponsiveContainer width="100%" height="100%">
+          <PieChart>
+            <Pie
+              data={data}
+              dataKey="amountMinor"
+              nameKey="label"
+              innerRadius="62%"
+              outerRadius="82%"
+              paddingAngle={1}
+              stroke="var(--color-surface)"
+              strokeWidth={3}
+              isAnimationActive={false}
+              onClick={(entry) => {
+                const item = entry.payload as ExpenseBreakdown | undefined;
+                if (item) onSelect?.(item);
+              }}
+            >
+              {data.map((entry, index) => (
+                <Cell
+                  key={entry.id}
+                  fill={sliceColors[index % sliceColors.length]}
+                  className={onSelect ? "cursor-pointer" : undefined}
+                />
+              ))}
+            </Pie>
+            <Tooltip
+              formatter={(value, name) => [formatMoney(Number(value), currency), name]}
+              contentStyle={{
+                borderColor: "var(--color-line)",
+                borderRadius: "var(--radius-control)",
+                color: "var(--color-ink)",
+                fontSize: 12,
+              }}
+            />
+          </PieChart>
+        </ResponsiveContainer>
+      ) : (
+        <div className="grid h-full place-items-center text-caption text-muted">Belum ada rincian</div>
+      )}
+      <div className="pointer-events-none absolute inset-0 grid place-content-center text-center">
+        <span className="text-caption text-muted">Total pengeluaran</span>
+        <span className="text-title font-title tabular-nums text-ink">{centerLabel}</span>
+      </div>
+    </div>
+  );
+}
