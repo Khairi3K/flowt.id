@@ -62,4 +62,14 @@ describe("account balances", () => {
       totalBalanceIdr([usd], [], [{ currency: "USD", idrPerUnit: 15_900 }]),
     ).toBe(1_987_500);
   });
+  it("keeps accounts without transactions at their opening balance", () => {
+    expect(accountBalance(accounts[0]!, [])).toBe(1_000_000);
+  });
+  it("adds a transfer once to the combined balance", () => {
+    expect(
+      totalBalanceIdr(accounts, [transfer], [
+        { currency: "IDR", idrPerUnit: 1 },
+      ]),
+    ).toBe(1_000_000);
+  });
 });

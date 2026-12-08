@@ -48,9 +48,14 @@ export function convertToIdr(
   currency: Currency,
   idrPerUnit: number,
 ): number {
-  if (!Number.isFinite(amountMinor) || !Number.isFinite(idrPerUnit))
-    throw new RangeError("Nilai konversi harus berupa angka terbatas.");
-  return Math.round(
-    (amountMinor / 10 ** currencyExponent[currency]) * idrPerUnit,
-  );
+  if (!Number.isSafeInteger(amountMinor) || !Number.isSafeInteger(idrPerUnit))
+    throw new RangeError("Nominal dan kurs harus berupa bilangan bulat aman.");
+  const numerator = BigInt(amountMinor) * BigInt(idrPerUnit);
+  const denominator = BigInt(10) ** BigInt(currencyExponent[currency]);
+  const absolute = numerator < BigInt(0) ? -numerator : numerator;
+  const rounded = (absolute + denominator / BigInt(2)) / denominator;
+  const result = Number(numerator < BigInt(0) ? -rounded : rounded);
+  if (!Number.isSafeInteger(result))
+    throw new RangeError("Hasil konversi melebihi batas bilangan aman.");
+  return result;
 }

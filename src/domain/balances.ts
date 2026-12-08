@@ -1,9 +1,9 @@
 import {
-  currencyExponent,
   type Account,
   type ExchangeRate,
   type Transaction,
 } from "./types";
+import { convertToIdr } from "@/lib/money";
 
 export function accountBalance(
   account: Account,
@@ -35,9 +35,6 @@ export function totalBalanceIdr(
   return accounts.reduce((sum, account) => {
     const rate =
       rates.find((item) => item.currency === account.currency)?.idrPerUnit ?? 1;
-    const majorUnits =
-      accountBalance(account, transactions) /
-      10 ** currencyExponent[account.currency];
-    return sum + Math.round(majorUnits * rate);
+    return sum + convertToIdr(accountBalance(account, transactions), account.currency, rate);
   }, 0);
 }

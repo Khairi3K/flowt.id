@@ -41,4 +41,39 @@ describe("budget summary", () => {
       ).spentMinor,
     ).toBe(0);
   });
+
+  it("uses one remaining day at month end and starts the new month cleanly", () => {
+    const january: Budget = { ...budget, month: "2027-01" };
+    const transactions: Transaction[] = [
+      {
+        id: "december",
+        accountId: "a",
+        type: "expense",
+        amountMinor: 900_000,
+        currency: "IDR",
+        date: "2026-12-31",
+        createdAt: "2026-12-31T12:00:00+07:00",
+        merchant: "Warung",
+        categoryId: "food",
+        note: "",
+      },
+      {
+        id: "january",
+        accountId: "a",
+        type: "expense",
+        amountMinor: 100_000,
+        currency: "IDR",
+        date: "2027-01-01",
+        createdAt: "2027-01-01T12:00:00+07:00",
+        merchant: "Warung",
+        categoryId: "food",
+        note: "",
+      },
+    ];
+    expect(summarizeBudget(january, transactions, "2027-01-31")).toMatchObject({
+      spentMinor: 100_000,
+      remainingMinor: 3_000_000,
+      perDayMinor: 3_000_000,
+    });
+  });
 });

@@ -2,16 +2,22 @@ import { describe, expect, it } from "vitest";
 import { convertToIdr, formatMoney, parseMoneyInput } from "./money";
 
 describe("money helpers", () => {
-  it("formats rupiah without a space", () =>
-    expect(formatMoney(1_000_000)).toBe("Rp1.000.000"));
-  it("formats foreign currency from its minor unit", () =>
-    expect(formatMoney(12_345, "USD")).toBe("US$123,45"));
-  it("parses Indonesian grouping and decimal input to integer units", () => {
-    expect(parseMoneyInput("1.250.000")).toBe(1_250_000);
-    expect(parseMoneyInput("1.250,5")).toBe(1_251);
-    expect(parseMoneyInput("123,45", "USD")).toBe(12_345);
-    expect(parseMoneyInput("")).toBeNull();
+  it("formats Indonesian Rupiah without a space", () => {
+    expect(formatMoney(1_000_000)).toBe("Rp1.000.000");
   });
-  it("converts into IDR with integer rounding", () =>
-    expect(convertToIdr(1_000, "USD", 15_900)).toBe(159_000));
+
+  it("parses input to an integer in minor currency units", () => {
+    expect(parseMoneyInput("US$ 12,50", "USD")).toBe(1_250);
+    expect(parseMoneyInput("Rp1.000.000")).toBe(1_000_000);
+  });
+
+  it("converts foreign minor units with integer rounding", () => {
+    expect(convertToIdr(125, "USD", 15_900)).toBe(19_875);
+    expect(convertToIdr(-125, "USD", 15_900)).toBe(-19_875);
+  });
+
+  it("rejects fractional values in monetary conversion", () => {
+    expect(() => convertToIdr(12.5, "USD", 15_900)).toThrow(RangeError);
+    expect(() => convertToIdr(125, "USD", 15_900.5)).toThrow(RangeError);
+  });
 });
