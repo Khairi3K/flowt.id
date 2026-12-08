@@ -1,0 +1,218 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useForm, Controller, useWatch } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import type { AppData, TransactionType } from "@/domain/types";
+import { manualTransactionSchema, type ManualTransactionForm } from "@/domain/schemas";
+import { useSaveManualTransaction } from "@/data/repositories/hooks";
+import { formatLocalDate } from "@/lib/dates";
+import { AmountInput } from "@/components/patterns/amount-input";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { SelectField } from "@/components/ui/select-field";
+import { Textarea } from "@/components/ui/textarea";
+import { toast } from "@/components/ui/toast";
+
+const types: { value: TransactionType; label: string }[] = [
+  { value: "expense", label: "Pengeluaran" },
+  { value: "income", label: "Pemasukan" },
+  { value: "transfer", label: "Transfer" },
+];
+
+export function ManualTransactionForm({ data, today }: { data: AppData; today: string }) {
+  const router = useRouter();
+  const saveTransaction = useSaveManualTransaction();
+  const categoriesFor = (type: "expense" | "income") => data.categories.filter((category) => category.kind === type);
+  const defaultCategory = categoriesFor("expense")[0]?.id ?? "";
+  const form = useForm<ManualTransactionForm>({
+    resolver: zodResolver(manualTransactionSchema),
+    mode: "onChange",
+    defaultValues: {
+      type: "expense",
+      amountMinor: 0,
+      accountId: data.accounts[0]?.id ?? "",
+      categoryId: defaultCategory,
+      merchant: "",
+      billId: "",
+      date: today,
+      note: "",
+    },
+  });
+  const type = useWatch({ control: form.control, name: "type" });
+  const fromAccountId = useWatch({ control: form.control, name: "fromAccountId" });
+  const toAccountId = useWatch({ control: form.control, name: "toAccountId" });
+  const selectedAccountId = useWatch({ control: form.control, name: "accountId" });
+  const selectedBillId = useWatch({ control: form.control, name: "billId" });
+  const accountId = type === "transfer" ? fromAccountId : selectedAccountId;
+  const account = data.accounts.find((item) => item.id === accountId);
+  const currency = account?.currency ?? "IDR";
+  const availableBills = data.bills.filter((bill) => !bill.paid);
+  const error = form.formState.errors.root?.server?.message;
+  const errors = form.formState.errors as Record<string, { message?: string } | undefined>;
+  const toAccount = type === "transfer" ? data.accounts.find((item) => item.id === toAccountId) : undefined;
+  const currencyMismatch = Boolean(type === "transfer" && toAccount && toAccount.currency !== currency);
+
+  function changeType(nextType: TransactionType) {
+    const common = { amountMinor: 0, date: today, note: "" };
+    if (nextType === "transfer") {
+      form.reset({
+        type: "transfer", ...common,
+        fromAccountId: data.accounts[0]?.id ?? "",
+        toAccountId: data.accounts[1]?.id ?? data.accounts[0]?.id ?? "",
+        feeAmountMinor: 0,
+      });
+    } else {
+      form.reset({
+        type: nextType, ...common,
+        accountId: data.accounts[0]?.id ?? "",
+        categoryId: categoriesFor(nextType)[0]?.id ?? "",
+        merchant: "",
+        ...(nextType === "expense" ? { billId: "" } : {}),
+      });
+    }
+  }
+
+  async function onSubmit(values: ManualTransactionForm) {
+    try {
+      await saveTransaction.mutateAsync(values);
+      toast.success("Transaksi berhasil disimpan.");
+      router.back();
+    } catch (submitError) {
+      form.setError("root.server", {
+        type: "server",
+        message: submitError instanceof Error ? submitError.message : "Transaksi belum bisa disimpan.",
+      });
+    }
+  }
+
+  if (data.accounts.length === 0) {
+    return (
+      <section className="grid min-h-[65dvh] place-items-center p-4">
+        <div className="grid max-w-sm justify-items-center gap-3 rounded-card bg-surface p-6 text-center shadow-card">
+          <h1 className="text-h2 font-h2 text-ink">Tambah akun dulu</h1>
+          <p className="text-body-sm text-muted">Transaksi perlu akun untuk menghitung saldo.</p>
+          <Button asChild><Link href="/accounts/new?returnTo=%2Fadd">Tambah akun</Link></Button>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <div className="min-h-dvh w-full bg-canvas">
+      <header className="bg-primary text-on-primary px-4 pb-8 pt-3 sm:mx-auto sm:max-w-2xl sm:rounded-b-card sm:px-6">
+        <div className="flex items-center justify-between gap-3">
+          <Link href="/home" className="inline-flex min-h-11 items-center rounded-row px-3 font-title text-on-primary focus-visible:outline-on-primary focus-visible:outline-2">Kembali</Link>
+          <h1 className="text-title font-title">Tambah transaksi</h1>
+          <span aria-hidden="true" className="size-11" />
+        </div>
+      </header>
+      <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="relative mx-auto -mt-4 grid w-full max-w-2xl gap-5 rounded-t-panel bg-surface px-4 pb-8 pt-5 shadow-card sm:rounded-panel sm:p-6">
+        <div role="group" aria-label="Jenis transaksi" className="grid grid-cols-3 gap-2 rounded-control bg-canvas p-1">
+          {types.map(({ value, label }) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={type === value}
+              onClick={() => changeType(value)}
+              className={`min-h-control-md rounded-control px-2 text-body-sm font-title focus-visible:outline-focus focus-visible:outline-2 ${type === value ? "bg-primary text-on-primary" : "text-muted hover:bg-surface"}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        <Controller
+          control={form.control}
+          name="amountMinor"
+          render={({ field }) => (
+            <div>
+              <AmountInput label="Nominal transaksi" currency={currency} valueMinor={field.value} onValueChange={field.onChange} disabled={Boolean(selectedBillId)} error={errors.amountMinor?.message} />
+            </div>
+          )}
+        />
+
+        {type === "transfer" ? (
+          <div className="grid gap-4 sm:grid-cols-2">
+            <SelectField label="Akun asal" error={errors.fromAccountId?.message} {...form.register("fromAccountId")}>
+              <option value="">Pilih akun asal</option>
+              {data.accounts.map((item) => <option key={item.id} value={item.id}>{item.name} ({item.currency})</option>)}
+            </SelectField>
+            <SelectField label="Akun tujuan" error={errors.toAccountId?.message} {...form.register("toAccountId")}>
+              <option value="">Pilih akun tujuan</option>
+              {data.accounts.map((item) => <option key={item.id} value={item.id}>{item.name} ({item.currency})</option>)}
+            </SelectField>
+            {errors.toAccountId?.message && <p role="alert" className="text-body-sm text-danger sm:col-span-2">{errors.toAccountId.message}</p>}
+            {currencyMismatch && <p role="alert" className="text-body-sm text-danger sm:col-span-2">Transfer antar mata uang berbeda belum didukung.</p>}
+          </div>
+        ) : (
+          <div className="grid gap-4 sm:grid-cols-2">
+            <SelectField label="Akun" error={errors.accountId?.message} {...form.register("accountId", {
+              onChange: (event) => {
+                const selected = data.accounts.find((item) => item.id === event.target.value);
+                const bill = selectedBillId ? data.bills.find((item) => item.id === selectedBillId) : undefined;
+                if (bill && bill.accountId !== selected?.id) form.setValue("billId", "", { shouldValidate: true });
+              },
+            })}>
+              <option value="">Pilih akun</option>
+              {data.accounts.map((item) => <option key={item.id} value={item.id}>{item.name} ({item.currency})</option>)}
+            </SelectField>
+            <SelectField label="Kategori" error={errors.categoryId?.message} {...form.register("categoryId")}>
+              <option value="">Pilih kategori</option>
+              {categoriesFor(type).map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
+            </SelectField>
+            <Input
+              label={type === "income" ? "Sumber pemasukan" : "Merchant"}
+              placeholder={type === "income" ? "Contoh: Freelance" : "Contoh: Indomaret"}
+              autoComplete="off"
+              error={errors.merchant?.message}
+              {...form.register("merchant")}
+            />
+            {type === "expense" && availableBills.length > 0 && (
+              <SelectField label="Bayar tagihan (opsional)" {...form.register("billId", {
+                onChange: (event) => {
+                  const bill = data.bills.find((item) => item.id === event.target.value);
+                  if (bill) {
+                    form.setValue("accountId", bill.accountId, { shouldValidate: true });
+                    form.setValue("amountMinor", bill.amountMinor, { shouldValidate: true });
+                    form.setValue("categoryId", data.categories.find((item) => item.id === "bills")?.id ?? "", { shouldValidate: true });
+                    form.setValue("merchant", bill.name, { shouldValidate: true });
+                  }
+                },
+              })}>
+                <option value="">Tidak ada</option>
+                {availableBills.map((bill) => <option key={bill.id} value={bill.id}>{bill.name} · {formatLocalDate(bill.dueDate, "d MMM")} · {bill.currency}</option>)}
+              </SelectField>
+            )}
+          </div>
+        )}
+
+        {type === "transfer" && (
+          <Controller
+            control={form.control}
+            name="feeAmountMinor"
+            render={({ field }) => (
+              <div>
+                <AmountInput label="Biaya admin (opsional)" currency={currency} valueMinor={field.value} onValueChange={field.onChange} error={errors.feeAmountMinor?.message} />
+              </div>
+            )}
+          />
+        )}
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Input label="Tanggal" type="date" max="9999-12-31" error={form.formState.errors.date?.message} {...form.register("date")} />
+          <Textarea label="Catatan (opsional)" placeholder="Tambahkan catatan" rows={2} error={form.formState.errors.note?.message} {...form.register("note")} />
+        </div>
+        {error && <p role="alert" className="text-body-sm text-danger">{error}</p>}
+        <div className="grid grid-cols-2 gap-3">
+          <Button type="button" variant="outline" onClick={() => router.back()}>Batal</Button>
+          <Button type="submit" loading={saveTransaction.isPending} disabled={!form.formState.isValid || currencyMismatch}>Simpan</Button>
+        </div>
+        {type !== "transfer" && !account && <p className="text-caption text-danger">Pilih akun untuk melihat mata uangnya.</p>}
+        {type === "transfer" && fromAccountId && toAccountId && <p className="sr-only">Akun transfer harus memakai mata uang yang sama.</p>}
+      </form>
+      {account && <p className="text-caption text-muted text-center">Nominal dicatat dalam {currency}. Hari ini: {formatLocalDate(today, "d MMMM yyyy")}.</p>}
+    </div>
+  );
+}

@@ -1,0 +1,57 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { createDemoData } from "@/data/seed/demo";
+import { ManualTransactionForm } from "./manual-transaction-form";
+
+const mocks = vi.hoisted(() => ({
+  saveTransaction: vi.fn(),
+  routerBack: vi.fn(),
+  routerReplace: vi.fn(),
+}));
+
+vi.mock("next/link", () => ({ default: ({ href, children, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => <a href={href} {...props}>{children}</a> }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ back: mocks.routerBack, replace: mocks.routerReplace }) }));
+vi.mock("@/data/repositories/hooks", () => ({ useSaveManualTransaction: () => ({ mutateAsync: mocks.saveTransaction }) }));
+
+const data = createDemoData("2026-12-08");
+
+afterEach(cleanup);
+beforeEach(() => { mocks.saveTransaction.mockReset().mockResolvedValue(data); mocks.routerBack.mockReset(); });
+
+describe("ManualTransactionForm", () => {
+  it("validates and submits an expense", async () => {
+    render(<ManualTransactionForm data={data} today="2026-12-08" />);
+    const amount = screen.getByRole("textbox", { name: "Nominal transaksi" });
+    fireEvent.change(amount, { target: { value: "Rp25.000" } });
+    fireEvent.change(screen.getByLabelText("Merchant"), { target: { value: "Warung" } });
+    const submit = screen.getByRole("button", { name: "Simpan" });
+    await waitFor(() => expect(submit).toBeEnabled());
+    fireEvent.click(submit);
+    await waitFor(() => expect(mocks.saveTransaction).toHaveBeenCalledOnce());
+    expect(mocks.saveTransaction.mock.calls[0]?.[0]).toMatchObject({ type: "expense", amountMinor: 25_000, merchant: "Warung" });
+    expect(mocks.routerBack).toHaveBeenCalledOnce();
+  });
+
+  it("switches to income and submits its selected category", async () => {
+    render(<ManualTransactionForm data={data} today="2026-12-08" />);
+    fireEvent.click(screen.getByRole("button", { name: "Pemasukan" }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Nominal transaksi" }), { target: { value: "Rp100.000" } });
+    fireEvent.change(screen.getByLabelText("Sumber pemasukan"), { target: { value: "Freelance" } });
+    fireEvent.change(screen.getByLabelText("Kategori"), { target: { value: "other-income" } });
+    const submit = screen.getByRole("button", { name: "Simpan" });
+    await waitFor(() => expect(submit).toBeEnabled());
+    fireEvent.click(submit);
+    await waitFor(() => expect(mocks.saveTransaction).toHaveBeenCalledOnce());
+    expect(mocks.saveTransaction.mock.calls[0]?.[0]).toMatchObject({ type: "income", amountMinor: 100_000, categoryId: "other-income" });
+  });
+
+  it("shows an error and blocks transfer to the same account", async () => {
+    render(<ManualTransactionForm data={data} today="2026-12-08" />);
+    fireEvent.click(screen.getByRole("button", { name: "Transfer" }));
+    fireEvent.change(screen.getByLabelText("Akun tujuan"), { target: { value: "acc-bca" } });
+    await waitFor(() => expect(screen.getByRole("button", { name: "Simpan" })).toBeDisabled());
+    expect(screen.getAllByText("Akun tujuan harus berbeda dari akun asal.").length).toBeGreaterThan(0);
+    expect(mocks.saveTransaction).not.toHaveBeenCalled();
+  });
+});

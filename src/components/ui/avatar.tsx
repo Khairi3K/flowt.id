@@ -43,8 +43,9 @@ export function Avatar({
     );
   return (
     <span
-      role="img"
-      aria-label={alt ?? fallback}
+      role={alt === "" ? undefined : "img"}
+      aria-label={alt === "" ? undefined : alt ?? fallback}
+      aria-hidden={alt === "" ? true : undefined}
       className={`font-title inline-grid shrink-0 place-items-center overflow-hidden rounded-full ${style} ${sizes[size]} ${className}`}
     >
       {fallback.slice(0, 2).toUpperCase()}

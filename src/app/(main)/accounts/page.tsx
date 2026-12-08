@@ -1,4 +1,5 @@
-﻿import { PageStub } from "@/components/layout/page-stub";
-export default function Page() {
-  return <PageStub title="Akun" phase={6} />;
+import { AccountsDashboard } from "@/features/accounts/components/accounts-dashboard";
+
+export default function AccountsPage() {
+  return <AccountsDashboard />;
 }

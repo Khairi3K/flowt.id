@@ -2,7 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./tests/e2e",
-  testMatch: ["smoke.spec.ts", "components.spec.ts", "auth.spec.ts", "home.spec.ts"],
+  testMatch: ["smoke.spec.ts", "components.spec.ts", "auth.spec.ts", "home.spec.ts", "transactions-accounts.spec.ts"],
   fullyParallel: true,
   reporter: "list",
   use: { baseURL: "http://localhost:3000", trace: "retain-on-failure" },

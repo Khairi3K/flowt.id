@@ -253,7 +253,7 @@ export function AccountList({
                 aria-hidden="true"
                 className="bg-surface-muted text-muted grid size-12 shrink-0 place-items-center rounded-control text-caption font-title"
               >
-                {account.institutionId.slice(0, 2).toUpperCase()}
+                {account.institutionId === "other" ? account.name.slice(0, 2).toUpperCase() : account.institutionId.slice(0, 2).toUpperCase()}
               </span>
               <span className="min-w-0 flex-1">
                 <span className="text-body-sm font-title text-ink block truncate">

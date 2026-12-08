@@ -1,15 +1,5 @@
-import Link from "next/link";
-import { PageStub } from "@/components/layout/page-stub";
+import { ManualTransactionPage } from "@/features/transactions/components/manual-transaction-page";
+
 export default function AddPage() {
-  return (
-    <>
-      <Link
-        href="/home"
-        className="rounded-control bg-surface absolute top-4 left-4 z-10 grid min-h-11 min-w-11 place-items-center"
-      >
-        Kembali
-      </Link>
-      <PageStub title="Tambah transaksi" phase={6} />
-    </>
-  );
+  return <ManualTransactionPage />;
 }

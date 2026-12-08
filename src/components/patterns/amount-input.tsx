@@ -11,6 +11,9 @@ interface AmountInputProps {
   maxDigits?: number;
   label?: string;
   showKeypad?: boolean;
+  allowNegative?: boolean;
+  disabled?: boolean;
+  error?: string;
 }
 const keys = [
   "1",
@@ -33,11 +36,24 @@ export function AmountInput({
   maxDigits = 12,
   label = "Nominal transaksi",
   showKeypad = false,
+  allowNegative = false,
+  disabled = false,
+  error,
 }: AmountInputProps) {
   const [raw, setRaw] = useState<string | null>(null);
   const [limitReached, setLimitReached] = useState(false);
   const id = useId();
   const visibleValue = raw === null ? formatMoney(valueMinor, currency) : raw;
+  function toInputValue(minor: number) {
+    const exponent = currencyExponent[currency];
+    const value = BigInt(minor);
+    const negative = value < BigInt(0);
+    const absolute = negative ? -value : value;
+    const scale = BigInt(10) ** BigInt(exponent);
+    const whole = absolute / scale;
+    const fraction = exponent === 0 ? "" : `,${String(absolute % scale).padStart(exponent, "0")}`;
+    return `${negative ? "-" : ""}${whole}${fraction}`;
+  }
   function apply(next: string) {
     if (next.replace(/\D/g, "").length > maxDigits) {
       setLimitReached(true);
@@ -45,7 +61,8 @@ export function AmountInput({
     }
     setLimitReached(false);
     setRaw(next);
-    onValueChange(parseMoneyInput(next, currency) ?? 0);
+    const parsed = parseMoneyInput(next, currency);
+    onValueChange(parsed !== null && (allowNegative || parsed >= 0) ? parsed : 0);
   }
   function onInputChange(event: ChangeEvent<HTMLInputElement>) {
     apply(event.currentTarget.value);
@@ -55,7 +72,7 @@ export function AmountInput({
       raw ??
       (valueMinor === 0
         ? ""
-        : String(valueMinor / 10 ** currencyExponent[currency]));
+        : toInputValue(valueMinor));
     if (key === "backspace") apply(starting.slice(0, -1));
     else if (key === ",") {
       if (!starting.includes(",")) apply(`${starting},`);
@@ -72,23 +89,25 @@ export function AmountInput({
           id={id}
           name="amount"
           autoComplete="off"
-          inputMode="decimal"
+        inputMode="decimal"
           value={visibleValue}
           onChange={onInputChange}
+          disabled={disabled}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error || limitReached ? `${id}-message` : undefined}
           onFocus={() => {
             if (valueMinor === 0 && raw === null) setRaw("");
           }}
           onBlur={() => setRaw(null)}
-          aria-describedby={limitReached ? `${id}-limit` : undefined}
           className="min-h-control-lg text-display font-display text-ink focus-visible:ring-focus w-full bg-transparent text-center tabular-nums outline-none focus-visible:ring-2"
         />
-        {limitReached && (
+        {(error || limitReached) && (
           <p
-            id={`${id}-limit`}
+            id={`${id}-message`}
             role="alert"
             className="text-body-sm text-danger"
           >
-            Maksimum {maxDigits} digit.
+            {error ?? `Maksimum ${maxDigits} digit.`}
           </p>
         )}
       </div>
