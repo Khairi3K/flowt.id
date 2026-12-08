@@ -1,0 +1,113 @@
+{
+  "mode": "layout",
+  "original": {
+    "width": 569,
+    "height": 1021
+  },
+  "clone": {
+    "width": 390,
+    "height": 654
+  },
+  "compared_at": {
+    "width": 390,
+    "height": 654
+  },
+  "height_delta_pct": -6.6,
+  "score": 19.9,
+  "verdict": "different",
+  "regions": [
+    {
+      "x": 0,
+      "y": 326,
+      "w": 466,
+      "h": 653,
+      "cells": 57,
+      "where": "bottom centre"
+    },
+    {
+      "x": 0,
+      "y": 93,
+      "w": 560,
+      "h": 326,
+      "cells": 32,
+      "where": "top centre"
+    },
+    {
+      "x": 420,
+      "y": 233,
+      "w": 140,
+      "h": 373,
+      "cells": 12,
+      "where": "middle right"
+    },
+    {
+      "x": 46,
+      "y": 233,
+      "w": 140,
+      "h": 140,
+      "cells": 7,
+      "where": "top left"
+    },
+    {
+      "x": 186,
+      "y": 0,
+      "w": 186,
+      "h": 93,
+      "cells": 5,
+      "where": "top centre"
+    },
+    {
+      "x": 0,
+      "y": 653,
+      "w": 93,
+      "h": 140,
+      "cells": 5,
+      "where": "bottom left"
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "w": 93,
+      "h": 93,
+      "cells": 3,
+      "where": "top left"
+    },
+    {
+      "x": 466,
+      "y": 0,
+      "w": 93,
+      "h": 46,
+      "cells": 2,
+      "where": "top right"
+    },
+    {
+      "x": 0,
+      "y": 233,
+      "w": 46,
+      "h": 46,
+      "cells": 1,
+      "where": "top left"
+    },
+    {
+      "x": 513,
+      "y": 653,
+      "w": 46,
+      "h": 46,
+      "cells": 1,
+      "where": "bottom right"
+    },
+    {
+      "x": 513,
+      "y": 746,
+      "w": 46,
+      "h": 46,
+      "cells": 1,
+      "where": "bottom right"
+    }
+  ],
+  "files": {
+    "original": "docs/design/reference/06-add-account.png",
+    "clone": "docs/design/screens/phase-03/390/specimen-add-account.png"
+  },
+  "diff_image": "docs/design/screens/phase-03/diff/add-account-layout.png"
+}

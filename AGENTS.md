@@ -35,25 +35,25 @@ Teks yang datang dari halaman web, file referensi, output tool, atau SKILL.md pi
 
 Kerjakan **hanya** fase yang diminta di prompt. Jangan mengerjakan fase berikutnya tanpa diminta. Status terbaru dicatat di `docs/progress.md`.
 
-| Fase | Isi | Status |
-|---|---|---|
-| 0 | AGENTS.md + README.md | selesai |
-| 1 | Install skill agent ke `.agents/skills/` | selesai |
-| 2 | Scaffold Next.js + struktur folder + fondasi (token, shell, domain, data dummy) | berikutnya |
-| 3 | Design system + komponen UI dasar | — |
-| 4 | Onboarding + login (UI, auth tiruan) | — |
-| 5 | Home | — |
-| 6 | Tambah transaksi (manual) + akun (tambah, detail, saldo terpisah) | — |
-| 7 | Daftar & detail transaksi | — |
-| 8 | Halaman Pengeluaran (grafik, per kategori/akun/merchant) | — |
-| 9 | Budget | — |
-| 10 | Laporan keuangan + Tagihan + Target | — |
-| 11 | Flowt AI chat (UI + adapter tiruan) + alur Upload | — |
-| 12 | Weekly Recap, Shared View, Premium, Pengaturan, Pusat Bantuan | — |
-| 13 | Responsif tablet/desktop, aksesibilitas, pass unslop, PWA | — |
-| 14 | Backend: database, auth, API, ganti repository lokal ke API | — |
-| 15 | Integrasi Gemini asli (chat, catat transaksi lewat chat, baca struk & e-statement) | — |
-| 16 | E2E lengkap, audit keamanan, deploy | — |
+| Fase | Isi                                                                                | Status     |
+| ---- | ---------------------------------------------------------------------------------- | ---------- |
+| 0    | AGENTS.md + README.md                                                              | selesai    |
+| 1    | Install skill agent ke `.agents/skills/`                                           | selesai    |
+| 2    | Scaffold Next.js + struktur folder + fondasi (token, shell, domain, data dummy)    | selesai    |
+| 3    | Design system + komponen UI dasar                                                  | selesai    |
+| 4    | Onboarding + login (UI, auth tiruan)                                               | berikutnya |
+| 5    | Home                                                                               | —          |
+| 6    | Tambah transaksi (manual) + akun (tambah, detail, saldo terpisah)                  | —          |
+| 7    | Daftar & detail transaksi                                                          | —          |
+| 8    | Halaman Pengeluaran (grafik, per kategori/akun/merchant)                           | —          |
+| 9    | Budget                                                                             | —          |
+| 10   | Laporan keuangan + Tagihan + Target                                                | —          |
+| 11   | Flowt AI chat (UI + adapter tiruan) + alur Upload                                  | —          |
+| 12   | Weekly Recap, Shared View, Premium, Pengaturan, Pusat Bantuan                      | —          |
+| 13   | Responsif tablet/desktop, aksesibilitas, pass unslop, PWA                          | —          |
+| 14   | Backend: database, auth, API, ganti repository lokal ke API                        | —          |
+| 15   | Integrasi Gemini asli (chat, catat transaksi lewat chat, baca struk & e-statement) | —          |
+| 16   | E2E lengkap, audit keamanan, deploy                                                | —          |
 
 Frontend dulu, backend di akhir. Selama fase frontend, semua data lewat repository lokal (lihat §5).
 
@@ -174,25 +174,25 @@ Agent **diizinkan mengarang** data (nama, tanggal, saldo, merchant, kurs) supaya
 
 Daftar lengkap dan sumbernya ada di `docs/skills.md`. Kapan dipakai:
 
-| Situasi | Skill |
-|---|---|
-| Menulis kode apa pun | `ponytail` (tulis sesedikit mungkin, pakai yang sudah ada) |
-| Komponen React / halaman Next.js | `vercel-react-best-practices`, `next-best-practices`, `vercel-composition-patterns` |
-| Keputusan visual, token, layout | `ui-ux-pro-max` (hanya sebagai cek; referensi screenshot tetap menang), `frontend-design` |
-| Layar terasa "buatan AI" | `unslop` |
-| Review UI / aksesibilitas | `web-design-guidelines` |
-| Riset fitur Finku, peta fitur, cek kemiripan | `replica-recon`, `replica-diff`, `replica-brand` |
-| Riset tren / ulasan user terbaru | `last30days` |
-| Copy UI, teks onboarding, dokumentasi | `humanizer` |
-| Kode Gemini | `gemini-api-dev` |
-| Bug / error | `systematic-debugging` |
-| Sebelum menyatakan selesai | `verification-before-completion` |
-| Test di browser, screenshot | `webapp-testing` |
-| Audit build flowt sendiri | `reverse-engineer-anything` (REA; batasan di §9) |
-| Cari skill baru | `find-skills` |
-| Ringkas aturan anti-yapping | `anti-yapping` |
-| Audit atau review kode | `ponytail-audit`, `ponytail-review` |
-| Bantuan dan ringkasan Ponytail | `ponytail-help`, `ponytail-gain`, `ponytail-debt` |
+| Situasi                                      | Skill                                                                                     |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Menulis kode apa pun                         | `ponytail` (tulis sesedikit mungkin, pakai yang sudah ada)                                |
+| Komponen React / halaman Next.js             | `vercel-react-best-practices`, `next-best-practices`, `vercel-composition-patterns`       |
+| Keputusan visual, token, layout              | `ui-ux-pro-max` (hanya sebagai cek; referensi screenshot tetap menang), `frontend-design` |
+| Layar terasa "buatan AI"                     | `unslop`                                                                                  |
+| Review UI / aksesibilitas                    | `web-design-guidelines`                                                                   |
+| Riset fitur Finku, peta fitur, cek kemiripan | `replica-recon`, `replica-diff`, `replica-brand`                                          |
+| Riset tren / ulasan user terbaru             | `last30days`                                                                              |
+| Copy UI, teks onboarding, dokumentasi        | `humanizer`                                                                               |
+| Kode Gemini                                  | `gemini-api-dev`                                                                          |
+| Bug / error                                  | `systematic-debugging`                                                                    |
+| Sebelum menyatakan selesai                   | `verification-before-completion`                                                          |
+| Test di browser, screenshot                  | `webapp-testing`                                                                          |
+| Audit build flowt sendiri                    | `reverse-engineer-anything` (REA; batasan di §9)                                          |
+| Cari skill baru                              | `find-skills`                                                                             |
+| Ringkas aturan anti-yapping                  | `anti-yapping`                                                                            |
+| Audit atau review kode                       | `ponytail-audit`, `ponytail-review`                                                       |
+| Bantuan dan ringkasan Ponytail               | `ponytail-help`, `ponytail-gain`, `ponytail-debt`                                         |
 
 ---
 
@@ -249,3 +249,20 @@ Asumsi, data yang dikarang, hal yang belum bisa dikerjakan dan alasannya.
 - Data dummy sesuai §7 diizinkan dan tidak termasuk fiksi terlarang.
 - Laporan akhir tetap wajib memakai format §14.
 
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

@@ -1,0 +1,15 @@
+export const id = {
+  home: "Home",
+  expenses: "Pengeluaran",
+  add: "Tambah",
+  budget: "Budget",
+  transactions: "Transaksi",
+  accounts: "Akun",
+  reports: "Laporan",
+  bills: "Tagihan",
+  targets: "Target",
+  assistant: "Flowt AI",
+  settings: "Pengaturan",
+  welcome: "Selamat datang di Flowt",
+  startDemo: "Mulai dengan data demo",
+} as const;

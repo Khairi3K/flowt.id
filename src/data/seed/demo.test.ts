@@ -1,0 +1,17 @@
+import { describe, expect, it } from "vitest";
+import { createDemoData } from "./demo";
+import { institutions } from "./institutions";
+
+describe("demo seed", () => {
+  it("is deterministic and contains realistic multi-account history", () => {
+    const first = createDemoData();
+    expect(createDemoData()).toEqual(first);
+    expect(first.accounts).toHaveLength(5);
+    expect(first.transactions.length).toBeGreaterThan(60);
+    expect(first.accounts.some((account) => account.currency === "USD")).toBe(
+      true,
+    );
+  });
+  it("has more than forty supported institutions", () =>
+    expect(institutions.length).toBeGreaterThanOrEqual(40));
+});

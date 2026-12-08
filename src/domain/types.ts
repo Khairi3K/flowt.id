@@ -1,0 +1,84 @@
+export type Currency = "IDR" | "USD" | "SGD" | "MYR";
+export const currencyExponent: Record<Currency, number> = {
+  IDR: 0,
+  USD: 2,
+  SGD: 2,
+  MYR: 2,
+};
+export type AccountType =
+  "bank" | "ewallet" | "cash" | "investment" | "credit" | "other";
+export type TransactionType = "income" | "expense" | "transfer";
+
+export interface UserProfile {
+  id: string;
+  name: string;
+  onboardedAt: string | null;
+}
+export interface Account {
+  id: string;
+  name: string;
+  institutionId: string;
+  type: AccountType;
+  currency: Currency;
+  openingBalanceMinor: number;
+  color: string;
+}
+export interface Category {
+  id: string;
+  name: string;
+  kind: "income" | "expense";
+  icon: string;
+}
+export interface Transaction {
+  id: string;
+  accountId: string;
+  type: TransactionType;
+  amountMinor: number;
+  currency: Currency;
+  date: string;
+  createdAt: string;
+  merchant: string;
+  categoryId: string | null;
+  note: string;
+  fromAccountId?: string;
+  toAccountId?: string;
+  billId?: string;
+}
+export interface Budget {
+  id: string;
+  categoryId: string | null;
+  month: string;
+  limitMinor: number;
+  currency: Currency;
+}
+export interface Bill {
+  id: string;
+  name: string;
+  dueDate: string;
+  amountMinor: number;
+  currency: Currency;
+  paid: boolean;
+  accountId: string;
+}
+export interface Goal {
+  id: string;
+  name: string;
+  targetMinor: number;
+  savedMinor: number;
+  currency: Currency;
+  dueDate: string;
+}
+export interface ExchangeRate {
+  currency: Currency;
+  idrPerUnit: number;
+}
+export interface AppData {
+  profile: UserProfile;
+  accounts: Account[];
+  categories: Category[];
+  transactions: Transaction[];
+  budgets: Budget[];
+  bills: Bill[];
+  goals: Goal[];
+  rates: ExchangeRate[];
+}

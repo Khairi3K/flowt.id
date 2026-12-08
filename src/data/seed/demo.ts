@@ -1,0 +1,235 @@
+import type {
+  Account,
+  AppData,
+  Bill,
+  Budget,
+  Goal,
+  Transaction,
+} from "@/domain/types";
+import { seededRandom } from "@/lib/random";
+import { categories } from "./categories";
+
+const accounts: Account[] = [
+  {
+    id: "acc-bca",
+    name: "Tabungan utama",
+    institutionId: "bca",
+    type: "bank",
+    currency: "IDR",
+    openingBalanceMinor: 8_450_000,
+    color: "blue",
+  },
+  {
+    id: "acc-mandiri",
+    name: "Dana bulanan",
+    institutionId: "mandiri",
+    type: "bank",
+    currency: "IDR",
+    openingBalanceMinor: 3_200_000,
+    color: "navy",
+  },
+  {
+    id: "acc-gopay",
+    name: "GoPay",
+    institutionId: "gopay",
+    type: "ewallet",
+    currency: "IDR",
+    openingBalanceMinor: 450_000,
+    color: "cyan",
+  },
+  {
+    id: "acc-cash",
+    name: "Tunai",
+    institutionId: "cash",
+    type: "cash",
+    currency: "IDR",
+    openingBalanceMinor: 350_000,
+    color: "gray",
+  },
+  {
+    id: "acc-wise",
+    name: "Wise USD",
+    institutionId: "wise",
+    type: "other",
+    currency: "USD",
+    openingBalanceMinor: 125_00,
+    color: "green",
+  },
+];
+const merchants = [
+  "Indomaret",
+  "GoFood",
+  "PLN",
+  "Shopee",
+  "Tokopedia",
+  "Pertamina",
+  "Transjakarta",
+  "Kopi Kenangan",
+  "Superindo",
+  "Netflix",
+];
+const kinds = [
+  "food",
+  "transport",
+  "shopping",
+  "bills",
+  "home",
+  "health",
+  "entertainment",
+  "other-expense",
+] as const;
+
+function buildTransactions(): Transaction[] {
+  const random = seededRandom(20261208);
+  const result: Transaction[] = [];
+  const start = new Date(Date.UTC(2026, 6, 1));
+  const end = new Date(Date.UTC(2026, 11, 8));
+  for (
+    let date = start;
+    date <= end;
+    date = new Date(date.getTime() + 86_400_000)
+  ) {
+    if (random() < 0.47) {
+      const iso = date.toISOString().slice(0, 10);
+      const account =
+        random() < 0.62
+          ? accounts[2]!
+          : random() < 0.75
+            ? accounts[0]!
+            : accounts[1]!;
+      const kind = kinds[Math.floor(random() * kinds.length)]!;
+      const amount = Math.round((35_000 + random() * 410_000) / 1_000) * 1_000;
+      result.push({
+        id: `tx-${iso}-${result.length}`,
+        accountId: account.id,
+        type: "expense",
+        amountMinor: amount,
+        currency: account.currency,
+        date: iso,
+        createdAt: `${iso}T12:00:00.000+07:00`,
+        merchant: merchants[Math.floor(random() * merchants.length)]!,
+        categoryId: kind,
+        note: "",
+      });
+    }
+    if (date.getUTCDate() === 25) {
+      const iso = date.toISOString().slice(0, 10);
+      result.push({
+        id: `salary-${iso}`,
+        accountId: accounts[0]!.id,
+        type: "income",
+        amountMinor: 9_250_000,
+        currency: "IDR",
+        date: iso,
+        createdAt: `${iso}T09:00:00.000+07:00`,
+        merchant: "Gaji bulanan",
+        categoryId: "salary",
+        note: "",
+      });
+    }
+  }
+  return result;
+}
+
+export function createDemoData(now = "2026-12-08"): AppData {
+  const currentMonth = now.slice(0, 7);
+  const budgets: Budget[] = [
+    {
+      id: "budget-food",
+      categoryId: "food",
+      month: currentMonth,
+      limitMinor: 2_000_000,
+      currency: "IDR",
+    },
+    {
+      id: "budget-transport",
+      categoryId: "transport",
+      month: currentMonth,
+      limitMinor: 750_000,
+      currency: "IDR",
+    },
+    {
+      id: "budget-shopping",
+      categoryId: "shopping",
+      month: currentMonth,
+      limitMinor: 1_250_000,
+      currency: "IDR",
+    },
+    {
+      id: "budget-bills",
+      categoryId: "bills",
+      month: currentMonth,
+      limitMinor: 1_500_000,
+      currency: "IDR",
+    },
+    {
+      id: "budget-general",
+      categoryId: null,
+      month: currentMonth,
+      limitMinor: 500_000,
+      currency: "IDR",
+    },
+  ];
+  const bills: Bill[] = [
+    {
+      id: "bill-internet",
+      name: "Internet rumah",
+      dueDate: "2026-12-12",
+      amountMinor: 385_000,
+      currency: "IDR",
+      paid: false,
+      accountId: "acc-bca",
+    },
+    {
+      id: "bill-listrik",
+      name: "Listrik",
+      dueDate: "2026-12-18",
+      amountMinor: 420_000,
+      currency: "IDR",
+      paid: false,
+      accountId: "acc-mandiri",
+    },
+    {
+      id: "bill-stream",
+      name: "Streaming",
+      dueDate: "2026-12-22",
+      amountMinor: 65_000,
+      currency: "IDR",
+      paid: true,
+      accountId: "acc-bca",
+    },
+  ];
+  const goals: Goal[] = [
+    {
+      id: "goal-travel",
+      name: "Liburan",
+      targetMinor: 12_000_000,
+      savedMinor: 4_850_000,
+      currency: "IDR",
+      dueDate: "2027-06-01",
+    },
+    {
+      id: "goal-emergency",
+      name: "Dana darurat",
+      targetMinor: 30_000_000,
+      savedMinor: 11_200_000,
+      currency: "IDR",
+      dueDate: "2027-12-31",
+    },
+  ];
+  return {
+    profile: { id: "user-demo", name: "Kak Dita", onboardedAt: null },
+    accounts,
+    categories,
+    transactions: buildTransactions(),
+    budgets,
+    bills,
+    goals,
+    rates: [
+      { currency: "IDR", idrPerUnit: 1 },
+      { currency: "USD", idrPerUnit: 15_900 },
+      { currency: "SGD", idrPerUnit: 11_850 },
+      { currency: "MYR", idrPerUnit: 3_550 },
+    ],
+  };
+}
