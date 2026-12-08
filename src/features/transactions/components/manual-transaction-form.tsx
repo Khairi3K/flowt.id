@@ -14,6 +14,10 @@ import { Input } from "@/components/ui/input";
 import { SelectField } from "@/components/ui/select-field";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/toast";
+import { translate } from "@/i18n/use-t";
+import { formatMoney } from "@/lib/money";
+
+const t = (key: Parameters<typeof translate>[1], values?: Record<string, string | number>) => translate("id", key, values);
 
 const types: { value: TransactionType; label: string }[] = [
   { value: "expense", label: "Pengeluaran" },
@@ -73,11 +77,26 @@ export function ManualTransactionForm({ data, today, transaction, relatedFee, on
 
   async function onSubmit(values: ManualTransactionForm) {
     try {
-      if (transaction) await updateTransaction.mutateAsync({ id: transaction.id, input: values });
-      else await saveTransaction.mutateAsync(values);
-      toast.success(transaction ? "Perubahan transaksi disimpan." : "Transaksi berhasil disimpan.");
+      let thresholdNotice: { message: string; month: string } | null = null;
+      const result = transaction
+        ? await updateTransaction.mutateAsync({ id: transaction.id, input: values })
+        : await saveTransaction.mutateAsync(values);
+      const crossing = result?.thresholdCrossings?.toSorted((a, b) => b.threshold - a.threshold)[0];
+      if (crossing) {
+        const budgetName = crossing.categoryId
+          ? data.categories.find((category) => category.id === crossing.categoryId)?.name ?? t("budgetUncategorized")
+          : t("budgetTitle");
+        const amount = crossing.threshold === 100
+          ? formatMoney(Math.max(0, crossing.spentMinor - crossing.limitMinor))
+          : formatMoney(Math.max(0, crossing.limitMinor - crossing.spentMinor));
+        thresholdNotice = { month: crossing.month, message: t("budgetThresholdToast", { name: budgetName, threshold: crossing.threshold, amount }) };
+      }
+      if (!thresholdNotice) toast.success(transaction ? "Perubahan transaksi disimpan." : "Transaksi berhasil disimpan.");
       if (onSaved) onSaved();
-      else router.back();
+      else {
+        if (thresholdNotice) sessionStorage.setItem("flowt:budget-warning", JSON.stringify(thresholdNotice));
+        router.back();
+      }
     } catch (submitError) {
       form.setError("root.server", {
         type: "server",

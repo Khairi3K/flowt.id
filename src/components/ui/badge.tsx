@@ -4,11 +4,13 @@ interface BadgeProps {
   variant?: "new" | "premium" | "status";
   children?: ReactNode;
   className?: string;
+  tone?: "default" | "danger";
 }
 export function Badge({
   variant = "status",
   children,
   className = "",
+  tone = "default",
 }: BadgeProps) {
   const classes = {
     new: "bg-badge-new-bg text-badge-new",
@@ -17,7 +19,7 @@ export function Badge({
   }[variant];
   return (
     <span
-      className={`rounded-pill text-caption font-caption inline-flex min-h-6 items-center gap-1 px-2 ${classes} ${className}`}
+      className={`rounded-pill text-caption font-caption inline-flex min-h-6 items-center gap-1 px-2 ${tone === "danger" ? "bg-danger text-on-primary" : classes} ${className}`}
     >
       {variant === "premium" && (
         <Crown className="size-icon-sm" aria-hidden="true" />

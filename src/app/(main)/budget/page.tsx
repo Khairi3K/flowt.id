@@ -1,4 +1,5 @@
-﻿import { PageStub } from "@/components/layout/page-stub";
+import { Suspense } from "react";
+import { BudgetDashboard } from "@/features/budget/components/budget-dashboard";
 export default function Page() {
-  return <PageStub title="Budget" phase={9} />;
+  return <Suspense fallback={<main className="mx-auto max-w-6xl p-4"><div className="h-48 animate-pulse rounded-card bg-surface" /></main>}><BudgetDashboard /></Suspense>;
 }

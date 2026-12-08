@@ -9,19 +9,23 @@ interface MonthSwitcherProps {
   onMonthChange: (month: string) => void;
   currentMonth?: string;
   compact?: boolean;
+  previousLabel?: string;
+  nextLabel?: string;
 }
 export function MonthSwitcher({
   month,
   onMonthChange,
   currentMonth = jakartaDate().slice(0, 7),
   compact = false,
+  previousLabel = "Bulan sebelumnya",
+  nextLabel = "Bulan berikutnya",
 }: MonthSwitcherProps) {
   const date = parseISO(`${month}-01`);
   const nextMonth = format(addMonths(date, 1), "yyyy-MM");
   return (
     <div className="min-h-control-md flex min-w-0 items-center justify-between gap-2">
       <IconButton
-        label="Bulan sebelumnya"
+        label={previousLabel}
         className={compact ? "size-control-sm" : ""}
         onClick={() => onMonthChange(format(addMonths(date, -1), "yyyy-MM"))}
       >
@@ -31,7 +35,7 @@ export function MonthSwitcher({
         {format(date, "MMMM yyyy", { locale: id })}
       </p>
       <IconButton
-        label="Bulan berikutnya"
+        label={nextLabel}
         className={compact ? "size-control-sm" : ""}
         onClick={() => onMonthChange(nextMonth)}
         disabled={month >= currentMonth}
