@@ -6,18 +6,19 @@ import { ManualTransactionForm } from "./manual-transaction-form";
 
 const mocks = vi.hoisted(() => ({
   saveTransaction: vi.fn(),
+  updateTransaction: vi.fn(),
   routerBack: vi.fn(),
   routerReplace: vi.fn(),
 }));
 
 vi.mock("next/link", () => ({ default: ({ href, children, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => <a href={href} {...props}>{children}</a> }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ back: mocks.routerBack, replace: mocks.routerReplace }) }));
-vi.mock("@/data/repositories/hooks", () => ({ useSaveManualTransaction: () => ({ mutateAsync: mocks.saveTransaction }) }));
+vi.mock("@/data/repositories/hooks", () => ({ useSaveManualTransaction: () => ({ mutateAsync: mocks.saveTransaction, isPending: false }), useUpdateTransaction: () => ({ mutateAsync: mocks.updateTransaction, isPending: false }) }));
 
 const data = createDemoData("2026-12-08");
 
 afterEach(cleanup);
-beforeEach(() => { mocks.saveTransaction.mockReset().mockResolvedValue(data); mocks.routerBack.mockReset(); });
+beforeEach(() => { mocks.saveTransaction.mockReset().mockResolvedValue(data); mocks.updateTransaction.mockReset().mockResolvedValue(data); mocks.routerBack.mockReset(); });
 
 describe("ManualTransactionForm", () => {
   it("validates and submits an expense", async () => {

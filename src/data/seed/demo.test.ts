@@ -8,6 +8,8 @@ describe("demo seed", () => {
     expect(createDemoData()).toEqual(first);
     expect(first.accounts).toHaveLength(5);
     expect(first.transactions.length).toBeGreaterThan(60);
+    expect(new Set(first.transactions.map((transaction) => transaction.type))).toEqual(new Set(["income", "expense", "transfer"]));
+    expect(first.transactions.some((transaction) => transaction.merchant === "")).toBe(true);
     expect(first.accounts.some((account) => account.currency === "USD")).toBe(
       true,
     );

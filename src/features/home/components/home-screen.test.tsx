@@ -2,7 +2,8 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createDemoData } from "@/data/seed/demo";
-import { accountBalance } from "@/domain/balances";
+import { accountBalance, totalBalanceIdr } from "@/domain/balances";
+import { formatMoney } from "@/lib/money";
 import {
   AccountList,
   BalanceSummary,
@@ -51,7 +52,9 @@ describe("home components", () => {
     }));
     render(<BalanceSummary data={data} today="2026-12-08" accounts={accounts} />);
     expect(screen.getByRole("region", { name: "Total saldo" })).toBeInTheDocument();
-    expect(screen.getByText("Rp44.751.500")).toBeInTheDocument();
+    expect(
+      screen.getByText(formatMoney(totalBalanceIdr(data.accounts, data.transactions, data.rates))),
+    ).toBeInTheDocument();
     expect(screen.getByText("Kurs per 8 Desember 2026")).toBeInTheDocument();
   });
 
