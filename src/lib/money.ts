@@ -27,20 +27,25 @@ export function parseMoneyInput(
   const cleaned = input.trim().replace(/[^\d,.-]/g, "");
   if (!cleaned || cleaned === "-" || cleaned === "," || cleaned === ".")
     return null;
-  const dots = (cleaned.match(/\./g) ?? []).length;
-  const commas = (cleaned.match(/,/g) ?? []).length;
-  const normalized =
-    cleaned.includes(",") && cleaned.includes(".")
-      ? cleaned.replace(/\./g, "").replace(",", ".")
-      : dots > 1
-        ? cleaned.replace(/\./g, "")
-        : commas > 1
-          ? cleaned.replace(/,/g, "")
-          : cleaned.replace(",", ".");
-  const amount = Number(normalized);
-  return Number.isFinite(amount)
-    ? Math.round(amount * 10 ** currencyExponent[currency])
-    : null;
+  const negative = cleaned.startsWith("-");
+  const unsigned = negative ? cleaned.slice(1) : cleaned;
+  if (unsigned.includes("-") || (unsigned.match(/,/g) ?? []).length > 1)
+    return null;
+  const parts = unsigned.split(",");
+  const integerInput = parts[0] ?? "";
+  const fractionInput = parts[1] ?? "";
+  if ((integerInput === "" && !unsigned.startsWith(",")) ||
+      (integerInput !== "" && !/^(?:\d+|\d{1,3}(?:\.\d{3})+)$/.test(integerInput)))
+    return null;
+  const integerDigits = integerInput ? integerInput.replace(/\./g, "") : "0";
+  const exponent = currencyExponent[currency];
+  if (!/^\d*$/.test(fractionInput) || fractionInput.length > exponent)
+    return null;
+  const scale = BigInt(10) ** BigInt(exponent);
+  const fraction = BigInt(fractionInput.padEnd(exponent, "0") || "0");
+  const amount = BigInt(integerDigits) * scale + fraction;
+  const result = Number(negative ? -amount : amount);
+  return Number.isSafeInteger(result) ? result : null;
 }
 
 export function convertToIdr(

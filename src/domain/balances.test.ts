@@ -65,6 +65,14 @@ describe("account balances", () => {
   it("keeps accounts without transactions at their opening balance", () => {
     expect(accountBalance(accounts[0]!, [])).toBe(1_000_000);
   });
+  it("allows balances to become negative", () => {
+    const expense: Transaction = {
+      id: "expense", accountId: "a", type: "expense", amountMinor: 1_250_000,
+      currency: "IDR", date: "2026-12-08", createdAt: "2026-12-08T00:00:00Z",
+      merchant: "Tagihan", categoryId: "bills", note: "",
+    };
+    expect(accountBalance(accounts[0]!, [expense])).toBe(-250_000);
+  });
   it("adds a transfer once to the combined balance", () => {
     expect(
       totalBalanceIdr(accounts, [transfer], [

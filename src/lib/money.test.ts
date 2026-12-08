@@ -9,6 +9,12 @@ describe("money helpers", () => {
   it("parses input to an integer in minor currency units", () => {
     expect(parseMoneyInput("US$ 12,50", "USD")).toBe(1_250);
     expect(parseMoneyInput("Rp1.000.000")).toBe(1_000_000);
+    expect(parseMoneyInput("-Rp1.000")).toBe(-1_000);
+    expect(parseMoneyInput("12.345,67", "USD")).toBe(1_234_567);
+    expect(parseMoneyInput(",50", "USD")).toBe(50);
+    expect(parseMoneyInput("", "USD")).toBeNull();
+    expect(parseMoneyInput("1,5", "IDR")).toBeNull();
+    expect(parseMoneyInput("1,234", "USD")).toBeNull();
   });
 
   it("converts foreign minor units with integer rounding", () => {

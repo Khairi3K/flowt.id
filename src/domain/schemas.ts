@@ -33,6 +33,59 @@ export const budgetSchema = z.object({
   currency: currencySchema,
 });
 
+const transactionFormBase = {
+  amountMinor: z.number().int().positive("Nominal harus lebih dari nol.").refine(Number.isSafeInteger, "Nominal melebihi batas bilangan aman."),
+  date: z.iso.date("Masukkan tanggal yang valid."),
+  note: z.string().trim().max(500, "Catatan maksimal 500 karakter."),
+};
+
+export const manualTransactionSchema = z
+  .discriminatedUnion("type", [
+    z.object({
+      ...transactionFormBase,
+      type: z.literal("expense"),
+      accountId: z.string().min(1, "Pilih akun."),
+      categoryId: z.string().min(1, "Pilih kategori."),
+      merchant: z.string().trim().max(100, "Nama merchant maksimal 100 karakter."),
+      billId: z.string().optional(),
+    }),
+    z.object({
+      ...transactionFormBase,
+      type: z.literal("income"),
+      accountId: z.string().min(1, "Pilih akun."),
+      categoryId: z.string().min(1, "Pilih kategori."),
+      merchant: z.string().trim().max(100, "Nama sumber maksimal 100 karakter."),
+    }),
+    z.object({
+      ...transactionFormBase,
+      type: z.literal("transfer"),
+      fromAccountId: z.string().min(1, "Pilih akun asal."),
+      toAccountId: z.string().min(1, "Pilih akun tujuan."),
+      feeAmountMinor: z.number().int().nonnegative("Biaya admin tidak boleh negatif.").refine(Number.isSafeInteger, "Biaya admin melebihi batas bilangan aman."),
+    }),
+  ])
+  .superRefine((value, context) => {
+    if (value.type === "transfer" && value.fromAccountId === value.toAccountId) {
+      context.addIssue({
+        code: "custom",
+        path: ["toAccountId"],
+        message: "Akun tujuan harus berbeda dari akun asal.",
+      });
+    }
+  });
+
+export const accountFormSchema = z.object({
+  name: z.string().trim().min(1, "Nama akun wajib diisi.").max(60, "Nama maksimal 60 karakter."),
+  institutionId: z.string().min(1, "Pilih institusi."),
+  type: z.enum(["bank", "ewallet", "cash", "investment", "credit", "other"]),
+  currency: currencySchema,
+  openingBalanceMinor: z.number().int().refine(Number.isSafeInteger, "Saldo awal melebihi batas bilangan aman."),
+  color: z.enum(["blue", "navy", "green", "cyan", "gray"]),
+});
+
+export type ManualTransactionForm = z.infer<typeof manualTransactionSchema>;
+export type AccountFormValues = z.infer<typeof accountFormSchema>;
+
 export const registerSchema = z
   .object({
     name: z.string().trim().min(2, "Nama minimal 2 karakter.").max(60, "Nama maksimal 60 karakter."),
