@@ -50,6 +50,15 @@
 - Verifikasi: typecheck, lint, unit 46/46, build, E2E 11/11, E2E produksi 1/1; brand sweep `src/` dan `public/` bersih.
 - Keputusan: komponen budget dan tagihan tidak ditampilkan karena blok tersebut tidak terdapat pada screenshot Home; domainnya tetap dites sesuai aturan produk.
 
+## Fase 6 - selesai (2026-12-08)
+
+- Membuat `/add` untuk pengeluaran, pemasukan, transfer, dan pembayaran tagihan; form memvalidasi nominal integer, akun, kategori, merchant/catatan, dan tanggal lokal Jakarta. Pembayaran tagihan ditautkan lewat `billId`, menandai tagihan lunas, dan mengurangi saldo hanya melalui satu transaksi.
+- Membuat `/accounts`, `/accounts/new`, dan `/accounts/[id]` dengan saldo terhitung, ringkasan pemasukan/pengeluaran, aktivitas akun, edit, konfirmasi hapus, dan perlindungan akun yang masih dirujuk. Akun baru langsung tersedia di Home dan form transaksi.
+- Memperluas validasi domain, parsing uang presisi integer, hook repository/query untuk mutasi, serta unit dan komponen test. Transfer lintas mata uang ditolak sampai aturan konversinya tersedia; mata uang akun dikunci setelah akun dirujuk transaksi/tagihan.
+- Screenshot responsif disimpan di `docs/design/screens/phase-06/`. Viewport 360, 390, 768, 1024, dan 1440 diuji; Axe serious/critical lulus. Diff layout terhadap referensi: transaksi 18.0, tambah akun 16.1; clone 21% lebih tinggi. Brand sweep `src/` dan `public/` bersih.
+- Verifikasi: typecheck, lint, unit 65/65, build, E2E Fase 6 9/9, suite E2E penuh 20/20 (2 worker), dan E2E produksi 1/1.
+- Tanpa paket baru. Fase 7 tetap berikutnya; daftar/detail transaksi belum dibangun.
+
 ## Utang teknis
 
 - Akun registrasi pada mock kehilangan kredensial verifikasi setelah reload atau logout karena password/digest tidak dipersist; gunakan login demo sampai autentikasi backend Fase 14.

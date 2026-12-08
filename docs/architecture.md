@@ -6,6 +6,8 @@
 
 Home mengambil `AppData` melalui `useRepositoryData`; mutasi untuk memuat dan mengosongkan data demo memperbarui cache Query. Perhitungan saldo per akun, total IDR, ringkasan bulan, dan tagihan terdekat berada di `src/domain/`. Route `/dev/home-preview` menyediakan state pratinjau Home hanya selama development.
 
+Transaksi manual dan manajemen akun memakai hooks di `src/data/repositories/hooks.ts`; mutasi menyimpan `AppData` melalui repository lokal, memperbarui cache, lalu menginvalidasi query. `src/domain/manual-transactions.ts` membentuk catatan pengeluaran, pemasukan, transfer, biaya transfer terpisah, dan pembayaran tagihan. Pembayaran menandai tagihan lunas dan membuat tepat satu transaksi pengeluaran. `src/domain/account-activity.ts` menghitung aktivitas/ringkasan akun serta mengatur upsert dan aturan penghapusan. Transfer antar mata uang diblokir sampai dukungan kurs transfer tersedia. Akun yang dirujuk transaksi atau tagihan tidak dapat dihapus, dan mata uang terkunci setelah ada referensi.
+
 Autentikasi memakai hooks TanStack Query yang memanggil interface `AuthClient`; `LocalAuthClient` menyimpan sesi/profil demo di localStorage untuk Fase 4. `AuthRouteGuard` mengarahkan pengguna sesuai sesi dan status onboarding. Fase 14 mengganti adapter ini dengan autentikasi backend.
 
 `src/domain/` berisi tipe, schema, dan fungsi murni tanpa React atau I/O. `src/data/seed/` menyimpan seluruh data demo. `src/data/repositories/` mengimplementasikan penyimpanan lokal dan menjadi batas integrasi backend. `src/lib/` memuat helper uang, tanggal, dan random deterministik.
@@ -29,6 +31,8 @@ src/
   features/              UI, hooks, dan logika per fitur
     auth/                 form login/daftar, lupa kata sandi, hooks
     home/                 ringkasan saldo, akun, shortcut, transaksi terbaru
+    accounts/             daftar, form, detail, saldo dan aktivitas akun
+    transactions/         form manual pemasukan, pengeluaran, transfer, tagihan
     onboarding/           alur perkenalan produk
   i18n/                  pesan id/en dan helper terjemahan
   lib/                   format uang, tanggal, random
