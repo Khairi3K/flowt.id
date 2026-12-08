@@ -7,6 +7,7 @@ import type {
   Transaction,
 } from "@/domain/types";
 import { seededRandom } from "@/lib/random";
+import { convertToIdr } from "@/lib/money";
 import { categories } from "./categories";
 
 const accounts: Account[] = [
@@ -168,43 +169,64 @@ function buildTransactions(): Transaction[] {
 
 export function createDemoData(now = "2026-12-08"): AppData {
   const currentMonth = now.slice(0, 7);
-  const budgets: Budget[] = [
-    {
-      id: "budget-food",
-      categoryId: "food",
-      month: currentMonth,
-      limitMinor: 2_000_000,
-      currency: "IDR",
-    },
-    {
-      id: "budget-transport",
-      categoryId: "transport",
-      month: currentMonth,
-      limitMinor: 750_000,
-      currency: "IDR",
-    },
-    {
-      id: "budget-shopping",
-      categoryId: "shopping",
-      month: currentMonth,
-      limitMinor: 1_250_000,
-      currency: "IDR",
-    },
-    {
-      id: "budget-bills",
-      categoryId: "bills",
-      month: currentMonth,
-      limitMinor: 1_500_000,
-      currency: "IDR",
-    },
-    {
-      id: "budget-general",
-      categoryId: null,
-      month: currentMonth,
-      limitMinor: 500_000,
-      currency: "IDR",
-    },
+  const rates = [
+    { currency: "IDR" as const, idrPerUnit: 1 },
+    { currency: "USD" as const, idrPerUnit: 15_900 },
+    { currency: "SGD" as const, idrPerUnit: 11_850 },
+    { currency: "MYR" as const, idrPerUnit: 3_550 },
   ];
+  const transactions = buildTransactions();
+  transactions.push({
+    id: `demo-uncategorized-${currentMonth}`,
+    accountId: "acc-cash",
+    type: "expense",
+    amountMinor: 85_000,
+    currency: "IDR",
+    date: `${currentMonth}-04`,
+    createdAt: `${currentMonth}-04T11:00:00.000+07:00`,
+    merchant: "Warung Tunai",
+    categoryId: null,
+    note: "Belanja tanpa kategori",
+  });
+  const monthlySpend = (month: string) => transactions.filter((item) => item.type === "expense" && item.date.startsWith(month));
+  const roundUp = (amount: number) => Number(((BigInt(amount) + BigInt(9_999)) / BigInt(10_000)) * BigInt(10_000));
+  const allocationsFor = (month: string, isCurrent: boolean): Budget[] => {
+    const spend = new Map<string, number>();
+    for (const transaction of monthlySpend(month)) {
+      if (!transaction.categoryId) continue;
+      const rate = rates.find((item) => item.currency === transaction.currency)?.idrPerUnit ?? 1;
+      spend.set(transaction.categoryId, (spend.get(transaction.categoryId) ?? 0) + convertToIdr(transaction.amountMinor, transaction.currency, rate));
+    }
+    const active = [...spend.entries()].filter(([, amount]) => amount > 0).toSorted((a, b) => b[1] - a[1]).map(([categoryId]) => categoryId);
+    const categoryIds = [...new Set([...active.slice(0, isCurrent ? 3 : 5), "food", "transport", "shopping", "bills", "entertainment"])].slice(0, 5);
+    return categoryIds.map((categoryId, index) => {
+      const spent = spend.get(categoryId) ?? 0;
+      let limitMinor: number;
+      if (isCurrent && index === 0 && spent > 0) limitMinor = Math.max(1, Number((BigInt(spent) * BigInt(90)) / BigInt(100)));
+      else if (isCurrent && index === 1 && spent > 0) limitMinor = Number((BigInt(spent) * BigInt(100) + BigInt(89)) / BigInt(90));
+      else if (isCurrent && index === 2 && spent > 0) limitMinor = Number(BigInt(spent) * BigInt(3));
+      else limitMinor = Math.max(100_000, roundUp(Number(BigInt(spent) * BigInt(2))));
+      return { id: `budget-${month}-${categoryId}`, categoryId, month, limitMinor, currency: "IDR" };
+    });
+  };
+  const budgets: Budget[] = [];
+  for (const offset of [-3, -2, -1, 0]) {
+    const date = new Date(Date.UTC(Number(currentMonth.slice(0, 4)), Number(currentMonth.slice(5, 7)) - 1 + offset, 1));
+    const month = `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, "0")}`;
+    const allocations = allocationsFor(month, offset === 0);
+    const allocatedLimit = allocations.reduce((sum, budget) => sum + budget.limitMinor, 0);
+    const allocatedCategories = new Set(allocations.map((budget) => budget.categoryId));
+    let uncategorizedSpend = 0;
+    let spentTotal = 0;
+    for (const transaction of monthlySpend(month)) {
+      const rate = rates.find((item) => item.currency === transaction.currency)?.idrPerUnit ?? 1;
+      const amount = convertToIdr(transaction.amountMinor, transaction.currency, rate);
+      spentTotal += amount;
+      if (!transaction.categoryId || !allocatedCategories.has(transaction.categoryId)) uncategorizedSpend += amount;
+    }
+    const totalLimit = Math.max(spentTotal + 400_000, allocatedLimit + uncategorizedSpend + 300_000);
+    budgets.push({ id: `budget-${month}-total`, categoryId: null, month, limitMinor: totalLimit, currency: "IDR" }, ...allocations);
+  }
   const bills: Bill[] = [
     {
       id: "bill-internet",
@@ -256,15 +278,10 @@ export function createDemoData(now = "2026-12-08"): AppData {
     profile: { id: "user-demo", name: "Kak Dita", onboardedAt: null },
     accounts,
     categories,
-    transactions: buildTransactions(),
+    transactions,
     budgets,
     bills,
     goals,
-    rates: [
-      { currency: "IDR", idrPerUnit: 1 },
-      { currency: "USD", idrPerUnit: 15_900 },
-      { currency: "SGD", idrPerUnit: 11_850 },
-      { currency: "MYR", idrPerUnit: 3_550 },
-    ],
+    rates,
   };
 }

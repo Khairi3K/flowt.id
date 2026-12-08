@@ -14,6 +14,21 @@ describe("local repository", () => {
     );
     await repository.clearAll();
     expect((await repository.getData()).accounts).toHaveLength(0);
+    expect(localStorage.getItem("flowt:data:v1")).toBeNull();
+  });
+  it("migrates v1 data once and keeps the old key as a recoverable copy", async () => {
+    const data = createDemoData();
+    data.budgets = [
+      { id: "legacy-total", categoryId: null, month: "2026-12", limitMinor: 500_000, currency: "IDR" },
+      { id: "legacy-food", categoryId: "food", month: "2026-12", limitMinor: 200_000, currency: "IDR" },
+    ];
+    localStorage.setItem("flowt:data:v1", JSON.stringify(data));
+    const repository = new LocalRepository(localStorage);
+    const migrated = await repository.getData();
+    expect(localStorage.getItem("flowt:data:v2")).not.toBeNull();
+    expect(localStorage.getItem("flowt:data:v1")).not.toBeNull();
+    expect(migrated.budgets[0]?.limitMinor).toBe(500_000);
+    expect((await repository.getData()).budgets).toEqual(migrated.budgets);
   });
   it("filters and pages transactions through the repository", async () => {
     const data = createDemoData();

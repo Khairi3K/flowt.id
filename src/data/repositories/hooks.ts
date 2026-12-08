@@ -3,7 +3,8 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { appendManualTransactions, createManualTransactions } from "@/domain/manual-transactions";
 import { deleteAccountData, saveAccountData } from "@/domain/account-activity";
-import type { Account, AppData } from "@/domain/types";
+import { copyBudgetFromMonth, deleteBudgetData, detectThresholdCrossing, upsertBudgetData } from "@/domain/budget";
+import type { Account, AppData, Budget } from "@/domain/types";
 import type { ManualTransactionForm } from "@/domain/schemas";
 import type { DeletedTransactionSnapshot } from "@/domain/transaction-mutations";
 import type { TransactionFilters } from "@/domain/transaction-list";
@@ -38,10 +39,12 @@ export function useUpdateTransaction() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({ id, input }: { id: string; input: ManualTransactionForm }) => {
+      const before = await repository.getData();
       await repository.updateTransaction(id, input);
-      return repository.getData();
+      const data = await repository.getData();
+      return { data, thresholdCrossings: detectThresholdCrossing(before, data) };
     },
-    onSuccess: (data) => syncData(queryClient, data),
+    onSuccess: ({ data }) => syncData(queryClient, data),
   });
 }
 
@@ -103,6 +106,63 @@ export function useSaveManualTransaction() {
         createdAt: new Date().toISOString(),
       });
       const next = appendManualTransactions(data, records);
+      const thresholdCrossings = detectThresholdCrossing(data, next);
+      await repository.saveData(next);
+      return { data: next, thresholdCrossings };
+    },
+    onSuccess: ({ data }) => syncData(queryClient, data),
+  });
+}
+
+export function useSaveBudget() {
+  const repository = useRepository();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ budget, raiseTotal = false }: { budget: Budget; raiseTotal?: boolean }) => {
+      const data = await repository.getData();
+      const next = upsertBudgetData(data, budget, raiseTotal);
+      await repository.saveData(next);
+      return next;
+    },
+    onSuccess: (data) => syncData(queryClient, data),
+  });
+}
+
+export function useSaveBudgets() {
+  const repository = useRepository();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (budgets: Budget[]) => {
+      const data = await repository.getData();
+      const next = budgets.reduce((current, budget) => upsertBudgetData(current, budget), data);
+      await repository.saveData(next);
+      return next;
+    },
+    onSuccess: (data) => syncData(queryClient, data),
+  });
+}
+
+export function useCopyBudgets() {
+  const repository = useRepository();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ from, to }: { from: string; to: string }) => {
+      const data = await repository.getData();
+      const next = { ...data, budgets: copyBudgetFromMonth(data.budgets, from, to) };
+      await repository.saveData(next);
+      return next;
+    },
+    onSuccess: (data) => syncData(queryClient, data),
+  });
+}
+
+export function useDeleteBudget() {
+  const repository = useRepository();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (budgetId: string) => {
+      const data = await repository.getData();
+      const next = deleteBudgetData(data, budgetId);
       await repository.saveData(next);
       return next;
     },
