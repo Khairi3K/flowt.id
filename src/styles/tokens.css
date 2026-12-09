@@ -170,7 +170,126 @@
   --layout-chat-slot: 40px;
   --layout-chat-user-width: 85%;
   --layout-chat-assistant-width: 92%;
+  --layout-chat-composer-slot: 44px;
+  --layout-chat-composer-max: 120px;
   --layout-onboarding-steps: 4;
   --layout-onboarding-max: 32rem;
   --layout-assistant-embed-height: min(74dvh, 42.5rem);
+}
+
+/* UX-2 directions. The default is a cool, banking-oriented green; the other
+   sets remain available to the dev prototype through data-theme. */
+:root,
+[data-theme="bank-green"] {
+  --color-primary: #126b49;
+  --color-primary: oklch(47% 0.105 157);
+  --color-primary-strong: #0e563a;
+  --color-primary-strong: oklch(39% 0.085 157);
+  --color-on-primary: #ffffff;
+  --color-on-primary: oklch(100% 0 0);
+  --color-accent: #b8e7cd;
+  --color-accent: oklch(88% 0.07 154);
+  --color-on-accent: #153a2a;
+  --color-on-accent: oklch(32% 0.055 157);
+  --color-canvas: #f3f6f7;
+  --color-canvas: oklch(97% 0.006 220);
+  --color-surface: #ffffff;
+  --color-surface: oklch(100% 0 0);
+  --color-surface-muted: #edf1f3;
+  --color-surface-muted: oklch(95% 0.008 220);
+  --color-surface-tint: #dcefe5;
+  --color-surface-tint: oklch(93% 0.03 157);
+  --color-ink: #172820;
+  --color-ink: oklch(25% 0.025 157);
+  --color-muted: #52616a;
+  --color-muted: oklch(48% 0.02 220);
+  --color-line: #d7e0e2;
+  --color-line: oklch(90% 0.01 220);
+  --color-border-input: #7c8d91;
+  --color-border-input: oklch(62% 0.02 210);
+  --color-focus: #126b49;
+  --color-focus: oklch(47% 0.105 157);
+  --radius-row: 8px;
+  --radius-control: 12px;
+  --radius-card: 12px;
+  --radius-panel: 20px;
+  --shadow-card: 0 1px 2px rgb(19 43 34 / 5%);
+  --shadow-popover: 0 6px 18px rgb(19 43 34 / 12%);
+  --icon-stroke-width: 1.8;
+}
+
+[data-theme="cobalt"] {
+  --color-primary: #174f9a;
+  --color-primary: oklch(44% 0.13 258);
+  --color-primary-strong: #123e7a;
+  --color-primary-strong: oklch(36% 0.11 258);
+  --color-on-primary: #ffffff;
+  --color-on-primary: oklch(100% 0 0);
+  --color-accent: #d4e4ff;
+  --color-accent: oklch(91% 0.045 258);
+  --color-on-accent: #17365e;
+  --color-on-accent: oklch(34% 0.07 258);
+  --color-canvas: #f3f6fb;
+  --color-canvas: oklch(97% 0.01 258);
+  --color-surface: #ffffff;
+  --color-surface: oklch(100% 0 0);
+  --color-surface-muted: #edf1f7;
+  --color-surface-muted: oklch(95% 0.012 258);
+  --color-surface-tint: #e0ebfb;
+  --color-surface-tint: oklch(93% 0.025 258);
+  --color-ink: #1b2738;
+  --color-ink: oklch(25% 0.03 258);
+  --color-muted: #526174;
+  --color-muted: oklch(48% 0.025 258);
+  --color-line: #d8e0ec;
+  --color-line: oklch(90% 0.015 258);
+  --color-border-input: #8190a6;
+  --color-border-input: oklch(62% 0.03 258);
+  --color-focus: #174f9a;
+  --color-focus: oklch(44% 0.13 258);
+  --radius-row: 8px;
+  --radius-control: 12px;
+  --radius-card: 16px;
+  --radius-panel: 20px;
+  --shadow-card: 0 1px 3px rgb(21 44 75 / 7%);
+  --shadow-popover: 0 8px 24px rgb(21 44 75 / 14%);
+  --icon-stroke-width: 2;
+}
+
+[data-theme="graphite"] {
+  --color-primary: #283948;
+  --color-primary: oklch(34% 0.035 242);
+  --color-primary-strong: #1d2b38;
+  --color-primary-strong: oklch(27% 0.03 242);
+  --color-on-primary: #ffffff;
+  --color-on-primary: oklch(100% 0 0);
+  --color-accent: #d9e3ea;
+  --color-accent: oklch(91% 0.018 242);
+  --color-on-accent: #243847;
+  --color-on-accent: oklch(32% 0.035 242);
+  --color-canvas: #f4f6f7;
+  --color-canvas: oklch(97% 0.005 230);
+  --color-surface: #ffffff;
+  --color-surface: oklch(100% 0 0);
+  --color-surface-muted: #eef1f3;
+  --color-surface-muted: oklch(95% 0.007 230);
+  --color-surface-tint: #e3ebef;
+  --color-surface-tint: oklch(93% 0.012 230);
+  --color-ink: #1b2a34;
+  --color-ink: oklch(25% 0.025 230);
+  --color-muted: #52616a;
+  --color-muted: oklch(48% 0.02 230);
+  --color-line: #d9e0e3;
+  --color-line: oklch(90% 0.008 230);
+  --color-border-input: #7d8c93;
+  --color-border-input: oklch(62% 0.018 230);
+  --color-focus: #283948;
+  --color-focus: oklch(34% 0.035 242);
+  --radius-row: 8px;
+  --radius-control: 12px;
+  --radius-card: 16px;
+  --radius-panel: 20px;
+  --shadow-card: 0 1px 2px rgb(25 42 52 / 6%);
+  --shadow-popover: 0 5px 16px rgb(25 42 52 / 14%);
+  --icon-stroke-width: 1.7;
 }

@@ -6,6 +6,10 @@ describe("money helpers", () => {
     expect(formatMoney(1_000_000)).toBe("Rp1.000.000");
   });
 
+  it("keeps both decimal places for foreign currency", () => {
+    expect(formatMoney(1_250, "USD")).toBe("US$12,50");
+  });
+
   it("parses input to an integer in minor currency units", () => {
     expect(parseMoneyInput("US$ 12,50", "USD")).toBe(1_250);
     expect(parseMoneyInput("Rp1.000.000")).toBe(1_000_000);

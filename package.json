@@ -12,6 +12,7 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:e2e:layout": "playwright test --config playwright.audit.config.ts",
     "test:e2e:production": "playwright test --config playwright.production.config.ts"
   },
   "dependencies": {

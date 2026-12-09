@@ -40,8 +40,14 @@ test("daftar transaksi mengelompokkan tanggal, menampilkan tipe campuran, dan re
   await page.goto("/transactions");
   await expect(page.getByRole("heading", { name: "Transaksi" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: "Kemarin" })).toBeVisible();
-  await expect(page.getByRole("link", { name: /→/ }).first()).toBeVisible();
   const data = await readData(page);
+  const transfer = data.transactions.find((transaction) => transaction.type === "transfer")!;
+  const from = data.accounts.find((account) => account.id === transfer.fromAccountId)!;
+  const to = data.accounts.find((account) => account.id === transfer.toAccountId)!;
+  await page.goto("/transactions?type=transfer");
+  await expect(page.locator(`a[href="/transactions/${transfer.id}"]`)).toContainText(`Dari ${from.name}`);
+  await expect(page.locator(`a[href="/transactions/${transfer.id}"]`)).toContainText(`Ke ${to.name}`);
+  await page.goto("/transactions");
   const first = sortedTransactions(data)[0]!;
   await expect(page.locator(`a[href="/transactions/${first.id}"]`)).toBeVisible();
   await save(page, "transaction-list-filled.png");
@@ -68,7 +74,7 @@ test("pencarian, filter kategori/akun/jenis/tanggal dan refresh URL", async ({ p
   await expect(page.getByRole("link", { name: new RegExp(chosen.merchant || "Makanan", "i") }).first()).toBeVisible();
   await page.getByRole("button", { name: /Filter/ }).click();
   await save(page, "transaction-filters.png");
-  await page.getByLabel("Jenis transaksi").selectOption("expense");
+  await page.getByLabel("Jenis transaksi", { exact: true }).selectOption("expense");
   await page.getByLabel("Akun").selectOption("acc-bca");
   await page.getByLabel("Kategori").selectOption("food");
   await page.getByLabel("Dari tanggal").fill(chosen.date);
@@ -79,10 +85,10 @@ test("pencarian, filter kategori/akun/jenis/tanggal dan refresh URL", async ({ p
   await expect(page).toHaveURL(/category=food/);
   await expect(page.getByRole("button", { name: /Pengeluaran/ })).toBeVisible();
   await page.reload();
-  await expect(page.getByRole("button", { name: /Filter · 5/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Filter transaksi, 5 aktif/ })).toBeVisible();
   const rows = page.locator('a[href^="/transactions/"]');
   expect(await rows.count()).toBeGreaterThan(0);
-  await page.getByRole("button", { name: "Hapus filter Pengeluaran" }).click();
+  await page.getByRole("button", { name: "Semua", exact: true }).click();
   await expect(page).not.toHaveURL(/type=/);
   await page.getByRole("button", { name: "Reset semua" }).click();
   await expect(page).toHaveURL("/transactions");
@@ -92,7 +98,7 @@ test("parameter URL tidak valid diabaikan dan pagination memuat halaman sampai a
   await loginDemo(page);
   await page.goto("/transactions?type=bogus&account=../../secrets&from=2026-02-30&q=Indomaret");
   await expect(page.getByRole("heading", { name: "Transaksi" })).toBeVisible();
-  await expect(page.getByRole("button", { name: /Filter/ })).toHaveText("Filter");
+  await expect(page.getByRole("button", { name: /Filter transaksi/ })).toBeVisible();
   await expect(page.getByRole("textbox", { name: "Cari transaksi" })).toHaveValue("Indomaret");
   await page.goto("/transactions");
   await expect(page.locator('a[href^="/transactions/"]').first()).toBeVisible();

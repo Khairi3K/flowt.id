@@ -11,7 +11,7 @@ export function formatMoney(
       style: "currency",
       currency,
       maximumFractionDigits: currencyExponent[currency],
-      minimumFractionDigits: 0,
+      minimumFractionDigits: currency === "IDR" ? 0 : currencyExponent[currency],
     });
     formatters.set(currency, formatter);
   }

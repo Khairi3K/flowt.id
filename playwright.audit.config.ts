@@ -1,4 +1,4 @@
 import { defineConfig } from "@playwright/test";
-import baseConfig from "./playwright.config";
+import config from "./playwright.config";
 
-export default defineConfig({ ...baseConfig, testMatch: "**/layout-audit.spec.ts" });
+export default defineConfig({ ...config, testMatch: ["layout-audit.spec.ts"] });

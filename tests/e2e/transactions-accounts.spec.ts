@@ -49,7 +49,7 @@ async function expectAccountBalance(page: Page, accountId: string) {
   const account = data.accounts.find((item) => item.id === accountId)!;
   await page.goto(`/accounts/${accountId}`);
   await expect(page.getByRole("region", { name: "Saldo akun" }).locator(".tabular-nums"))
-    .toHaveText(money(balanceOf(data, accountId), account.currency));
+    .toHaveAttribute("aria-label", money(balanceOf(data, accountId), account.currency));
 }
 
 async function fillAmount(page: Page, amount: string) {
@@ -74,7 +74,7 @@ test("pengeluaran mengurangi saldo akun, memperbarui Home, dan tampil di detail 
   await page.getByRole("button", { name: "Simpan" }).click();
   await expect(page).toHaveURL(/\/home$/);
   await expect(page.getByText("Warung Sederhana").first()).toBeVisible();
-  const total = await page.getByRole("region", { name: "Total saldo" }).locator(".tabular-nums").first().innerText();
+  const total = await page.getByRole("region", { name: "Total saldo" }).locator(".tabular-nums").first().getAttribute("aria-label");
   const data = await readData(page);
   expect(total).toBe(money(totalBalanceIdr(data.accounts, data.transactions, data.rates)));
   await expectAccountBalance(page, "acc-bca");
@@ -98,7 +98,7 @@ test("pemasukan menambah saldo dan tercatat sebagai pemasukan bulan ini", async 
 
 test("transfer antar akun mengubah saldo masing-masing tanpa mengubah total Home", async ({ page }) => {
   await loginDemo(page);
-  const beforeTotal = await page.getByRole("region", { name: "Total saldo" }).locator(".tabular-nums").first().innerText();
+  const beforeTotal = await page.getByRole("region", { name: "Total saldo" }).locator(".tabular-nums").first().getAttribute("aria-label");
   await page.goto("/add");
   await page.getByRole("button", { name: "Transfer" }).click();
   await save(page, "transaction-transfer-empty.png");
@@ -108,7 +108,7 @@ test("transfer antar akun mengubah saldo masing-masing tanpa mengubah total Home
   await save(page, "transaction-transfer-filled.png");
   await page.getByRole("button", { name: "Simpan" }).click();
   await expect(page).toHaveURL(/\/home$/);
-  await expect(page.getByRole("region", { name: "Total saldo" }).locator(".tabular-nums").first()).toHaveText(beforeTotal);
+  await expect(page.getByRole("region", { name: "Total saldo" }).locator(".tabular-nums").first()).toHaveAttribute("aria-label", beforeTotal!);
   await expectAccountBalance(page, "acc-bca");
   await expectAccountBalance(page, "acc-mandiri");
   const data = await readData(page);
@@ -158,8 +158,7 @@ test("akun baru muncul di Home dan dapat dipakai untuk transaksi", async ({ page
   await save(page, "account-add-filled.png");
   await page.getByRole("button", { name: "Simpan akun" }).click();
   await expect(page).toHaveURL(/\/home$/);
-  await page.getByRole("button", { name: "Tampilkan akun" }).click();
-  await expect(page.getByRole("link", { name: /Dana perjalanan/ })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Akun" }).getByRole("link", { name: /Dana perjalanan/ })).toBeVisible();
   const accountId = (await readData(page)).accounts.find((item) => item.name === "Dana perjalanan")!.id;
   await page.goto("/add");
   await page.getByLabel("Akun").selectOption(accountId);

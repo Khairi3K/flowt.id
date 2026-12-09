@@ -11,7 +11,6 @@ import type { BudgetLine } from "@/domain/budget";
 import { AmountInput } from "@/components/patterns/amount-input";
 import { CategoryIcon } from "@/components/patterns/category-icon";
 import { EmptyState } from "@/components/patterns/empty-state";
-import { InsightCard } from "@/components/patterns/insight-card";
 import { MonthSwitcher } from "@/components/patterns/month-switcher";
 import { Money } from "@/components/patterns/money";
 import { SectionHeader } from "@/components/patterns/section-header";
@@ -40,20 +39,13 @@ function lineLabel(line: BudgetLine, currency: Currency) {
 
 function BudgetLineCard({ line, href, label, currency, category }: { line: BudgetLine; href: string; label: string; currency: Currency; category?: Category }) {
   return (
-    <Link href={href} className="focus-visible:ring-focus block min-h-36 rounded-card bg-surface p-4 shadow-card focus-visible:ring-2">
-      <div className="flex items-start gap-3">
+    <li>
+      <Link href={href} className="focus-visible:ring-focus grid min-h-20 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-row px-3 py-2 focus-visible:ring-2 hover:bg-canvas">
         {category ? <CategoryIcon category={category} /> : <span className="bg-category-other text-category-other-ink grid size-control-md shrink-0 place-items-center rounded-full"><WalletCards size={18} aria-hidden="true" /></span>}
-        <div className="min-w-0 flex-1">
-          <h3 className="truncate text-body font-title text-ink">{label}</h3>
-          <p className="mt-1 text-caption text-muted">{lineLabel(line, currency)}</p>
-        </div>
-        {line.status === "over" && <Badge tone="danger">{t("budgetStatusOver")}</Badge>}
-      </div>
-      <ProgressBar value={line.percentage} label={`${label}, ${Math.round(line.percentage)}%`} className="mt-4" />
-      <div className={`mt-2 text-right text-body-sm tabular-nums ${line.remainingMinor < 0 ? "text-danger" : "text-muted"}`}>
-        {line.remainingMinor < 0 ? t("budgetOverAmount", { amount: formatMoney(Math.abs(line.remainingMinor), currency) }) : t("budgetRemainingAmount", { amount: formatMoney(line.remainingMinor, currency) })}
-      </div>
-    </Link>
+        <span className="min-w-0"><span className="block truncate text-body-sm font-title text-ink">{label}</span><span className="mt-1 block truncate text-caption text-muted">{lineLabel(line, currency)}</span><ProgressBar value={line.percentage} label={`${label}, ${Math.round(line.percentage)}%`} className="mt-2" /></span>
+        <span className="text-right"><span className="block text-caption tabular-nums text-ink">{Math.round(line.percentage)}%</span><span className={`mt-1 block text-caption tabular-nums ${line.remainingMinor < 0 ? "text-danger" : "text-muted"}`}>{line.remainingMinor < 0 ? t("budgetOverAmount", { amount: formatMoney(Math.abs(line.remainingMinor), currency) }) : t("budgetRemainingAmount", { amount: formatMoney(line.remainingMinor, currency) })}</span>{line.status === "over" && <Badge tone="danger">{t("budgetStatusOver")}</Badge>}</span>
+      </Link>
+    </li>
   );
 }
 
@@ -155,17 +147,17 @@ export function BudgetDashboard() {
           <div role="progressbar" aria-label={t("budgetSpentOf", { spent: formatMoney(summary.spentMinor), percentage: Math.round(summary.percentage) })} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(100, Math.max(0, summary.percentage))} className="h-3 overflow-hidden rounded-pill bg-white/25"><div className="h-full rounded-pill bg-accent" style={{ width: `${Math.min(100, Math.max(0, summary.percentage))}%` }} /></div>
           <div className="flex justify-between gap-2 text-body-sm"><span>{t("budgetSpentOf", { spent: formatMoney(summary.spentMinor), percentage: Math.round(summary.percentage) })}</span><span className="shrink-0">{t("budgetFrom", { limit: formatMoney(summary.totalLimitMinor) })}</span></div>
         </section>
-        <InsightCard icon={<Lightbulb size={18} />}>{insightWithAllowance}</InsightCard>
+        <p className="flex items-start gap-2 px-1 text-body-sm leading-relaxed text-muted"><Lightbulb size={18} className="mt-1 shrink-0 text-primary" aria-hidden="true" />{insightWithAllowance}</p>
       </>}
-      <Card className="grid gap-3"><h2 className="text-title font-title text-ink">{t("budgetAskAi")}</h2><div className="flex gap-2 overflow-x-auto pb-1"><Link className="min-h-control-md shrink-0 rounded-pill border border-line px-4 py-2 text-body-sm text-ink" href={`/assistant?prompt=${encodeURIComponent(t("budgetAiEfficient"))}`}>{t("budgetAiEfficient")}</Link><Link className="min-h-control-md shrink-0 rounded-pill border border-line px-4 py-2 text-body-sm text-ink" href={`/assistant?prompt=${encodeURIComponent(t("budgetAiSavings"))}`}>{t("budgetAiSavings")}</Link></div><Button asChild variant="outline" className="w-full sm:w-fit"><Link href="/add?tab=ai"><Sparkles size={16} aria-hidden="true" />{t("budgetAiAddTransaction")}</Link></Button></Card>
+      <section className="grid gap-2 border-t border-line py-3" aria-label={t("budgetAskAi")}><h2 className="text-body-sm font-title text-ink">{t("budgetAskAi")}</h2><div className="flex gap-2 overflow-x-auto pb-1"><Link className="min-h-control-md shrink-0 rounded-pill bg-surface px-4 py-2 text-body-sm text-primary hover:bg-surface-muted" href={`/assistant?prompt=${encodeURIComponent(t("budgetAiEfficient"))}`}>{t("budgetAiEfficient")}</Link><Link className="min-h-control-md shrink-0 rounded-pill bg-surface px-4 py-2 text-body-sm text-primary hover:bg-surface-muted" href={`/assistant?prompt=${encodeURIComponent(t("budgetAiSavings"))}`}>{t("budgetAiSavings")}</Link></div><Link className="inline-flex min-h-11 items-center gap-2 text-body-sm font-title text-primary focus-visible:outline-2 focus-visible:outline-focus" href="/add?tab=ai"><Sparkles size={16} aria-hidden="true" />{t("budgetAiAddTransaction")}</Link></section>
     </section>
 
     {!emptyMonth && <section className="grid content-start gap-3">
       <SectionHeader title={t("budgetCategories")} actionLabel={t("budgetAddAllocation")} onAction={() => { setCategoryId(""); setCategorySearch(""); setLimit(0); setAllocationDialog(true); }} />
-      <div className="grid gap-3 sm:grid-cols-2">
+      <ul className="divide-line divide-y overflow-hidden rounded-card border border-line bg-surface p-1">
         {orderedAllocations.map((line) => <BudgetLineCard key={line.budgetId} line={line} href={`/budget/${line.budgetId}`} label={line.label} currency="IDR" category={data.categories.find((category) => category.id === line.categoryId)} />)}
         {summary.uncategorized && <BudgetLineCard line={summary.uncategorized} href="/budget/uncategorized" label={t("budgetUncategorized")} currency="IDR" />}
-      </div>
+      </ul>
     </section>}
 
     <MoneyDialog open={totalDialog} onOpenChange={setTotalDialog} title={t("budgetSetTotalTitle")} initial={summary.totalLimitMinor} label={t("budgetTotalLabel")} loading={saveBudget.isPending} onSave={(amount) => persist({ id: summary.total?.id ?? `budget-${month}-total`, categoryId: null, month, limitMinor: amount, currency: "IDR" })} />

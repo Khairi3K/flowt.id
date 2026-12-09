@@ -33,27 +33,23 @@ describe("home components", () => {
       "href",
       "/accounts/acc-bca",
     );
-    expect(screen.getByText("BC")).toBeInTheDocument();
+    expect(screen.getAllByText("BC")).toHaveLength(2);
   });
 
   it("shows income and expense summaries", () => {
     render(<MonthlySummaryCards incomeMinor={9_250_000} expenseMinor={1_250_000} />);
     expect(screen.getByText("Pemasukan")).toBeInTheDocument();
     expect(screen.getByText("Pengeluaran")).toBeInTheDocument();
-    expect(screen.getByText("Rp9.250.000")).toBeInTheDocument();
-    expect(screen.getByText("Rp1.250.000")).toBeInTheDocument();
+    expect(screen.getByLabelText("+Rp9.250.000")).toBeInTheDocument();
+    expect(screen.getByLabelText(/Rp1\.250\.000/)).toBeInTheDocument();
   });
 
   it("renders the combined IDR balance and foreign exchange date", () => {
     const data = createDemoData("2026-12-08");
-    const accounts = data.accounts.map((account) => ({
-      ...account,
-      balanceMinor: accountBalance(account, data.transactions),
-    }));
-    render(<BalanceSummary data={data} today="2026-12-08" accounts={accounts} />);
+    render(<BalanceSummary data={data} today="2026-12-08" />);
     expect(screen.getByRole("region", { name: "Total saldo" })).toBeInTheDocument();
     expect(
-      screen.getByText(formatMoney(totalBalanceIdr(data.accounts, data.transactions, data.rates))),
+      screen.getByLabelText(formatMoney(totalBalanceIdr(data.accounts, data.transactions, data.rates))),
     ).toBeInTheDocument();
     expect(screen.getByText("Kurs per 8 Desember 2026")).toBeInTheDocument();
   });

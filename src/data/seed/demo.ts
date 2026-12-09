@@ -8,6 +8,7 @@ import type {
 } from "@/domain/types";
 import { seededRandom } from "@/lib/random";
 import { convertToIdr } from "@/lib/money";
+import { jakartaDate } from "@/lib/dates";
 import { categories } from "./categories";
 
 const accounts: Account[] = [
@@ -26,7 +27,7 @@ const accounts: Account[] = [
     institutionId: "mandiri",
     type: "bank",
     currency: "IDR",
-    openingBalanceMinor: 3_200_000,
+    openingBalanceMinor: 8_500_000,
     color: "navy",
   },
   {
@@ -35,7 +36,7 @@ const accounts: Account[] = [
     institutionId: "gopay",
     type: "ewallet",
     currency: "IDR",
-    openingBalanceMinor: 450_000,
+    openingBalanceMinor: 4_000_000,
     color: "cyan",
   },
   {
@@ -44,7 +45,7 @@ const accounts: Account[] = [
     institutionId: "cash",
     type: "cash",
     currency: "IDR",
-    openingBalanceMinor: 350_000,
+    openingBalanceMinor: 1_500_000,
     color: "gray",
   },
   {
@@ -55,6 +56,15 @@ const accounts: Account[] = [
     currency: "USD",
     openingBalanceMinor: 125_00,
     color: "green",
+  },
+  {
+    id: "acc-credit",
+    name: "Kartu Kredit",
+    institutionId: "bca",
+    type: "credit",
+    currency: "IDR",
+    openingBalanceMinor: -1_250_000,
+    color: "gray",
   },
 ];
 const merchants = [
@@ -80,11 +90,12 @@ const kinds = [
   "other-expense",
 ] as const;
 
-function buildTransactions(): Transaction[] {
+function buildTransactions(now: string): Transaction[] {
   const random = seededRandom(20261208);
   const result: Transaction[] = [];
-  const start = new Date(Date.UTC(2026, 6, 1));
-  const end = new Date(Date.UTC(2026, 11, 8));
+  const [year, month, day] = now.split("-").map(Number);
+  const start = new Date(Date.UTC(year!, month! - 6, 1));
+  const end = new Date(Date.UTC(year!, month! - 1, day!));
   for (
     let date = start;
     date <= end;
@@ -93,7 +104,9 @@ function buildTransactions(): Transaction[] {
     if (random() < 0.47) {
       const iso = date.toISOString().slice(0, 10);
       const account =
-        random() < 0.62
+        random() < 0.1
+          ? accounts[5]!
+          : random() < 0.62
           ? accounts[2]!
           : random() < 0.75
             ? accounts[0]!
@@ -148,7 +161,7 @@ function buildTransactions(): Transaction[] {
         toAccountId: to.id,
       });
     }
-    if (date.getUTCDate() === 25) {
+    if (date.getUTCDate() === 25 || (date.getUTCDate() === 1 && date.toISOString().slice(0, 7) === now.slice(0, 7))) {
       const iso = date.toISOString().slice(0, 10);
       result.push({
         id: `salary-${iso}`,
@@ -167,7 +180,7 @@ function buildTransactions(): Transaction[] {
   return result;
 }
 
-export function createDemoData(now = "2026-12-08"): AppData {
+export function createDemoData(now = jakartaDate()): AppData {
   const currentMonth = now.slice(0, 7);
   const rates = [
     { currency: "IDR" as const, idrPerUnit: 1, asOfDate: now },
@@ -175,7 +188,7 @@ export function createDemoData(now = "2026-12-08"): AppData {
     { currency: "SGD" as const, idrPerUnit: 11_850, asOfDate: now },
     { currency: "MYR" as const, idrPerUnit: 3_550, asOfDate: now },
   ];
-  const transactions = buildTransactions();
+  const transactions = buildTransactions(now);
   transactions.push({
     id: `demo-uncategorized-${currentMonth}`,
     accountId: "acc-cash",
@@ -227,11 +240,12 @@ export function createDemoData(now = "2026-12-08"): AppData {
     const totalLimit = Math.max(spentTotal + 400_000, allocatedLimit + uncategorizedSpend + 300_000);
     budgets.push({ id: `budget-${month}-total`, categoryId: null, month, limitMinor: totalLimit, currency: "IDR" }, ...allocations);
   }
+  const dueDate = (day: number) => `${currentMonth}-${String(Math.min(day, new Date(Date.UTC(Number(currentMonth.slice(0, 4)), Number(currentMonth.slice(5, 7)), 0)).getUTCDate())).padStart(2, "0")}`;
   const bills: Bill[] = [
     {
       id: "bill-internet",
       name: "Internet rumah",
-      dueDate: "2026-12-12",
+      dueDate: dueDate(12),
       amountMinor: 385_000,
       currency: "IDR",
       accountId: "acc-bca",
@@ -243,7 +257,7 @@ export function createDemoData(now = "2026-12-08"): AppData {
     {
       id: "bill-listrik",
       name: "Listrik",
-      dueDate: "2026-12-18",
+      dueDate: dueDate(18),
       amountMinor: 420_000,
       currency: "IDR",
       accountId: "acc-mandiri",
@@ -255,7 +269,7 @@ export function createDemoData(now = "2026-12-08"): AppData {
     {
       id: "bill-stream",
       name: "Streaming",
-      dueDate: "2026-12-22",
+      dueDate: dueDate(22),
       amountMinor: 65_000,
       currency: "IDR",
       accountId: "acc-bca",
@@ -267,7 +281,7 @@ export function createDemoData(now = "2026-12-08"): AppData {
     {
       id: "bill-bpjs",
       name: "BPJS Kesehatan",
-      dueDate: "2026-12-05",
+      dueDate: dueDate(5),
       amountMinor: 150_000,
       currency: "IDR",
       accountId: "acc-bca",
@@ -279,7 +293,7 @@ export function createDemoData(now = "2026-12-08"): AppData {
     {
       id: "bill-netflix",
       name: "Netflix",
-      dueDate: "2026-12-26",
+      dueDate: dueDate(26),
       amountMinor: 186_000,
       currency: "IDR",
       accountId: "acc-mandiri",
@@ -289,13 +303,18 @@ export function createDemoData(now = "2026-12-08"): AppData {
       anchorDay: 26,
     },
   ];
+  const goalDate = (monthsAhead: number) => {
+    const date = new Date(Date.UTC(Number(currentMonth.slice(0, 4)), Number(currentMonth.slice(5, 7)) - 1 + monthsAhead, 1));
+    date.setUTCDate(Math.min(31, new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 0)).getUTCDate()));
+    return date.toISOString().slice(0, 10);
+  };
   const goals: Goal[] = [
     {
       id: "goal-travel",
       name: "Liburan",
       targetAmountMinor: 12_000_000,
       currency: "IDR",
-      dueDate: "2027-06-01",
+      dueDate: goalDate(6),
       accountId: "acc-bca",
     },
     {
@@ -303,7 +322,7 @@ export function createDemoData(now = "2026-12-08"): AppData {
       name: "Dana darurat",
       targetAmountMinor: 30_000_000,
       currency: "IDR",
-      dueDate: "2027-12-31",
+      dueDate: goalDate(12),
       accountId: "acc-mandiri",
     },
   ];
@@ -316,8 +335,8 @@ export function createDemoData(now = "2026-12-08"): AppData {
     bills,
     goals,
     goalContributions: [
-      { id: "contribution-travel-opening", goalId: "goal-travel", date: "2026-12-08", amountMinor: 4_850_000, currency: "IDR", note: "Saldo awal" },
-      { id: "contribution-emergency-opening", goalId: "goal-emergency", date: "2026-12-08", amountMinor: 11_200_000, currency: "IDR", note: "Saldo awal" },
+      { id: "contribution-travel-opening", goalId: "goal-travel", date: now, amountMinor: 4_850_000, currency: "IDR", note: "Saldo awal" },
+      { id: "contribution-emergency-opening", goalId: "goal-emergency", date: now, amountMinor: 11_200_000, currency: "IDR", note: "Saldo awal" },
     ],
     rates,
   };

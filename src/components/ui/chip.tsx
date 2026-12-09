@@ -6,6 +6,7 @@ import { Avatar } from "./avatar";
 type ChipProps =
   | {
       variant?: "suggestion";
+      selected?: boolean;
       children: ReactNode;
       icon?: ReactNode;
       onClick?: () => void;
@@ -30,6 +31,7 @@ type ChipProps =
     }
   | {
       variant?: "suggestion";
+      selected?: boolean;
       children: ReactNode;
       icon?: ReactNode;
       href: string;
@@ -40,6 +42,8 @@ const chipStyle =
   "inline-flex min-h-control-sm max-w-full items-center gap-2 rounded-pill border border-line bg-surface px-3 text-body-sm text-ink transition-colors duration-fast hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 export function Chip(props: ChipProps) {
   const { children } = props;
+  const selected = "selected" in props && props.selected;
+  const className = `${chipStyle} ${selected ? "border-primary bg-primary text-on-primary hover:bg-primary-strong" : ""}`;
   const content = (
     <>
       {props.variant === "account" && (
@@ -60,15 +64,15 @@ export function Chip(props: ChipProps) {
   );
   if ("href" in props && props.href)
     return (
-      <Link href={props.href} className={chipStyle}>
+      <Link href={props.href} className={className}>
         {content}
       </Link>
     );
   if (props.onClick)
     return (
-      <button type="button" onClick={props.onClick} className={chipStyle}>
+      <button type="button" onClick={props.onClick} aria-pressed={"selected" in props ? props.selected : undefined} className={className}>
         {content}
       </button>
     );
-  return <span className={chipStyle}>{content}</span>;
+  return <span className={className}>{content}</span>;
 }

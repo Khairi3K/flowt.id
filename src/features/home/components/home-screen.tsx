@@ -1,10 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import {
   ArrowDownLeft,
-  ArrowLeftRight,
+  CalendarDays,
   ArrowUpRight,
   Bot,
   Eye,
@@ -12,6 +11,7 @@ import {
   FileUp,
   House,
   ChartNoAxesColumnIncreasing,
+  Plus,
   UserRound,
   UsersRound,
   WalletCards,
@@ -22,6 +22,7 @@ import { IconButton } from "@/components/ui/icon-button";
 import { EmptyTransactionsIllustration } from "@/components/illustrations/empty-transactions";
 import { Money } from "@/components/patterns/money";
 import { CategoryIcon } from "@/components/patterns/category-icon";
+import { ListGroup } from "@/components/patterns/list-group";
 import { accountBalance, totalBalanceIdr } from "@/domain/balances";
 import { summarizeMonth } from "@/domain/monthly-summary";
 import type { Account, AppData, AuthUser, Transaction } from "@/domain/types";
@@ -45,138 +46,27 @@ export interface HomeAccount extends Account {
   balanceMinor: number;
 }
 
-export function BalanceSummary({
-  data,
-  today,
-  accounts,
-}: {
-  data: AppData;
-  today: string;
-  accounts: readonly HomeAccount[];
-}) {
-  const [showAccounts, setShowAccounts] = useState(false);
+export function BalanceSummary({ data, today }: { data: AppData; today: string }) {
   const hidden = useUiStore((state) => state.balancesHidden);
   const toggleHidden = useUiStore((state) => state.toggleBalancesHidden);
   const month = today.slice(0, 7);
-  const summary = summarizeMonth(data.transactions, month, data.rates);
-  const hasForeignAccount = data.accounts.some(
-    (account) => account.currency !== "IDR",
-  );
-  const monthLabel = formatLocalDate(`${month}-01`, "MMMM yyyy");
-
+  const hasForeignAccount = data.accounts.some((account) => account.currency !== "IDR");
   return (
-    <section
-      aria-label={t("homeTotalBalance")}
-      className="bg-primary text-on-primary rounded-panel grid gap-5 p-4 sm:p-6 lg:p-7"
-    >
-      <div className="mx-auto grid min-w-0 w-full max-w-page grid-cols-1 gap-5">
-        <div className="flex min-w-0 items-center justify-between gap-3">
-          <h1 className="text-h1 font-h1 min-w-0 truncate">
-            {t("homeGreeting").replace("{name}", firstName(data, "Dita"))} <span aria-hidden="true">👋</span>
-          </h1>
-          <div className="flex shrink-0 items-center gap-2">
-            <Button
-              asChild
-              variant="outline"
-              size="sm"
-              className="min-h-11 border-on-primary/50 bg-transparent text-on-primary hover:bg-primary-strong hover:text-on-primary"
-            >
-              <Link href="/recap" aria-label={t("homeSharedView")}>
-                <UsersRound size={18} aria-hidden="true" />
-                <span className="hidden sm:inline">{t("homeSharedView")}</span>
-              </Link>
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              size="sm"
-              className="size-11 rounded-full border-on-primary/50 bg-transparent p-0 text-on-primary hover:bg-primary-strong hover:text-on-primary"
-            >
-              <Link href="/settings" aria-label={t("settings")}>
-                <UserRound size={20} aria-hidden="true" />
-              </Link>
-            </Button>
-          </div>
+    <section aria-label={t("homeTotalBalance")} className="grid gap-3 rounded-card border border-line bg-surface p-4 sm:p-5">
+      <header className="flex min-w-0 items-center justify-between gap-3">
+        <h1 className="min-w-0 truncate text-h1 font-h1 text-ink">{t("homeGreeting").replace("{name}", firstName(data, "Dita"))}</h1>
+        <div className="flex shrink-0 items-center gap-1">
+          <Button asChild variant="ghost" size="sm" className="size-11 min-w-11 p-0 text-primary"><Link href="/recap" aria-label={t("homeSharedView")} className="grid size-11 place-items-center"><UsersRound size={18} aria-hidden="true"/><span className="sr-only">{t("homeSharedView")}</span></Link></Button>
+          <Button asChild variant="ghost" size="sm" className="size-11 rounded-control p-0 text-primary"><Link href="/settings" aria-label={t("settings")}><UserRound size={20} aria-hidden="true"/></Link></Button>
         </div>
-
-        {showAccounts ? (
-          <AccountList accounts={accounts} inHero />
-        ) : (
-        <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 sm:items-end">
-          <div className="grid gap-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-pill bg-surface-tint px-3 py-2 text-body-sm font-title text-primary">
-                {monthLabel}
-              </span>
-              <span className="text-body-sm font-title text-on-primary">
-                {t("homeTotalBalance")}
-              </span>
-            </div>
-            <div className="flex min-w-0 items-center gap-2">
-              <p className="sr-only">
-                {t("homeTotalBalance")}: {hidden ? "disembunyikan" : ""}
-              </p>
-              <Money
-                amountMinor={totalBalanceIdr(
-                  data.accounts,
-                  data.transactions,
-                  data.rates,
-                )}
-                size="display"
-                tone="inverse"
-                className="min-w-0 truncate"
-              />
-              <IconButton
-                label={hidden ? t("homeShowBalance") : t("homeHideBalance")}
-                onClick={toggleHidden}
-                className="border-transparent bg-transparent text-on-primary hover:bg-primary-strong hover:text-on-primary"
-              >
-                {hidden ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
-              </IconButton>
-            </div>
-            {hasForeignAccount && (
-              <p className="text-body-sm text-on-primary">
-                {t("homeExchangeRate").replace("{date}", formatLocalDate(today))}
-              </p>
-            )}
-          </div>
-
-          <div className="grid min-w-0 grid-cols-2 gap-3 sm:min-w-0">
-            <MonthlyBalanceCard
-              label={t("homeIncome")}
-              amountMinor={summary.incomeMinor}
-              type="income"
-            />
-            <MonthlyBalanceCard
-              label={t("homeExpense")}
-              amountMinor={summary.expenseMinor}
-              type="expense"
-            />
-          </div>
+      </header>
+      <div className="grid gap-1">
+        <div className="flex flex-wrap items-center gap-2"><span className="text-body-sm font-title text-muted">{t("homeTotalBalance")}</span><span className="text-caption text-muted">{formatLocalDate(`${month}-01`, "MMMM yyyy")}</span></div>
+        <div className="flex min-w-0 items-center gap-2">
+          <Money amountMinor={totalBalanceIdr(data.accounts, data.transactions, data.rates)} size="display" className="min-w-0 truncate" />
+          <IconButton label={hidden ? t("homeShowBalance") : t("homeHideBalance")} onClick={toggleHidden} className="border-transparent bg-transparent text-muted hover:bg-surface-muted hover:text-ink">{hidden ? <EyeOff aria-hidden="true"/> : <Eye aria-hidden="true"/>}</IconButton>
         </div>
-        )}
-        {accounts.length > 0 && (
-          <div className="flex justify-center gap-1" aria-label="Halaman Home">
-            <button
-              type="button"
-              aria-label={t("homeSummaryPage")}
-              aria-pressed={!showAccounts}
-              onClick={() => setShowAccounts(false)}
-              className="grid size-11 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary"
-            >
-              <span aria-hidden="true" className={`h-2 rounded-pill bg-on-primary transition-[width] duration-fast ${showAccounts ? "w-2 opacity-60" : "w-6"}`} />
-            </button>
-            <button
-              type="button"
-              aria-label={t("homeAccountPage")}
-              aria-pressed={showAccounts}
-              onClick={() => setShowAccounts(true)}
-              className="grid size-11 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary"
-            >
-              <span aria-hidden="true" className={`h-2 rounded-pill bg-on-primary transition-[width] duration-fast ${showAccounts ? "w-6" : "w-2 opacity-60"}`} />
-            </button>
-          </div>
-        )}
+        {hasForeignAccount && <p className="text-caption text-muted">{t("homeExchangeRate").replace("{date}", formatLocalDate(today))}</p>}
       </div>
     </section>
   );
@@ -198,18 +88,17 @@ function MonthlyBalanceCard({
 }) {
   const Icon = type === "income" ? ArrowDownLeft : ArrowUpRight;
   return (
-    <div className="bg-primary-strong flex min-h-16 min-w-0 items-center gap-2 rounded-control border border-on-primary/15 p-2 sm:min-h-20 sm:p-3">
+    <div className="flex min-h-16 min-w-0 items-center gap-2 rounded-control border border-line bg-surface p-2 sm:min-h-20 sm:p-3">
       <span
         aria-hidden="true"
-        className={`bg-surface grid size-8 shrink-0 place-items-center rounded-control sm:size-10 ${type === "income" ? "text-income" : "text-expense"}`}
+        className={`grid size-8 shrink-0 place-items-center rounded-control bg-surface-tint sm:size-10 ${type === "income" ? "text-income" : "text-muted"}`}
       >
         <Icon size={20} />
       </span>
       <div className="min-w-0">
-        <p className="text-caption text-on-primary/80">{label}</p>
+        <p className="text-caption text-muted">{label}</p>
         <div className="flex min-w-0 items-baseline gap-1">
-          <span aria-hidden="true">{type === "income" ? "+" : "−"}</span>
-          <Money amountMinor={amountMinor} size="body-sm" tone="inverse" className="block truncate sm:text-title sm:font-title" />
+          <Money amountMinor={type === "income" ? Math.abs(amountMinor) : -Math.abs(amountMinor)} showSign={type === "income"} size="body-sm" className="block truncate sm:text-title sm:font-title" />
         </div>
       </div>
     </div>
@@ -270,6 +159,7 @@ export function AccountList({
             </Link>
           </li>
         ))}
+        <li className="account-card-slide shrink-0 snap-start lg:w-auto"><Link href="/accounts/new" className="grid min-h-24 place-items-center gap-1 rounded-card border border-dashed border-border-input bg-surface p-4 text-body-sm font-title text-primary hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus"><Plus size={22} aria-hidden="true"/><span>Akun baru</span></Link></li>
       </ul>
     </section>
   );
@@ -305,22 +195,22 @@ export function MonthlySummaryCards({
 export function HomeShortcuts() {
   const shortcuts = [
     { href: "/assistant", label: t("assistant"), Icon: Bot },
-    { href: "/recap", label: t("homeWeeklyRecap"), Icon: ArrowLeftRight },
+    { href: "/recap", label: t("homeWeeklyRecap"), Icon: CalendarDays },
     { href: "/reports", label: t("homeFinancialReport"), Icon: ChartNoAxesColumnIncreasing },
     { href: "/add?tab=upload", label: t("homeUploadDocument"), Icon: FileUp },
   ];
   return (
     <nav aria-label={t("homeShortcuts")} className="grid gap-2">
       <h2 className="text-title font-title text-ink">{t("homeShortcuts")}</h2>
-      <ul className="grid grid-cols-2 gap-x-4 sm:grid-cols-4">
+      <ul className="grid grid-cols-4 gap-2">
         {shortcuts.map(({ href, label, Icon }) => (
           <li key={href}>
             <Link
               href={href}
-              className="text-body-sm text-ink hover:text-primary focus-visible:outline-2 focus-visible:outline-focus flex min-h-control-lg items-center gap-3 border-b border-line py-3 text-left transition-[color] duration-fast sm:border-0 sm:rounded-control sm:px-2"
+              className="grid min-h-20 min-w-0 content-start justify-items-start gap-2 rounded-control border border-line bg-surface p-2 text-left text-caption text-ink transition-[color] duration-fast hover:border-primary focus-visible:outline-2 focus-visible:outline-focus sm:min-h-24 sm:p-3 sm:text-body-sm"
             >
-              <Icon size={20} aria-hidden="true" className="shrink-0 text-primary" />
-              <span className="min-w-0 line-clamp-2">{label}</span>
+              <span aria-hidden="true" className="grid size-9 place-items-center rounded-control bg-surface-tint text-primary"><Icon size={20} /></span>
+              <span className="min-w-0 truncate">{label}</span>
             </Link>
           </li>
         ))}
@@ -356,11 +246,11 @@ export function RecentTransactions({ data }: { data: AppData }) {
           </Button>
         </Card>
       ) : (
-        <Card padding="sm" className="grid min-w-0">
+        <ListGroup label={t("homeRecentTransactions")}>
           {transactions.map((transaction) => (
             <TransactionRow key={transaction.id} transaction={transaction} data={data} />
           ))}
-        </Card>
+        </ListGroup>
       )}
     </section>
   );
@@ -382,32 +272,27 @@ function TransactionRow({
       <WalletCards size={20} />
     </span>
   );
-  const title = transaction.type === "transfer" ? "Transfer" : transaction.merchant;
-  const subtitle = [
-    formatLocalDate(transaction.date, "d MMM yyyy"),
-    account?.name,
-    category?.name,
-  ].filter(Boolean).join(" · ");
+  const fromAccount = data.accounts.find((item) => item.id === transaction.fromAccountId);
+  const toAccount = data.accounts.find((item) => item.id === transaction.toAccountId);
+  const title = transaction.type === "transfer" ? "Transfer" : transaction.merchant || transaction.note || "Transaksi";
+  const subtitle = [formatLocalDate(transaction.date, "d MMM yyyy"), account?.name, category?.name].filter(Boolean).join(" · ");
   const tone = transaction.type === "income" ? "income" : transaction.type === "expense" ? "expense" : "normal";
-  const sign = transaction.type === "income" ? "+" : transaction.type === "expense" ? "−" : "";
+  const signedAmount = transaction.type === "expense" ? -Math.abs(transaction.amountMinor) : Math.abs(transaction.amountMinor);
 
   return (
-    <Link
+    <li><Link
       href={`/transactions/${transaction.id}`}
-      className="border-line flex min-h-16 w-full min-w-0 items-center gap-3 border-b py-3 last:border-0 hover:bg-canvas focus-visible:outline-2 focus-visible:outline-focus"
+      className="flex min-h-16 w-full min-w-0 items-center gap-3 rounded-row px-2 py-3 hover:bg-canvas focus-visible:outline-2 focus-visible:outline-focus"
     >
       {leading}
       <span className="min-w-0 flex-1">
         <span className="text-body-sm font-title text-ink block truncate">{title}</span>
-        <span className="text-caption text-muted block truncate">{subtitle}</span>
+        {transaction.type === "transfer" ? <span className="text-caption text-muted block"><span className="block truncate">Dari {fromAccount?.name ?? "Akun asal"}</span><span className="block truncate">Ke {toAccount?.name ?? "Akun tujuan"}</span></span> : <span className="text-caption text-muted block truncate">{subtitle}</span>}
       </span>
       <span className="flex min-w-0 max-w-40 items-baseline gap-1">
-        <span className={tone === "income" ? "text-success" : tone === "expense" ? "text-danger" : "text-muted"}>
-          {sign}
-        </span>
-        <Money amountMinor={transaction.amountMinor} currency={transaction.currency} size="body" tone={tone} className="block truncate" />
+        <Money amountMinor={signedAmount} currency={transaction.currency} size="body" tone={transaction.type === "income" ? tone : "normal"} showSign={transaction.type === "income"} className="block truncate" />
       </span>
-    </Link>
+    </Link></li>
   );
 }
 
@@ -493,9 +378,14 @@ export function HomeScreen({
 
   return (
     <main className="flowt-page flowt-page--wide flowt-home-page">
-      <BalanceSummary data={displayUser} today={today} accounts={accounts} />
+      <BalanceSummary data={displayUser} today={today} />
       <div className="flowt-home-content">
         <HomeShortcuts />
+        <AccountList accounts={accounts} />
+        <MonthlySummaryCards
+          incomeMinor={summarizeMonth(data.transactions, today.slice(0, 7), data.rates).incomeMinor}
+          expenseMinor={summarizeMonth(data.transactions, today.slice(0, 7), data.rates).expenseMinor}
+        />
         {isEmpty ? (
           <HomeEmptyState onLoadDemo={onLoadDemo} isLoadingDemo={isLoadingDemo} />
         ) : (

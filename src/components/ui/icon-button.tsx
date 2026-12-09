@@ -16,7 +16,7 @@ export function IconButton({
     <button
       type="button"
       aria-label={label}
-      className={`size-control-md border-line bg-surface text-ink duration-fast hover:bg-canvas focus-visible:outline-focus inline-grid shrink-0 place-items-center border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${shape === "round" ? "rounded-full" : "rounded-control"} ${className}`}
+      className={`size-control-md min-h-11 min-w-11 border-line bg-surface text-ink duration-fast hover:bg-canvas focus-visible:outline-focus inline-grid shrink-0 place-items-center border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${shape === "round" ? "rounded-full" : "rounded-control"} ${className}`}
       {...props}
     >
       {children}

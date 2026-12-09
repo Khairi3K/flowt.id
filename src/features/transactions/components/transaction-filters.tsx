@@ -12,8 +12,19 @@ import { ResponsiveDialog } from "@/components/ui/responsive-dialog";
 import { SelectField } from "@/components/ui/select-field";
 
 const types: { value: TransactionType | ""; label: string }[] = [
-  { value: "", label: "Semua jenis" }, { value: "expense", label: "Pengeluaran" }, { value: "income", label: "Pemasukan" }, { value: "transfer", label: "Transfer" },
+  { value: "", label: "Semua" }, { value: "expense", label: "Pengeluaran" }, { value: "income", label: "Pemasukan" }, { value: "transfer", label: "Transfer" },
 ];
+export function TransactionTypeChips({ filters, onApply }: { filters: TransactionFilters; onApply: (filters: TransactionFilters) => void }) {
+  function selectType(value: TransactionType | "") {
+    const next = { ...filters };
+    if (value) next.type = value;
+    else delete next.type;
+    onApply(next);
+  }
+  return <div role="group" aria-label="Filter jenis transaksi" className="flex snap-x gap-2 overflow-x-auto">
+    {types.map((item) => <Chip key={item.value || "all"} selected={(filters.type ?? "") === item.value} onClick={() => selectType(item.value)}>{item.label}</Chip>)}
+  </div>;
+}
 export function TransactionFiltersBar({ filters, accounts, categories, onApply, onReset }: { filters: TransactionFilters; accounts: readonly Account[]; categories: readonly Category[]; onApply: (filters: TransactionFilters) => void; onReset: () => void }) {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<TransactionFilters>(filters);
@@ -39,9 +50,9 @@ export function TransactionFiltersBar({ filters, accounts, categories, onApply, 
     setDraft((current) => ({ ...current, [key]: value || undefined }));
   }
   return (
-    <div className="grid gap-3">
-      <Button variant="outline" leftIcon={<Filter aria-hidden="true" />} onClick={() => { setDraft(filters); setOpen(true); }}>Filter{chips.length ? ` · ${chips.length}` : ""}</Button>
-      {chips.length > 0 && <div className="flex flex-wrap items-center gap-2" aria-label="Filter aktif">{chips.map((chip) => <span key={chip.key} className="inline-flex items-center gap-1"><Chip>{chip.label}</Chip><IconButton label={`Hapus filter ${chip.label}`} onClick={() => remove(chip.key)} className="size-11"><X size={16} aria-hidden="true" /></IconButton></span>)}<Button variant="link" size="sm" onClick={onReset}>Reset semua</Button></div>}
+    <div className="flex min-w-0 flex-wrap items-center gap-2">
+      <IconButton label={`Filter transaksi${chips.length ? `, ${chips.length} aktif` : ""}`} onClick={() => { setDraft(filters); setOpen(true); }}><Filter aria-hidden="true" /></IconButton>
+      {chips.length > 0 && <div className="flex min-w-0 flex-wrap items-center gap-2" aria-label="Filter aktif">{chips.filter((chip) => chip.key !== "type").map((chip) => <span key={chip.key} className="inline-flex items-center gap-1"><Chip>{chip.label}</Chip><IconButton label={`Hapus filter ${chip.label}`} onClick={() => remove(chip.key)} className="size-11"><X size={16} aria-hidden="true" /></IconButton></span>)}{chips.some((chip) => chip.key !== "type") && <button type="button" className="min-h-11 px-2 text-body-sm text-primary underline" onClick={onReset}>Reset semua</button>}</div>}
       <ResponsiveDialog open={open} onOpenChange={setOpen} title="Filter transaksi" description="Pilih satu atau beberapa filter untuk daftar ini.">
         <form className="grid gap-4" onSubmit={(event) => { event.preventDefault(); onApply(draft); setOpen(false); }}>
           <SelectField label="Jenis transaksi" value={draft.type ?? ""} onChange={(event) => change("type", event.target.value as TransactionFilters["type"] | "")}>

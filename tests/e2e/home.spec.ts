@@ -49,11 +49,17 @@ test("login demo menampilkan Home dan navigasi sesuai lebar layar", async ({ pag
     page.getByRole("link", { name: "Lihat semua" }).last(),
   ).toHaveAttribute("href", "/transactions");
   await expect(page.getByRole("link", { name: "Tambah" })).toHaveAttribute("href", "/add");
+  const accounts = page.getByRole("region", { name: "Akun" });
+  await expect(accounts.getByRole("link", { name: /Tabungan utama/ })).toBeVisible();
   await save(page, "home-filled.png");
-  await page.getByRole("button", { name: "Tampilkan akun" }).click();
+  await accounts.getByRole("link", { name: "Lihat semua" }).click();
   await expect(page.getByRole("heading", { name: "Akun" })).toBeVisible();
   await expect(page.locator('a[href="/accounts/acc-bca"]')).toBeVisible();
-  await page.getByRole("button", { name: "Tampilkan ringkasan saldo" }).click();
+  await page.goto("/home");
+  await page.getByRole("button", { name: "Sembunyikan saldo" }).click();
+  await expect(page.getByRole("button", { name: "Tampilkan saldo" })).toBeVisible();
+  await page.getByRole("button", { name: "Tampilkan saldo" }).click();
+  await expect(page.getByRole("button", { name: "Sembunyikan saldo" })).toBeVisible();
 
   for (const width of [360, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 844 });

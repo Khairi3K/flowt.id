@@ -11,7 +11,7 @@ export default function ComponentGalleryPage() {
   const today = jakartaDate();
   return (
     <main id="main-content" className="min-h-dvh bg-canvas px-4 py-6 text-ink sm:px-8">
-      <a href="#gallery" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-control focus:bg-surface focus:px-4 focus:py-3 focus:outline-2 focus:outline-focus">
+      <a href="#gallery" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-11 focus:min-w-11 focus:items-center focus:justify-center focus:rounded-control focus:bg-surface focus:px-4 focus:py-3 focus:outline-2 focus:outline-focus">
         Lewati ke galeri komponen
       </a>
       <div className="mx-auto grid max-w-page gap-6">

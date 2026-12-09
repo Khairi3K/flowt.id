@@ -152,3 +152,24 @@ test("chat dan layar upload lolos Axe pada layar HP", async ({ page }) => {
   await page.goto("/add?tab=upload"); await page.locator('input[type="file"]').first().setInputFiles("tests/fixtures/uploads/struk-demo.png"); await expect(page).toHaveURL(/\/add\/review/); await accessible(page);
   await page.setViewportSize({ width: 1280, height: 800 }); await page.goto("/add?tab=upload"); await shot(page, "upload-choice-1280.png");
 });
+
+test("komposer chat satu lapis, tombol kirim berikon, dan saran dapat digeser pada layar sempit", async ({ page }) => {
+  await setup(page);
+  await page.goto("/assistant");
+  const input = page.getByLabel("Pesan untuk Flowt AI");
+  await expect(input).toHaveCSS("resize", "none");
+  const sendButton = page.getByRole("button", { name: "Kirim pesan" });
+  await expect(sendButton).toBeDisabled();
+  await expect(sendButton.locator("svg")).toHaveCount(1);
+  await page.getByRole("button", { name: "Lampirkan berkas" }).click();
+  await expect(page.getByRole("link", { name: "Ambil foto" })).toHaveAttribute("href", "/add?tab=upload");
+  await page.keyboard.press("Escape");
+  const suggestions = page.getByLabel("Saran pertanyaan");
+  await expect(suggestions.getByRole("button")).toHaveCount(6);
+  for (const width of [320, 360, 390]) {
+    await page.setViewportSize({ width, height: 700 });
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+    await suggestions.getByRole("button", { name: "Lihat target tabungan" }).scrollIntoViewIfNeeded();
+    await expect(suggestions.getByRole("button", { name: "Lihat target tabungan" })).toBeVisible();
+  }
+});

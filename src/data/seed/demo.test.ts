@@ -7,7 +7,7 @@ describe("demo seed", () => {
   it("is deterministic and contains realistic multi-account history", () => {
     const first = createDemoData();
     expect(createDemoData()).toEqual(first);
-    expect(first.accounts).toHaveLength(5);
+    expect(first.accounts).toHaveLength(6);
     expect(first.transactions.length).toBeGreaterThan(60);
     expect(new Set(first.transactions.map((transaction) => transaction.type))).toEqual(new Set(["income", "expense", "transfer"]));
     expect(first.transactions.some((transaction) => transaction.merchant === "")).toBe(true);
@@ -15,6 +15,8 @@ describe("demo seed", () => {
       true,
     );
     expect(first.transactions.some((transaction) => transaction.accountId === "acc-wise" && transaction.type === "expense" && transaction.currency === "USD")).toBe(true);
+    expect(first.transactions.some((transaction) => transaction.date.startsWith("2026-12") && transaction.type === "income" && transaction.categoryId === "salary")).toBe(true);
+    expect(first.transactions.some((transaction) => transaction.accountId === "acc-credit" && transaction.type === "expense")).toBe(true);
   });
   it("has more than forty supported institutions", () =>
     expect(institutions.length).toBeGreaterThanOrEqual(40));

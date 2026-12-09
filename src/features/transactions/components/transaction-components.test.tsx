@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createDemoData } from "@/data/seed/demo";
 import { TransactionRow } from "./transaction-row";
-import { TransactionFiltersBar } from "./transaction-filters";
+import { TransactionFiltersBar, TransactionTypeChips } from "./transaction-filters";
 import { TransactionListPage } from "./transaction-list-page";
 import { TransactionDetailPage } from "./transaction-detail-page";
 
@@ -40,7 +40,8 @@ describe("transaction components", () => {
     rerender(<TransactionRow transaction={income} accounts={data.accounts} categories={data.categories} />);
     expect(screen.getByText(/\+Rp/)).toBeTruthy();
     rerender(<TransactionRow transaction={transfer} accounts={data.accounts} categories={data.categories} />);
-    expect(screen.getByText(/Tabungan utama → Dana bulanan/)).toBeTruthy();
+    expect(screen.getByText("Dari Tabungan utama")).toBeTruthy();
+    expect(screen.getByText("Ke Dana bulanan")).toBeTruthy();
   });
 
   it("shows grouped history and applies URL search and filter chips", () => {
@@ -93,11 +94,13 @@ describe("transaction filter chips", () => {
   it("removes one active chip and resets all filters", () => {
     const onApply = vi.fn();
     const onReset = vi.fn();
-    render(<TransactionFiltersBar filters={{ type: "expense", account: "acc-bca" }} accounts={data.accounts} categories={data.categories} onApply={onApply} onReset={onReset} />);
-    expect(screen.getByText("Pengeluaran")).toBeTruthy();
+    render(<><TransactionTypeChips filters={{ type: "expense", account: "acc-bca" }} onApply={onApply} /><TransactionFiltersBar filters={{ type: "expense", account: "acc-bca" }} accounts={data.accounts} categories={data.categories} onApply={onApply} onReset={onReset} /></>);
+    expect(screen.getByRole("group", { name: "Filter jenis transaksi" }).querySelector('[aria-pressed="true"]')?.textContent).toBe("Pengeluaran");
     expect(screen.getByText("Tabungan utama")).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Hapus filter Pengeluaran" }));
+    fireEvent.click(screen.getByRole("button", { name: "Semua" }));
     expect(onApply).toHaveBeenCalledWith({ account: "acc-bca" });
+    fireEvent.click(screen.getByRole("button", { name: "Hapus filter Tabungan utama" }));
+    expect(onApply).toHaveBeenLastCalledWith({ type: "expense" });
     fireEvent.click(screen.getByRole("button", { name: "Reset semua" }));
     expect(onReset).toHaveBeenCalledOnce();
   });

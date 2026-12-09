@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   applicationName: "Flowt",
 };
 export const viewport: Viewport = {
-  themeColor: "rgb(23 92 51)",
+  themeColor: "rgb(18 107 73)",
   width: "device-width",
   initialScale: 1,
 };

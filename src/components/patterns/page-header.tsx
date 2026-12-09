@@ -41,7 +41,7 @@ export function PageHeader({
             <Link
               href={backHref}
               aria-label="Kembali"
-              className="size-control-sm text-ink hover:bg-canvas focus-visible:outline-focus grid place-items-center rounded-full focus-visible:outline-2"
+              className="size-control-md min-h-11 min-w-11 text-ink hover:bg-canvas focus-visible:outline-focus grid place-items-center rounded-full focus-visible:outline-2"
             >
               <ArrowLeft className="size-icon-md" aria-hidden="true" />
             </Link>
@@ -64,7 +64,7 @@ export function PageHeader({
         <Link
           href={backHref}
           aria-label="Kembali"
-          className="size-control-sm text-on-primary focus-visible:outline-focus grid place-items-center rounded-full focus-visible:outline-2"
+          className="size-control-md min-h-11 min-w-11 text-on-primary focus-visible:outline-focus grid place-items-center rounded-full focus-visible:outline-2"
         >
           <ArrowLeft className="size-icon-md" aria-hidden="true" />
         </Link>
