@@ -14,7 +14,8 @@ export const transactionSchema = z.object({
   note: z.string(),
   fromAccountId: z.string().optional(),
   toAccountId: z.string().optional(),
-  billId: z.string().optional(),
+      billId: z.string().optional(),
+      billDueDate: z.iso.date().optional(),
   relatedTransactionId: z.string().optional(),
 });
 export const accountSchema = z.object({
@@ -49,6 +50,7 @@ export const manualTransactionSchema = z
       categoryId: z.string().min(1, "Pilih kategori."),
       merchant: z.string().trim().max(100, "Nama merchant maksimal 100 karakter."),
       billId: z.string().optional(),
+      billDueDate: z.iso.date().optional(),
     }),
     z.object({
       ...transactionFormBase,
@@ -84,8 +86,38 @@ export const accountFormSchema = z.object({
   color: z.enum(["blue", "navy", "green", "cyan", "gray"]),
 });
 
+export const billFormSchema = z.object({
+  name: z.string().trim().min(1, "Nama tagihan wajib diisi.").max(80, "Nama maksimal 80 karakter."),
+  amountMinor: z.number().int().positive("Nominal harus lebih dari nol.").refine(Number.isSafeInteger, "Nominal melebihi batas bilangan aman."),
+  currency: currencySchema,
+  dueDate: z.iso.date("Masukkan tanggal jatuh tempo yang valid."),
+  recurrence: z.enum(["once", "weekly", "monthly", "yearly"]),
+  categoryId: z.string().min(1, "Pilih kategori."),
+  accountId: z.string().min(1, "Pilih akun."),
+  reminderDaysBefore: z.number().int().min(0).max(30),
+});
+
+export const goalFormSchema = z.object({
+  name: z.string().trim().min(1, "Nama target wajib diisi.").max(80, "Nama maksimal 80 karakter."),
+  targetAmountMinor: z.number().int().positive("Target harus lebih dari nol.").refine(Number.isSafeInteger, "Target melebihi batas bilangan aman."),
+  currency: currencySchema,
+  dueDate: z.union([z.iso.date(), z.literal("")]).optional(),
+  accountId: z.string().optional(),
+});
+
+export const goalContributionSchema = z.object({
+  goalId: z.string().min(1),
+  date: z.iso.date("Masukkan tanggal yang valid."),
+  amountMinor: z.number().int().positive("Setoran harus lebih dari nol.").refine(Number.isSafeInteger, "Setoran melebihi batas bilangan aman."),
+  currency: currencySchema,
+  note: z.string().trim().max(500, "Catatan maksimal 500 karakter."),
+});
+
 export type ManualTransactionForm = z.infer<typeof manualTransactionSchema>;
 export type AccountFormValues = z.infer<typeof accountFormSchema>;
+export type BillFormValues = z.infer<typeof billFormSchema>;
+export type GoalFormValues = z.infer<typeof goalFormSchema>;
+export type GoalContributionForm = z.infer<typeof goalContributionSchema>;
 
 export const registerSchema = z
   .object({

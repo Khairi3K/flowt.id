@@ -1,6 +1,7 @@
 import type { ManualTransactionForm } from "./schemas";
 import { manualTransactionSchema } from "./schemas";
 import type { Account, AppData, Bill, Transaction } from "./types";
+import { isBillPaidForDueDate, recordBillPayment } from "./bills";
 
 interface TransactionIds {
   transactionId: string;
@@ -16,11 +17,8 @@ function accountById(accounts: readonly Account[], id: string): Account {
 
 function unpaidBill(data: AppData, billId: string, accountId: string): Bill {
   const bill = data.bills.find((item) => item.id === billId);
-  if (!bill || bill.paid) throw new Error("Tagihan ini sudah dibayar atau tidak tersedia.");
+  if (!bill || isBillPaidForDueDate(bill, data.transactions)) throw new Error("Tagihan ini sudah dibayar atau tidak tersedia.");
   if (bill.accountId !== accountId) throw new Error("Pilih akun yang terhubung ke tagihan.");
-  if (data.transactions.some((transaction) => transaction.billId === billId)) {
-    throw new Error("Tagihan ini sudah memiliki transaksi pembayaran.");
-  }
   return bill;
 }
 
@@ -93,7 +91,7 @@ export function createManualTransactions(
     merchant: value.merchant,
     categoryId: category.id,
     note: value.note,
-    ...(bill ? { billId: bill.id } : {}),
+    ...(bill ? { billId: bill.id, billDueDate: bill.dueDate } : {}),
   };
   return [transaction];
 }
@@ -102,10 +100,5 @@ export function appendManualTransactions(
   data: AppData,
   transactions: readonly Transaction[],
 ): AppData {
-  const billIds = new Set(transactions.flatMap((transaction) => transaction.billId ? [transaction.billId] : []));
-  return {
-    ...data,
-    transactions: [...data.transactions, ...transactions],
-    bills: data.bills.map((bill) => billIds.has(bill.id) ? { ...bill, paid: true } : bill),
-  };
+  return transactions.reduce((current, transaction) => recordBillPayment(current, transaction), data);
 }

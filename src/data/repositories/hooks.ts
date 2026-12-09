@@ -24,6 +24,20 @@ export function useRepositoryData() {
   });
 }
 
+export function useMutateAppData() {
+  const repository = useRepository();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (update: (data: AppData) => AppData) => {
+      const before = await repository.getData();
+      const next = update(before);
+      await repository.saveData(next);
+      return next;
+    },
+    onSuccess: (data) => syncData(queryClient, data),
+  });
+}
+
 export function useTransactionPages(filters: TransactionFilters, pageSize = 20) {
   const repository = useRepository();
   return useInfiniteQuery({

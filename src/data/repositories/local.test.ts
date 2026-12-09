@@ -30,6 +30,25 @@ describe("local repository", () => {
     expect(migrated.budgets[0]?.limitMinor).toBe(500_000);
     expect((await repository.getData()).budgets).toEqual(migrated.budgets);
   });
+  it("normalizes legacy paid bill and saved goal fields into transaction and contribution data", async () => {
+    const data = createDemoData("2026-12-08");
+    const bill = data.bills[0]!;
+    data.transactions.push({ id: "old-bill-payment", accountId: bill.accountId, type: "expense", amountMinor: bill.amountMinor, currency: bill.currency, date: "2026-12-08", createdAt: "2026-12-08T00:00:00.000Z", merchant: bill.name, categoryId: bill.categoryId, note: "", billId: bill.id });
+    const legacy = {
+      ...data,
+      goalContributions: undefined,
+      goals: [{ id: "old-goal", name: "Dana", targetMinor: 10_000, savedMinor: 4_000, currency: "IDR" as const, dueDate: "2027-01-01" }],
+      bills: [{ id: bill.id, name: bill.name, dueDate: bill.dueDate, amountMinor: bill.amountMinor, currency: bill.currency, paid: true, accountId: bill.accountId }],
+    };
+    localStorage.setItem("flowt:data:v2", JSON.stringify(legacy));
+    const migrated = await new LocalRepository(localStorage).getData();
+    expect(migrated.bills[0]).toMatchObject({ id: bill.id, recurrence: "once", categoryId: "bills", reminderDaysBefore: 3 });
+    expect(migrated.transactions.find((item) => item.id === "old-bill-payment")?.billDueDate).toBe(bill.dueDate);
+    expect(migrated.goals[0]?.targetAmountMinor).toBe(10_000);
+    expect(migrated.goalContributions).toContainEqual(expect.objectContaining({ goalId: "old-goal", amountMinor: 4_000, note: "Saldo awal" }));
+    expect(localStorage.getItem("flowt:data:v2")).not.toContain('"paid"');
+    expect(localStorage.getItem("flowt:data:v2")).not.toContain('"savedMinor"');
+  });
   it("filters and pages transactions through the repository", async () => {
     const data = createDemoData();
     const storage = { getItem: () => JSON.stringify(data), setItem: () => undefined, removeItem: () => undefined } as unknown as Storage;

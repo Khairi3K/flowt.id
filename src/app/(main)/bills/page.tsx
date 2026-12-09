@@ -1,4 +1,2 @@
-﻿import { PageStub } from "@/components/layout/page-stub";
-export default function Page() {
-  return <PageStub title="Tagihan" phase={10} />;
-}
+import { BillsDashboard } from "@/features/bills/components/bills-dashboard";
+export default function Page() { return <BillsDashboard />; }

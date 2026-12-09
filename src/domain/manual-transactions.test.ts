@@ -75,7 +75,7 @@ describe("manual transaction domain", () => {
     }, data, ids)).toThrow(/mata uang berbeda/);
   });
 
-  it("links an unpaid bill to one expense and marks it paid without double deduction", () => {
+  it("links one bill occurrence to an expense and advances its due date without double deduction", () => {
     const data = createDemoData();
     const bill = data.bills[0]!;
     const records = createManualTransactions({
@@ -83,12 +83,16 @@ describe("manual transaction domain", () => {
     }, data, ids);
     const next = appendManualTransactions(data, records);
     expect(next.transactions.at(-1)?.billId).toBe(bill.id);
-    expect(next.bills.find((item) => item.id === bill.id)?.paid).toBe(true);
+    expect(next.bills.find((item) => item.id === bill.id)?.dueDate).toBe("2027-01-12");
     expect(accountBalance(data.accounts[0]!, next.transactions)).toBe(
       accountBalance(data.accounts[0]!, data.transactions) - bill.amountMinor,
     );
-    expect(() => createManualTransactions({
+    expect(createManualTransactions({
       ...expense, amountMinor: bill.amountMinor, categoryId: "bills", billId: bill.id,
-    }, next, { ...ids, transactionId: "second" })).toThrow(/sudah dibayar/);
+    }, next, { ...ids, transactionId: "second" })[0]?.billDueDate).toBe("2027-01-12");
+    const oneTime = { ...bill, recurrence: "once" as const };
+    const single = { ...data, bills: [oneTime, ...data.bills.slice(1)] };
+    const paidOnce = appendManualTransactions(single, createManualTransactions({ ...expense, amountMinor: oneTime.amountMinor, categoryId: oneTime.categoryId, billId: oneTime.id }, single, ids));
+    expect(() => createManualTransactions({ ...expense, amountMinor: oneTime.amountMinor, categoryId: oneTime.categoryId, billId: oneTime.id }, paidOnce, { ...ids, transactionId: "once-again" })).toThrow(/sudah dibayar/);
   });
 });

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createDemoData } from "@/data/seed/demo";
 import { accountBalance } from "./balances";
 import { deleteTransactionData, restoreTransactionData, updateTransactionData } from "./transaction-mutations";
-import { createManualTransactions } from "./manual-transactions";
+import { appendManualTransactions, createManualTransactions } from "./manual-transactions";
 import type { ManualTransactionForm } from "./schemas";
 
 const expense: ManualTransactionForm = { type: "expense", amountMinor: 40_000, accountId: "acc-bca", categoryId: "food", merchant: "Toko", date: "2026-12-08", note: "" };
@@ -38,15 +38,15 @@ describe("transaction mutations", () => {
     expect(restoreTransactionData(removed.data, removed.snapshot).transactions).toHaveLength(before.transactions.length);
   });
 
-  it("deletes a bill payment and undo restores its paid status and balance", () => {
+  it("deletes a bill payment and undo restores its due date and balance", () => {
     const data = createDemoData();
     const bill = data.bills[0]!;
     const payment = createManualTransactions({ ...expense, amountMinor: bill.amountMinor, categoryId: "bills", merchant: bill.name, billId: bill.id }, data, ids)[0]!;
-    const before = { ...data, transactions: [...data.transactions, payment], bills: data.bills.map((item) => item.id === bill.id ? { ...item, paid: true } : item) };
+    const before = appendManualTransactions(data, [payment]);
     const removed = deleteTransactionData(before, payment.id);
-    expect(removed.data.bills.find((item) => item.id === bill.id)?.paid).toBe(false);
+    expect(removed.data.bills.find((item) => item.id === bill.id)?.dueDate).toBe(bill.dueDate);
     const restored = restoreTransactionData(removed.data, removed.snapshot);
-    expect(restored.bills.find((item) => item.id === bill.id)?.paid).toBe(true);
+    expect(restored.bills.find((item) => item.id === bill.id)?.dueDate).toBe("2027-01-12");
     expect(accountBalance(data.accounts[0]!, restored.transactions)).toBe(accountBalance(data.accounts[0]!, before.transactions));
   });
 });

@@ -142,7 +142,8 @@ test("pembayaran tagihan menautkan billId dan memotong saldo sekali", async ({ p
   await expect(page).toHaveURL(/\/home$/);
   const data = await readData(page);
   expect(data.transactions.at(-1)).toMatchObject({ billId: "bill-internet", amountMinor: 385_000, accountId: "acc-bca" });
-  expect(data.bills.find((bill) => bill.id === "bill-internet")?.paid).toBe(true);
+  expect(data.transactions.at(-1)?.billDueDate).toBe("2026-12-12");
+  expect(data.bills.find((bill) => bill.id === "bill-internet")?.dueDate).toBe("2027-01-12");
   await expectAccountBalance(page, "acc-bca");
 });
 

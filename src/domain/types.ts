@@ -53,6 +53,7 @@ export interface Transaction {
   fromAccountId?: string;
   toAccountId?: string;
   billId?: string;
+  billDueDate?: string;
   relatedTransactionId?: string;
 }
 export interface Budget {
@@ -68,20 +69,34 @@ export interface Bill {
   dueDate: string;
   amountMinor: number;
   currency: Currency;
-  paid: boolean;
   accountId: string;
+  recurrence: BillRecurrence;
+  categoryId: string;
+  reminderDaysBefore: number;
+  anchorDay?: number;
+  anchorMonth?: number;
 }
+export type BillRecurrence = "once" | "weekly" | "monthly" | "yearly";
 export interface Goal {
   id: string;
   name: string;
-  targetMinor: number;
-  savedMinor: number;
+  targetAmountMinor: number;
   currency: Currency;
-  dueDate: string;
+  dueDate?: string;
+  accountId?: string;
+}
+export interface GoalContribution {
+  id: string;
+  goalId: string;
+  date: string;
+  amountMinor: number;
+  currency: Currency;
+  note: string;
 }
 export interface ExchangeRate {
   currency: Currency;
   idrPerUnit: number;
+  asOfDate?: string;
 }
 export interface AppData {
   profile: UserProfile;
@@ -91,5 +106,6 @@ export interface AppData {
   budgets: Budget[];
   bills: Bill[];
   goals: Goal[];
+  goalContributions: GoalContribution[];
   rates: ExchangeRate[];
 }

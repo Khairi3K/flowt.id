@@ -170,10 +170,10 @@ function buildTransactions(): Transaction[] {
 export function createDemoData(now = "2026-12-08"): AppData {
   const currentMonth = now.slice(0, 7);
   const rates = [
-    { currency: "IDR" as const, idrPerUnit: 1 },
-    { currency: "USD" as const, idrPerUnit: 15_900 },
-    { currency: "SGD" as const, idrPerUnit: 11_850 },
-    { currency: "MYR" as const, idrPerUnit: 3_550 },
+    { currency: "IDR" as const, idrPerUnit: 1, asOfDate: now },
+    { currency: "USD" as const, idrPerUnit: 15_900, asOfDate: now },
+    { currency: "SGD" as const, idrPerUnit: 11_850, asOfDate: now },
+    { currency: "MYR" as const, idrPerUnit: 3_550, asOfDate: now },
   ];
   const transactions = buildTransactions();
   transactions.push({
@@ -234,8 +234,11 @@ export function createDemoData(now = "2026-12-08"): AppData {
       dueDate: "2026-12-12",
       amountMinor: 385_000,
       currency: "IDR",
-      paid: false,
       accountId: "acc-bca",
+      recurrence: "monthly",
+      categoryId: "bills",
+      reminderDaysBefore: 3,
+      anchorDay: 12,
     },
     {
       id: "bill-listrik",
@@ -243,8 +246,11 @@ export function createDemoData(now = "2026-12-08"): AppData {
       dueDate: "2026-12-18",
       amountMinor: 420_000,
       currency: "IDR",
-      paid: false,
       accountId: "acc-mandiri",
+      recurrence: "monthly",
+      categoryId: "bills",
+      reminderDaysBefore: 3,
+      anchorDay: 18,
     },
     {
       id: "bill-stream",
@@ -252,26 +258,53 @@ export function createDemoData(now = "2026-12-08"): AppData {
       dueDate: "2026-12-22",
       amountMinor: 65_000,
       currency: "IDR",
-      paid: true,
       accountId: "acc-bca",
+      recurrence: "monthly",
+      categoryId: "bills",
+      reminderDaysBefore: 1,
+      anchorDay: 22,
+    },
+    {
+      id: "bill-bpjs",
+      name: "BPJS Kesehatan",
+      dueDate: "2026-12-05",
+      amountMinor: 150_000,
+      currency: "IDR",
+      accountId: "acc-bca",
+      recurrence: "monthly",
+      categoryId: "bills",
+      reminderDaysBefore: 3,
+      anchorDay: 5,
+    },
+    {
+      id: "bill-netflix",
+      name: "Netflix",
+      dueDate: "2026-12-26",
+      amountMinor: 186_000,
+      currency: "IDR",
+      accountId: "acc-mandiri",
+      recurrence: "monthly",
+      categoryId: "bills",
+      reminderDaysBefore: 2,
+      anchorDay: 26,
     },
   ];
   const goals: Goal[] = [
     {
       id: "goal-travel",
       name: "Liburan",
-      targetMinor: 12_000_000,
-      savedMinor: 4_850_000,
+      targetAmountMinor: 12_000_000,
       currency: "IDR",
       dueDate: "2027-06-01",
+      accountId: "acc-bca",
     },
     {
       id: "goal-emergency",
       name: "Dana darurat",
-      targetMinor: 30_000_000,
-      savedMinor: 11_200_000,
+      targetAmountMinor: 30_000_000,
       currency: "IDR",
       dueDate: "2027-12-31",
+      accountId: "acc-mandiri",
     },
   ];
   return {
@@ -282,6 +315,10 @@ export function createDemoData(now = "2026-12-08"): AppData {
     budgets,
     bills,
     goals,
+    goalContributions: [
+      { id: "contribution-travel-opening", goalId: "goal-travel", date: "2026-12-08", amountMinor: 4_850_000, currency: "IDR", note: "Saldo awal" },
+      { id: "contribution-emergency-opening", goalId: "goal-emergency", date: "2026-12-08", amountMinor: 11_200_000, currency: "IDR", note: "Saldo awal" },
+    ],
     rates,
   };
 }

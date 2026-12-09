@@ -12,7 +12,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("next/link", () => ({ default: ({ href, children, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => <a href={href} {...props}>{children}</a> }));
-vi.mock("next/navigation", () => ({ useRouter: () => ({ back: mocks.routerBack, replace: mocks.routerReplace }) }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ back: mocks.routerBack, replace: mocks.routerReplace }), useSearchParams: () => new URLSearchParams() }));
 vi.mock("@/data/repositories/hooks", () => ({ useSaveManualTransaction: () => ({ mutateAsync: mocks.saveTransaction, isPending: false }), useUpdateTransaction: () => ({ mutateAsync: mocks.updateTransaction, isPending: false }) }));
 
 const data = createDemoData("2026-12-08");

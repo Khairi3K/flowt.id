@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useForm, Controller, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { AppData, Transaction, TransactionType } from "@/domain/types";
@@ -16,6 +16,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/toast";
 import { translate } from "@/i18n/use-t";
 import { formatMoney } from "@/lib/money";
+import { isBillPaidForDueDate } from "@/domain/bills";
 
 const t = (key: Parameters<typeof translate>[1], values?: Record<string, string | number>) => translate("id", key, values);
 
@@ -27,15 +28,19 @@ const types: { value: TransactionType; label: string }[] = [
 
 export function ManualTransactionForm({ data, today, transaction, relatedFee, onSaved, onCancel, embedded = false }: { data: AppData; today: string; transaction?: Transaction; relatedFee?: Transaction; onSaved?: () => void; onCancel?: () => void; embedded?: boolean }) {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const saveTransaction = useSaveManualTransaction();
   const updateTransaction = useUpdateTransaction();
   const categoriesFor = (type: "expense" | "income") => data.categories.filter((category) => category.kind === type);
   const defaultCategory = categoriesFor("expense")[0]?.id ?? "";
+  const prefilledBill = !transaction ? data.bills.find((bill) => bill.id === searchParams.get("billId")) : undefined;
   const initialValues: ManualTransactionForm = transaction?.type === "transfer"
     ? { type: "transfer", amountMinor: transaction.amountMinor, fromAccountId: transaction.fromAccountId ?? transaction.accountId, toAccountId: transaction.toAccountId ?? "", feeAmountMinor: relatedFee?.amountMinor ?? 0, date: transaction.date, note: transaction.note }
     : transaction
       ? { type: transaction.type, amountMinor: transaction.amountMinor, accountId: transaction.accountId, categoryId: transaction.categoryId ?? "", merchant: transaction.merchant, ...(transaction.type === "expense" ? { billId: transaction.billId ?? "" } : {}), date: transaction.date, note: transaction.note }
-      : { type: "expense", amountMinor: 0, accountId: data.accounts[0]?.id ?? "", categoryId: defaultCategory, merchant: "", billId: "", date: today, note: "" };
+      : prefilledBill
+        ? { type: "expense", amountMinor: prefilledBill.amountMinor, accountId: prefilledBill.accountId, categoryId: prefilledBill.categoryId, merchant: prefilledBill.name, billId: prefilledBill.id, date: today, note: "" }
+        : { type: "expense", amountMinor: 0, accountId: data.accounts[0]?.id ?? "", categoryId: defaultCategory, merchant: "", billId: "", date: today, note: "" };
   const form = useForm<ManualTransactionForm>({
     resolver: zodResolver(manualTransactionSchema),
     mode: "onChange",
@@ -49,7 +54,7 @@ export function ManualTransactionForm({ data, today, transaction, relatedFee, on
   const accountId = type === "transfer" ? fromAccountId : selectedAccountId;
   const account = data.accounts.find((item) => item.id === accountId);
   const currency = account?.currency ?? "IDR";
-  const availableBills = data.bills.filter((bill) => !bill.paid || bill.id === transaction?.billId);
+  const availableBills = data.bills.filter((bill) => !isBillPaidForDueDate(bill, data.transactions) || bill.id === transaction?.billId);
   const error = form.formState.errors.root?.server?.message;
   const errors = form.formState.errors as Record<string, { message?: string } | undefined>;
   const toAccount = type === "transfer" ? data.accounts.find((item) => item.id === toAccountId) : undefined;

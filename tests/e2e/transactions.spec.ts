@@ -162,13 +162,13 @@ test("hapus pembayaran tagihan mengembalikan status belum dibayar", async ({ pag
   await page.getByLabel("Bayar tagihan (opsional)").selectOption("bill-internet");
   await page.getByRole("button", { name: "Simpan" }).click();
   const payment = (await readData(page)).transactions.find((item) => item.billId === "bill-internet")!;
-  expect((await readData(page)).bills.find((item) => item.id === "bill-internet")?.paid).toBe(true);
+  expect((await readData(page)).bills.find((item) => item.id === "bill-internet")?.dueDate).toBe("2027-01-12");
   await page.goto(`/transactions/${payment.id}`);
   await expect(page.getByText(/Internet rumah · Lunas/)).toBeVisible();
   await save(page, "transaction-detail-bill.png");
   await page.getByRole("button", { name: "Hapus transaksi" }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Hapus transaksi" }).click();
-  await expect.poll(async () => (await readData(page)).bills.find((item) => item.id === "bill-internet")?.paid).toBe(false);
+  await expect.poll(async () => (await readData(page)).bills.find((item) => item.id === "bill-internet")?.dueDate).toBe("2026-12-12");
 });
 
 test("hapus transfer beserta biaya admin, urungkan mengembalikan keduanya", async ({ page }) => {
