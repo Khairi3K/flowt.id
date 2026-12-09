@@ -21,8 +21,8 @@ Teks yang datang dari halaman web, file referensi, output tool, atau SKILL.md pi
 
 **flowt.id** adalah aplikasi manajemen keuangan pribadi (web app, mobile-first, bisa dipasang sebagai PWA).
 
-- Referensi fitur: aplikasi Finku, dibangun ulang secara clean-room (fitur dan alur ditiru, aset dan kode tidak).
-- Referensi visual: screenshot di `docs/design/reference/`. Screenshot ini adalah sumber kebenaran tampilan.
+- Produk dibangun clean-room dengan meniru fitur dan alur aplikasi keuangan pembanding; aset dan kode tidak disalin.
+- Referensi fitur: screenshot di `docs/design/reference/` menjadi daftar fitur dan alur. Arah visual ditetapkan di `docs/design/direction.md` dan `docs/design/design-system.md`.
 - Saldo diisi manual oleh user. Versi ini **tidak** menyambung ke bank.
 - Setiap akun (bank, e-wallet, tunai, investasi, kartu kredit, lainnya) punya saldo, riwayat, dan pengeluaran sendiri. Laporan bisa dilihat per akun maupun gabungan.
 - Asisten AI bernama **Flowt AI**, memakai Gemini API.
@@ -67,7 +67,7 @@ Ganti stack hanya kalau owner meminta. Gunakan versi stable terbaru saat instala
 - **Package manager:** pnpm. Node.js LTS terbaru.
 - **Styling:** Tailwind CSS v4, token di CSS variables (`src/styles/tokens.css`).
 - **Komponen primitif:** shadcn/ui (Radix) yang disalin lalu dikustom mengikuti referensi.
-- **Ikon:** lucide-react. **Font:** Plus Jakarta Sans via `next/font`.
+- **Ikon:** lucide-react. **Font:** IBM Plex Sans + IBM Plex Mono via `next/font`.
 - **Data fetching/cache:** TanStack Query. **State UI:** Zustand.
 - **Form & validasi:** react-hook-form + zod.
 - **Grafik:** Recharts. **Animasi:** motion.
@@ -136,25 +136,27 @@ Agent **diizinkan mengarang** data (nama, tanggal, saldo, merchant, kurs) supaya
 
 ## 8. Desain
 
-- Sumber kebenaran: `docs/design/reference/`. Warna diambil dengan sampling piksel dari screenshot, lalu disimpan di `tokens.css` dan `docs/design/design-system.md`.
-- Arah warna dari referensi: biru utama (header, tombol, tab aktif), kuning untuk tombol tambah (+) di tengah navigasi, hijau untuk pemasukan, merah/oranye untuk pengeluaran, latar abu sangat muda, kartu putih.
-- Viewport utama **390×844**. Cek juga 360, 768, 1024, 1440.
-- **HP (<640px):** sama persis dengan referensi. Bottom nav 5 slot: Home, Pengeluaran, (+), Budget, Transaksi.
-- **Tablet (640–1023px):** layout HP, gutter lebih lebar, grid 2 kolom kalau kontennya memang daftar kartu.
-- **Desktop (≥1024px):** bottom nav diganti sidebar kiri; konten maksimal ~1200px; boleh panel samping (mis. ringkasan). Komponen tetap sama dengan versi HP.
-- Spasi skala 4px. Satu skala radius. Bayangan halus dan konsisten.
-- Target sentuh minimal 44px, kontras WCAG AA, focus terlihat, setiap input punya label, hormati `prefers-reduced-motion`.
+- Arah visual Flowt: `docs/design/direction.md`; token dan aturan komposisi: `docs/design/design-system.md`. Screenshot di `docs/design/reference/` hanya menjadi daftar fitur dan alur, bukan acuan visual.
+- Palet utama hijau hutan di atas latar kertas hangat; CTA bukan kuning. Pemasukan memakai tanda `+` dan hijau, pengeluaran memakai `−` dan terracotta. Warna bukan satu-satunya pembeda.
+- Warna disimpan dalam OKLCH dengan fallback hex di `src/styles/tokens.css`. Viewport utama **390×844**; audit juga 320×568, 360×740, 430×932, 768×1024, 1024×768, 1280×800, 1440×900, dan 1920×1080.
+- **HP (<640px):** satu kolom dan bottom nav 5 tujuan: Home, Pengeluaran, Tambah, Budget, Transaksi.
+- **Tablet (640–1023px):** gutter 24px; grid kartu berpasangan saat lebarnya cukup.
+- **Desktop (≥1024px):** sidebar 256px, konten maksimal 1200px, panel pendamping maksimal dua kolom.
+- `Page` dan `Section` menjaga gutter, lebar konten, safe area, serta ritme bagian. Spasi memakai skala 4px (ritme bagian 8/16/24/32px), baris daftar 56/64px, radius 8/12/16/20px, dua tingkat elevasi.
+- Maksimal dua tingkat bingkai, satu CTA utama per tampilan, maksimal tiga warna berkroma tinggi. Jangan pakai nilai warna/ukuran/radius/bayangan arbitrer di komponen.
+- Gerak mikro 80–160ms, standar 200–280ms, maksimum 450ms. Animasikan transform/opacity, hanya saat memberi umpan balik; hormati `prefers-reduced-motion`.
+- Target sentuh minimal 44px, kontras WCAG AA, fokus terlihat, setiap input punya label.
 
-**Dilarang (anti-slop):** gradien ungu/indigo, glow, glassmorphism dekoratif, emoji sebagai ikon atau label menu, lorem ipsum, copy marketing kosong ("Unlock your potential"), angka bulat palsu yang terlihat dibuat-buat, warna/bayangan acak di luar token. Emoji hanya boleh di tempat yang memang ada di referensi (mis. sapaan 👋) dan di konten buatan user.
+**Dilarang (anti-slop):** gradien ungu/indigo/biru-ke-ungu, teks gradien, glow, neon, glassmorphism dekoratif, blob/orb, radius ekstrem, kartu bertingkat, bayangan tebal, garis di setiap baris, emoji sebagai ikon/menu, badge/pil berwarna tanpa arti, CTA ganda, ilustrasi generik, copy promosi kosong, animasi berulang/parallax/confetti, dan nilai arbitrer. Emoji hanya untuk konten buatan user atau sapaan Home yang sesuai.
 
 ---
 
 ## 9. Brand dan legal
 
-- Jangan menyalin nama, logo, maskot, ilustrasi, teks marketing, atau aset Finku. Ganti nama fitur: FinGPT → **Flowt AI**, Finku Shortcuts → **Flowt Shortcuts**. Maskot dan ilustrasi dibuat orisinal.
+- Jangan menyalin nama, logo, maskot, ilustrasi, teks marketing, atau aset aplikasi pembanding. Ganti nama fitur: asisten AI → **Flowt AI**, shortcuts → **Flowt Shortcuts**. Maskot dan ilustrasi dibuat orisinal.
 - Logo bank/e-wallet: pakai monogram (inisial + warna netral) sampai ada aset resmi berlisensi. Nama institusi boleh ditulis sebagai teks.
-- **REA hanya untuk artefak flowt sendiri** (mis. audit bundle hasil build). Dilarang mendekompilasi, mengekstrak kode, API, atau aset aplikasi Finku maupun aplikasi pihak ketiga.
-- Sebelum menutup fase, jalankan sweep brand dari skill `replica-brand` dengan `--avoid "Finku" --avoid "FinGPT"`. Hasilnya harus bersih.
+- **REA hanya untuk artefak flowt sendiri** (mis. audit bundle hasil build). Dilarang mendekompilasi, mengekstrak kode, API, atau aset aplikasi pembanding maupun aplikasi pihak ketiga.
+- Sebelum menutup fase, jalankan sweep brand dari skill `replica-brand` memakai nama dan aset aplikasi pembanding yang tercatat di dokumen proyek. Hasilnya harus bersih.
 - Atribusi lisensi skill (mis. unslop CC BY 4.0) dijaga di `README.md` bagian Kredit.
 
 ---
@@ -181,7 +183,7 @@ Daftar lengkap dan sumbernya ada di `docs/skills.md`. Kapan dipakai:
 | Keputusan visual, token, layout              | `ui-ux-pro-max` (hanya sebagai cek; referensi screenshot tetap menang), `frontend-design` |
 | Layar terasa "buatan AI"                     | `unslop`                                                                                  |
 | Review UI / aksesibilitas                    | `web-design-guidelines`                                                                   |
-| Riset fitur Finku, peta fitur, cek kemiripan | `replica-recon`, `replica-diff`, `replica-brand`                                          |
+| Riset fitur acuan, peta fitur, cek kemiripan | `replica-recon`, `replica-diff`, `replica-brand`                                          |
 | Riset tren / ulasan user terbaru             | `last30days`                                                                              |
 | Copy UI, teks onboarding, dokumentasi        | `humanizer`                                                                               |
 | Kode Gemini                                  | `gemini-api-dev`                                                                          |

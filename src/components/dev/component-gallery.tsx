@@ -100,6 +100,26 @@ export function ComponentGallery({ data, today, institutions }: { data: AppData;
     <Section id="pattern-empty-state" title="Empty state"><EmptyState title="Belum ada transaksi" description="Transaksi yang Anda tambahkan akan muncul di sini." actionLabel="Tambah transaksi" href="/transactions"/></Section>
     <Section id="pattern-search-field" title="Search field"><SearchField value={search} onValueChange={setSearch}/></Section>
 
+    <Section id="layout-motion" title="Tata letak dan gerak">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="flowt-section rounded-card border border-line bg-canvas p-4">
+          <h3 className="text-title font-title">Ritme jarak</h3>
+          {[["8px", "w-2"], ["16px", "w-4"], ["24px", "w-6"], ["32px", "w-8"]].map(([step, width]) => <div key={step} className="flex items-center gap-3"><span className="w-12 text-caption text-muted tabular-nums">{step}</span><span className={`h-2 rounded-pill bg-primary ${width}`} /></div>)}
+        </div>
+        <div className="flowt-section rounded-card border border-line bg-canvas p-4">
+          <h3 className="text-title font-title">Tinggi baris</h3>
+          <div className="grid divide-y divide-line rounded-control border border-line bg-surface">
+          {[["56px", "min-h-control-lg"], ["64px", "min-h-16"]].map(([height, rowHeight]) => <div key={height} className={`flex items-center justify-between px-3 ${rowHeight}`}><span>Baris transaksi</span><Money amountMinor={expense} size="body-sm" /></div>)}
+          </div>
+        </div>
+      </div>
+      <div className="flowt-section rounded-card border border-line bg-surface p-4">
+        <h3 className="text-title font-title">Gerak yang merespons</h3>
+        <p className="text-body-sm text-muted">Tekan tombol atau baris. Gerak berhenti saat perangkat memilih pengurangan animasi.</p>
+        <div className="flex flex-wrap gap-3"><Button>Tekan untuk mencoba</Button><ListRow title="Baris interaktif" subtitle="Respons tekan 80ms" leading={icon(Receipt)} onClick={() => toast.message("Baris dipilih")} /></div>
+      </div>
+    </Section>
+
     <AddAccountSpecimen institutions={institutions}/>
     <AddTransactionSpecimen accounts={data.accounts as Account[]} categories={data.categories as Category[]} today={today}/>
   </div>;

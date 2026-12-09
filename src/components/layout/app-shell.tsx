@@ -1,13 +1,15 @@
 import type { ReactNode } from "react";
 import { BottomNav } from "./bottom-nav";
 import { SideNav } from "./side-nav";
+
 export function AppShell({ children }: { children: ReactNode }) {
   return (
     <>
+      <a href="#main-content" className="skip-link">Lewati ke isi utama</a>
       <SideNav />
-      <main className="min-h-dvh pb-[calc(5.5rem+env(safe-area-inset-bottom))] lg:ml-64 lg:pb-0">
+      <div id="main-content" tabIndex={-1} className="app-shell-content">
         {children}
-      </main>
+      </div>
       <BottomNav />
     </>
   );

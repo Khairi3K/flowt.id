@@ -24,7 +24,7 @@ export function UploadReview() {
   const existing = query.data?.transactions.map((tx) => ({ date: tx.date, amountMinor: tx.amountMinor, accountId: tx.accountId })) ?? [];
   const drafts = markImportDuplicates(stored.drafts, accountId, existing).map((row) => ({ ...row, ...edits[row.id], duplicate: row.duplicate, selected: edits[row.id]?.selected ?? row.selected }));
   const [savedBatch, setSavedBatch] = useState("");
-  if (!stored.drafts.length) return <main className="mx-auto grid min-h-[70dvh] max-w-lg place-items-center p-4"><Card className="grid justify-items-center gap-3 text-center"><h1 className="text-h2 font-h2">{t("uploadNoRows")}</h1><Button asChild><Link href="/add?tab=upload">{t("uploadReview")}</Link></Button></Card></main>;
+  if (!stored.drafts.length) return <main className="mx-auto grid min-h-dvh max-w-lg place-items-center p-4"><Card className="grid justify-items-center gap-3 text-center"><h1 className="text-h2 font-h2">{t("uploadNoRows")}</h1><Button asChild><Link href="/add?tab=upload">{t("uploadReview")}</Link></Button></Card></main>;
   const picked = drafts.filter((item) => item.selected);
   function update(index: number, change: Partial<TransactionDraft>) { const id = drafts[index]?.id; if (id) setEdits((rows) => ({ ...rows, [id]: { ...rows[id], ...change } })); }
   async function save() {

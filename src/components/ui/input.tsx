@@ -50,7 +50,7 @@ export function Input({
           id={inputId}
           aria-invalid={Boolean(error)}
           aria-describedby={error || helperText ? messageId : undefined}
-          className={`text-body text-ink placeholder:text-muted min-w-0 flex-1 bg-transparent outline-none disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
+          className={`text-body text-ink placeholder:text-muted min-h-control-sm min-w-0 flex-1 bg-transparent outline-none disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
           {...props}
         />
         {endIcon && (

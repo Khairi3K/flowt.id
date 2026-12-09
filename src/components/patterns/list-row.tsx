@@ -45,7 +45,7 @@ export function ListRow({
       </span>
     </>
   );
-  const style = `flex min-h-16 items-center gap-3 border-b border-line py-3 ${className}`;
+  const style = `flowt-interactive flex min-h-16 items-center gap-3 border-b border-line py-3 ${className}`;
   if (href)
     return (
       <Link

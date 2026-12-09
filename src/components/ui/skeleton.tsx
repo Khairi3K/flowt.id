@@ -17,7 +17,7 @@ export function Skeleton({
     <div
       role="status"
       aria-label={label}
-      className={`bg-status-bg ${variants[variant]} ${className}`}
+      className={`flowt-skeleton bg-status-bg ${variants[variant]} ${className}`}
     >
       <span className="sr-only">{label}</span>
     </div>

@@ -10,7 +10,7 @@ const variants: Record<ButtonVariant, string> = {
   outline: "border border-line bg-surface text-ink hover:bg-canvas",
   dark: "bg-premium-bg text-premium hover:opacity-90",
   danger: "bg-danger text-on-primary hover:opacity-90",
-  accent: "bg-accent text-on-accent hover:brightness-95",
+  accent: "bg-primary text-on-primary hover:bg-primary-strong",
   ghost: "bg-transparent text-primary hover:bg-surface-tint",
   link: "h-auto min-h-11 rounded-row px-0 text-primary underline-offset-4 hover:underline",
 };
@@ -44,7 +44,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const state = disabled || loading;
-  const sharedClass = `inline-flex shrink-0 items-center justify-center gap-2 rounded-control font-title transition-[background-color,color,border-color,opacity] duration-fast ease-flowt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50 ${sizes[size]} ${variants[variant]} ${fullWidth ? "w-full" : ""} ${className}`;
+  const sharedClass = `flowt-button inline-flex shrink-0 items-center justify-center gap-2 rounded-control font-title transition-[background-color,color,border-color,opacity,transform] duration-fast ease-flowt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50 ${sizes[size]} ${variants[variant]} ${fullWidth ? "w-full" : ""} ${className}`;
   if (asChild) {
     return (
       <Slot

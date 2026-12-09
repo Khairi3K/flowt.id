@@ -1,11 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { AppProviders } from "@/providers/app-providers";
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
+const sans = IBM_Plex_Sans({
   variable: "--font-flowt",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
+const mono = IBM_Plex_Mono({
+  variable: "--font-flowt-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
   display: "swap",
 });
 export const metadata: Metadata = {
@@ -15,7 +22,7 @@ export const metadata: Metadata = {
   applicationName: "Flowt",
 };
 export const viewport: Viewport = {
-  themeColor: "rgb(0 88 224)",
+  themeColor: "rgb(23 92 51)",
   width: "device-width",
   initialScale: 1,
 };
@@ -23,7 +30,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id" className={jakarta.variable}>
+    <html lang="id" className={`${sans.variable} ${mono.variable}`}>
       <body>
         <AppProviders>{children}</AppProviders>
       </body>

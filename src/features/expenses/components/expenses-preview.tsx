@@ -10,7 +10,7 @@ export type ExpensePreviewState = "loading" | "error" | "empty";
 export function ExpensesPreview({ state }: { state: ExpensePreviewState }) {
   const [currentState, setCurrentState] = useState(state);
   return (
-    <main className="mx-auto grid w-full max-w-[1200px] gap-5 p-4 sm:p-6 lg:p-8">
+    <main className="flowt-page flowt-page--wide">
       <header><p className="text-caption text-muted">Pengeluaran bulanan</p><h1 className="text-h1 font-h1 text-ink">Pengeluaran</h1></header>
       {currentState === "loading" && (
         <section role="status" aria-label="Memuat pengeluaran" className="grid gap-4">

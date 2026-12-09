@@ -33,7 +33,7 @@ export default function SettingsPage() {
     setDataMessage(translate("id", "demoDataCleared"));
   }
   return (
-    <div className="mx-auto grid w-full max-w-[1200px] gap-4 p-4 sm:p-6">
+    <div className="flowt-page flowt-page--wide">
       <header className="grid gap-1">
         <h1 className="text-h1 font-h1 text-ink">Pengaturan</h1>
         <p className="text-body-sm text-muted">Profil akun Flowt.</p>

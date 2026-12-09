@@ -15,7 +15,6 @@ import {
   Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 const links = [
   ["/home", "Home", House],
   ["/expenses", "Pengeluaran", BarChart3],
@@ -35,11 +34,11 @@ export function SideNav() {
       <Link
         href="/home"
         translate="no"
-        className="text-primary text-title font-title mb-8"
+        className="text-primary text-title font-title mb-8 min-h-control-md inline-flex items-center"
       >
         flowt<span className="text-ink">.id</span>
       </Link>
-      <Button asChild variant="accent" className="mb-4">
+      <Button asChild className="mb-4">
         <Link href="/add">
           <Plus className="size-icon-md" aria-hidden="true" />
           Tambah transaksi
@@ -51,7 +50,7 @@ export function SideNav() {
             key={href}
             href={href}
             aria-current={pathname === href || (href === "/transactions" && pathname.startsWith("/transactions/")) ? "page" : undefined}
-            className={`rounded-control hover:bg-canvas hover:text-ink text-body-sm flex min-h-11 items-center gap-3 px-3 ${pathname === href || (href === "/transactions" && pathname.startsWith("/transactions/")) ? "bg-surface-tint text-primary" : "text-muted"}`}
+            className={`rounded-control hover:bg-canvas hover:text-ink text-body-sm flex min-h-control-md items-center gap-3 px-3 transition-[color,background-color] duration-fast ${pathname === href || (href === "/transactions" && pathname.startsWith("/transactions/")) ? "bg-surface-tint text-primary" : "text-muted"}`}
           >
             <Icon size={19} aria-hidden="true" />
             {label}
@@ -62,8 +61,8 @@ export function SideNav() {
         href="/premium"
         className="rounded-control bg-canvas text-body-sm flex min-h-11 items-center gap-2 px-3"
       >
-        <Zap size={18} />
-        <Badge variant="premium">Flowt Plus</Badge>
+        <Zap size={18} aria-hidden="true" />
+        Flowt Plus
       </Link>
     </aside>
   );

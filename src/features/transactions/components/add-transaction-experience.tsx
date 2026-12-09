@@ -14,8 +14,8 @@ function AddTabs() {
   const value = requested === "ai" || requested === "upload" ? requested : "manual";
   function select(tab: string) { router.replace(tab === "manual" ? "/add" : "/add?tab=" + tab, { scroll: false }); }
   return <main className="min-h-dvh bg-canvas">
-      <Tabs value={value} onValueChange={select} className="min-h-dvh">
-        <header className="rounded-b-panel bg-primary px-4 pb-4 pt-[calc(env(safe-area-inset-top)+.75rem)] text-on-primary">
+      <Tabs value={value} onValueChange={select} className="min-h-dvh w-full min-w-0">
+        <header className="safe-top-padding rounded-b-panel bg-primary px-4 pb-4 pt-3 text-on-primary">
           <div className="mx-auto flex max-w-2xl items-center gap-3">
             <Link href="/home" aria-label={t("assistantBack")} className="grid min-h-11 shrink-0 place-items-center rounded-full px-2 text-body-sm hover:bg-primary-strong">{t("assistantBack")}</Link>
             <TabsList variant="segmented" aria-label={t("addTransactionTabs")} className="grid min-h-11 min-w-0 flex-1 grid-cols-3 bg-primary-strong">

@@ -31,7 +31,7 @@ export function PageHeader({
     );
   if (variant === "back")
     return (
-      <header className="bg-surface grid min-h-14 grid-cols-[44px_1fr_44px] items-center gap-2 px-4">
+      <header className="bg-surface grid min-h-14 grid-cols-3 items-center gap-2 px-4">
         <span>
           {onBack ? (
             <IconButton label="Kembali" onClick={onBack} className="border-0">

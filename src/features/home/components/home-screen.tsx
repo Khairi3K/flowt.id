@@ -67,9 +67,9 @@ export function BalanceSummary({
   return (
     <section
       aria-label={t("homeTotalBalance")}
-      className="bg-primary text-on-primary rounded-b-panel px-4 pb-8 pt-4 sm:px-6 lg:rounded-card lg:px-8 lg:py-7"
+      className="bg-primary text-on-primary rounded-panel grid gap-5 p-4 sm:p-6 lg:p-7"
     >
-      <div className="mx-auto grid min-w-0 w-full max-w-[1200px] grid-cols-[minmax(0,1fr)] gap-6">
+      <div className="mx-auto grid min-w-0 w-full max-w-page grid-cols-1 gap-5">
         <div className="flex min-w-0 items-center justify-between gap-3">
           <h1 className="text-h1 font-h1 min-w-0 truncate">
             {t("homeGreeting").replace("{name}", firstName(data, "Dita"))} <span aria-hidden="true">👋</span>
@@ -102,10 +102,10 @@ export function BalanceSummary({
         {showAccounts ? (
           <AccountList accounts={accounts} inHero />
         ) : (
-        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+        <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 sm:items-end">
           <div className="grid gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-pill bg-surface-tint px-4 py-2 text-body-sm font-title text-primary">
+              <span className="rounded-pill bg-surface-tint px-3 py-2 text-body-sm font-title text-primary">
                 {monthLabel}
               </span>
               <span className="text-body-sm font-title text-on-primary">
@@ -141,7 +141,7 @@ export function BalanceSummary({
             )}
           </div>
 
-          <div className="grid min-w-0 grid-cols-2 gap-3 sm:min-w-[360px]">
+          <div className="grid min-w-0 grid-cols-2 gap-3 sm:min-w-0">
             <MonthlyBalanceCard
               label={t("homeIncome")}
               amountMinor={summary.incomeMinor}
@@ -198,21 +198,19 @@ function MonthlyBalanceCard({
 }) {
   const Icon = type === "income" ? ArrowDownLeft : ArrowUpRight;
   return (
-    <div className="bg-primary-strong flex min-h-16 min-w-0 items-center gap-2 rounded-control p-2 sm:min-h-20 sm:p-3">
+    <div className="bg-primary-strong flex min-h-16 min-w-0 items-center gap-2 rounded-control border border-on-primary/15 p-2 sm:min-h-20 sm:p-3">
       <span
         aria-hidden="true"
-        className={`bg-surface/15 grid size-8 shrink-0 place-items-center rounded-full sm:size-10 ${type === "income" ? "text-success" : "text-danger"}`}
+        className={`bg-surface grid size-8 shrink-0 place-items-center rounded-control sm:size-10 ${type === "income" ? "text-income" : "text-expense"}`}
       >
         <Icon size={20} />
       </span>
       <div className="min-w-0">
         <p className="text-caption text-on-primary/80">{label}</p>
-        <Money
-          amountMinor={amountMinor}
-          size="body-sm"
-          tone="inverse"
-          className="block truncate sm:text-title sm:font-title"
-        />
+        <div className="flex min-w-0 items-baseline gap-1">
+          <span aria-hidden="true">{type === "income" ? "+" : "−"}</span>
+          <Money amountMinor={amountMinor} size="body-sm" tone="inverse" className="block truncate sm:text-title sm:font-title" />
+        </div>
       </div>
     </div>
   );
@@ -227,7 +225,7 @@ export function AccountList({
 }) {
   if (accounts.length === 0) return null;
   return (
-    <section className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3" aria-labelledby="home-accounts-heading">
+    <section className="grid min-w-0 grid-cols-1 gap-3" aria-labelledby="home-accounts-heading">
       <div className="flex items-center justify-between gap-4">
         <h2 id="home-accounts-heading" className={`text-title font-title ${inHero ? "text-on-primary" : "text-ink"}`}>
           {t("homeAccounts")}
@@ -244,7 +242,7 @@ export function AccountList({
         className="-mx-4 flex min-w-0 w-full snap-x gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0 lg:grid lg:grid-cols-3 lg:overflow-visible"
       >
         {accounts.map((account) => (
-          <li key={account.id} className="w-[min(76vw,240px)] shrink-0 snap-start lg:w-auto">
+          <li key={account.id} className="account-card-slide shrink-0 snap-start lg:w-auto">
             <Link
               href={`/accounts/${account.id}`}
               className="border-line bg-surface flex min-h-24 items-center gap-3 rounded-card border p-4 hover:bg-canvas focus-visible:outline-2 focus-visible:outline-focus"
@@ -312,18 +310,17 @@ export function HomeShortcuts() {
     { href: "/add?tab=upload", label: t("homeUploadDocument"), Icon: FileUp },
   ];
   return (
-    <nav aria-label={t("homeShortcuts")}>
-      <ul className="grid grid-cols-4 gap-1 rounded-card bg-surface p-3 shadow-card sm:gap-3 sm:p-4">
+    <nav aria-label={t("homeShortcuts")} className="grid gap-2">
+      <h2 className="text-title font-title text-ink">{t("homeShortcuts")}</h2>
+      <ul className="grid grid-cols-2 gap-x-4 sm:grid-cols-4">
         {shortcuts.map(({ href, label, Icon }) => (
           <li key={href}>
             <Link
               href={href}
-              className="text-caption text-ink hover:bg-canvas focus-visible:outline-2 focus-visible:outline-focus flex min-h-20 flex-col items-center justify-center gap-2 rounded-control p-2 text-center"
+              className="text-body-sm text-ink hover:text-primary focus-visible:outline-2 focus-visible:outline-focus flex min-h-control-lg items-center gap-3 border-b border-line py-3 text-left transition-[color] duration-fast sm:border-0 sm:rounded-control sm:px-2"
             >
-              <span className="bg-surface-tint text-primary grid size-11 place-items-center rounded-full">
-                <Icon size={20} aria-hidden="true" />
-              </span>
-              <span className="line-clamp-2">{label}</span>
+              <Icon size={20} aria-hidden="true" className="shrink-0 text-primary" />
+              <span className="min-w-0 line-clamp-2">{label}</span>
             </Link>
           </li>
         ))}
@@ -404,7 +401,7 @@ function TransactionRow({
         <span className="text-body-sm font-title text-ink block truncate">{title}</span>
         <span className="text-caption text-muted block truncate">{subtitle}</span>
       </span>
-      <span className="flex min-w-0 max-w-[45%] items-baseline gap-1">
+      <span className="flex min-w-0 max-w-40 items-baseline gap-1">
         <span className={tone === "income" ? "text-success" : tone === "expense" ? "text-danger" : "text-muted"}>
           {sign}
         </span>
@@ -446,20 +443,20 @@ function HomeLoading() {
       aria-label={t("homeLoading")}
       aria-busy="true"
       role="status"
-      className="mx-auto grid w-full max-w-[1200px] gap-5 px-4 py-5 sm:px-6 lg:px-8"
+      className="flowt-page flowt-page--wide"
     >
       <span className="sr-only">{t("homeLoading")}</span>
       <div className="grid gap-4 rounded-card bg-primary p-5 sm:grid-cols-2 sm:p-7">
-        <span className="bg-primary-strong/50 h-8 w-40 animate-pulse rounded-row" />
-        <span className="bg-primary-strong/50 h-12 w-56 animate-pulse rounded-row" />
-        <span className="bg-primary-strong/50 col-span-full h-20 animate-pulse rounded-control" />
+        <span className="bg-primary-strong/50 h-8 w-40 flowt-skeleton rounded-row" />
+        <span className="bg-primary-strong/50 h-12 w-56 flowt-skeleton rounded-row" />
+        <span className="bg-primary-strong/50 col-span-full h-20 flowt-skeleton rounded-control" />
       </div>
       <div className="grid grid-cols-4 gap-3">
         {Array.from({ length: 4 }, (_, index) => (
-        <span key={index} className="bg-status-bg motion-reduce:animate-none h-20 animate-pulse rounded-card" />
+        <span key={index} className="bg-status-bg motion-reduce:animate-none h-20 flowt-skeleton rounded-card" />
         ))}
       </div>
-      <span className="bg-status-bg motion-reduce:animate-none h-48 animate-pulse rounded-card" />
+      <span className="bg-status-bg motion-reduce:animate-none h-48 flowt-skeleton rounded-card" />
     </section>
   );
 }
@@ -476,7 +473,7 @@ export function HomeScreen({
   if (status === "loading") return <HomeLoading />;
   if (status === "error") {
     return (
-      <section className="mx-auto grid min-h-[60dvh] w-full max-w-[1200px] place-items-center px-4 py-8 sm:px-6 lg:px-8">
+      <section className="flowt-page flowt-page--wide min-h-dvh place-items-center">
         <Card role="alert" className="grid max-w-md justify-items-center gap-3 p-6 text-center">
           <h1 className="text-h2 font-h2 text-ink">Ringkasan belum bisa dimuat</h1>
           <p className="text-body-sm text-muted">Periksa penyimpanan browser, lalu coba lagi.</p>
@@ -495,9 +492,9 @@ export function HomeScreen({
   const displayUser = user ? { ...data, profile: { ...data.profile, name: user.name } } : data;
 
   return (
-    <div className="grid w-full min-w-0 grid-cols-[minmax(0,1fr)] gap-0 overflow-x-clip pb-5 lg:px-6 lg:py-6">
+    <main className="flowt-page flowt-page--wide flowt-home-page">
       <BalanceSummary data={displayUser} today={today} accounts={accounts} />
-      <div className="relative z-10 mx-auto -mt-9 grid min-w-0 w-full max-w-[1200px] grid-cols-[minmax(0,1fr)] gap-5 overflow-x-clip px-4 sm:px-6 lg:mt-0 lg:gap-6 lg:px-0">
+      <div className="flowt-home-content">
         <HomeShortcuts />
         {isEmpty ? (
           <HomeEmptyState onLoadDemo={onLoadDemo} isLoadingDemo={isLoadingDemo} />
@@ -505,6 +502,6 @@ export function HomeScreen({
           <RecentTransactions data={data} />
         )}
       </div>
-    </div>
+    </main>
   );
 }

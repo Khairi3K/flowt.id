@@ -2,13 +2,13 @@
 
 Aplikasi manajemen keuangan pribadi untuk mencatat saldo, pemasukan, pengeluaran, budget, tagihan, dan target tabungan dari semua rekening bank, e-wallet, dan dompet tunai dalam satu tempat. Dilengkapi asisten AI (Flowt AI) untuk mencatat transaksi lewat chat dan konsultasi keuangan.
 
-> **Status:** Fase 1 dari 16 (frontend dulu, backend di akhir). Progres detail ada di [`docs/progress.md`](docs/progress.md).
+> **Status:** Fase 11 selesai; pass visual sisipan UX-1 selesai. Fase 12 berikutnya. Progres detail ada di [`docs/progress.md`](docs/progress.md).
 
 ---
 
 ## Fitur
 
-Fitur mengacu pada Finku, dibangun ulang dari nol dengan nama, aset, dan copy milik flowt sendiri.
+Fitur dibangun ulang dari alur aplikasi keuangan personal dengan nama, aset, dan copy milik flowt sendiri.
 
 | Area | Fitur | Fase |
 |---|---|---|
@@ -39,7 +39,7 @@ Yang sengaja **tidak** dibuat: sinkronisasi otomatis ke bank (saldo diisi user s
 |---|---|
 | Framework | Next.js (App Router) + React + TypeScript strict |
 | Styling | Tailwind CSS v4, token di CSS variables |
-| Komponen | shadcn/ui (Radix), lucide-react, Plus Jakarta Sans |
+| Komponen | shadcn/ui (Radix), lucide-react, IBM Plex Sans + IBM Plex Mono |
 | Data | TanStack Query + repository (lokal di fase frontend, API di fase backend) |
 | State UI | Zustand |
 | Form | react-hook-form + zod |
@@ -107,9 +107,9 @@ Peta lengkap dan aturan dependensi ada di [`docs/architecture.md`](docs/architec
 
 ## Desain
 
-Screenshot referensi ada di [`docs/design/reference/`](docs/design/reference/). Token warna, tipografi, spasi, dan aturan responsif ada di [`docs/design/design-system.md`](docs/design/design-system.md).
+Sumber arah visual Flowt ada di [`docs/design/direction.md`](docs/design/direction.md) dan token serta aturan komposisi ada di [`docs/design/design-system.md`](docs/design/design-system.md). Screenshot di `docs/design/reference/` menjadi catatan fitur dan alur.
 
-Prioritas tampilan: HP (390px). Tablet memakai layout HP dengan ruang lebih lebar. Desktop memakai sidebar menggantikan navigasi bawah.
+Warna utama hijau hutan di atas latar kertas hangat. Prioritas layar 390px; tablet memakai gutter lebih lebar, desktop memakai sidebar dan konten dengan lebar terbatas.
 
 ---
 
@@ -136,4 +136,4 @@ Skill agent pihak ketiga yang dipakai saat pengembangan, dengan lisensinya masin
 
 Daftar final beserta lisensi dan commit yang dipasang ada di `docs/skills.md`.
 
-flowt.id tidak berafiliasi dengan Finku. Nama bank dan e-wallet adalah milik pemiliknya masing-masing.
+flowt.id tidak berafiliasi dengan aplikasi keuangan lain. Nama bank dan e-wallet adalah milik pemiliknya masing-masing.

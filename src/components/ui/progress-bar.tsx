@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 interface ProgressBarProps {
   value: number;
   label: string;
@@ -30,8 +32,8 @@ export function ProgressBar({
         className="rounded-pill bg-line h-3 overflow-hidden"
       >
         <div
-          className={`rounded-pill duration-base ease-flowt h-full transition-[width,background-color] ${tone}`}
-          style={{ width: `${progress}%` }}
+          className={`flowt-progress-fill rounded-pill h-full ${tone}`}
+          style={{ "--flowt-progress": progress / 100 } as CSSProperties}
         />
       </div>
       {showValue && (

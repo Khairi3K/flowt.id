@@ -13,16 +13,16 @@ import { Skeleton } from "@/components/ui/skeleton";
 export function AccountsDashboard() {
   const query = useRepositoryData();
   if (query.isPending) {
-    return <div className="mx-auto grid w-full max-w-[1200px] gap-4 p-4 sm:p-6" role="status" aria-label="Memuat akun"><Skeleton className="h-12 w-48" /><Skeleton className="h-28 w-full" /><Skeleton className="h-28 w-full" /></div>;
+    return <div className="flowt-page flowt-page--wide" role="status" aria-label="Memuat akun"><Skeleton className="h-12 w-48" /><Skeleton className="h-28 w-full" /><Skeleton className="h-28 w-full" /></div>;
   }
   if (query.isError || !query.data) {
-    return <section role="alert" className="mx-auto grid min-h-[55dvh] max-w-md place-items-center p-4"><Card className="grid justify-items-center gap-3 text-center"><h1 className="text-h2 font-h2 text-ink">Akun belum bisa dimuat</h1><Button onClick={() => void query.refetch()}>Coba lagi</Button></Card></section>;
+    return <section role="alert" className="mx-auto grid  max-w-md place-items-center p-4"><Card className="grid justify-items-center gap-3 text-center"><h1 className="text-h2 font-h2 text-ink">Akun belum bisa dimuat</h1><Button onClick={() => void query.refetch()}>Coba lagi</Button></Card></section>;
   }
   const { accounts, transactions } = query.data;
   return (
-    <main className="mx-auto grid w-full max-w-[1200px] gap-5 p-4 sm:p-6 lg:p-8">
-      <header className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2"><Button asChild variant="ghost" className="px-2"><Link href="/home" aria-label="Kembali ke Home"><ArrowLeft aria-hidden="true" />Home</Link></Button><h1 className="text-h1 font-h1 text-ink">Akun</h1></div>
+    <main className="flowt-page flowt-page--wide">
+      <header className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-2"><Button asChild variant="ghost" size="sm" className="shrink-0 px-2"><Link href="/home" aria-label="Kembali ke Home"><ArrowLeft aria-hidden="true" /></Link></Button><h1 className="text-h1 font-h1 text-ink">Akun</h1></div>
         <Button asChild leftIcon={<Plus aria-hidden="true" />}><Link href="/accounts/new">Tambah akun</Link></Button>
       </header>
       {accounts.length === 0 ? (

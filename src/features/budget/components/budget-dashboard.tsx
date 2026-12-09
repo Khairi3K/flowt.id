@@ -134,7 +134,7 @@ export function BudgetDashboard() {
     saveBudgets.mutate([total, ...rows], { onSuccess: () => { setSuggestionDialog(false); toast.success(t("budgetSavedToast")); }, onError: (error) => toast.error(error.message) });
   }
 
-  if (query.isPending) return <main className="mx-auto grid min-h-80 w-full max-w-6xl gap-4 p-4" role="status"><Card className="h-56"><span className="block h-full animate-pulse rounded-control bg-surface-muted" /></Card><Card className="h-40"><span className="block h-full animate-pulse rounded-control bg-surface-muted" /></Card></main>;
+  if (query.isPending) return <main className="mx-auto grid min-h-80 w-full max-w-6xl gap-4 p-4" role="status"><Card className="h-56"><span className="block h-full flowt-skeleton rounded-control bg-surface-muted" /></Card><Card className="h-40"><span className="block h-full flowt-skeleton rounded-control bg-surface-muted" /></Card></main>;
   if (query.isError || !data || !summary) return <main className="mx-auto max-w-xl p-4"><Card role="alert" className="grid justify-items-center gap-3"><p>{t("budgetLoadError")}</p><Button onClick={() => void query.refetch()}>{t("budgetRetry")}</Button></Card></main>;
 
   const insight = !current
@@ -146,7 +146,7 @@ export function BudgetDashboard() {
     : t("budgetOnTrack");
   const insightWithAllowance = current && allowance !== null && summary.status !== "over" ? `${insight} ${t("budgetDailyAllowance", { amount: formatMoney(allowance) })}` : insight;
 
-  return <main className="mx-auto grid w-full max-w-[1200px] gap-5 p-4 pb-48 sm:p-6 sm:pb-48 lg:grid-cols-2 lg:items-start lg:p-8">
+  return <main className="flowt-page flowt-page--wide lg:grid-cols-2 lg:items-start">
     <header className="flex items-center gap-2 lg:col-span-2"><h1 className="sr-only">{t("budgetTitle")}</h1><div className="mx-auto w-full max-w-sm"><MonthSwitcher month={month} currentMonth={currentMonth} compact previousLabel={t("monthPrevious")} nextLabel={t("monthNext")} onMonthChange={setMonth} /></div></header>
     <section className="grid content-start gap-4">
       {emptyMonth ? <Card className="grid gap-4 p-5 sm:p-7"><EmptyState title={t("budgetEmptyTitle")} description={t("budgetEmptyDescription")} actionLabel={t("budgetSetThisMonth")} onAction={() => setTotalDialog(true)} />{hasPriorBudget && <Button variant="outline" loading={copyBudgets.isPending} onClick={() => copyBudgets.mutate({ from: priorMonth, to: month }, { onSuccess: () => toast.success(t("budgetSavedToast")) })}>{t("budgetCopyPrevious")}</Button>}<Button variant="outline" onClick={beginSuggestions}>{t("budgetAutoFill")}</Button></Card> : <>
@@ -157,7 +157,7 @@ export function BudgetDashboard() {
         </section>
         <InsightCard icon={<Lightbulb size={18} />}>{insightWithAllowance}</InsightCard>
       </>}
-      <Card className="grid gap-3"><h2 className="text-title font-title text-ink">{t("budgetAskAi")}</h2><div className="flex gap-2 overflow-x-auto pb-1"><Link className="min-h-control-md shrink-0 rounded-pill border border-line px-4 py-2 text-body-sm text-ink" href={`/assistant?prompt=${encodeURIComponent(t("budgetAiEfficient"))}`}>{t("budgetAiEfficient")}</Link><Link className="min-h-control-md shrink-0 rounded-pill border border-line px-4 py-2 text-body-sm text-ink" href={`/assistant?prompt=${encodeURIComponent(t("budgetAiSavings"))}`}>{t("budgetAiSavings")}</Link></div><Button asChild variant="outline" className="hidden lg:inline-flex"><Link href="/add?tab=ai"><Sparkles size={16} aria-hidden="true" />{t("budgetAiAddTransaction")}</Link></Button></Card>
+      <Card className="grid gap-3"><h2 className="text-title font-title text-ink">{t("budgetAskAi")}</h2><div className="flex gap-2 overflow-x-auto pb-1"><Link className="min-h-control-md shrink-0 rounded-pill border border-line px-4 py-2 text-body-sm text-ink" href={`/assistant?prompt=${encodeURIComponent(t("budgetAiEfficient"))}`}>{t("budgetAiEfficient")}</Link><Link className="min-h-control-md shrink-0 rounded-pill border border-line px-4 py-2 text-body-sm text-ink" href={`/assistant?prompt=${encodeURIComponent(t("budgetAiSavings"))}`}>{t("budgetAiSavings")}</Link></div><Button asChild variant="outline" className="w-full sm:w-fit"><Link href="/add?tab=ai"><Sparkles size={16} aria-hidden="true" />{t("budgetAiAddTransaction")}</Link></Button></Card>
     </section>
 
     {!emptyMonth && <section className="grid content-start gap-3">
@@ -167,8 +167,6 @@ export function BudgetDashboard() {
         {summary.uncategorized && <BudgetLineCard line={summary.uncategorized} href="/budget/uncategorized" label={t("budgetUncategorized")} currency="IDR" />}
       </div>
     </section>}
-
-    <Link href="/add?tab=ai" className="fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] left-1/2 z-20 inline-flex min-h-control-md -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-pill bg-primary px-4 text-body-sm font-title text-on-primary shadow-popover lg:hidden"><Sparkles size={16} aria-hidden="true" />{t("budgetAiAddTransaction")}<span className="rounded-pill bg-accent px-2 py-0.5 text-caption text-on-accent">{t("budgetNew")}</span></Link>
 
     <MoneyDialog open={totalDialog} onOpenChange={setTotalDialog} title={t("budgetSetTotalTitle")} initial={summary.totalLimitMinor} label={t("budgetTotalLabel")} loading={saveBudget.isPending} onSave={(amount) => persist({ id: summary.total?.id ?? `budget-${month}-total`, categoryId: null, month, limitMinor: amount, currency: "IDR" })} />
     <ResponsiveDialog open={allocationDialog} onOpenChange={setAllocationDialog} title={t("budgetAllocationTitle")}>

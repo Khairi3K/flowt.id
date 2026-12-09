@@ -50,7 +50,7 @@ export function ResponsiveDialog({
         <DialogPrimitive.Content
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
-          className={`border-line bg-surface shadow-popover fixed z-50 border focus:outline-none ${mobile ? "rounded-t-panel inset-x-0 bottom-0 max-h-[90dvh] w-full overflow-y-auto p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]" : "rounded-panel top-1/2 left-1/2 max-h-[85dvh] w-[min(92vw,32rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto p-6"}`}
+          className={`flowt-dialog border-line bg-surface shadow-popover fixed z-50 border focus:outline-none ${mobile ? "flowt-dialog--mobile rounded-t-panel inset-x-0 bottom-0 w-full max-h-dvh overflow-y-auto p-5 safe-bottom-padding" : "flowt-dialog--desktop rounded-panel top-1/2 left-1/2 max-h-dvh -translate-x-1/2 -translate-y-1/2 overflow-y-auto p-6"}`}
         >
           {mobile && (
             <div

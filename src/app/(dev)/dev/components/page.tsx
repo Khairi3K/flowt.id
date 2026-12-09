@@ -14,7 +14,7 @@ export default function ComponentGalleryPage() {
       <a href="#gallery" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-control focus:bg-surface focus:px-4 focus:py-3 focus:outline-2 focus:outline-focus">
         Lewati ke galeri komponen
       </a>
-      <div className="mx-auto grid max-w-[1200px] gap-6">
+      <div className="mx-auto grid max-w-page gap-6">
         <header className="grid gap-2">
           <p className="text-caption font-caption text-muted">Flowt · Fase 3</p>
           <h1 className="text-h1 font-h1">Galeri komponen</h1>

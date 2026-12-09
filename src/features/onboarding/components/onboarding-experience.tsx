@@ -28,16 +28,16 @@ export function OnboardingExperience() {
 
   return (
     <main id="main-content" className="bg-canvas grid min-h-dvh w-full min-w-0 place-items-center sm:p-6 lg:p-8">
-      <section className="bg-surface flex min-h-dvh w-full min-w-0 max-w-[480px] flex-col px-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:min-h-[min(844px,calc(100dvh-3rem))] sm:rounded-panel sm:border sm:border-line sm:p-7 sm:shadow-card lg:max-w-[520px]">
+      <section className="onboarding-panel bg-surface flex min-h-dvh w-full min-w-0 flex-col px-5 pt-5 safe-top-padding safe-bottom-padding sm:rounded-panel sm:border sm:border-line sm:p-7 sm:shadow-card">
         <header className="flex min-h-control-md items-center justify-between">
-          <Link href="/" aria-label="Flowt" className="text-primary text-title font-title"><span translate="no">flowt.id</span></Link>
+          <Link href="/" aria-label="Flowt" className="text-primary text-title font-title inline-flex min-h-control-sm items-center"><span translate="no">flowt.id</span></Link>
           {!isLastStep && <Button variant="ghost" size="sm" onClick={() => finish("/masuk")} loading={complete.isPending}>{t("onboardingSkip")}</Button>}
           {isLastStep && <span className="min-w-16" aria-hidden="true" />}
         </header>
 
         <div className="flex flex-1 flex-col justify-center gap-4 py-4">
           <div className="w-full min-w-0 overflow-hidden" aria-live="polite" aria-atomic="true">
-            <div className="flex w-[400%] transition-transform duration-base ease-flowt motion-reduce:transition-none" style={{ transform: `translateX(-${step * 25}%)` }}>
+            <div className="onboarding-track flex transition-transform duration-base ease-flowt motion-reduce:transition-none" style={{ transform: `translateX(-${step * 25}%)` }}>
               {slides.map((slide, index) => (
                 <article key={slide.title} aria-hidden={index !== step} className="grid w-1/4 shrink-0 content-center justify-items-center gap-3 px-1 text-center">
                   <OnboardingIllustration step={index + 1} />

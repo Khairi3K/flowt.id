@@ -123,7 +123,7 @@ export function ManualTransactionForm({ data, today, transaction, relatedFee, on
 
   if (data.accounts.length === 0) {
     return (
-      <section className="grid min-h-[65dvh] place-items-center p-4">
+      <section className="grid min-h-dvh place-items-center p-4">
         <div className="grid max-w-sm justify-items-center gap-3 rounded-card bg-surface p-6 text-center shadow-card">
           <h1 className="text-h2 font-h2 text-ink">Tambah akun dulu</h1>
           <p className="text-body-sm text-muted">Transaksi perlu akun untuk menghitung saldo.</p>

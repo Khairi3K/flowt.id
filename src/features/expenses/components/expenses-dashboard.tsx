@@ -146,15 +146,15 @@ export function ExpensesDashboard() {
   const noExpenses = Boolean(report && report.totalMinor === 0);
 
   return (
-    <main className="mx-auto grid w-full max-w-[1200px] grid-cols-[minmax(0,1fr)] gap-5 p-4 sm:p-6 lg:grid-cols-2 lg:p-8">
-      <header className="grid grid-cols-[minmax(0,1fr)_8rem] items-center gap-2 max-[374px]:grid-cols-1 sm:grid-cols-[minmax(0,1fr)_16rem] sm:items-end lg:col-span-2">
+    <main className="flowt-page flowt-page--wide lg:grid-cols-2">
+      <header className="grid gap-3 sm:grid-cols-2 sm:items-end lg:col-span-2">
         <h1 className="sr-only">Pengeluaran</h1>
-        <section aria-label="Periode pengeluaran" className="mx-auto w-full min-w-0 max-w-sm sm:mx-0">
+        <section aria-label="Periode pengeluaran" className="w-full min-w-0 max-w-sm">
           <MonthSwitcher compact month={month} currentMonth={today.slice(0, 7)} onMonthChange={(nextMonth) => updateUrl("month", nextMonth)} />
         </section>
         <SelectField
           label="Akun pengeluaran"
-          labelClassName="sr-only max-[374px]:not-sr-only sm:not-sr-only"
+          labelClassName="sr-only sm:not-sr-only"
           className="text-body-sm sm:text-body"
           value={accountId ?? ""}
           onChange={(event) => updateUrl("account", event.currentTarget.value || undefined)}

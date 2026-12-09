@@ -36,7 +36,7 @@ export function Money({
   return (
     <span
       aria-label={hidden ? "Saldo disembunyikan" : undefined}
-      className={`tabular-nums ${scale[size]} ${color} ${className}`}
+      className={`font-money tabular-nums ${scale[size]} ${color} ${className}`}
     >
       {hidden
         ? `${currency === "IDR" ? "Rp" : currency} ••••••`

@@ -29,7 +29,7 @@ export function BudgetDetail({ budgetId }: { budgetId: string }) {
   const [limit, setLimit] = useState(0);
   const today = jakartaDate();
   const data = query.data;
-  if (query.isPending) return <main className="mx-auto max-w-3xl p-4" role="status"><Card className="h-48"><span className="block h-full animate-pulse rounded-control bg-surface-muted" /></Card></main>;
+  if (query.isPending) return <main className="mx-auto max-w-3xl p-4" role="status"><Card className="h-48"><span className="block h-full flowt-skeleton rounded-control bg-surface-muted" /></Card></main>;
   if (query.isError || !data) return <main className="mx-auto max-w-3xl p-4"><Card role="alert">{t("budgetLoadError")}</Card></main>;
   const budget = data.budgets.find((item) => item.id === budgetId);
   const isUncategorized = budgetId === "uncategorized";

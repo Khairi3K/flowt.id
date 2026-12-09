@@ -28,10 +28,10 @@ export function TransactionDetailPage({ transactionId }: { transactionId: string
   const restoreTransaction = useRestoreTransaction();
   const [editing, setEditing] = useState(false);
   if (query.isPending) return <main role="status" aria-label="Memuat detail transaksi" className="mx-auto grid max-w-2xl gap-4 p-4"><Skeleton className="h-12 w-48" /><Skeleton className="h-40 w-full" /><Skeleton className="h-56 w-full" /></main>;
-  if (query.isError || !query.data) return <main role="alert" className="mx-auto grid min-h-[50dvh] max-w-md place-items-center p-4"><Card className="grid justify-items-center gap-3"><h1 className="text-h2 font-h2 text-ink">Transaksi belum bisa dimuat</h1><Button onClick={() => void query.refetch()}>Coba lagi</Button></Card></main>;
+  if (query.isError || !query.data) return <main role="alert" className="mx-auto grid  max-w-md place-items-center p-4"><Card className="grid justify-items-center gap-3"><h1 className="text-h2 font-h2 text-ink">Transaksi belum bisa dimuat</h1><Button onClick={() => void query.refetch()}>Coba lagi</Button></Card></main>;
   const data = query.data;
   const transaction = data.transactions.find((item) => item.id === transactionId);
-  if (!transaction) return <main className="mx-auto grid min-h-[50dvh] max-w-md place-items-center p-4"><Card className="grid justify-items-center gap-3 text-center"><h1 className="text-h2 font-h2 text-ink">Transaksi tidak ditemukan</h1><Button asChild variant="outline"><Link href="/transactions">Kembali ke transaksi</Link></Button></Card></main>;
+  if (!transaction) return <main className="mx-auto grid  max-w-md place-items-center p-4"><Card className="grid justify-items-center gap-3 text-center"><h1 className="text-h2 font-h2 text-ink">Transaksi tidak ditemukan</h1><Button asChild variant="outline"><Link href="/transactions">Kembali ke transaksi</Link></Button></Card></main>;
   const account = data.accounts.find((item) => item.id === transaction.accountId);
   const from = data.accounts.find((item) => item.id === transaction.fromAccountId);
   const to = data.accounts.find((item) => item.id === transaction.toAccountId);
@@ -58,7 +58,7 @@ export function TransactionDetailPage({ transactionId }: { transactionId: string
   }
 
   return (
-    <main className="mx-auto grid w-full max-w-3xl grid-cols-[minmax(0,1fr)] gap-5 p-4 sm:p-6 lg:p-8">
+    <main className="mx-auto grid w-full max-w-3xl grid-cols-1 gap-5 p-4 sm:p-6 lg:p-8">
       <header className="flex min-w-0 flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between"><div className="flex min-w-0 items-center gap-2"><Button asChild variant="ghost" className="shrink-0 px-2"><Link href="/transactions" aria-label="Kembali ke transaksi"><ArrowLeft aria-hidden="true" /></Link></Button><h1 className="min-w-0 text-h1 font-h1 truncate text-ink">Detail transaksi</h1></div><div className="flex shrink-0 justify-end gap-2">{canEdit && <Button variant="outline" leftIcon={<Pencil aria-hidden="true" />} onClick={() => setEditing(true)}>Ubah</Button>}<AlertDialog title="Hapus transaksi?" description={transaction.type === "transfer" && relatedFee ? "Transfer dan biaya admin terkait akan dihapus bersama." : bill ? `Tagihan ${bill.name} akan kembali belum dibayar.` : accountMissing ? "Riwayat ini tertaut ke akun yang sudah tidak tersedia." : "Transaksi akan dihapus dari riwayat dan saldo akun dihitung ulang."} confirmLabel="Hapus transaksi" trigger={<Button variant="danger" leftIcon={<Trash2 aria-hidden="true" />}>Hapus transaksi</Button>} onConfirm={() => void remove()} /></div></header>
       {!canEdit && !transaction.relatedTransactionId && <p className="text-body-sm text-muted">Akun yang dipakai tidak tersedia. Transaksi tetap dapat dilihat atau dihapus.</p>}
       <Card className="grid justify-items-center gap-2 py-7 text-center"><p className="text-body-sm text-muted">{transactionTypeLabel(transaction.type)}</p><p className={`text-display font-display tabular-nums ${color}`}>{transaction.type === "transfer" ? "" : transaction.type === "income" ? "+" : "−"}{formatMoney(transaction.amountMinor, transaction.currency)}</p>{transaction.type === "transfer" && <p className="text-body-sm text-ink">{from?.name ?? "Akun dihapus"} → {to?.name ?? "Akun dihapus"}</p>}</Card>

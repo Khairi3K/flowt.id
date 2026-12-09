@@ -55,7 +55,7 @@ export function ExpenseTrendChart({
           />
           <YAxis
             tickFormatter={(value: number) => compact(value, currency)}
-            tick={{ fill: "var(--color-muted)", fontSize: 11 }}
+            tick={{ fill: "var(--color-muted)", fontSize: 12 }}
             tickLine={false}
             axisLine={false}
             width={48}

@@ -22,6 +22,10 @@ Autentikasi memakai hooks TanStack Query yang memanggil interface `AuthClient`; 
 
 `src/domain/` berisi tipe, schema, dan fungsi murni tanpa React atau I/O. `src/data/seed/` menyimpan seluruh data demo. `src/data/repositories/` mengimplementasikan penyimpanan lokal dan menjadi batas integrasi backend. `src/lib/` memuat helper uang, tanggal, dan random deterministik.
 
+## Layout dan identitas visual
+
+`src/components/layout/page.tsx` menyediakan `Page` dan `Section` untuk lebar konten, gutter, dan ritme bagian. `AppShell` menerapkan padding safe area dan navigasi bawah pada layar kecil; sidebar aktif mulai 1024px. Halaman fokus memakai lebar maksimum 760px. Token warna, ukuran, radius, elevasi, serta gerak berada di `src/styles/tokens.css`; arah visual dijelaskan di `docs/design/direction.md` dan `docs/design/design-system.md`.
+
 ## Peta folder
 
 ```text
@@ -31,7 +35,7 @@ src/
     ui/                 primitif UI tanpa logika bisnis
     charts/             pembungkus client-side Recharts
     patterns/            pola komposisi lintas fitur
-    layout/              shell, navigasi, stub halaman
+    layout/              Page/Section, shell, navigasi, stub halaman
     illustrations/       ilustrasi vektor Flowt
     dev/                 galeri komponen untuk development
   data/
@@ -54,7 +58,8 @@ src/
   styles/                design tokens CSS
 tests/e2e/               Playwright smoke, galeri, dan route produksi
 docs/design/
-  reference/              sembilan screenshot hasil crop
+  reference/              screenshot fitur dan alur
+  audit/                  inventaris, laporan, serta capture visual UX-1
   screens/phase-02/       screenshot fondasi
   screens/phase-03/       screenshot dan diff galeri komponen
 ```

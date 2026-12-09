@@ -21,7 +21,7 @@ export function ForgotPasswordForm() {
   return (
     <main id="main-content" className="bg-canvas grid min-h-dvh place-items-center px-4 py-8 sm:px-6">
       <section className="rounded-panel border-line bg-surface shadow-card grid w-full max-w-md gap-5 border p-5 sm:p-7">
-        <Link href="/masuk" className="text-primary text-h2 font-h2 justify-self-center"><span translate="no">flowt.id</span></Link>
+        <Link href="/masuk" className="text-primary text-h2 font-h2 justify-self-center inline-flex min-h-control-sm items-center"><span translate="no">flowt.id</span></Link>
         <header className="grid gap-2"><h1 className="text-h1 font-h1 text-ink">{t("authForgotTitle")}</h1><p className="text-body-sm text-muted">{t("authForgotBody")}</p></header>
         <form onSubmit={form.handleSubmit(() => setSent(true))} noValidate className="grid gap-4">
           <Input label={t("authEmail")} type="email" autoComplete="email" inputMode="email" spellCheck={false} placeholder={t("authEmailPlaceholder")} error={form.formState.errors.email?.message} {...form.register("email")} />

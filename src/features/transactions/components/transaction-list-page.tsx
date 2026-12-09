@@ -50,9 +50,9 @@ export function TransactionListPage() {
     router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
   }
   return (
-    <main className="mx-auto grid w-full max-w-[1200px] grid-cols-[minmax(0,1fr)] gap-5 p-4 sm:p-6 lg:p-8">
+    <main className="flowt-page flowt-page--wide">
       <header className="flex items-center justify-between gap-3"><div><p className="text-caption text-muted">Riwayat keuangan</p><h1 className="text-h1 font-h1 text-ink">Transaksi</h1></div><Button asChild variant="accent"><Link href="/add">Tambah</Link></Button></header>
-      <section className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end" aria-label="Cari dan filter transaksi">
+      <section className="grid gap-3 sm:grid-cols-2 sm:items-end" aria-label="Cari dan filter transaksi">
         <SearchForm key={rawQuery} value={rawQuery} onSearch={(q) => applyFilters({ ...filters, q: q || undefined })} onClear={() => applyFilters({ ...filters, q: undefined })} />
         {data && <TransactionFiltersBar filters={filters} accounts={data.accounts} categories={data.categories} onApply={applyFilters} onReset={() => applyFilters({})} />}
       </section>
