@@ -27,7 +27,7 @@ function resetMocks() {
   mocks.params = new URLSearchParams();
   mocks.replace.mockReset();
 }
-afterEach(cleanup);
+afterEach(() => { cleanup(); vi.useRealTimers(); });
 beforeEach(resetMocks);
 
 describe("transaction components", () => {
@@ -45,6 +45,8 @@ describe("transaction components", () => {
   });
 
   it("shows grouped history and applies URL search and filter chips", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-09T12:00:00+07:00"));
     render(<TransactionListPage />);
     expect(screen.getByRole("heading", { name: "Transaksi" })).toBeTruthy();
     expect(screen.getByRole("heading", { level: 2, name: "Kemarin" })).toBeTruthy();

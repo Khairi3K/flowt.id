@@ -228,6 +228,10 @@
   --color-brand-deep: oklch(34% 0.085 158);
   --color-brand-mid: #08734e;
   --color-brand-mid: oklch(48% 0.12 157);
+  --color-home-balance-start: #075740;
+  --color-home-balance-start: oklch(37% 0.08 160);
+  --color-home-balance-end: #0b8158;
+  --color-home-balance-end: oklch(53.4% 0.115 161.9);
   --color-brand-mint: #27a77a;
   --color-brand-mint: oklch(64% 0.13 157);
   --color-brand-tint: #e2f4eb;

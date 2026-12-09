@@ -31,12 +31,35 @@ async function expectNoHorizontalOverflow(page: Page, width: number) {
   );
 }
 
+async function expectMonthlySummaryRows(page: Page, width: number) {
+  const incomeLabel = page.getByTestId("home-income-label");
+  const incomeValue = page.getByTestId("home-income-value");
+  const expenseValue = page.getByTestId("home-expense-value");
+  await expect(incomeLabel).toBeVisible();
+  await expect(incomeValue).toBeVisible();
+  await expect(expenseValue).toBeVisible();
+  const [label, income, expense] = await Promise.all([incomeLabel.boundingBox(), incomeValue.boundingBox(), expenseValue.boundingBox()]);
+  expect(label).not.toBeNull();
+  expect(income).not.toBeNull();
+  expect(expense).not.toBeNull();
+  if (!label || !income || !expense) return;
+  expect(income.y, `Nilai pemasukan harus di bawah label pada ${width}px`).toBeGreaterThan(label.y);
+  expect(Math.abs(income.y - expense.y), `Nilai harus sejajar pada ${width}px`).toBeLessThanOrEqual(1);
+}
+
 test("login demo menampilkan Home dan navigasi sesuai lebar layar", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await loginDemo(page);
   await expect(page.getByRole("heading", { name: /Halo, Dita/ })).toBeVisible();
   await expect(page.getByRole("region", { name: "Total saldo" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Transaksi terbaru" })).toBeVisible();
+  for (const [width, height] of [[320, 568], [360, 740], [390, 844], [430, 932]] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/home");
+    await expectMonthlySummaryRows(page, width);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/home");
   const latestMerchant = await page.evaluate(() => {
     const data = JSON.parse(localStorage.getItem("flowt:data:v2") ?? "{}");
     return data.transactions

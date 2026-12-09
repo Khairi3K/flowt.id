@@ -184,6 +184,15 @@
 - Sweep `replica-brand` bersih setelah menghapus nama acuan dari baris laporan UX-4 lama yang sebelumnya memicu hit palsu.
 - Belum ada cek perangkat fisik untuk safe-area notch/keyboard OS/picker native. Tidak ada dependency baru atau integrasi backend.
 
+### Lanjutan UX-5 — revisi Home
+
+- Mengukur pola lama di browser: SVG `slice` ditambah offset/ukuran CSS di atas host dan path yang keluar dari viewBox membuat sapuan terpotong/bergeser. Sumber kurva bersama kini memenuhi host di Home, Flowt AI, promo, dan Premium pada 320–1920px.
+- Menghapus motif SVG dari strip saldo dan aset khususnya. Dua stop hijau memakai token OKLCH beserta fallback hex; stop awal sedikit lebih terang dari hero. Hasil Chromium: kontras putih strip 4,89:1, kontras pola hero konservatif 7,51:1, selisih hue gradien 2,98°. Kartu setelah strip tetap putih.
+- Mengubah ringkasan bulan menjadi dua baris grid: label sejajar di atas nilai sejajar. Assertion E2E memeriksa nilai di 320/360/390/430px.
+- Diagnosis, keputusan visual, pengukuran, dan daftar screenshot tercatat di `docs/design/ux5/notes.md`; penggunaan skill lanjutan ada di `skill-log.md`.
+- Verifikasi lanjutan: typecheck, lint, unit 153/153, build, E2E 74 lulus/1 baseline lama dilewati, layout 315 pasangan (0 temuan Axe/layout), E2E produksi 1/1, `design:check`, dan brand sweep lulus. Reduced motion tetap lulus; visual diperiksa sebelum/sesudah pada 390px dan sesudah pada 320/1920px, serta Flowt AI.
+- Perubahan ini hanya melanjutkan sisipan UX-5; Fase 12 tetap berikutnya dan tidak dikerjakan.
+
 ## Utang teknis
 
 - Akun registrasi pada mock kehilangan kredensial verifikasi setelah reload atau logout karena password/digest tidak dipersist; gunakan login demo sampai autentikasi backend Fase 14.

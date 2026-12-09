@@ -31,7 +31,6 @@ import { formatMoney } from "@/lib/money";
 import { translate } from "@/i18n/use-t";
 import { useUiStore } from "@/stores/ui-store";
 import { FlowPattern } from "@/components/illustrations/flow-pattern";
-import { AccountBandPattern } from "@/components/illustrations/account-band-pattern";
 import { FlowtMark } from "@/components/illustrations/flowt-mark";
 import { MenuIllustration } from "@/components/illustrations/menu-illustration";
 import { ResponsiveDialog } from "@/components/ui/responsive-dialog";
@@ -68,13 +67,12 @@ export function BalanceSummary({ data, today }: { data: AppData; today: string }
   return (
     <section aria-label={t("homeTotalBalance")} className="home-account-summary overflow-hidden rounded-panel bg-surface shadow-card">
       <div className="home-account-summary__band relative grid gap-2 overflow-hidden p-5 text-on-primary">
-        <AccountBandPattern className="pointer-events-none absolute inset-0 size-full" />
         <div className="relative flex min-w-0 items-center justify-between gap-3"><button type="button" aria-label="Tampilkan akun" onClick={() => setAccountsOpen(true)} className="inline-flex min-h-11 max-w-account-trigger items-center gap-2 rounded-pill border border-on-primary-soft px-3 text-body-sm font-title"><FlowtMark className="size-6 shrink-0"/><span className="truncate">{selected?.name ?? `${data.accounts.length} rekening`}</span><ChevronDown size={16} aria-hidden="true" /></button><span className="text-caption text-on-primary/85">{selected?.currency ?? "IDR"} / {formatLocalDate(`${month}-01`, "MMMM")}</span></div>
         <div className="relative flex flex-wrap items-center gap-2"><span className="text-body-sm font-title">Saldo aktif</span>{hasForeignAccount && <span className="text-caption text-on-primary/85">{t("homeExchangeRate").replace("{date}", formatLocalDate(today))}</span>}</div>
       </div>
       <div className="grid gap-4 p-5">
         <div className="flex min-w-0 items-center gap-2"><Money amountMinor={currentBalance} currency={selected?.currency ?? "IDR"} size="display" className="min-w-0 truncate text-ink" /><IconButton label={hidden ? t("homeShowBalance") : t("homeHideBalance")} onClick={toggleHidden} className="border-transparent bg-transparent text-primary hover:bg-surface-muted">{hidden ? <EyeOff aria-hidden="true"/> : <Eye aria-hidden="true"/>}</IconButton></div>
-        <div className="grid grid-cols-2 gap-3 border-t border-line pt-3"><div className="min-w-0"><span className="text-caption text-muted">Pemasukan bulan ini</span><Money amountMinor={monthSummary.incomeMinor} currency="IDR" tone="income" showSign size="body-sm" className="mt-1 flex truncate" /></div><div className="min-w-0"><span className="text-caption text-muted">Pengeluaran bulan ini</span><Money amountMinor={-monthSummary.expenseMinor} currency="IDR" size="body-sm" className="mt-1 flex truncate" /></div></div>
+        <div className="grid grid-cols-2 gap-x-3 gap-y-1 border-t border-line pt-3"><span data-testid="home-income-label" className="text-caption text-muted">Pemasukan bulan ini</span><span className="text-caption text-muted">Pengeluaran bulan ini</span><div data-testid="home-income-value" className="min-w-0"><Money amountMinor={monthSummary.incomeMinor} currency="IDR" tone="income" showSign size="body-sm" className="flex truncate" /></div><div data-testid="home-expense-value" className="min-w-0"><Money amountMinor={-monthSummary.expenseMinor} currency="IDR" size="body-sm" className="flex truncate" /></div></div>
         <Link href={selected ? `/transactions?account=${encodeURIComponent(selected.id)}` : "/transactions"} className="flex min-h-11 items-center justify-between border-t border-line pt-3 text-body-sm font-title text-primary">Mutasi rekening <span aria-hidden="true">→</span></Link>
       </div>
       <ResponsiveDialog open={accountsOpen} onOpenChange={setAccountsOpen} title="Pilih rekening" description="Lihat saldo per rekening atau gabungkan semua rekening.">

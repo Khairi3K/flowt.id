@@ -11,6 +11,16 @@ const sizes = [
   { width: 768, height: 1024 },
   { width: 1280, height: 800 },
 ];
+const followupSizes = [
+  { width: 320, height: 568 },
+  { width: 360, height: 740 },
+  { width: 390, height: 844 },
+  { width: 430, height: 932 },
+  { width: 768, height: 1024 },
+  { width: 1024, height: 768 },
+  { width: 1280, height: 800 },
+  { width: 1920, height: 1080 },
+];
 
 async function loginDemo(page: import("@playwright/test").Page) {
   await page.goto("/");
@@ -30,6 +40,18 @@ async function expectOverlayBounds(page: import("@playwright/test").Page, select
     expect(box.x).toBeGreaterThanOrEqual(-0.5);
     expect(box.x + box.width).toBeLessThanOrEqual(width + 0.5);
   }
+}
+
+async function expectPatternFits(page: import("@playwright/test").Page, hostSelector: string, patternSelector: string) {
+  const host = await page.locator(hostSelector).boundingBox();
+  const pattern = await page.locator(patternSelector).boundingBox();
+  expect(host, `${hostSelector} visible`).not.toBeNull();
+  expect(pattern, `${patternSelector} visible`).not.toBeNull();
+  if (!host || !pattern) return;
+  expect(Math.abs(pattern.x - host.x)).toBeLessThanOrEqual(0.5);
+  expect(Math.abs(pattern.y - host.y)).toBeLessThanOrEqual(0.5);
+  expect(Math.abs(pattern.width - host.width)).toBeLessThanOrEqual(0.5);
+  expect(Math.abs(pattern.height - host.height)).toBeLessThanOrEqual(0.5);
 }
 
 test("UX-5 sheets reach both mobile edges and model picker remains in desktop viewport", async ({ page }) => {
@@ -123,4 +145,105 @@ test("UX-5 add navigation keeps keyboard focus, press feedback, and reduced moti
   await page.emulateMedia({ reducedMotion: "reduce" });
   const reducedDuration = await add.evaluate((element) => Number.parseFloat(getComputedStyle(element).transitionDuration));
   expect(reducedDuration).toBeLessThanOrEqual(0.00001);
+});
+
+test("UX-5 continuation keeps shared flow lines edge-to-edge and the balance strip readable", async ({ page }) => {
+  test.setTimeout(180_000);
+  await loginDemo(page);
+  for (const size of followupSizes) {
+    await page.setViewportSize(size);
+    await page.goto("/home");
+    await expectPatternFits(page, ".home-brand-hero", ".home-brand-hero__pattern");
+    await expect(page.locator('.home-account-summary__band svg[viewBox="0 0 720 220"]')).toHaveCount(0);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, `Home overflow di ${size.width}px`).toBeLessThanOrEqual(0);
+    const directory = resolve("docs/design/ux5/after-b", String(size.width));
+    await mkdir(directory, { recursive: true });
+    await page.screenshot({ path: resolve(directory, "home.png"), animations: "disabled" });
+
+    if (size.width === 390) {
+      const contrast = await page.locator(".home-account-summary__band").evaluate((band) => {
+        const root = getComputedStyle(document.documentElement);
+        const start = root.getPropertyValue("--color-home-balance-start").trim();
+        const end = root.getPropertyValue("--color-home-balance-end").trim();
+        const colorPixel = (color: string) => {
+          const canvas = document.createElement("canvas");
+          canvas.width = canvas.height = 1;
+          const context = canvas.getContext("2d");
+          if (!context) throw new Error("Canvas 2D tidak tersedia untuk ukur kontras.");
+          context.fillStyle = color;
+          context.fillRect(0, 0, 1, 1);
+          return Array.from(context.getImageData(0, 0, 1, 1).data).slice(0, 3) as [number, number, number];
+        };
+        const startRgb = colorPixel(start);
+        const heroRgb = colorPixel(root.getPropertyValue("--color-brand-deep").trim());
+        const [red = 0, green = 0, blue = 0] = colorPixel(end);
+        const hue = ([r, g, b]: [number, number, number]) => {
+          const [max, min] = [Math.max(r, g, b) / 255, Math.min(r, g, b) / 255];
+          const delta = max - min;
+          if (!delta) return 0;
+          const channels = [r, g, b].map((value) => value / 255);
+          const [redChannel = 0, greenChannel = 0, blueChannel = 0] = channels;
+          const angle = max === redChannel ? ((greenChannel - blueChannel) / delta) % 6 : max === greenChannel ? (blueChannel - redChannel) / delta + 2 : (redChannel - greenChannel) / delta + 4;
+          return (angle * 60 + 360) % 360;
+        };
+        const hueDelta = Math.min(Math.abs(hue(startRgb) - hue([red, green, blue])), 360 - Math.abs(hue(startRgb) - hue([red, green, blue])));
+        const linear = (value: number) => {
+          const srgb = value / 255;
+          return srgb <= 0.04045 ? srgb / 12.92 : ((srgb + 0.055) / 1.055) ** 2.4;
+        };
+        const rgbLuminance = ([r, g, b]: [number, number, number]) => 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+        const luminance = rgbLuminance([red, green, blue]);
+        const heroCanvas = document.createElement("canvas");
+        heroCanvas.width = heroCanvas.height = 1;
+        const heroContext = heroCanvas.getContext("2d");
+        if (!heroContext) throw new Error("Canvas 2D tidak tersedia untuk ukur pola header.");
+        heroContext.fillStyle = root.getPropertyValue("--color-brand-deep").trim();
+        heroContext.fillRect(0, 0, 1, 1);
+        heroContext.fillStyle = root.getPropertyValue("--color-brand-mint").trim();
+        for (const opacity of [0.075, 0.1, 0.18]) {
+          heroContext.globalAlpha = opacity;
+          heroContext.fillRect(0, 0, 1, 1);
+        }
+        heroContext.globalAlpha = 1;
+        const heroPatternRgb = Array.from(heroContext.getImageData(0, 0, 1, 1).data).slice(0, 3) as [number, number, number];
+        const heroPatternContrast = 1.05 / (rgbLuminance(heroPatternRgb) + 0.05);
+        const background = getComputedStyle(band).backgroundImage;
+        return { contrast: 1.05 / (luminance + 0.05), hueDelta, brighterThanHero: rgbLuminance(startRgb) > rgbLuminance(heroRgb), heroPatternContrast, heroPatternRgb, stopCount: (background.match(/\b\d+(?:\.\d+)?%(?=\s*(?:,|\)))/g) ?? []).length, background, patternCount: band.querySelectorAll('svg[viewBox="0 0 720 220"]').length, endRgb: [red, green, blue] };
+      });
+      expect(contrast.contrast).toBeGreaterThanOrEqual(4.5);
+      expect(contrast.heroPatternContrast).toBeGreaterThanOrEqual(4.5);
+      expect(contrast.hueDelta).toBeLessThanOrEqual(30);
+      expect(contrast.brighterThanHero).toBe(true);
+      expect(contrast.stopCount).toBe(2);
+      expect(contrast.patternCount).toBe(0);
+      await page.locator(".home-brand-hero").screenshot({ path: resolve("docs/design/ux5/after-b/home-hero-390.png") });
+      await page.locator(".home-account-summary__band").screenshot({ path: resolve("docs/design/ux5/after-b/home-strip-390.png") });
+
+      const browser = page.context().browser();
+      if (!browser) throw new Error("Playwright browser tidak tersedia untuk capture DPR 3.");
+      const context = await browser.newContext({ viewport: size, deviceScaleFactor: 3 });
+      const dprPage = await context.newPage();
+      await dprPage.goto("http://localhost:3000");
+      await dprPage.getByRole("button", { name: "Lewati" }).click();
+      await dprPage.getByRole("button", { name: "Coba akun demo" }).click();
+      await dprPage.waitForURL(/\/home$/);
+      await dprPage.locator(".home-brand-hero").screenshot({ path: resolve("docs/design/ux5/after-b/home-hero-390-dpr3.png") });
+      await dprPage.goto("http://localhost:3000/assistant");
+      await dprPage.locator(".assistant-header").screenshot({ path: resolve("docs/design/ux5/after-b/assistant-header-390-dpr3.png") });
+      await context.close();
+    }
+
+    await page.goto("/assistant");
+    await expectPatternFits(page, ".assistant-header", ".assistant-header__pattern");
+    await page.screenshot({ path: resolve(directory, "assistant.png"), animations: "disabled" });
+    if ([390, 1280].includes(size.width)) {
+      await page.goto("/home");
+      await expectPatternFits(page, ".home-promo", ".home-promo__pattern");
+      await page.locator(".home-promo").screenshot({ path: resolve("docs/design/ux5/after-b", `home-promo-${size.width}.png`) });
+      await page.goto("/premium");
+      await expectPatternFits(page, ".premium-hero", '.premium-hero > svg[viewBox="0 0 720 360"]');
+      await page.locator(".premium-hero").screenshot({ path: resolve("docs/design/ux5/after-b", `premium-hero-${size.width}.png`) });
+    }
+  }
 });
