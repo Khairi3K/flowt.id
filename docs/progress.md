@@ -140,6 +140,17 @@
 - Batas audit: inspeksi lima detik adalah heuristik screenshot, bukan studi partisipan. `last30days` query tertahan gate plan host, jadi bukan riset runtime; pencarian web dipakai untuk benchmark produk. Keyboard, safe-area, gestur Back dan screen reader perangkat fisik belum diuji.
 - Fase 12 tetap berikutnya; UX-2 tidak memulai implementasi Fase 12.
 
+## Fase sisipan UX-3 — selesai (2026-12-09)
+
+- Arah visual aktif **Arus Zamrud**: primer hijau OKLCH hue 157°, permukaan putih/abu-dingin, IBM Plex Sans + IBM Plex Mono. Jarak hue ke biru foto owner sekitar 50°. `bank-green`, `leaf`, dan `forest` bisa dicoba di `/dev/directions`; Flowt tetap memakai simbol, bentuk, aset, kata, dan susunan sendiri.
+- Menambah hero bermotif alir, ringkasan rekening berlapis, banner tagihan, 15 ilustrasi menu SVG orisinal, navigasi hijau dengan tombol Tambah menonjol, serta SelectSheet/DateField/MonthField kustom. Route dan aksi produk tetap tersedia; biaya tambahan tidak ada.
+- Merapikan Home, Tambah, Chat, transaksi, akun, Budget, Pengeluaran, Laporan, Tagihan, Target, Premium, Pengaturan, Recap, dan Bantuan. Menu chat menutup setelah aksi/Escape/klik luar; kartu AI memakai nama akun/kategori serta tanggal lokal; composer, label, dan kontrol kalender konsisten. Seed GoPay tidak minus dan budget memakai nominal bulat.
+- Flowt AI tetap memakai adapter lokal. Picker menampilkan Flowt 4.5 gratis serta 5.0/5.1 Premium; state terkunci mengarah ke Premium. Ini hanya gerbang pratinjau klien: validasi tier, kuota, entitlement dan pemetaan model wajib ditegakkan server pada Fase 14/15. Key Gemini tidak digunakan di UX-3.
+- 390px screenshots semua route ada di `docs/design/ux3/after/screens/390/`; capture chat termasuk kosong, mengetik, streaming, offline, draft, tersimpan, data, error, kuota, pesan panjang, viewport 390×420, tablet/desktop dan picker model. Contact sheet: `docs/design/ux3/after-contact-sheet.png`, `docs/design/ux3/chat-contact-sheet.png`; aset 1×/3× di folder `after/`.
+- Saringan layout memeriksa 315 pasangan route/viewport (320, 360, 390, 430, 768, 1024, 1280, 1440, 1920): nol overflow, elemen di luar viewport, teks terpotong, target sentuh kecil, overlap fixed/nav, konten tertutup, atau temuan axe; CLS maksimum 0,049. Satu jarak `3px` terukur berasal dari margin `auto` hasil pemusatan bilah nav pada viewport tablet, bukan nilai yang ditulis di komponen.
+- Verifikasi UX-3: `pnpm typecheck`, `pnpm lint`, `pnpm test` 149/149, `pnpm build`, `pnpm test:e2e` 67/67, E2E produksi 1/1, audit layout 315 pasangan, `pnpm design:check`, kontras 11/11 AA, sweep brand `src/` dan `public/` bersih. CPU 4×: dua long task (117ms dan 153ms), nol di atas 200ms. Screenshot web sudah ditinjau; safe-area, keypad, gestur Back, keyboard asli dan screen reader tetap perlu cek di HP fisik.
+- `last30days` query tertahan gerbang plan host; ringkasan pada `skill-log.md` mencatat batas itu dan sumber riset publik yang dipakai. Tidak memasang skill atau paket baru. UX-3 tidak memulai Fase 12; fase berikutnya tetap Fase 12.
+
 ## Utang teknis
 
 - Akun registrasi pada mock kehilangan kredensial verifikasi setelah reload atau logout karena password/digest tidak dipersist; gunakan login demo sampai autentikasi backend Fase 14.

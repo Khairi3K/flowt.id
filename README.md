@@ -2,7 +2,7 @@
 
 Aplikasi manajemen keuangan pribadi untuk mencatat saldo, pemasukan, pengeluaran, budget, tagihan, dan target tabungan dari semua rekening bank, e-wallet, dan dompet tunai dalam satu tempat. Dilengkapi asisten AI (Flowt AI) untuk mencatat transaksi lewat chat dan konsultasi keuangan.
 
-> **Status:** Fase 11 selesai; pass visual UX-1 dan UX-2 selesai. Fase 12 berikutnya. Progres detail ada di [`docs/progress.md`](docs/progress.md).
+> **Status:** Fase 11 selesai; pass visual UX-1, UX-2, dan UX-3 selesai. Fase 12 berikutnya. Progres detail ada di [`docs/progress.md`](docs/progress.md).
 
 ---
 
@@ -81,8 +81,12 @@ Fase frontend tidak butuh database atau API key. Semua data memakai data demo ya
 | Variabel | Dipakai di | Keterangan |
 |---|---|---|
 | `GEMINI_API_KEY` | server | Key Gemini API. Jangan pernah diberi prefix `NEXT_PUBLIC_`. |
-| `GEMINI_MODEL` | server | Nama model Gemini yang dipakai Flowt AI. |
+| `GEMINI_MODEL_FLOWT_4_5` | server | ID model Gemini untuk tier Flowt 4.5; isi saat integrasi Fase 15. |
+| `GEMINI_MODEL_FLOWT_5_0` | server | ID model Gemini untuk tier Flowt 5.0; isi saat integrasi Fase 15. |
+| `GEMINI_MODEL_FLOWT_5_1` | server | ID model Gemini untuk tier Flowt 5.1; isi saat integrasi Fase 15. |
 | `NEXT_PUBLIC_APP_URL` | klien | URL aplikasi, mis. `http://localhost:3000`. |
+
+Plan, kuota, dan hak akses model wajib divalidasi di server pada Fase 14/15. Registry klien hanya mengatur pengalaman pemilih dan bukan sumber otorisasi.
 
 ---
 
@@ -107,7 +111,7 @@ Peta lengkap dan aturan dependensi ada di [`docs/architecture.md`](docs/architec
 
 ## Desain
 
-Sumber arah visual Flowt ada di [`docs/design/ux2/direction-v2.md`](docs/design/ux2/direction-v2.md); aturan token dan komposisi ada di [`docs/design/design-system.md`](docs/design/design-system.md). Eksplorasi UX-1 di [`docs/design/direction.md`](docs/design/direction.md) disimpan sebagai riwayat. Screenshot di `docs/design/reference/` menjadi catatan fitur dan alur.
+Sumber arah visual Flowt ada di [`docs/design/ux3/direction-v3.md`](docs/design/ux3/direction-v3.md); aturan token dan komposisi ada di [`docs/design/design-system.md`](docs/design/design-system.md). UX-1 dan UX-2 disimpan sebagai riwayat. Screenshot di `docs/design/reference/` menjadi catatan fitur dan alur.
 
 Warna utama hijau bank di atas permukaan putih dan abu dingin. Prioritas layar 390px; tablet memakai gutter lebih lebar, desktop memakai sidebar dan konten dengan lebar terbatas.
 

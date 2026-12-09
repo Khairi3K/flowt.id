@@ -136,7 +136,7 @@ Agent **diizinkan mengarang** data (nama, tanggal, saldo, merchant, kurs) supaya
 
 ## 8. Desain
 
-- Arah visual aktif: `docs/design/ux2/direction-v2.md`; token di `src/styles/tokens.css`. Screenshot di `docs/design/reference/` menjadi sumber fitur dan alur; UX-2 memakai hijau bank pilihan owner di atas permukaan putih/abu dingin.
+- Arah visual aktif: `docs/design/ux3/direction-v3.md`; token di `src/styles/tokens.css`. Screenshot di `docs/design/reference/` menjadi sumber fitur dan alur. Kekayaan visual terkendali diizinkan: gradien maksimal dua stop dalam satu keluarga hue (selisih ≤30°), pola alir statis berkontras rendah, ikon berdimensi orisinal, banner ilustratif, dan bayangan lembut bermerek.
 - Warna utama hijau untuk aksi dan navigasi aktif; pemasukan bertanda `+`, pengeluaran bertanda `?` dan memakai warna semantik seperlunya. Warna bukan satu-satunya pembeda.
 - Warna disimpan dalam OKLCH dengan fallback hex di `src/styles/tokens.css`. Viewport utama **390×844**; audit juga 320×568, 360×740, 430×932, 768×1024, 1024×768, 1280×800, 1440×900, dan 1920×1080.
 - **HP (<640px):** satu kolom dan bottom nav 5 tujuan: Home, Pengeluaran, Tambah, Budget, Transaksi.
@@ -147,7 +147,7 @@ Agent **diizinkan mengarang** data (nama, tanggal, saldo, merchant, kurs) supaya
 - Gerak mikro 80–160ms, standar 200–280ms, maksimum 450ms. Animasikan transform/opacity, hanya saat memberi umpan balik; hormati `prefers-reduced-motion`.
 - Target sentuh minimal 44px, kontras WCAG AA, fokus terlihat, setiap input punya label.
 
-**Dilarang (anti-slop):** gradien ungu/indigo/biru-ke-ungu, teks gradien, glow, neon, glassmorphism dekoratif, blob/orb, radius ekstrem, kartu bertingkat, bayangan tebal, garis di setiap baris, emoji sebagai ikon/menu, badge/pil berwarna tanpa arti, CTA ganda, ilustrasi generik, copy promosi kosong, animasi berulang/parallax/confetti, dan nilai arbitrer. Emoji hanya untuk konten buatan user .
+**Dilarang (anti-slop):** gradien ungu/indigo/biru-ke-ungu atau biru-ke-teal, teks gradien, glow, neon, glassmorphism dekoratif, blob/orb, bentuk 3D acak, radius ekstrem, kartu bertingkat, bayangan tebal, garis di setiap baris, emoji sebagai ikon/menu, badge/pil berwarna tanpa arti, CTA ganda, ilustrasi generik/stok, copy promosi kosong, animasi berulang/parallax/confetti, dan nilai arbitrer. Emoji hanya untuk konten buatan user.
 
 ---
 
@@ -164,7 +164,8 @@ Agent **diizinkan mengarang** data (nama, tanggal, saldo, merchant, kurs) supaya
 ## 10. AI (Gemini)
 
 - Key hanya di server: `GEMINI_API_KEY` di `.env.local`. Tidak pernah di bundle klien, log, screenshot, atau commit.
-- Model dibaca dari env `GEMINI_MODEL`. Sebelum menulis kode Gemini, baca skill `gemini-api-dev` untuk model dan API terbaru.
+- Mapping ID model per tingkat layanan hanya dari env server `GEMINI_MODEL_FLOWT_4_5`, `GEMINI_MODEL_FLOWT_5_0`, dan `GEMINI_MODEL_FLOWT_5_1`; cek ketersediaan dan harga model terkini sebelum Fase 15.
+- Paket, kuota, hak akses model, dan plan wajib diverifikasi di server pada setiap request (Fase 14/15); status dari klien bukan otoritas. Sebelum menulis kode Gemini, baca skill `gemini-api-dev` untuk model dan API terbaru.
 - Fase frontend: interface `AssistantClient` dengan implementasi tiruan (balasan berskrip yang realistis).
 - Fase 15: route handler `/api/assistant` dengan streaming dan function calling ke repository.
 - AI **tidak pernah** menulis data langsung. AI membuat draf transaksi/budget, user mengonfirmasi.

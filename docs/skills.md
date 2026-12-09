@@ -1,5 +1,7 @@
 # Skill agent flowt.id
 
+Catatan penggunaan UX-3 dan hasil riset terdapat di [`design/ux3/skill-log.md`](design/ux3/skill-log.md). Tidak ada skill tambahan yang dipasang: kebutuhan ikon, SVG, motion, dan audit aksesibilitas sudah dipenuhi oleh skill project-local yang ada.
+
 Skill di bawah disalin ke `.agents/skills/` untuk Codex. Commit adalah SHA sumber yang ditinjau. Lisensi disimpan di folder skill bila disediakan repositori; dua repositori Vercel tidak mengirim file LICENSE pada checkout ini dan README menyatakan MIT.
 
 | Nama skill | Repo sumber | Commit SHA | Lisensi | Lokasi | Dipakai untuk | Review keamanan |
