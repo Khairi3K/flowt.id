@@ -91,7 +91,19 @@
 - Aksesibilitas axe di overview/detail/dialog tambah alokasi dan layout tanpa overflow pada 360, 390, 768, 1024, 1280, dan 1440px. Screenshot ada di `docs/design/screens/phase-09/`. Diff ke `03-budget.png`: 19,1 (berbeda), clone ~20% lebih tinggi; perbedaan utama shell aplikasi dan pemilih bulan dibanding crop referensi. Rinciannya dan audit unslop ada di `budget-review.md`.
 - Verifikasi: typecheck, lint, build, unit 106/106, E2E penuh 45/45; brand sweep `src/` dan `public/` bersih. Tanpa paket baru.
 - Keputusan: karena profil belum memiliki mata uang dasar pilihan, budget dan saran disimpan dalam IDR. Integrasi prompt AI tetap memakai halaman stub dan dilanjutkan di Fase 11.
-- Fase 10 (Laporan keuangan, Tagihan, Target) berikutnya. Tab Budget pada Laporan dapat memakai `getMonthBudget` agar angka laporan konsisten dengan `/budget`.
+- Fase 10 (Laporan keuangan, Tagihan, Target) dirangkum di bagian berikutnya.
+
+## Fase 10 — selesai (2026-12-09)
+
+- Mengganti stub `/reports`, `/bills`, dan `/targets`; menambah detail `/bills/[billId]`. Laporan memiliki filter bulan/rentang kustom dan akun, pemasukan/pengeluaran/arus kas bersih, rincian kategori, tren enam bulan Recharts, dan posisi aset/liabilitas/saldo bersih dengan tanggal kurs.
+- Agregasi laporan murni di `src/domain/financial-report.ts`; transfer dikecualikan, biaya admin tetap termasuk pengeluaran, filter akun memakai mata uang akun, gabungan memakai IDR, saldo posisi keuangan dihitung dari transaksi.
+- CRUD tagihan memakai RHF + Zod. Status diturunkan dari transaksi. Pembayaran terhubung dengan `billId` dan `billDueDate`, hanya membuat satu pengeluaran lalu memajukan jadwal; tanggal jangkar menahan 31→Februari→31 Maret. Detail menampilkan riwayat pembayaran. Menghapus pembayaran dan mengurungkan mengembalikan jadwal tanpa potongan saldo terpisah.
+- CRUD target dan setoran memakai `goalContributions`. **Keputusan:** setoran hanya penanda alokasi, tidak membuat transaksi atau mengubah saldo akun. Progress, sisa, status tercapai/tenggat, dan kebutuhan bulanan dihitung di `src/domain/goals.ts`.
+- Seed demo memuat lima tagihan (Internet rumah, listrik, streaming, BPJS, Netflix) dan dua target realistis. Normalisasi localStorage mempertahankan data Fase 6 lama, mengonversi `savedMinor` menjadi kontribusi awal, dan menghapus flag `paid` dari model dengan metadata transaksi.
+- Bottom navigation lima slot sudah penuh dan referensi laporan menampilkan tab Budget/Bills/Target; tab tersebut menjadi pintu masuk ke `/budget`, `/bills`, `/targets`. Referensi khusus Tagihan dan Target tidak tersedia, sehingga layar mengikuti shell dan pola komponen Flowt.
+- Screenshot 390×844: `docs/design/screens/phase-10/`; perbandingan `/reports` dengan `09-financial-report.png` menghasilkan layout 19.2 (berbeda, clone ~20% lebih tinggi, terutama karena shell aplikasi dan kontrol filter). E2E mengecek tanpa overflow di 360, 390, dan 768px serta axe serious/critical.
+- Verifikasi: `pnpm typecheck`, `pnpm lint`, `pnpm test` (116/116), `pnpm build`, E2E penuh (48/48), E2E Fase 10 (3/3), sweep brand `src/` dan `public/` bersih.
+- Tanpa paket baru. Fase 11 (Flowt AI chat tiruan + alur Upload) berikutnya.
 
 ## Utang teknis
 
