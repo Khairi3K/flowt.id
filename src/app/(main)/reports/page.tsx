@@ -1,4 +1,3 @@
-﻿import { PageStub } from "@/components/layout/page-stub";
-export default function Page() {
-  return <PageStub title="Laporan keuangan" phase={10} />;
-}
+import { Suspense } from "react";
+import { ReportsDashboard } from "@/features/reports/components/reports-dashboard";
+export default function Page() { return <Suspense fallback={<main className="mx-auto max-w-5xl p-4"><div className="h-56 animate-pulse rounded-card bg-surface" /></main>}><ReportsDashboard /></Suspense>; }
