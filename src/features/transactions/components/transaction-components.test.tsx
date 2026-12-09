@@ -49,7 +49,7 @@ describe("transaction components", () => {
     expect(screen.getByRole("heading", { name: "Transaksi" })).toBeTruthy();
     expect(screen.getByRole("heading", { level: 2, name: "Kemarin" })).toBeTruthy();
     fireEvent.change(screen.getByRole("textbox", { name: "Cari transaksi" }), { target: { value: "GoFood" } });
-    fireEvent.click(screen.getByRole("button", { name: "Cari" }));
+    fireEvent.submit(screen.getByRole("textbox", { name: "Cari transaksi" }).closest("form")!);
     expect(mocks.replace).toHaveBeenCalledWith("/transactions?q=GoFood", { scroll: false });
   });
 

@@ -15,6 +15,7 @@ import {
 import type { ExpenseBreakdown, ExpenseTrendPoint } from "@/domain/expense-analytics";
 import type { Currency } from "@/domain/types";
 import { formatMoney } from "@/lib/money";
+import { formatLocalDate } from "@/lib/dates";
 
 const sliceColors = [
   "var(--color-primary)",
@@ -44,7 +45,7 @@ export function ExpenseTrendChart({
   return (
     <div className="h-52 min-w-0" role="img" aria-label="Grafik tren pengeluaran per bulan">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -16 }}>
+        <BarChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: 4 }}>
           <CartesianGrid vertical={false} stroke="var(--color-line)" />
           <XAxis
             dataKey="label"
@@ -58,12 +59,12 @@ export function ExpenseTrendChart({
             tick={{ fill: "var(--color-muted)", fontSize: 12 }}
             tickLine={false}
             axisLine={false}
-            width={48}
+            width={56}
             tickCount={4}
           />
           <Tooltip
             formatter={(value) => [formatMoney(Number(value), currency), "Pengeluaran"]}
-            labelFormatter={(_, payload) => payload[0]?.payload?.month ?? ""}
+            labelFormatter={(_, payload) => { const month = String(payload[0]?.payload?.month ?? ""); return /^\d{4}-\d{2}$/.test(month) ? formatLocalDate(`${month}-01`, "MMMM yyyy") : month; }}
             contentStyle={{
               borderColor: "var(--color-line)",
               borderRadius: "var(--radius-control)",
@@ -71,7 +72,7 @@ export function ExpenseTrendChart({
               fontSize: 12,
             }}
           />
-          <Bar dataKey="amountMinor" fill="var(--color-status)" radius={[8, 8, 0, 0]} isAnimationActive={false} />
+          <Bar dataKey="amountMinor" radius={[8, 8, 0, 0]} isAnimationActive={false}>{data.map((point, index) => <Cell key={point.month} fill={index === data.length - 1 ? "var(--color-primary)" : "var(--color-surface-tint)"} />)}</Bar>
         </BarChart>
       </ResponsiveContainer>
     </div>

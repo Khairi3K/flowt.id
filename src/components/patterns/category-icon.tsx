@@ -2,7 +2,7 @@ import {
   BriefcaseBusiness,
   CarFront,
   Clapperboard,
-  Ellipsis,
+  Shapes,
   GraduationCap,
   HeartPulse,
   House,
@@ -13,11 +13,11 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { Category } from "@/domain/types";
-const icons: Record<string, LucideIcon> = {
+export const categoryIcons: Record<string, LucideIcon> = {
   briefcase: BriefcaseBusiness,
   car: CarFront,
   entertainment: Clapperboard,
-  ellipsis: Ellipsis,
+  ellipsis: Shapes,
   education: GraduationCap,
   heart: HeartPulse,
   house: House,
@@ -56,7 +56,7 @@ export function CategoryIcon({
   size = "md",
   className = "",
 }: CategoryIconProps) {
-  const Icon = icons[category.icon] ?? Ellipsis;
+  const Icon = categoryIcons[category.icon] ?? Shapes;
   const tone =
     category.kind === "income"
       ? tones.income

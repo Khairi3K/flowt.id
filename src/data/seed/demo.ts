@@ -94,7 +94,7 @@ function buildTransactions(now: string): Transaction[] {
   const random = seededRandom(20261208);
   const result: Transaction[] = [];
   const [year, month, day] = now.split("-").map(Number);
-  const start = new Date(Date.UTC(year!, month! - 6, 1));
+  const start = new Date(Date.UTC(year!, month! - 7, 1));
   const end = new Date(Date.UTC(year!, month! - 1, day!));
   for (
     let date = start;
@@ -112,8 +112,8 @@ function buildTransactions(now: string): Transaction[] {
             ? accounts[0]!
             : accounts[1]!;
       const kind = kinds[Math.floor(random() * kinds.length)]!;
-      const amount = Math.round((35_000 + random() * 410_000) / 1_000) * 1_000;
       const merchant = merchants[Math.floor(random() * merchants.length)]!;
+      const amount = merchant === "Netflix" ? 65_000 : Math.round((35_000 + random() * 410_000) / 1_000) * 1_000;
       result.push({
         id: `tx-${iso}-${result.length}`,
         accountId: account.id,
@@ -123,7 +123,7 @@ function buildTransactions(now: string): Transaction[] {
         date: iso,
         createdAt: `${iso}T12:00:00.000+07:00`,
         merchant: result.length % 31 === 0 ? "" : merchant,
-        categoryId: kind,
+        categoryId: merchant === "Netflix" ? "entertainment" : kind,
         note: "",
       });
     }

@@ -28,6 +28,15 @@ describe("demo seed", () => {
     }
     for (const budget of data.budgets) expect(budget.limitMinor % 10_000).toBe(0);
   });
+  it("includes salary in every seeded calendar month and realistic entertainment subscription data", () => {
+    const data = createDemoData("2026-12-09");
+    for (const month of ["2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"]) {
+      expect(data.transactions.some((item) => item.type === "income" && item.categoryId === "salary" && item.date.startsWith(month))).toBe(true);
+    }
+    const subscriptions = data.transactions.filter((item) => item.merchant === "Netflix");
+    expect(subscriptions.length).toBeGreaterThan(0);
+    expect(subscriptions.every((item) => item.amountMinor === 65_000 && item.categoryId === "entertainment")).toBe(true);
+  });
   it("seeds a monthly total, mixed category statuses, unallocated spending, and prior budgets", () => {
     const data = createDemoData("2026-12-08");
     const summary = getMonthBudget({ month: "2026-12", budgets: data.budgets, transactions: data.transactions, categories: data.categories, rates: data.rates, baseCurrency: "IDR", today: "2026-12-08" });

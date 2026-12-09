@@ -26,7 +26,7 @@ function serialize(filters: TransactionFilters) {
 
 function SearchForm({ value, onSearch, onClear }: { value: string; onSearch: (value: string) => void; onClear: () => void }) {
   const [search, setSearch] = useState(value);
-  return <form onSubmit={(event) => { event.preventDefault(); onSearch(search.trim()); }} className="flex min-w-0 flex-1 items-end gap-2"><Input label="Cari transaksi" labelVisibility="hidden" placeholder="Cari merchant, catatan, kategori" value={search} onChange={(event) => setSearch(event.target.value)} startIcon={<Search size={18} />} autoComplete="off" maxLength={100} name="q" /><IconButton label="Cari" type="submit"><Search size={18} aria-hidden="true" /></IconButton>{value && <IconButton label="Hapus pencarian" onClick={() => { setSearch(""); onClear(); }}><X size={18} aria-hidden="true" /></IconButton>}</form>;
+  return <form onSubmit={(event) => { event.preventDefault(); onSearch(search.trim()); }} className="flex min-w-0 flex-1 items-end gap-2"><Input label="Cari transaksi" labelVisibility="hidden" placeholder="Cari merchant, catatan, kategori" value={search} onChange={(event) => setSearch(event.target.value)} startIcon={<Search size={18} />} autoComplete="off" maxLength={100} name="q" />{value && <IconButton label="Hapus pencarian" onClick={() => { setSearch(""); onClear(); }}><X size={18} aria-hidden="true" /></IconButton>}</form>;
 }
 
 export function TransactionListPage() {

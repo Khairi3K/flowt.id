@@ -15,7 +15,6 @@ import { EmptyState } from "@/components/patterns/empty-state";
 import { MonthSwitcher } from "@/components/patterns/month-switcher";
 import { Money } from "@/components/patterns/money";
 import { SectionHeader } from "@/components/patterns/section-header";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -34,17 +33,13 @@ function previousMonth(month: string) {
   return `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, "0")}`;
 }
 
-function lineLabel(line: BudgetLine, currency: Currency) {
-  return t("budgetCategorySpent", { spent: formatMoney(line.spentMinor, currency), limit: formatMoney(line.limitMinor, currency) });
-}
-
 function BudgetLineCard({ line, href, label, currency, category }: { line: BudgetLine; href: string; label: string; currency: Currency; category?: Category }) {
   return (
     <li>
       <Link href={href} className="focus-visible:ring-focus grid min-h-20 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-row px-3 py-2 focus-visible:ring-2 hover:bg-canvas">
         {category ? <CategoryIcon category={category} /> : <span className="bg-category-other text-category-other-ink grid size-control-md shrink-0 place-items-center rounded-full"><WalletCards size={18} aria-hidden="true" /></span>}
-        <span className="min-w-0"><span className="block truncate text-body-sm font-title text-ink">{label}</span><span className="mt-1 block truncate text-caption text-muted">{lineLabel(line, currency)}</span><ProgressBar value={line.percentage} label={`${label}, ${Math.round(line.percentage)}%`} className="mt-2" /></span>
-        <span className="text-right"><span className="block text-caption tabular-nums text-ink">{Math.round(line.percentage)}%</span><span className={`mt-1 block text-caption tabular-nums ${line.remainingMinor < 0 ? "text-danger" : "text-muted"}`}>{line.remainingMinor < 0 ? t("budgetOverAmount", { amount: formatMoney(Math.abs(line.remainingMinor), currency) }) : t("budgetRemainingAmount", { amount: formatMoney(line.remainingMinor, currency) })}</span>{line.status === "over" && <Badge tone="danger">{t("budgetStatusOver")}</Badge>}</span>
+        <span className="min-w-0"><span className="block break-words text-body-sm font-title text-ink">{label}</span><span className="mt-1 grid grid-cols-[auto_minmax(0,1fr)] gap-x-1 text-caption text-muted"><span>{t("budgetSpentLabel")}</span><span className="tabular-nums">{formatMoney(line.spentMinor, currency)}</span><span>{t("budgetLimitLabel")}</span><span className="tabular-nums">{formatMoney(line.limitMinor, currency)}</span></span><ProgressBar value={line.percentage} label={`${label}, ${Math.round(line.percentage)}%`} className="mt-2" /></span>
+        <span className="max-w-32 text-right"><span className={`block text-caption font-title ${line.status === "over" ? "text-danger" : "text-muted"}`}>{line.status === "over" ? t("budgetStatusOver") : `${Math.round(line.percentage)}%`}</span><span className={`mt-1 block whitespace-normal text-caption tabular-nums ${line.remainingMinor < 0 ? "text-danger" : "text-muted"}`}>{line.remainingMinor < 0 ? formatMoney(Math.abs(line.remainingMinor), currency) : t("budgetRemainingAmount", { amount: formatMoney(line.remainingMinor, currency) })}</span></span>
       </Link>
     </li>
   );
@@ -137,7 +132,7 @@ export function BudgetDashboard() {
     : summary.status === "over" ? t("budgetOver", { amount: formatMoney(Math.abs(summary.remainingMinor)) })
     : summary.status === "watch" ? t("budgetWatch")
     : t("budgetOnTrack");
-  const insightWithAllowance = current && allowance !== null && summary.status !== "over" ? `${insight} ${t("budgetDailyAllowance", { amount: formatMoney(allowance) })}` : insight;
+  const insightWithAllowance = current && allowance !== null && summary.status !== "over" ? `${insight} ${t("budgetDailyAllowance", { amount: formatMoney(Math.floor(allowance / 1_000) * 1_000) })}` : insight;
 
   return <main className="flowt-page flowt-page--wide lg:grid-cols-2 lg:items-start">
     <header className="flex items-center gap-2 lg:col-span-2"><h1 className="sr-only">{t("budgetTitle")}</h1><div className="mx-auto w-full max-w-sm"><MonthSwitcher month={month} currentMonth={currentMonth} compact previousLabel={t("monthPrevious")} nextLabel={t("monthNext")} onMonthChange={setMonth} /></div></header>

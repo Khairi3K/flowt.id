@@ -39,11 +39,11 @@ type ChipProps =
       institution?: never;
     };
 const chipStyle =
-  "inline-flex min-h-control-sm max-w-full items-center gap-2 rounded-pill border border-line bg-surface px-3 text-body-sm text-ink transition-colors duration-fast hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
+  "inline-flex min-h-control-sm max-w-full items-center gap-2 rounded-pill border border-line bg-surface px-3 text-body-sm text-ink transition-colors duration-fast hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-60";
 export function Chip(props: ChipProps) {
   const { children } = props;
   const selected = "selected" in props && props.selected;
-  const className = `${chipStyle} ${selected ? "border-primary bg-primary text-on-primary hover:bg-primary-strong" : ""}`;
+  const className = `${chipStyle} ${selected ? "border-primary aria-pressed:bg-primary aria-pressed:text-on-primary aria-pressed:hover:bg-primary-strong" : ""}`;
   const content = (
     <>
       {props.variant === "account" && (

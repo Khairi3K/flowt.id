@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { ArrowDownLeft, ArrowLeftRight, ArrowUpRight, BriefcaseBusiness, CarFront, Ellipsis, HeartPulse, House, ReceiptText, ShoppingBag, Utensils } from "lucide-react";
+import { ArrowDownLeft, ArrowLeftRight, ArrowUpRight } from "lucide-react";
+import { categoryIcons } from "@/components/patterns/category-icon";
 import type { Account, Category, Transaction } from "@/domain/types";
 import { formatMoney } from "@/lib/money";
 
-const categoryIcons = { briefcase: BriefcaseBusiness, car: CarFront, ellipsis: Ellipsis, heart: HeartPulse, house: House, receipt: ReceiptText, "shopping-bag": ShoppingBag, utensils: Utensils };
 export function TransactionRow({ transaction, accounts, categories }: { transaction: Transaction; accounts: readonly Account[]; categories: readonly Category[] }) {
   const category = categories.find((item) => item.id === transaction.categoryId);
-  const Icon = transaction.type === "transfer" ? ArrowLeftRight : transaction.type === "income" ? ArrowDownLeft : categoryIcons[category?.icon as keyof typeof categoryIcons] ?? ArrowUpRight;
+  const Icon = transaction.type === "transfer" ? ArrowLeftRight : transaction.type === "income" ? ArrowDownLeft : category ? categoryIcons[category.icon] ?? ArrowUpRight : ArrowUpRight;
   const fromAccount = accounts.find((item) => item.id === transaction.fromAccountId);
   const toAccount = accounts.find((item) => item.id === transaction.toAccountId);
   const merchant = transaction.type === "transfer"
