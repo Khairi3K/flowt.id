@@ -113,10 +113,20 @@
 - `/add?tab=ai`, `/assistant`, dan `/add?tab=upload` berbagi satu komponen chat serta tab transaksi yang menahan state. Riwayat percakapan dapat dibuka, diubah nama, dan dihapus; prompt Budget dikirim sekali dan URL dibersihkan.
 - Upload CSV/XLS/XLSX diparse lokal, file asing membuka pemetaan kolom, duplikat berdasarkan tanggal/nominal/akun tidak terpilih, dan impor batch dapat dibatalkan. PDF/gambar hanya menampilkan draf demo. File tidak dikirim ke server.
 - Pilihan SheetJS CE 0.20.3 dari tarball resminya dicatat di `docs/adr/0004-upload-parsing.md`; implementasi Excel dimuat dinamis dan berlisensi Apache-2.0.
-- Screenshot 390Ã—844/360/768/1280 dan layar review/pemetaan ada di `docs/design/screens/phase-11/`. `imgdiff.py` membandingkan chat dan Upload pada 390Ã—696; score layout masing-masing 21.0 dan 13.6, verdict `different` (perbedaan terbesar ada pada posisi hero chat dan komposisi kartu upload; detail diff disimpan bersama screenshot). Audit unslop: tidak ada gradien/glow, emoji menu, atau ikon campuran; mascot Flowt menjadi elemen utama, palet tetap token, dan copy ringkas.
+- Screenshot 390x844/360/768/1280 dan layar review/pemetaan ada di `docs/design/screens/phase-11/`. `imgdiff.py` membandingkan chat dan Upload pada 390x696; score layout masing-masing 21.0 dan 13.6, verdict `different` (perbedaan terbesar ada pada posisi hero chat dan komposisi kartu upload; detail diff disimpan bersama screenshot). Audit unslop: tidak ada gradien/glow, emoji menu, atau ikon campuran; mascot Flowt menjadi elemen utama, palet tetap token, dan copy ringkas.
 - Brand sweep `src/` dan `public/` bersih. Fase 10 terdeteksi selesai saat Langkah 0 sehingga tool tagihan/target tidak dilewati.
 - Verifikasi fase: typecheck dan lint lulus; unit 144/144; build lulus; E2E penuh 63/63 (15 skenario Fase 11); Axe serious/critical nol; cek 360/768px tanpa overflow.
 - Fase 12 berikutnya. Belum ada panggilan Gemini atau pengunggahan berkas ke layanan eksternal; integrasi real tetap Fase 15.
+
+## Fase sisipan UX-1 — selesai (2026-12-09)
+
+- Arah visual pilihan **Teras Arus**: hijau hutan dan kertas hangat, IBM Plex Sans + IBM Plex Mono. Selisih hue primary dari biru lama 63°; aksi utama bukan kuning. Referensi kini dipakai sebagai daftar fitur dan alur, bukan target visual.
+- Menyatukan token dan layout melalui `Page`/`Section`, shell HP/tablet/desktop, navigasi bawah/sidebar, pola daftar dan nominal, grafik, form, dialog, empty/loading state, ilustrasi, serta galeri komponen. Semua route dan perilaku lama tetap tersedia.
+- Audit seluruh route dan state, screenshot sebelum/sesudah, sembilan pembanding `imgdiff.py`, contact sheet, sweep token, serta hasil kontras disimpan di `docs/design/audit/`.
+- Verifikasi UX-1: 144 unit test; typecheck, lint, build, dan E2E 63 skenario lulus; layout audit 136 pasangan route/viewport tanpa overflow, teks terpotong, target kecil, overlap, temuan axe, atau nilai computed style di luar token; 33 pasangan warna lolos AA.
+- Reduced motion lulus. CPU 4× mencatat dua long task, tidak ada yang melewati 200 ms. Lighthouse tidak tersedia di lingkungan ini.
+- Batas audit: capture `lang="en"` hanya mengganti atribut bahasa dokumen; UI belum menerapkan pemilihan bahasa secara menyeluruh. Laporan merinci hal ini dan perbedaan metode detektor baseline.
+- Fase 12 tetap berikutnya; UX-1 tidak memulai implementasinya.
 
 ## Utang teknis
 
@@ -124,6 +134,5 @@
 - Galeri production dirender sebagai halaman not-found tetapi Next App Router mengirim status HTTP 200 untuk response streaming.
 - Restart Codex agar skill project-local dan MCP REA dimuat ulang.
 - Beberapa repo sumber Vercel/OpenReview tidak menyediakan file LICENSE pada checkout; lisensi MIT dinyatakan di metadata atau README dan dicatat di `docs/skills.md`.
-- Kecocokan layout Home dengan referensi masih perlu dipoles; replica-diff mengukur perbedaan tinggi dan area transaksi.
 - Pratinjau state Home hanya tersedia saat development; galeri production tetap not-found dengan status HTTP 200 akibat streaming App Router.
 - `npx anti-yapping doctor --target .` memverifikasi file dan hash, tetapi tetap gagal pada pemeriksaan nama karena CLI 0.2.18 mewajibkan `hahahah-terse`; skill project memakai nama folder dan frontmatter `anti-yapping` sesuai prompt.
