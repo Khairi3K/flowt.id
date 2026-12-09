@@ -23,7 +23,7 @@ export function AlertDialog({
       </AlertDialogPrimitive.Trigger>
       <AlertDialogPrimitive.Portal>
         <AlertDialogPrimitive.Overlay className="bg-scrim fixed inset-0 z-40" />
-        <AlertDialogPrimitive.Content className="rounded-panel border-line bg-surface shadow-popover fixed top-1/2 left-1/2 z-50 w-11/12 max-w-sm -translate-x-1/2 -translate-y-1/2 border p-6 focus:outline-none">
+        <AlertDialogPrimitive.Content className="flowt-alert-dialog rounded-panel border-line bg-surface shadow-popover fixed z-50 border p-6 focus:outline-none">
           <AlertDialogPrimitive.Title className="text-h2 font-h2 text-ink">
             {title}
           </AlertDialogPrimitive.Title>

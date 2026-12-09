@@ -150,8 +150,8 @@
   --radius-card: 16px;
   --radius-panel: 20px;
   --radius-pill: 12px;
-  --shadow-card: 0 1px 2px rgb(25 37 28 / 4%);
-  --shadow-popover: 0 8px 24px rgb(25 37 28 / 12%);
+  --shadow-card: 0 1px 2px rgb(30 43 36 / 5%), 0 4px 12px rgb(30 43 36 / 3%);
+  --shadow-popover: 0 1px 2px rgb(30 43 36 / 6%), 0 8px 20px rgb(30 43 36 / 8%);
   --motion-fast: 120ms;
   --motion-press: 80ms;
   --motion-base: 220ms;
@@ -220,10 +220,10 @@
   --radius-panel: 20px;
   --radius-card: 20px;
   --radius-panel: 24px;
-  --shadow-card: 0 8px 24px rgb(12 73 51 / 7%);
-  --shadow-popover: 0 12px 32px rgb(12 73 51 / 16%);
-  --shadow-nav: 0 -8px 24px rgb(6 78 57 / 15%);
-  --shadow-tile-inset: inset 0 1px 0 rgb(255 255 255 / 85%);
+  --shadow-card: 0 1px 2px rgb(30 43 36 / 5%), 0 4px 12px rgb(30 43 36 / 3%);
+  --shadow-popover: 0 1px 2px rgb(30 43 36 / 6%), 0 8px 20px rgb(30 43 36 / 8%);
+  --shadow-nav: none;
+  --shadow-tile-inset: none;
   --color-brand-deep: #064e39;
   --color-brand-deep: oklch(34% 0.085 158);
   --color-brand-mid: #08734e;
@@ -270,8 +270,8 @@
   --radius-control: 12px;
   --radius-card: 16px;
   --radius-panel: 20px;
-  --shadow-card: 0 1px 3px rgb(21 44 75 / 7%);
-  --shadow-popover: 0 8px 24px rgb(21 44 75 / 14%);
+  --shadow-card: 0 1px 2px rgb(30 43 36 / 5%), 0 4px 12px rgb(30 43 36 / 3%);
+  --shadow-popover: 0 1px 2px rgb(30 43 36 / 6%), 0 8px 20px rgb(30 43 36 / 8%);
   --icon-stroke-width: 2;
 }
 
@@ -308,8 +308,8 @@
   --radius-control: 12px;
   --radius-card: 16px;
   --radius-panel: 20px;
-  --shadow-card: 0 1px 2px rgb(25 42 52 / 6%);
-  --shadow-popover: 0 5px 16px rgb(25 42 52 / 14%);
+  --shadow-card: 0 1px 2px rgb(30 43 36 / 5%), 0 4px 12px rgb(30 43 36 / 3%);
+  --shadow-popover: 0 1px 2px rgb(30 43 36 / 6%), 0 8px 20px rgb(30 43 36 / 8%);
   --icon-stroke-width: 1.7;
 }
 

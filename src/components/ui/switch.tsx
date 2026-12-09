@@ -32,7 +32,7 @@ export function Switch({
         disabled={disabled}
         className="rounded-pill bg-status-bg duration-fast data-[state=checked]:bg-primary focus-visible:outline-focus relative h-11 w-12 shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50"
       >
-        <RadixSwitch.Thumb className="bg-surface shadow-card duration-fast absolute top-1/2 left-1 block size-5 -translate-y-1/2 rounded-full transition-transform data-[state=checked]:translate-x-5" />
+        <RadixSwitch.Thumb className="bg-surface duration-fast absolute top-1/2 left-1 block size-5 -translate-y-1/2 rounded-full transition-transform data-[state=checked]:translate-x-5" />
       </RadixSwitch.Root>
     </div>
   );

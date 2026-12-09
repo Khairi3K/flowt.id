@@ -165,8 +165,24 @@
 
 - `pnpm typecheck`, `pnpm lint`, `pnpm test` (153/153), `pnpm build`, `pnpm test:e2e` (69 lulus, 1 baseline capture di-skip), `pnpm test:e2e:production` (1/1), `pnpm test:e2e:layout` (315 pasangan), dan `pnpm design:check`: lulus.
 - Layout audit: nol overflow horizontal, elemen di luar viewport, teks terpotong, target <44px, overlap, konten tertutup, atau temuan Axe; CLS maksimum 0,0492. E2E chat mencakup picker 320/360/390/430/768/1280px, viewport 390×420, pilihan/locked/Escape/klik luar, fokus kembali, dan posisi popover.
-- Sweep brand `replica-brand --avoid "Finku" --avoid "FinGPT"`: bersih. Screenshot “sebelum/sesudah” diperiksa pada 390/430px dan contact sheet ada di `docs/design/ux4/before-after-contact-sheet.png`.
+- Sweep brand sesuai nama acuan proyek: bersih. Screenshot “sebelum/sesudah” diperiksa pada 390/430px dan contact sheet ada di `docs/design/ux4/before-after-contact-sheet.png`.
 - Belum dites pada HP fisik: safe-area notch, keyboard asli saat chat, gestur Back, dan screen reader. Pemilik perlu mengecek kondisi perangkat tersebut.
+
+### Sisipan UX-5 — sheet, navigasi Tambah, header Home, dan elevasi
+
+- Root cause sheet bergeser berada di CSS global `.flowt-dialog`: `width: min(92vw, 32rem)` menimpa `w-full`. Pada lebar 390px sheet logout menjadi 358,8px dan menyisakan 31,2px di kanan. Model picker flex menjadi 395,6px dan melewati layar 5,6px karena ukuran intrinsik konten. `AlertDialog` memiliki aturan tersendiri `w-11/12` dan tetap berupa kartu mengambang. Aturan lebar kini berada di breakpoint/primitive bersama; dialog konfirmasi memakai sheet mobile edge-to-edge, safe-area bawah, dan scroll internal. Desktop tetap terpusat atau dekat pemicu.
+- Tombol Tambah tetap 58px dengan label, ring solid memakai warna canvas, tebalnya 3px, tanpa bayangan blur. State tekan memakai skala singkat dan fokus keyboard memiliki outline solid; tes memeriksa reduced motion.
+- Home hero mempertahankan pola kurva Flowt yang juga dipakai header Flowt AI. Strip saldo Home memakai aset SVG kedua dengan geometri diagonal lebih rapat dan kontras rendah; hero dan strip menggunakan bidang hijau solid yang sama agar tidak membentuk seam. Komponen header AI tidak diubah.
+- Elevasi kartu memakai dua lapis netral tanpa spread. Primitive `Card` kini menerapkan elevasi level 1 dan garis batas; kontrol, baris daftar, tile, navigasi, dan ikon tidak memakai bayangan. `design:check` menolak nilai `box-shadow` langsung di luar token.
+- Inventaris overlay, elevasi, dan skill ada di `docs/design/ux5/`. Screenshot baseline dan hasil ukuran 320×568, 360×740, 390×844, 430×932, 768×1024, serta 1280×800, crop Tambah DPR 1/2/3, dan contact sheet tersimpan di `docs/design/ux5/`. Perbandingan individual Home, logout, model picker, dan tombol Tambah diperiksa; header Flowt AI tidak menunjukkan perubahan visual.
+- Fase 12 belum dimulai. Cek iOS/Android fisik untuk safe-area nyata dan picker native tetap perlu dilakukan.
+
+### Verifikasi UX-5
+
+- `pnpm typecheck`, `pnpm lint`, `pnpm test` (153/153), `pnpm build`, `pnpm test:e2e` (73 lulus, 1 baseline lama di-skip), `pnpm test:e2e:production` (1/1), dan `pnpm design:check`: lulus. E2E UX-5 khusus: 4/4.
+- `pnpm test:e2e:layout`: lulus, 315 pasangan route/viewport; 0 overflow, elemen di luar viewport, target kecil, overlap fixed, teks terpotong, dan 0 temuan Axe (termasuk serious/critical).
+- Sweep `replica-brand` bersih setelah menghapus nama acuan dari baris laporan UX-4 lama yang sebelumnya memicu hit palsu.
+- Belum ada cek perangkat fisik untuk safe-area notch/keyboard OS/picker native. Tidak ada dependency baru atau integrasi backend.
 
 ## Utang teknis
 
