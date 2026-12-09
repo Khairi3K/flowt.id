@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { toast } from "@/components/ui/toast";
 import { HomeScreen } from "./home-screen";
-import { useAuthSession } from "@/features/auth/hooks";
+import { useAuthSession, useLogout } from "@/features/auth/hooks";
 import {
   useLoadDemoData,
   useRepositoryData,
@@ -10,8 +12,10 @@ import {
 import { jakartaDate } from "@/lib/dates";
 
 export function HomeDashboard() {
+  const router = useRouter();
   const [today] = useState(() => jakartaDate());
   const session = useAuthSession();
+  const logout = useLogout();
   const query = useRepositoryData();
   const loadDemo = useLoadDemoData();
 
@@ -24,6 +28,7 @@ export function HomeDashboard() {
       onRetry={() => void query.refetch()}
       onLoadDemo={() => loadDemo.mutate()}
       isLoadingDemo={loadDemo.isPending}
+      onLogout={() => { void logout.mutateAsync().then(() => { toast.success("Kamu sudah keluar."); router.replace("/masuk"); }); }}
     />
   );
 }

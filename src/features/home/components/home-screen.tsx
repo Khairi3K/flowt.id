@@ -7,11 +7,12 @@ import {
   ArrowUpRight,
   Eye,
   EyeOff,
+  Headset,
   House,
+  LogOut,
   Plus,
-  UserRound,
-  UsersRound,
-  WalletCards,
+  Settings,
+  Shapes,
   ChevronDown,
   Check,
 } from "lucide-react";
@@ -44,6 +45,7 @@ interface HomeScreenProps {
   onRetry?: () => void;
   onLoadDemo?: () => void;
   isLoadingDemo?: boolean;
+  onLogout?: () => void;
 }
 
 export interface HomeAccount extends Account {
@@ -292,7 +294,7 @@ function TransactionRow({
     <CategoryIcon category={category} />
   ) : (
     <span aria-hidden="true" className="bg-surface-tint text-primary grid size-12 place-items-center rounded-full">
-      <WalletCards size={20} />
+      <Shapes size={20} />
     </span>
   );
   const fromAccount = data.accounts.find((item) => item.id === transaction.fromAccountId);
@@ -377,7 +379,9 @@ export function HomeScreen({
   onRetry,
   onLoadDemo,
   isLoadingDemo = false,
+  onLogout,
 }: HomeScreenProps) {
+  const [logoutOpen, setLogoutOpen] = useState(false);
   if (status === "loading") return <HomeLoading />;
   if (status === "error") {
     return (
@@ -405,7 +409,11 @@ export function HomeScreen({
         <FlowPattern className="home-brand-hero__pattern" />
         <div className="home-brand-hero__top">
           <Link href="/home" aria-label="Flowt" className="inline-flex min-h-11 items-center gap-1 text-on-primary"><FlowtMark className="size-8"/><span className="font-title text-title">flowt</span></Link>
-          <div className="flex gap-1"><Button asChild variant="ghost" size="sm" className="size-11 p-0 text-on-primary hover:bg-white/10"><Link href="/recap" aria-label={t("homeSharedView")}><UsersRound size={20}/></Link></Button><Button asChild variant="ghost" size="sm" className="size-11 p-0 text-on-primary hover:bg-white/10"><Link href="/settings" aria-label={t("settings")}><UserRound size={20}/></Link></Button></div>
+          <nav aria-label="Akun dan bantuan" className="flex gap-1">
+            <Link href="/help" title="Hubungi bantuan" aria-label="Hubungi bantuan" className="grid size-11 place-items-center rounded-control text-on-primary hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary"><Headset size={20} aria-hidden="true" /></Link>
+            <Link href="/settings" title="Pengaturan" aria-label="Pengaturan" className="grid size-11 place-items-center rounded-control text-on-primary hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary"><Settings size={20} aria-hidden="true" /></Link>
+            <button type="button" title="Keluar" aria-label="Keluar dari akun" onClick={() => setLogoutOpen(true)} className="grid size-11 place-items-center rounded-control text-on-primary hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary"><LogOut size={20} aria-hidden="true" /></button>
+          </nav>
         </div>
         <h1 className="home-brand-hero__greeting">Halo, <strong>{firstName(displayUser, "Dita")}</strong></h1>
       </section>
@@ -414,16 +422,15 @@ export function HomeScreen({
         <PromoCarousel data={data} today={today} />
         <HomeShortcuts />
         <AccountList accounts={accounts} />
-        <MonthlySummaryCards
-          incomeMinor={summarizeMonth(data.transactions, today.slice(0, 7), data.rates).incomeMinor}
-          expenseMinor={summarizeMonth(data.transactions, today.slice(0, 7), data.rates).expenseMinor}
-        />
         {isEmpty ? (
           <HomeEmptyState onLoadDemo={onLoadDemo} isLoadingDemo={isLoadingDemo} />
         ) : (
           <RecentTransactions data={data} />
         )}
       </div>
+      <ResponsiveDialog open={logoutOpen} onOpenChange={setLogoutOpen} title="Keluar dari flowt?" description="Sesi di perangkat ini akan ditutup. Data demo tetap tersimpan.">
+        <div className="grid grid-cols-2 gap-2"><Button variant="outline" onClick={() => setLogoutOpen(false)}>Batal</Button><Button onClick={() => { setLogoutOpen(false); onLogout?.(); }}>Keluar</Button></div>
+      </ResponsiveDialog>
     </main>
   );
 }

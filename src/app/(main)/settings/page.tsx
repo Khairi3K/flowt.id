@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { AlertDialog } from "@/components/ui/alert-dialog";
@@ -50,7 +51,7 @@ export default function SettingsPage() {
           <h2 className="text-title font-title text-ink">{session?.user.name}</h2>
           <p className="text-body-sm text-muted break-words">{session?.user.email}</p>
         </div>
-        <Button variant="outline" loading={logout.isPending} onClick={() => void signOut()} className="text-danger border-danger w-full sm:w-fit">{label}</Button>
+        <Button variant="outline" loading={logout.isPending} onClick={() => void signOut()} className="text-danger border-danger w-full sm:w-fit"><LogOut size={18} aria-hidden="true" />{label}</Button>
       </Card>
       <Card className="flex flex-wrap items-center justify-between gap-3">
         <div><h2 className="text-title font-title">Paket</h2><p className="text-body-sm text-muted">{appData?.profile.plan === "premium" ? "Premium aktif" : "Gratis"}</p></div>

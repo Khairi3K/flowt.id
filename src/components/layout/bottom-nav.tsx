@@ -6,7 +6,7 @@ import { BarChart3, House, Plus, ReceiptText, WalletCards } from "lucide-react";
 
 const links = [
   { href: "/home", label: "Home", Icon: House },
-  { href: "/expenses", label: "Keluar", Icon: BarChart3 },
+  { href: "/expenses", label: "Pengeluaran", Icon: BarChart3 },
   { href: "/add", label: "Tambah", Icon: Plus },
   { href: "/budget", label: "Budget", Icon: WalletCards },
   { href: "/transactions", label: "Transaksi", Icon: ReceiptText },
@@ -29,7 +29,7 @@ export function BottomNav() {
                 className={`bottom-nav__link ${add ? "bottom-nav__add" : ""} ${active ? "bottom-nav__active" : ""}`}
               >
                 <Icon size={20} aria-hidden="true" />
-                <span>{label}</span>
+                <span>{href === "/expenses" ? <><span className="bottom-nav__expense-long">Pengeluaran</span><span className="bottom-nav__expense-short">Biaya</span></> : label}</span>
               </Link>
             </li>
           );
