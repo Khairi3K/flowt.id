@@ -79,7 +79,7 @@ test("streaming dapat dihentikan, error tiruan bisa dicoba ulang, HTML mentah te
 
 test("kuota gratis berhenti di sepuluh pesan dan menawarkan halaman Premium", async ({ page }) => {
   await setup(page); await page.goto("/assistant?testNoDelay=1");
-  for (let i = 0; i < 10; i++) { await send(page, "halo"); await expect(page.getByText("Aku bisa bantu mencatat transaksi", { exact: false }).last()).toBeVisible(); }
+  for (let i = 0; i < 10; i++) { await send(page, "halo"); await expect(page.getByText("Halo! Mau mencatat transaksi", { exact: false }).last()).toBeVisible(); }
   await expect(page.getByLabel("Pesan untuk Flowt AI")).toBeDisabled(); await expect(page.getByRole("link", { name: "Lihat Flowt Premium" })).toHaveAttribute("href", "/premium");
 });
 
@@ -137,7 +137,7 @@ test("desktop menerima tempel dan seret-lepas; tipe file yang salah menampilkan 
 
 test("chat dan layar upload lolos Axe pada layar HP", async ({ page }) => {
   await setup(page); await page.goto("/assistant"); await accessible(page);
-  await send(page, "Halo Flowt"); await expect(page.getByText("Aku bisa bantu mencatat transaksi", { exact: false })).toBeVisible(); await accessible(page);
+  await send(page, "Halo Flowt"); await expect(page.getByText("Halo! Mau mencatat transaksi", { exact: false })).toBeVisible(); await accessible(page);
   await page.goto("/add?tab=ai"); await accessible(page); await page.setViewportSize({ width: 390, height: 696 }); await shot(page, "chat-empty-reference-390.png"); await page.setViewportSize({ width: 390, height: 844 }); await shot(page, "chat-empty-390.png");
   await page.setViewportSize({ width: 360, height: 800 }); await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true); await shot(page, "chat-empty-360.png");
   await page.setViewportSize({ width: 768, height: 900 }); await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true); await shot(page, "chat-empty-768.png");
@@ -166,11 +166,11 @@ test("komposer chat satu lapis, tombol kirim berikon, dan saran dapat digeser pa
   await expect(page.getByRole("link", { name: "Ambil foto" })).toHaveAttribute("href", "/add?tab=upload");
   await page.keyboard.press("Escape");
   const suggestions = page.getByLabel("Saran pertanyaan");
-  await expect(suggestions.getByRole("button")).toHaveCount(6);
+  await expect(suggestions.getByRole("button")).toHaveCount(4);
   for (const width of [320, 360, 390]) {
     await page.setViewportSize({ width, height: 700 });
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
-    await suggestions.getByRole("button", { name: "Lihat target tabungan" }).scrollIntoViewIfNeeded();
-    await expect(suggestions.getByRole("button", { name: "Lihat target tabungan" })).toBeVisible();
+    await suggestions.getByRole("button", { name: "Atur budget bulan ini" }).scrollIntoViewIfNeeded();
+    await expect(suggestions.getByRole("button", { name: "Atur budget bulan ini" })).toBeVisible();
   }
 });

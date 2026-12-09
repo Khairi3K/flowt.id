@@ -41,7 +41,7 @@ test("fixture referensi mengikuti nominal dan sisa harian, responsif serta akses
   await writeData(page, createBudgetReferenceFixture());
   await expect(page.getByText("Rp1.000.000", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("Terpakai Rp0 (0%)", { exact: true })).toBeVisible();
-  await expect(page.getByText(/Rp41\.666 per hari bulan ini/)).toBeVisible();
+  await expect(page.getByText(/Rp41\.000 per hari bulan ini/)).toBeVisible();
   await expect(page.getByRole("link", { name: /Budget tanpa kategori/ })).toBeVisible();
   await save(page, "budget-reference-390.png");
   await noSeriousA11y(page);
@@ -57,8 +57,8 @@ test("mengubah total memperbarui batas dan nominal sisa per hari", async ({ page
   await page.getByRole("button", { name: "Ubah total" }).click();
   await page.getByRole("textbox", { name: "Total budget bulanan" }).fill("2000000");
   await page.getByRole("button", { name: "Simpan" }).click();
-  await expect(page.getByText("dari Rp2.000.000", { exact: true }).first()).toBeVisible();
-  await expect(page.getByText(/Rp83\.333 per hari bulan ini/)).toBeVisible();
+  await expect(page.getByText("Rp2.000.000", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText(/Rp83\.000 per hari bulan ini/)).toBeVisible();
 });
 
 test("menambah alokasi, menawarkan kenaikan total, lalu menghapus alokasi ke tanpa kategori", async ({ page }) => {
@@ -80,7 +80,7 @@ test("menambah alokasi, menawarkan kenaikan total, lalu menghapus alokasi ke tan
   await page.getByRole("textbox", { name: "Batas kategori" }).fill("500000");
   await page.getByRole("button", { name: "Simpan" }).click();
   await page.getByRole("button", { name: "Naikkan total jadi Rp1.100.000" }).click();
-  await expect(page.getByText("dari Rp1.100.000")).toBeVisible();
+  await expect(page.getByText("Rp1.100.000", { exact: true }).first()).toBeVisible();
 
   const food = createBudgetReferenceFixture();
   food.budgets.push({ id: "budget-2026-12-food", month, categoryId: "food", limitMinor: 300_000, currency: "IDR" });
@@ -92,7 +92,9 @@ test("menambah alokasi, menawarkan kenaikan total, lalu menghapus alokasi ke tan
   await expect(dialog.getByText("Pengeluaran kategori ini akan masuk ke Budget tanpa kategori.")).toBeVisible();
   await dialog.getByRole("button", { name: "Hapus alokasi" }).click();
   await expect(page).toHaveURL(/\/budget\?month=2026-12$/);
-  await expect(page.getByRole("link", { name: /Terpakai Rp80\.000 dari Rp1\.000\.000/ })).toBeVisible();
+  const uncategorized = page.getByRole("link", { name: /Budget tanpa kategori/ });
+  await expect(uncategorized).toContainText("Rp80.000");
+  await expect(uncategorized).toContainText("Rp1.000.000");
   await noSeriousA11y(page);
 });
 

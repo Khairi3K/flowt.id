@@ -70,7 +70,7 @@ test("pencarian, filter kategori/akun/jenis/tanggal dan refresh URL", async ({ p
   const chosen = data.transactions.find((item) => item.type === "expense" && item.accountId === "acc-bca" && item.categoryId === "food")!;
   await page.goto("/transactions");
   await page.getByRole("textbox", { name: "Cari transaksi" }).fill(chosen.merchant || "Makanan");
-  await page.getByRole("button", { name: "Cari" }).click();
+  await page.getByRole("textbox", { name: "Cari transaksi" }).press("Enter");
   await expect(page).toHaveURL(/q=/);
   await expect(page.getByRole("link", { name: new RegExp(chosen.merchant || "Makanan", "i") }).first()).toBeVisible();
   await page.getByRole("button", { name: /Filter/ }).click();

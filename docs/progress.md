@@ -151,6 +151,23 @@
 - Verifikasi UX-3: `pnpm typecheck`, `pnpm lint`, `pnpm test` 149/149, `pnpm build`, `pnpm test:e2e` 67/67, E2E produksi 1/1, audit layout 315 pasangan, `pnpm design:check`, kontras 11/11 AA, sweep brand `src/` dan `public/` bersih. CPU 4×: dua long task (117ms dan 153ms), nol di atas 200ms. Screenshot web sudah ditinjau; safe-area, keypad, gestur Back, keyboard asli dan screen reader tetap perlu cek di HP fisik.
 - `last30days` query tertahan gerbang plan host; ringkasan pada `skill-log.md` mencatat batas itu dan sumber riset publik yang dipakai. Tidak memasang skill atau paket baru. UX-3 tidak memulai Fase 12; fase berikutnya tetap Fase 12.
 
+## Fase sisipan UX-4 — selesai (2026-12-09)
+
+- Menguji Plus Jakarta Sans, Manrope, DM Sans, dan IBM Plex Sans pada komponen nyata 390px. Memilih Plus Jakarta Sans; alasan, SIL Open Font License 1.1, pemuatan self-hosted saat build, dan angka `tnum` tercatat di [`ADR 0005`](adr/0005-typography.md). IBM Plex Mono dihapus dari bundle.
+- Memoles Flowt AI full-screen dengan `100dvh`, safe-area/visual viewport, composer di bawah, pemisah tanggal, avatar Flowt, sapaan natural, tombol pesan terbaru, state mengetik, serta picker model berbentuk sheet di HP dan popover dekat chip di layar lebar. Aksesibilitas dialog, badge tier dan restore fokus diuji. Tier model tetap gerbang klien; server perlu memvalidasi entitlement pada Fase 14/15.
+- Home mendapat tombol bantuan/pengaturan/logout berlabel, konfirmasi logout, dan toast; logout hanya menghapus sesi dan tidak menyentuh data demo. Header halaman memakai headset. Navigasi menampilkan “Biaya” di bawah 400px dan “Pengeluaran” mulai 400px; aria-label tetap “Pengeluaran”.
+- Merapikan banner dan ringkasan Home, isi Bahasa Indonesia, format tooltip tren, sumbu chart, budget, chip filter dan kolom pencarian transaksi. Satu pemetaan kategori menyediakan ikon konsisten. Seed menambahkan gaji bulanan, Netflix berharga wajar di kategori Hiburan, dan budget tetap bulat.
+- Capture 390×844 dan 430×932 ada di `docs/design/ux4/after/`, bersama chat 390×420 dan picker 390/1280. Baseline, temuan, spesimen font, dan contact sheet sebelum/sesudah disimpan di `docs/design/ux4/`. Audit layout dan verifikasi final tercatat setelah cek di bawah.
+- Trade dress dijaga: gambar myBCA hanya inspirasi kerapian dan hierarki. Tidak memakai logo, palet, ikon, atau font BCA. Tidak ada paket baru, backend, atau panggilan Gemini.
+- UX-4 selesai sebagai sisipan visual; Fase 12 tetap berikutnya dan belum dikerjakan.
+
+### Verifikasi UX-4
+
+- `pnpm typecheck`, `pnpm lint`, `pnpm test` (153/153), `pnpm build`, `pnpm test:e2e` (69 lulus, 1 baseline capture di-skip), `pnpm test:e2e:production` (1/1), `pnpm test:e2e:layout` (315 pasangan), dan `pnpm design:check`: lulus.
+- Layout audit: nol overflow horizontal, elemen di luar viewport, teks terpotong, target <44px, overlap, konten tertutup, atau temuan Axe; CLS maksimum 0,0492. E2E chat mencakup picker 320/360/390/430/768/1280px, viewport 390×420, pilihan/locked/Escape/klik luar, fokus kembali, dan posisi popover.
+- Sweep brand `replica-brand --avoid "Finku" --avoid "FinGPT"`: bersih. Screenshot “sebelum/sesudah” diperiksa pada 390/430px dan contact sheet ada di `docs/design/ux4/before-after-contact-sheet.png`.
+- Belum dites pada HP fisik: safe-area notch, keyboard asli saat chat, gestur Back, dan screen reader. Pemilik perlu mengecek kondisi perangkat tersebut.
+
 ## Utang teknis
 
 - Akun registrasi pada mock kehilangan kredensial verifikasi setelah reload atau logout karena password/digest tidak dipersist; gunakan login demo sampai autentikasi backend Fase 14.

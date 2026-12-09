@@ -1,6 +1,6 @@
 # Skill agent flowt.id
 
-Catatan penggunaan UX-3 dan hasil riset terdapat di [`design/ux3/skill-log.md`](design/ux3/skill-log.md). Tidak ada skill tambahan yang dipasang: kebutuhan ikon, SVG, motion, dan audit aksesibilitas sudah dipenuhi oleh skill project-local yang ada.
+Catatan penggunaan UX-3 dan UX-4 terdapat di [`design/ux3/skill-log.md`](design/ux3/skill-log.md) serta temuan UX-4 di [`design/ux4/findings.md`](design/ux4/findings.md). UX-4 memakai `ponytail`, `next-best-practices`, `vercel-react-best-practices`, `vercel-composition-patterns`, `frontend-design`, `unslop`, `humanizer`, `web-design-guidelines`, `webapp-testing`, `replica-diff` untuk menjaga batas trade dress, `systematic-debugging`, dan `verification-before-completion`. Tidak ada skill tambahan yang dipasang.
 
 Skill di bawah disalin ke `.agents/skills/` untuk Codex. Commit adalah SHA sumber yang ditinjau. Lisensi disimpan di folder skill bila disediakan repositori; dua repositori Vercel tidak mengirim file LICENSE pada checkout ini dan README menyatakan MIT.
 
