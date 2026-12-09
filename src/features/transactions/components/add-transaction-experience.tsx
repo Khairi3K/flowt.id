@@ -13,7 +13,7 @@ function AddTabs() {
   const requested = search.get("tab");
   const value = requested === "ai" || requested === "upload" ? requested : "manual";
   function select(tab: string) { router.replace(tab === "manual" ? "/add" : "/add?tab=" + tab, { scroll: false }); }
-  return <main className="min-h-dvh bg-canvas">
+  return <main data-ai-screen={value === "ai" ? "true" : undefined} className="min-h-dvh bg-canvas add-experience">
       <Tabs value={value} onValueChange={select} className="min-h-dvh w-full min-w-0">
         <header className="safe-top-padding rounded-b-panel bg-primary px-4 pb-4 pt-3 text-on-primary">
           <div className="mx-auto flex max-w-2xl items-center gap-3">
@@ -26,7 +26,7 @@ function AddTabs() {
           </div>
         </header>
         <TabsContent forceMount value="manual" className={value === "manual" ? "mx-auto mt-4 max-w-2xl" : "hidden"}><ManualTransactionPage embedded /></TabsContent>
-        <TabsContent forceMount value="ai" className={value === "ai" ? "mx-auto mt-4 max-w-3xl px-4" : "hidden"}><AssistantChat embedded /></TabsContent>
+        <TabsContent forceMount value="ai" className={value === "ai" ? "assistant-tab-content" : "hidden"}><AssistantChat embedded /></TabsContent>
         <TabsContent forceMount value="upload" className={value === "upload" ? "mx-auto mt-4 max-w-2xl" : "hidden"}><UploadScreen /></TabsContent>
       </Tabs>
   </main>;

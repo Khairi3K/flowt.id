@@ -6,6 +6,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
   type TouchEvent,
+  type CSSProperties,
 } from "react";
 import { IconButton } from "./icon-button";
 
@@ -22,6 +23,8 @@ interface ResponsiveDialogProps {
   title: string;
   description?: string;
   children: ReactNode;
+  contentClassName?: string;
+  contentStyle?: CSSProperties;
 }
 export function ResponsiveDialog({
   open,
@@ -29,6 +32,8 @@ export function ResponsiveDialog({
   title,
   description,
   children,
+  contentClassName = "",
+  contentStyle,
 }: ResponsiveDialogProps) {
   const mobile = useSyncExternalStore(
     subscribe,
@@ -50,7 +55,8 @@ export function ResponsiveDialog({
         <DialogPrimitive.Content
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
-          className={`flowt-dialog border-line bg-surface shadow-popover fixed z-50 border focus:outline-none ${mobile ? "flowt-dialog--mobile rounded-t-panel inset-x-0 bottom-0 w-full max-h-dvh overflow-y-auto p-5 safe-bottom-padding" : "flowt-dialog--desktop rounded-panel top-1/2 left-1/2 max-h-dvh -translate-x-1/2 -translate-y-1/2 overflow-y-auto p-6"}`}
+          style={contentStyle}
+          className={`flowt-dialog border-line bg-surface shadow-popover fixed z-50 border focus:outline-none ${mobile ? "flowt-dialog--mobile rounded-t-panel inset-x-0 bottom-0 w-full max-h-dvh overflow-y-auto p-5 safe-bottom-padding" : "flowt-dialog--desktop rounded-panel top-1/2 left-1/2 max-h-dvh -translate-x-1/2 -translate-y-1/2 overflow-y-auto p-6"} ${contentClassName}`}
         >
           {mobile && (
             <div

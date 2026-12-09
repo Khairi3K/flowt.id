@@ -38,4 +38,15 @@ describe("assistant tools and mock", () => {
     expect((await run("ceritakan cuaca"))[0]).toMatchObject({ type: "text-delta" });
     expect((await run("__error__"))[0]).toMatchObject({ type: "error" });
   });
+  it("answers greetings naturally and mock model variants never prepend template labels", async () => {
+    const hello = await run("halo");
+    expect(hello.map((event) => event.type === "text-delta" ? event.text : "").join("")).toMatch(/^Halo!/);
+    for (const modelId of ["flowt-5-0", "flowt-5-1"] as const) {
+      const client = new MockAssistantClient(true), controller = new AbortController();
+      const user: AssistantMessage = { id: "u", role: "user", content: "ceritakan cuaca", parts: [{ type: "text", text: "ceritakan cuaca" }], status: "done", createdAt: "2026-12-08T00:00:00Z" };
+      const events = [];
+      for await (const event of client.send({ conversationId: "test", messages: [user], context, signal: controller.signal, modelId })) events.push(event);
+      expect(events.map((event) => event.type === "text-delta" ? event.text : "").join("")).not.toMatch(/^(Analisis|Ringkasan|Analysis|Summary):/);
+    }
+  });
 });
