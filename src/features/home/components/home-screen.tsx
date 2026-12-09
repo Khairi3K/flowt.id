@@ -309,7 +309,7 @@ export function HomeShortcuts() {
     { href: "/assistant", label: t("assistant"), Icon: Bot },
     { href: "/recap", label: t("homeWeeklyRecap"), Icon: ArrowLeftRight },
     { href: "/reports", label: t("homeFinancialReport"), Icon: ChartNoAxesColumnIncreasing },
-    { href: "/add", label: t("homeUploadDocument"), Icon: FileUp },
+    { href: "/add?tab=upload", label: t("homeUploadDocument"), Icon: FileUp },
   ];
   return (
     <nav aria-label={t("homeShortcuts")}>

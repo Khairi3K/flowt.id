@@ -26,6 +26,7 @@ export function createManualTransactions(
   input: ManualTransactionForm,
   data: AppData,
   ids: TransactionIds,
+  source: "manual" | "assistant" | "upload" = "manual",
 ): Transaction[] {
   const value = manualTransactionSchema.parse(input);
   if (value.type === "transfer") {
@@ -45,6 +46,7 @@ export function createManualTransactions(
       merchant: "Transfer",
       categoryId: null,
       note: value.note,
+      source,
       fromAccountId: from.id,
       toAccountId: to.id,
     };
@@ -65,6 +67,7 @@ export function createManualTransactions(
         categoryId: feeCategory.id,
         note: value.note,
         relatedTransactionId: transfer.id,
+        source,
       },
     ];
   }
@@ -91,6 +94,7 @@ export function createManualTransactions(
     merchant: value.merchant,
     categoryId: category.id,
     note: value.note,
+    source,
     ...(bill ? { billId: bill.id, billDueDate: bill.dueDate } : {}),
   };
   return [transaction];

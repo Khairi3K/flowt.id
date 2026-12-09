@@ -2,6 +2,7 @@ import type { AppData } from "@/domain/types";
 import type { TransactionFilters, TransactionPage } from "@/domain/transaction-list";
 import type { DeletedTransactionSnapshot } from "@/domain/transaction-mutations";
 import type { ManualTransactionForm } from "@/domain/schemas";
+import type { ConversationRecord } from "@/features/assistant/types";
 
 export interface Repository {
   getData(): Promise<AppData>;
@@ -12,4 +13,13 @@ export interface Repository {
   updateTransaction(id: string, input: ManualTransactionForm): Promise<void>;
   deleteTransaction(id: string): Promise<DeletedTransactionSnapshot>;
   restoreTransaction(snapshot: DeletedTransactionSnapshot): Promise<void>;
+  listConversations(): Promise<ConversationRecord[]>;
+  getConversation(id: string): Promise<ConversationRecord | null>;
+  saveConversation(conversation: ConversationRecord): Promise<void>;
+  appendConversationMessage(id: string, message: ConversationRecord["messages"][number]): Promise<void>;
+  renameConversation(id: string, title: string): Promise<void>;
+  removeConversation(id: string): Promise<void>;
+  assistantQuota(today: string): Promise<number>;
+  consumeAssistantQuota(today: string, limit: number): Promise<number | null>;
+  importTransactions(inputs: ManualTransactionForm[], batchId: string): Promise<AppData>;
 }

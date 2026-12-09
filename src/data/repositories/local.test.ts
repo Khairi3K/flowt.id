@@ -2,6 +2,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { LocalRepository } from "./local";
 import { createDemoData } from "@/data/seed/demo";
+import type { ConversationRecord } from "@/features/assistant/types";
 
 describe("local repository", () => {
   beforeEach(() => localStorage.clear());
@@ -15,6 +16,20 @@ describe("local repository", () => {
     await repository.clearAll();
     expect((await repository.getData()).accounts).toHaveLength(0);
     expect(localStorage.getItem("flowt:data:v1")).toBeNull();
+    expect(localStorage.getItem("flowt:conversations:v1")).toBeNull();
+  });
+  it("stores conversation CRUD and resets the local message quota by Jakarta date", async () => {
+    const repository = new LocalRepository(localStorage);
+    const conversation: ConversationRecord = { id: "chat-1", title: "Kopi pagi", messages: [], createdAt: "2026-12-08T00:00:00Z", updatedAt: "2026-12-08T00:00:00Z" };
+    await repository.saveConversation(conversation);
+    await repository.appendConversationMessage(conversation.id, { id: "m1", role: "user", content: "hai", parts: [{ type: "text", text: "hai" }], status: "done", createdAt: conversation.createdAt });
+    await repository.renameConversation(conversation.id, "Catatan baru");
+    expect(await repository.listConversations()).toMatchObject([{ id: "chat-1", title: "Catatan baru", messages: [{ content: "hai" }] }]);
+    expect(await repository.consumeAssistantQuota("2026-12-08", 1)).toBe(1);
+    expect(await repository.consumeAssistantQuota("2026-12-08", 1)).toBeNull();
+    expect(await repository.assistantQuota("2026-12-09")).toBe(0);
+    await repository.removeConversation(conversation.id);
+    expect(await repository.getConversation(conversation.id)).toBeNull();
   });
   it("migrates v1 data once and keeps the old key as a recoverable copy", async () => {
     const data = createDemoData();

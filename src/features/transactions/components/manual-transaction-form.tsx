@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm, Controller, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -17,6 +18,7 @@ import { toast } from "@/components/ui/toast";
 import { translate } from "@/i18n/use-t";
 import { formatMoney } from "@/lib/money";
 import { isBillPaidForDueDate } from "@/domain/bills";
+import { useManualDraftStore } from "@/features/transactions/manual-draft-store";
 
 const t = (key: Parameters<typeof translate>[1], values?: Record<string, string | number>) => translate("id", key, values);
 
@@ -31,6 +33,8 @@ export function ManualTransactionForm({ data, today, transaction, relatedFee, on
   const searchParams = useSearchParams();
   const saveTransaction = useSaveManualTransaction();
   const updateTransaction = useUpdateTransaction();
+  const assistantDraft = useManualDraftStore((state) => state.draft);
+  const [assistantDraftApplied, setAssistantDraftApplied] = useState(false);
   const categoriesFor = (type: "expense" | "income") => data.categories.filter((category) => category.kind === type);
   const defaultCategory = categoriesFor("expense")[0]?.id ?? "";
   const prefilledBill = !transaction ? data.bills.find((bill) => bill.id === searchParams.get("billId")) : undefined;
@@ -38,14 +42,21 @@ export function ManualTransactionForm({ data, today, transaction, relatedFee, on
     ? { type: "transfer", amountMinor: transaction.amountMinor, fromAccountId: transaction.fromAccountId ?? transaction.accountId, toAccountId: transaction.toAccountId ?? "", feeAmountMinor: relatedFee?.amountMinor ?? 0, date: transaction.date, note: transaction.note }
     : transaction
       ? { type: transaction.type, amountMinor: transaction.amountMinor, accountId: transaction.accountId, categoryId: transaction.categoryId ?? "", merchant: transaction.merchant, ...(transaction.type === "expense" ? { billId: transaction.billId ?? "" } : {}), date: transaction.date, note: transaction.note }
-      : prefilledBill
+      : assistantDraft ?? (prefilledBill
         ? { type: "expense", amountMinor: prefilledBill.amountMinor, accountId: prefilledBill.accountId, categoryId: prefilledBill.categoryId, merchant: prefilledBill.name, billId: prefilledBill.id, date: today, note: "" }
-        : { type: "expense", amountMinor: 0, accountId: data.accounts[0]?.id ?? "", categoryId: defaultCategory, merchant: "", billId: "", date: today, note: "" };
+        : { type: "expense", amountMinor: 0, accountId: data.accounts[0]?.id ?? "", categoryId: defaultCategory, merchant: "", billId: "", date: today, note: "" });
   const form = useForm<ManualTransactionForm>({
     resolver: zodResolver(manualTransactionSchema),
     mode: "onChange",
     defaultValues: initialValues,
   });
+  useEffect(() => {
+    if (!transaction && assistantDraft) {
+      form.reset(assistantDraft);
+      queueMicrotask(() => setAssistantDraftApplied(true));
+      useManualDraftStore.getState().clear();
+    }
+  }, [assistantDraft, form, transaction]);
   const type = useWatch({ control: form.control, name: "type" });
   const fromAccountId = useWatch({ control: form.control, name: "fromAccountId" });
   const toAccountId = useWatch({ control: form.control, name: "toAccountId" });
@@ -85,7 +96,7 @@ export function ManualTransactionForm({ data, today, transaction, relatedFee, on
       let thresholdNotice: { message: string; month: string } | null = null;
       const result = transaction
         ? await updateTransaction.mutateAsync({ id: transaction.id, input: values })
-        : await saveTransaction.mutateAsync(values);
+      : await saveTransaction.mutateAsync(assistantDraftApplied ? { input: values, source: "assistant" } : values);
       const crossing = result?.thresholdCrossings?.toSorted((a, b) => b.threshold - a.threshold)[0];
       if (crossing) {
         const budgetName = crossing.categoryId

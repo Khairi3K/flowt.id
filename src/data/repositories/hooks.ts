@@ -112,19 +112,43 @@ export function useSaveManualTransaction() {
   const repository = useRepository();
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (input: ManualTransactionForm) => {
+    mutationFn: async (request: ManualTransactionForm | { input: ManualTransactionForm; source: "assistant" }) => {
+      const input = "input" in request ? request.input : request;
+      const source: "manual" | "assistant" = "input" in request ? request.source : "manual";
       const data = await repository.getData();
       const records = createManualTransactions(input, data, {
         transactionId: crypto.randomUUID(),
         feeTransactionId: crypto.randomUUID(),
         createdAt: new Date().toISOString(),
-      });
+      }, source).map((item) => ({ ...item, source }));
       const next = appendManualTransactions(data, records);
       const thresholdCrossings = detectThresholdCrossing(data, next);
       await repository.saveData(next);
       return { data: next, thresholdCrossings };
     },
     onSuccess: ({ data }) => syncData(queryClient, data),
+  });
+}
+export function useImportTransactions() {
+  const repository = useRepository(), queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ inputs, batchId }: { inputs: ManualTransactionForm[]; batchId: string }) => {
+      const before = await repository.getData();
+      const data = await repository.importTransactions(inputs, batchId);
+      return { data, batchId, thresholdCrossings: detectThresholdCrossing(before, data) };
+    },
+    onSuccess: ({ data }) => syncData(queryClient, data),
+  });
+}
+export function useUndoImport() {
+  const repository = useRepository(), queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (batchId: string) => {
+      const data = await repository.getData();
+      const next = { ...data, transactions: data.transactions.filter((tx) => tx.importBatchId !== batchId) };
+      await repository.saveData(next); return next;
+    },
+    onSuccess: (data) => syncData(queryClient, data),
   });
 }
 

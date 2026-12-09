@@ -17,6 +17,8 @@ export const transactionSchema = z.object({
       billId: z.string().optional(),
       billDueDate: z.iso.date().optional(),
   relatedTransactionId: z.string().optional(),
+  source: z.enum(["manual", "assistant", "upload"]).optional(),
+  importBatchId: z.string().optional(),
 });
 export const accountSchema = z.object({
   id: z.string().min(1),

@@ -132,7 +132,9 @@ test("empty state bisa salin budget, membuat saran, dan chip membuka Flowt AI", 
   await page.getByRole("button", { name: "Simpan saran budget" }).click();
   await expect(page.getByRole("region", { name: "Sisa budget" })).toBeVisible();
   await page.getByRole("link", { name: "Gimana caranya belanja lebih efisien?" }).click();
-  await expect(page).toHaveURL(/\/assistant\?prompt=/);
+  await expect(page).toHaveURL("/assistant");
+  await expect(page.getByText("Gimana caranya belanja lebih efisien?", { exact: true })).toBeVisible();
+  await expect(page.getByText("Tanya apa saja soal keuanganmu", { exact: false })).toHaveCount(0);
 });
 
 test("data demo menampilkan status beragam di HP, tablet, dan desktop", async ({ page }) => {

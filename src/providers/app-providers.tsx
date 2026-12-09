@@ -6,6 +6,7 @@ import { RepositoryProvider } from "@/data/repositories/provider";
 import { ToastViewport } from "@/components/ui/toast";
 import { AuthClientProvider } from "@/data/auth/provider";
 import { AuthRouteGuard } from "@/components/layout/auth-route-guard";
+import { AssistantProvider } from "@/features/assistant/provider";
 
 export function AppProviders({ children }: { children: ReactNode }) {
   const [client] = useState(
@@ -17,10 +18,12 @@ export function AppProviders({ children }: { children: ReactNode }) {
   return (
     <QueryClientProvider client={client}>
       <RepositoryProvider>
-        <AuthClientProvider>
-          <AuthRouteGuard>{children}</AuthRouteGuard>
-          <ToastViewport />
-        </AuthClientProvider>
+        <AssistantProvider>
+          <AuthClientProvider>
+            <AuthRouteGuard>{children}</AuthRouteGuard>
+            <ToastViewport />
+          </AuthClientProvider>
+        </AssistantProvider>
       </RepositoryProvider>
     </QueryClientProvider>
   );

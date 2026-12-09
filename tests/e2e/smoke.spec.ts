@@ -26,9 +26,7 @@ test("onboarding demo entry and mobile shell", async ({ page }) => {
   });
   await page.getByRole("link", { name: "Tambah" }).click();
   await expect(page).toHaveURL(/add/);
-  await expect(
-    page.getByRole("heading", { name: "Tambah transaksi" }),
-  ).toBeVisible();
+  await expect(page.getByRole("tablist", { name: "Jenis tambah transaksi" })).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -67,7 +65,8 @@ test("desktop navigation and phase routes", async ({ page }) => {
     "/help",
   ]) {
     await page.goto(route);
-    await expect(page.locator("h1").first()).toBeVisible();
+    if (route === "/add") await expect(page.getByRole("tablist", { name: "Jenis tambah transaksi" })).toBeVisible();
+    else await expect(page.locator("h1").first()).toBeVisible();
     if (route === "/home") {
       await expect(
         page.getByRole("navigation", { name: "Navigasi utama" }),

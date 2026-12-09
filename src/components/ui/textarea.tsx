@@ -1,11 +1,13 @@
 import { Send } from "lucide-react";
-import { useId, useRef, type TextareaHTMLAttributes } from "react";
+import { useId, useRef, type Ref, type TextareaHTMLAttributes } from "react";
 interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   label: string;
   helperText?: string;
   error?: string;
   onSend?: (value: string) => void;
   sendLabel?: string;
+  hideLabel?: boolean;
+  ref?: Ref<HTMLTextAreaElement>;
 }
 export function Textarea({
   label,
@@ -13,6 +15,8 @@ export function Textarea({
   error,
   onSend,
   sendLabel = "Kirim pesan",
+  hideLabel = false,
+  ref,
   id,
   className = "",
   ...props
@@ -23,12 +27,16 @@ export function Textarea({
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   return (
     <div className="grid gap-2">
-      <label htmlFor={inputId} className="text-body-sm font-title text-ink">
+      <label htmlFor={inputId} className={hideLabel ? "sr-only" : "text-body-sm font-title text-ink"}>
         {label}
       </label>
       <div className={`rounded-panel bg-surface focus-within:border-focus focus-within:ring-focus/20 flex items-end gap-2 border p-2 focus-within:ring-2 ${error ? "border-danger" : "border-border-input"}`}>
         <textarea
-          ref={textareaRef}
+          ref={(node) => {
+            textareaRef.current = node;
+            if (typeof ref === "function") ref(node);
+            else if (ref) ref.current = node;
+          }}
           id={inputId}
           aria-invalid={Boolean(error)}
           aria-describedby={error || helperText ? messageId : undefined}

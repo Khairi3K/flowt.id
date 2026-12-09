@@ -4,10 +4,15 @@ import type { Repository } from "./types";
 import { pageTransactions } from "@/domain/transaction-list";
 import { deleteTransactionData, restoreTransactionData, updateTransactionData, type DeletedTransactionSnapshot } from "@/domain/transaction-mutations";
 import type { ManualTransactionForm } from "@/domain/schemas";
+import { createManualTransactions, appendManualTransactions } from "@/domain/manual-transactions";
 import { migrateLegacyBudgetData } from "./migrations";
+import type { ConversationRecord } from "@/features/assistant/types";
+import { demoConversations } from "@/data/seed/demo-conversations";
 
 const STORAGE_KEY = "flowt:data:v2";
 const LEGACY_STORAGE_KEY = "flowt:data:v1";
+const CONVERSATIONS_KEY = "flowt:conversations:v1";
+const QUOTA_KEY = "flowt:assistant-quota:v1";
 const emptyData = (): AppData => ({
   profile: { id: "user-local", name: "", onboardedAt: null },
   accounts: [],
@@ -74,11 +79,14 @@ export class LocalRepository implements Repository {
     const data = createDemoData();
     data.profile.onboardedAt = new Date().toISOString();
     await this.saveData(data);
+    this.storage?.setItem(CONVERSATIONS_KEY, JSON.stringify(demoConversations));
     return data;
   }
   async clearAll(): Promise<void> {
     this.storage?.removeItem(STORAGE_KEY);
     this.storage?.removeItem(LEGACY_STORAGE_KEY);
+    this.storage?.removeItem(CONVERSATIONS_KEY);
+    this.storage?.removeItem(QUOTA_KEY);
   }
   async listTransactions(filters: import("@/domain/transaction-list").TransactionFilters, offset: number, limit: number) {
     const data = await this.getData();
@@ -98,5 +106,38 @@ export class LocalRepository implements Repository {
   async restoreTransaction(snapshot: DeletedTransactionSnapshot): Promise<void> {
     const data = await this.getData();
     await this.saveData(restoreTransactionData(data, snapshot));
+  }
+  async listConversations(): Promise<ConversationRecord[]> {
+    try { return JSON.parse(this.storage?.getItem(CONVERSATIONS_KEY) ?? "[]") as ConversationRecord[]; } catch { return []; }
+  }
+  async getConversation(id: string): Promise<ConversationRecord | null> { return (await this.listConversations()).find((item) => item.id === id) ?? null; }
+  async saveConversation(conversation: ConversationRecord): Promise<void> {
+    const rows = await this.listConversations(); const index = rows.findIndex((item) => item.id === conversation.id);
+    if (index < 0) rows.unshift(conversation); else rows[index] = conversation;
+    this.storage?.setItem(CONVERSATIONS_KEY, JSON.stringify(rows));
+  }
+  async appendConversationMessage(id: string, message: ConversationRecord["messages"][number]): Promise<void> {
+    const rows = await this.listConversations();
+    const item = rows.find((row) => row.id === id); if (!item) throw new Error("Percakapan tidak ditemukan.");
+    item.messages.push(message); item.updatedAt = new Date().toISOString(); await this.saveConversation(item);
+  }
+  async renameConversation(id: string, title: string): Promise<void> {
+    const rows = await this.listConversations(); const item = rows.find((row) => row.id === id); if (!item) throw new Error("Percakapan tidak ditemukan.");
+    item.title = title.trim().slice(0, 60) || item.title; item.updatedAt = new Date().toISOString(); await this.saveConversation(item);
+  }
+  async removeConversation(id: string): Promise<void> { this.storage?.setItem(CONVERSATIONS_KEY, JSON.stringify((await this.listConversations()).filter((item) => item.id !== id))); }
+  async assistantQuota(today: string): Promise<number> {
+    try { const saved = JSON.parse(this.storage?.getItem(QUOTA_KEY) ?? "{}") as { date?: string; count?: number }; return saved.date === today ? Number(saved.count ?? 0) : 0; } catch { return 0; }
+  }
+  async consumeAssistantQuota(today: string, limit: number): Promise<number | null> {
+    const count = await this.assistantQuota(today); if (count >= limit) return null;
+    this.storage?.setItem(QUOTA_KEY, JSON.stringify({ date: today, count: count + 1 })); return count + 1;
+  }
+  async importTransactions(inputs: ManualTransactionForm[], batchId: string): Promise<AppData> {
+    const data = await this.getData();
+    const transactions = inputs.flatMap((input) => createManualTransactions(input, data, { transactionId: crypto.randomUUID(), feeTransactionId: crypto.randomUUID(), createdAt: new Date().toISOString() }, "upload").map((item) => ({ ...item, importBatchId: batchId })));
+    const next = appendManualTransactions(data, transactions);
+    await this.saveData(next);
+    return next;
   }
 }

@@ -1,5 +1,5 @@
-import { ManualTransactionPage } from "@/features/transactions/components/manual-transaction-page";
+import { AddTransactionExperience } from "@/features/transactions/components/add-transaction-experience";
 
 export default function AddPage() {
-  return <ManualTransactionPage />;
+  return <AddTransactionExperience />;
 }

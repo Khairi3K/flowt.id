@@ -65,7 +65,7 @@ test("pengeluaran mengurangi saldo akun, memperbarui Home, dan tampil di detail 
   await page.setViewportSize({ width: 390, height: 844 });
   await loginDemo(page);
   await page.goto("/add");
-  await expect(page.getByRole("heading", { name: "Tambah transaksi" })).toBeVisible();
+  await expect(page.getByRole("tablist", { name: "Jenis tambah transaksi" })).toBeVisible();
   await save(page, "transaction-expense-empty.png");
   await expectNoSeriousA11yIssues(page);
   await fillAmount(page, "Rp25.000");

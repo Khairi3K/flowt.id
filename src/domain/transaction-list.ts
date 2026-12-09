@@ -16,6 +16,7 @@ export const transactionFiltersSchema = z.object({
   merchants: z.string().max(1200).regex(/^[\w,-]+$/).optional(),
   from: dateFilter.optional(),
   to: dateFilter.optional(),
+  importBatchId: idFilter.optional(),
 }).refine((filters) => !filters.from || !filters.to || filters.from <= filters.to, {
   path: ["to"],
   message: "Tanggal akhir harus setelah tanggal awal.",
@@ -25,7 +26,7 @@ export type TransactionFilters = z.infer<typeof transactionFiltersSchema>;
 export function parseTransactionFilters(input: Record<string, string | string[] | undefined>): TransactionFilters {
   const single = Object.fromEntries(Object.entries(input).map(([key, value]) => [key, Array.isArray(value) ? value[0] : value]));
   const result: TransactionFilters = {};
-  for (const key of ["q", "type", "account", "accounts", "category", "categories", "merchant", "merchants", "from", "to"] as const) {
+  for (const key of ["q", "type", "account", "accounts", "category", "categories", "merchant", "merchants", "from", "to", "importBatchId"] as const) {
     const value = transactionFiltersSchema.shape[key].safeParse(single[key]);
     if (value.success && value.data !== undefined && value.data !== "") {
       Object.assign(result, { [key]: value.data });
@@ -61,6 +62,7 @@ export function filterTransactions(
     if (merchantIds?.length && !merchantIds.includes(transaction.merchant.trim() ? transaction.merchant.trim().toLocaleLowerCase("id-ID") : "__empty__")) return false;
     if (filters.from && transaction.date < filters.from) return false;
     if (filters.to && transaction.date > filters.to) return false;
+    if (filters.importBatchId && transaction.importBatchId !== filters.importBatchId) return false;
     if (query) {
       const haystack = [transaction.merchant, transaction.note, transaction.categoryId ? names.get(transaction.categoryId) : ""]
         .filter(Boolean).join(" ").toLocaleLowerCase("id-ID");

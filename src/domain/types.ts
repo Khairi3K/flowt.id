@@ -55,6 +55,8 @@ export interface Transaction {
   billId?: string;
   billDueDate?: string;
   relatedTransactionId?: string;
+  source?: "manual" | "assistant" | "upload";
+  importBatchId?: string;
 }
 export interface Budget {
   id: string;
