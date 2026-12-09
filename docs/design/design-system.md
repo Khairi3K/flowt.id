@@ -25,7 +25,7 @@ Laporan kontras UX-2 untuk ketiga tema ada di [`ux2/contrast.json`](ux2/contrast
 
 ## Tipografi, bentuk, dan ikon
 
-- IBM Plex Sans dipakai untuk antarmuka dan nominal; uang memakai angka tabular. IBM Plex Mono tersedia untuk konteks teknis, bukan nominal.
+- Plus Jakarta Sans dipakai untuk antarmuka dan nominal, dimuat mandiri saat build via `next/font`; uang memakai fitur angka tabular `tnum`. Keputusan dan perbandingan spesimen tercatat di [`0005-typography.md`](../adr/0005-typography.md).
 - Skala teks: 12 / 14 / 16 / 20 / 28 / 36px. Display memakai `clamp()` supaya nilai panjang tetap muat pada layar sempit.
 - Skala ruang dasar 4px. Ritme bagian 8 / 16 / 24 / 32px; tinggi baris daftar 56 atau 64px.
 - Radius utama 8 / 12 / 20 / 24px. Lingkaran hanya untuk avatar, ikon, atau indikator kecil yang memang bundar. Elevasi terbatas pada bayangan kartu ringan dan popover.

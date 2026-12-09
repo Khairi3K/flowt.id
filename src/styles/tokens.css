@@ -170,9 +170,10 @@
   --layout-dialog-width: min(92vw, 32rem);
   --layout-dialog-height: 85dvh;
   --layout-sheet-height: 90dvh;
+  --layout-model-picker-max-height: 85dvh;
   --layout-account-slide-width: min(76vw, 15rem);
   --layout-chat-slot: 40px;
-  --layout-chat-user-width: 85%;
+  --layout-chat-user-width: 80%;
   --layout-chat-assistant-width: 92%;
   --layout-chat-composer-slot: 44px;
   --layout-chat-composer-max: 120px;
