@@ -1,0 +1,12 @@
+{
+  "route": "/home",
+  "viewport": "390x844",
+  "cpuThrottle": "4x",
+  "generatedAt": "2026-12-09T05:00:00.000Z",
+  "longTasksMs": [
+    120,
+    107
+  ],
+  "over200ms": 0,
+  "maximumMs": 120
+}

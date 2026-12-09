@@ -21,7 +21,7 @@ test("galeri komponen responsif, aksesibel, dan bisa difoto", async ({ browser }
     await expect(search).toHaveValue("");
     const sections = page.locator("[data-gallery-section]");
     const count = await sections.count();
-    expect(count).toBe(36);
+    expect(count).toBe(37);
     const size = viewport.width === 390 ? "390" : "1280";
     const directory = path.join(process.cwd(), "docs/design/screens/phase-03", size);
     await mkdir(directory, { recursive: true });
