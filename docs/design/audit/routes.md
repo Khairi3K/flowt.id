@@ -37,6 +37,7 @@ Route dinormalisasi dari `src/app/` (Next.js App Router 16.5.1). Route dengan pa
 | `/dev/home-preview` | `(dev)/dev/home-preview/page.tsx` | Aktif | State loading/error/empty Home |
 | `/dev/expenses-preview` | `(dev)/dev/expenses-preview/page.tsx` | Aktif | State preview Pengeluaran |
 | `/dev/transactions-preview` | `(dev)/dev/transactions-preview/page.tsx` | Aktif | State preview Transaksi |
+| `/dev/directions` | `(dev)/dev/directions/page.tsx` | Aktif | Perbandingan Home dan Flowt AI dengan tema bank-green, cobalt, graphite |
 | `/manifest.webmanifest` | `src/app/manifest.ts` | Aktif | Manifest PWA |
 | `/_not-found` | `src/app/not-found.tsx` | Aktif | Halaman not-found; audit dibuka melalui `/__ux-audit-not-found` |
 

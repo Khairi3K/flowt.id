@@ -24,7 +24,7 @@ Autentikasi memakai hooks TanStack Query yang memanggil interface `AuthClient`; 
 
 ## Layout dan identitas visual
 
-`src/components/layout/page.tsx` menyediakan `Page` dan `Section` untuk lebar konten, gutter, dan ritme bagian. `AppShell` menerapkan padding safe area dan navigasi bawah pada layar kecil; sidebar aktif mulai 1024px. Halaman fokus memakai lebar maksimum 760px. Token warna, ukuran, radius, elevasi, serta gerak berada di `src/styles/tokens.css`; arah visual dijelaskan di `docs/design/direction.md` dan `docs/design/design-system.md`.
+`src/components/layout/page.tsx` menyediakan `Page` dan `Section` untuk lebar konten, gutter, dan ritme bagian. Pola `Money` dan `ListGroup` menyediakan nominal tabular dan daftar transaksi dalam satu permukaan. `AppShell` menerapkan padding safe area dan navigasi bawah pada layar kecil; sidebar aktif mulai 1024px. Halaman fokus memakai lebar maksimum 760px. Token warna, ukuran, radius, elevasi, serta gerak berada di `src/styles/tokens.css`; arah visual dijelaskan di `docs/design/ux2/direction-v2.md` dan `docs/design/design-system.md`.
 
 ## Peta folder
 
@@ -81,6 +81,7 @@ docs/design/
 - `(focus)` untuk `/add`, `/assistant`, dan `/accounts/new`, tanpa navigasi utama.
 - Route fitur berikutnya tersedia sebagai stub sesuai nomor fase di tabel fase `AGENTS.md`.
 - `/dev/components` hanya untuk pratinjau desain selama development.
+- `/dev/directions` hanya untuk pratinjau desain selama development, menampilkan Home dan Flowt AI dengan tema `bank-green`, `cobalt`, dan `graphite`.
 - `/dev/home-preview` hanya untuk memeriksa state loading/error/empty Home selama development.
 - `/dev/transactions-preview` hanya untuk memeriksa state loading/error/empty daftar transaksi selama development.
 - `/dev/expenses-preview` hanya untuk memeriksa state loading/error/empty pengeluaran selama development.

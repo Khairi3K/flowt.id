@@ -128,6 +128,18 @@
 - Batas audit: capture `lang="en"` hanya mengganti atribut bahasa dokumen; UI belum menerapkan pemilihan bahasa secara menyeluruh. Laporan merinci hal ini dan perbedaan metode detektor baseline.
 - Fase 12 tetap berikutnya; UX-1 tidak memulai implementasinya.
 
+## Fase sisipan UX-2 — selesai (2026-12-09)
+
+- Mengubah arah visual dari hijau hutan/kertas hangat ke hijau bank `#126B49` pada permukaan putih/abu dingin, sesuai pilihan owner. Eksplorasi `bank-green`, `cobalt`, dan `graphite` ada di prototipe; radius tema diseragamkan ke token 8/12/16/20px. Font tetap IBM Plex Sans; nominal memakai angka tabular sans.
+- Merombak hierarki Home, nominal, pencarian/jenis transaksi, serta komposer Flowt AI. Composer kini satu permukaan, auto-grow tanpa resize, tombol kirim/stop eksplisit, saran horizontal, kuota dekat input, dan akses lampiran ke Upload. Chat tetap memakai adapter tiruan dan data lewat repository.
+- Memperbaiki minimum grid/flex di detail Budget dan ukuran target ikon. Home menampilkan saldo, akun, ringkasan dan transaksi secara berurutan; transaksi dan kartu chat berbagi komponen baris/uang.
+- Menambahkan capture 390px untuk layar utama dan 11 state chat, contact sheet yang dapat diregenerasi dengan `scripts/make-ux2-contact-sheets.py`, diff layout Home/Chat terhadap screenshot referensi, rubric 8 layar, simulasi inspeksi 5 detik, audit, benchmark, log skill, dan checklist perangkat fisik di `docs/design/ux2/`.
+- Audit Playwright final: 245 pasangan route/viewport (320, 360, 390, 430, 768, 1280, 1920px); 0 overflow, elemen di luar viewport, clipping teks, target <44px, overlap fixed/nav, pelanggaran axe, atau nilai radius/jarak terukur di luar skala. CLS maksimum route produk <0,1; prototipe dev `/dev/directions` mencatat 0.1397 dan tidak mewakili route produk.
+- Verifikasi final: `pnpm typecheck`, `pnpm lint`, `pnpm test` 146/146, `pnpm build`, `pnpm test:e2e` 66/66, `pnpm test:e2e:layout` 245 pasangan, `pnpm design:check`, dan sweep brand `replica-brand` bersih.
+- Layout diff referensi lama: Home 18.1 dan Chat 10.0 (`different`) karena referensi berupa crop tanpa shell Flowt; hasil bukan sasaran penyalinan trade dress. Tidak ada paket npm atau skill tambahan.
+- Batas audit: inspeksi lima detik adalah heuristik screenshot, bukan studi partisipan. `last30days` query tertahan gate plan host, jadi bukan riset runtime; pencarian web dipakai untuk benchmark produk. Keyboard, safe-area, gestur Back dan screen reader perangkat fisik belum diuji.
+- Fase 12 tetap berikutnya; UX-2 tidak memulai implementasi Fase 12.
+
 ## Utang teknis
 
 - Akun registrasi pada mock kehilangan kredensial verifikasi setelah reload atau logout karena password/digest tidak dipersist; gunakan login demo sampai autentikasi backend Fase 14.

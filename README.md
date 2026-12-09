@@ -2,7 +2,7 @@
 
 Aplikasi manajemen keuangan pribadi untuk mencatat saldo, pemasukan, pengeluaran, budget, tagihan, dan target tabungan dari semua rekening bank, e-wallet, dan dompet tunai dalam satu tempat. Dilengkapi asisten AI (Flowt AI) untuk mencatat transaksi lewat chat dan konsultasi keuangan.
 
-> **Status:** Fase 11 selesai; pass visual sisipan UX-1 selesai. Fase 12 berikutnya. Progres detail ada di [`docs/progress.md`](docs/progress.md).
+> **Status:** Fase 11 selesai; pass visual UX-1 dan UX-2 selesai. Fase 12 berikutnya. Progres detail ada di [`docs/progress.md`](docs/progress.md).
 
 ---
 
@@ -107,9 +107,9 @@ Peta lengkap dan aturan dependensi ada di [`docs/architecture.md`](docs/architec
 
 ## Desain
 
-Sumber arah visual Flowt ada di [`docs/design/direction.md`](docs/design/direction.md) dan token serta aturan komposisi ada di [`docs/design/design-system.md`](docs/design/design-system.md). Screenshot di `docs/design/reference/` menjadi catatan fitur dan alur.
+Sumber arah visual Flowt ada di [`docs/design/ux2/direction-v2.md`](docs/design/ux2/direction-v2.md); aturan token dan komposisi ada di [`docs/design/design-system.md`](docs/design/design-system.md). Eksplorasi UX-1 di [`docs/design/direction.md`](docs/design/direction.md) disimpan sebagai riwayat. Screenshot di `docs/design/reference/` menjadi catatan fitur dan alur.
 
-Warna utama hijau hutan di atas latar kertas hangat. Prioritas layar 390px; tablet memakai gutter lebih lebar, desktop memakai sidebar dan konten dengan lebar terbatas.
+Warna utama hijau bank di atas permukaan putih dan abu dingin. Prioritas layar 390px; tablet memakai gutter lebih lebar, desktop memakai sidebar dan konten dengan lebar terbatas.
 
 ---
 

@@ -1,4 +1,6 @@
-# Arah visual Flowt — UX-1
+# Arsip arah visual Flowt — UX-1
+
+> **Riwayat lama:** keputusan visual aktif sejak UX-2 ada di [`ux2/direction-v2.md`](ux2/direction-v2.md). Dokumen ini mempertahankan eksplorasi UX-1.
 
 ## Karakter
 

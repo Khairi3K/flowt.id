@@ -1,10 +1,10 @@
 # Design system Flowt
 
-Status: pass visual UX-1, diimplementasikan pada Fase 0–11. Arah, keputusan, dan dua alternatif palet ada di [`direction.md`](direction.md). Screenshot di `reference/` dipakai untuk mencatat fitur dan alur. Source visual Flowt adalah dokumen arah ini dan token di `src/styles/tokens.css`.
+Status: arah UX-2 aktif; fondasi komponen UX-1 tetap dipakai. Pilihan dan alternatif warna ada di [`ux2/direction-v2.md`](ux2/direction-v2.md), sementara [`direction.md`](direction.md) menjadi arsip arah sebelumnya. Token implementasi ada di `src/styles/tokens.css`.
 
 ## Arah
 
-Flowt terasa **tenang, cermat, membumi**. Dasarnya seperti kertas gading dengan tinta hijau hutan; terracotta menjadi tanda pengeluaran. Nominal dan perubahan arus menjadi fokus utama. Detail aliran muncul hemat pada navigasi, grafik, dan progres.
+Flowt terasa **tenang, cermat, membumi**. UX-2 memilih putih dan abu dingin dengan hijau bank yang lebih tegas; terracotta menjadi penanda pengeluaran yang hemat. Nominal dan perubahan arus menjadi fokus utama. Detail aliran muncul pada navigasi, grafik, dan progres.
 
 ## Warna dan kontras
 
@@ -12,20 +12,20 @@ Warna sumber ditulis dalam OKLCH di `tokens.css`; nilai hex tepat sebelum deklar
 
 | Peran | Token | Fallback |
 |---|---|---|
-| Aksi utama | `primary`, `primary-strong`, `on-primary` | `#175C33`, `#104324`, `#FFFFFF` |
-| Aksen sage | `accent`, `on-accent` | `#B9DDB6`, `#1B3824` |
-| Latar | `canvas`, `surface`, `surface-muted`, `surface-tint` | `#FAF8F2`, `#FEFDFA`, `#F3F0E7`, `#D5ECD9` |
-| Teks | `ink`, `muted`, `line`, `border-input` | `#19251C`, `#57645A`, `#D6DDD6`, `#849086` |
-| Semantik | `income`, `expense`, `warning`, `info` | `#1C5130`, `#953922`, `#73480D`, `#255938` |
+| Aksi utama | `primary`, `primary-strong`, `on-primary` | `#126B49`, `#0E563A`, `#FFFFFF` |
+| Aksen | `accent`, `on-accent` | `#B8E7CD`, `#153A2A` |
+| Latar | `canvas`, `surface`, `surface-muted`, `surface-tint` | `#F3F6F7`, `#FFFFFF`, `#EDF1F3`, `#DCEFE5` |
+| Teks | `ink`, `muted`, `line`, `border-input` | `#172820`, `#52616A`, `#D7E0E2`, `#7C8D91` |
+| Semantik | `income`, `expense`, `warning`, `info` | token semantic di `tokens.css`; tanda arus selalu menyertai warna |
 | Elevasi | `shadow-card`, `shadow-popover` | 1px halus, 8px popover |
 
-Primary OKLCH memakai hue 153°. Nilai biru lama `#0058E0` sekitar 216°; selisih hue terpendek 63°. CTA utama hijau. Pemasukan memakai tanda `+` dan hijau, pengeluaran memakai `−` dan terracotta. Warna tidak menjadi satu-satunya pembeda. Warna kategori ber-chroma rendah agar tidak berubah menjadi deretan badge.
+Primary OKLCH memakai hue 157°. Nilai biru lama `#0058E0` sekitar 216°; selisih hue terpendek 59°. CTA utama hijau. Pemasukan memakai tanda `+` dan hijau; pengeluaran memakai tanda `−` dan warna semantik hemat. Warna tidak menjadi satu-satunya pembeda. Warna kategori ber-chroma rendah agar tidak berubah menjadi deretan badge. Token cobalt dan graphite tersedia sebagai alternatif tema di prototipe UX-2.
 
-Laporan kontras seluruh pasangan teks/latar yang dipakai tersedia di [`audit/contrast-tokens.json`](audit/contrast-tokens.json); pemeriksaan dengan `contrast.py` menghasilkan 33 pasangan lulus WCAG AA. Setiap komponen baru memakai token semantik yang sama.
+Laporan kontras UX-2 untuk ketiga tema ada di [`ux2/contrast.json`](ux2/contrast.json); `contrast.py` memeriksa 24 pasangan tanpa kegagalan WCAG AA. Laporan [`audit/contrast-tokens.json`](audit/contrast-tokens.json) adalah catatan palet UX-1.
 
 ## Tipografi, bentuk, dan ikon
 
-- IBM Plex Sans dipakai untuk antarmuka; IBM Plex Mono untuk nominal. Kedua keluarga dimuat lewat `next/font`, angka nominal tabular.
+- IBM Plex Sans dipakai untuk antarmuka dan nominal; uang memakai angka tabular. IBM Plex Mono tersedia untuk konteks teknis, bukan nominal.
 - Skala teks: 12 / 14 / 16 / 20 / 28 / 36px. Display memakai `clamp()` supaya nilai panjang tetap muat pada layar sempit.
 - Skala ruang dasar 4px. Ritme bagian 8 / 16 / 24 / 32px; tinggi baris daftar 56 atau 64px.
 - Radius utama 8 / 12 / 16 / 20px. Lingkaran hanya untuk avatar, ikon, atau indikator kecil yang memang bundar. Elevasi terbatas pada bayangan kartu ringan dan popover.

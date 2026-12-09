@@ -1,0 +1,30 @@
+{
+  "color": {
+    "bank-green-ink": "#172820",
+    "bank-green-muted": "#52616a",
+    "bank-green-primary": "#126b49",
+    "bank-green-canvas": "#f3f6f7",
+    "bank-green-surface": "#ffffff",
+    "bank-green-on-primary": "#ffffff",
+    "bank-green-border-input": "#7c8d91",
+    "cobalt-ink": "#1b2738",
+    "cobalt-muted": "#526174",
+    "cobalt-primary": "#174f9a",
+    "cobalt-canvas": "#f3f6fb",
+    "cobalt-surface": "#ffffff",
+    "cobalt-on-primary": "#ffffff",
+    "cobalt-border-input": "#8190a6",
+    "graphite-ink": "#1b2a34",
+    "graphite-muted": "#52616a",
+    "graphite-primary": "#283948",
+    "graphite-canvas": "#f4f6f7",
+    "graphite-surface": "#ffffff",
+    "graphite-on-primary": "#ffffff",
+    "graphite-border-input": "#7d8c93"
+  },
+  "pairs": [
+    ["bank-green-ink", "bank-green-canvas"], ["bank-green-ink", "bank-green-surface"], ["bank-green-muted", "bank-green-canvas"], ["bank-green-muted", "bank-green-surface"], ["bank-green-primary", "bank-green-canvas"], ["bank-green-primary", "bank-green-surface"], ["bank-green-on-primary", "bank-green-primary"], ["bank-green-border-input", "bank-green-surface", "ui"],
+    ["cobalt-ink", "cobalt-canvas"], ["cobalt-ink", "cobalt-surface"], ["cobalt-muted", "cobalt-canvas"], ["cobalt-muted", "cobalt-surface"], ["cobalt-primary", "cobalt-canvas"], ["cobalt-primary", "cobalt-surface"], ["cobalt-on-primary", "cobalt-primary"], ["cobalt-border-input", "cobalt-surface", "ui"],
+    ["graphite-ink", "graphite-canvas"], ["graphite-ink", "graphite-surface"], ["graphite-muted", "graphite-canvas"], ["graphite-muted", "graphite-surface"], ["graphite-primary", "graphite-canvas"], ["graphite-primary", "graphite-surface"], ["graphite-on-primary", "graphite-primary"], ["graphite-border-input", "graphite-surface", "ui"]
+  ]
+}

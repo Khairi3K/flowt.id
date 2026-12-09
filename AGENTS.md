@@ -136,8 +136,8 @@ Agent **diizinkan mengarang** data (nama, tanggal, saldo, merchant, kurs) supaya
 
 ## 8. Desain
 
-- Arah visual Flowt: `docs/design/direction.md`; token dan aturan komposisi: `docs/design/design-system.md`. Screenshot di `docs/design/reference/` hanya menjadi daftar fitur dan alur, bukan acuan visual.
-- Palet utama hijau hutan di atas latar kertas hangat; CTA bukan kuning. Pemasukan memakai tanda `+` dan hijau, pengeluaran memakai `−` dan terracotta. Warna bukan satu-satunya pembeda.
+- Arah visual aktif: `docs/design/ux2/direction-v2.md`; token di `src/styles/tokens.css`. Screenshot di `docs/design/reference/` menjadi sumber fitur dan alur; UX-2 memakai hijau bank pilihan owner di atas permukaan putih/abu dingin.
+- Warna utama hijau untuk aksi dan navigasi aktif; pemasukan bertanda `+`, pengeluaran bertanda `?` dan memakai warna semantik seperlunya. Warna bukan satu-satunya pembeda.
 - Warna disimpan dalam OKLCH dengan fallback hex di `src/styles/tokens.css`. Viewport utama **390×844**; audit juga 320×568, 360×740, 430×932, 768×1024, 1024×768, 1280×800, 1440×900, dan 1920×1080.
 - **HP (<640px):** satu kolom dan bottom nav 5 tujuan: Home, Pengeluaran, Tambah, Budget, Transaksi.
 - **Tablet (640–1023px):** gutter 24px; grid kartu berpasangan saat lebarnya cukup.
@@ -147,7 +147,7 @@ Agent **diizinkan mengarang** data (nama, tanggal, saldo, merchant, kurs) supaya
 - Gerak mikro 80–160ms, standar 200–280ms, maksimum 450ms. Animasikan transform/opacity, hanya saat memberi umpan balik; hormati `prefers-reduced-motion`.
 - Target sentuh minimal 44px, kontras WCAG AA, fokus terlihat, setiap input punya label.
 
-**Dilarang (anti-slop):** gradien ungu/indigo/biru-ke-ungu, teks gradien, glow, neon, glassmorphism dekoratif, blob/orb, radius ekstrem, kartu bertingkat, bayangan tebal, garis di setiap baris, emoji sebagai ikon/menu, badge/pil berwarna tanpa arti, CTA ganda, ilustrasi generik, copy promosi kosong, animasi berulang/parallax/confetti, dan nilai arbitrer. Emoji hanya untuk konten buatan user atau sapaan Home yang sesuai.
+**Dilarang (anti-slop):** gradien ungu/indigo/biru-ke-ungu, teks gradien, glow, neon, glassmorphism dekoratif, blob/orb, radius ekstrem, kartu bertingkat, bayangan tebal, garis di setiap baris, emoji sebagai ikon/menu, badge/pil berwarna tanpa arti, CTA ganda, ilustrasi generik, copy promosi kosong, animasi berulang/parallax/confetti, dan nilai arbitrer. Emoji hanya untuk konten buatan user .
 
 ---
 
