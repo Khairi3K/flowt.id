@@ -76,4 +76,12 @@ describe("account activity", () => {
     };
     expect(() => saveAccountData(withBill, { ...account, currency: "SGD" })).toThrow(/Mata uang/);
   });
+  it("protects accounts linked to a goal until the goal moves to another account", () => {
+    const data = createDemoData();
+    const account = { ...data.accounts.find((item) => item.id === "acc-wise")!, id: "goal-account" };
+    const goal = { ...data.goals[0]!, accountId: account.id };
+    const withGoal = { ...data, accounts: [...data.accounts, account], goals: [goal] };
+    expect(() => deleteAccountData(withGoal, account.id)).toThrow(/target/);
+    expect(() => saveAccountData(withGoal, { ...account, currency: "SGD" })).toThrow(/Mata uang/);
+  });
 });

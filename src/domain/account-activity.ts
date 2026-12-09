@@ -51,6 +51,9 @@ export function accountDeletionBlockReason(data: AppData, accountId: string): st
   if (data.bills.some((bill) => bill.accountId === accountId)) {
     return "Pindahkan tagihan dari akun ini sebelum menghapusnya.";
   }
+  if (data.goals.some((goal) => goal.accountId === accountId)) {
+    return "Pindahkan target dari akun ini sebelum menghapusnya.";
+  }
   return null;
 }
 
@@ -64,7 +67,7 @@ export function saveAccountData(data: AppData, account: Account): AppData {
       transaction.accountId === account.id ||
       transaction.fromAccountId === account.id ||
       transaction.toAccountId === account.id,
-  ) || data.bills.some((bill) => bill.accountId === account.id);
+  ) || data.bills.some((bill) => bill.accountId === account.id) || data.goals.some((goal) => goal.accountId === account.id);
   if (hasActivity && current.currency !== account.currency) {
     throw new Error("Mata uang akun tidak bisa diubah setelah ada transaksi.");
   }

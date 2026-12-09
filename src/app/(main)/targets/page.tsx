@@ -1,4 +1,2 @@
-﻿import { PageStub } from "@/components/layout/page-stub";
-export default function Page() {
-  return <PageStub title="Target" phase={10} />;
-}
+import { TargetsDashboard } from "@/features/targets/components/targets-dashboard";
+export default function Page() { return <TargetsDashboard />; }
