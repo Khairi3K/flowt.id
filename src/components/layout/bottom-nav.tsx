@@ -6,7 +6,7 @@ import { BarChart3, House, Plus, ReceiptText, WalletCards } from "lucide-react";
 
 const links = [
   { href: "/home", label: "Home", Icon: House },
-  { href: "/expenses", label: "Arus kas", Icon: BarChart3 },
+  { href: "/expenses", label: "Keluar", Icon: BarChart3 },
   { href: "/add", label: "Tambah", Icon: Plus },
   { href: "/budget", label: "Budget", Icon: WalletCards },
   { href: "/transactions", label: "Transaksi", Icon: ReceiptText },

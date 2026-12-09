@@ -7,9 +7,9 @@ import type { TransactionFilters } from "@/domain/transaction-list";
 import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
 import { IconButton } from "@/components/ui/icon-button";
-import { Input } from "@/components/ui/input";
 import { ResponsiveDialog } from "@/components/ui/responsive-dialog";
 import { SelectField } from "@/components/ui/select-field";
+import { DateField } from "@/components/ui/date-field";
 
 const types: { value: TransactionType | ""; label: string }[] = [
   { value: "", label: "Semua" }, { value: "expense", label: "Pengeluaran" }, { value: "income", label: "Pemasukan" }, { value: "transfer", label: "Transfer" },
@@ -60,7 +60,7 @@ export function TransactionFiltersBar({ filters, accounts, categories, onApply, 
           </SelectField>
           <SelectField label="Akun" value={draft.account ?? ""} onChange={(event) => change("account", event.target.value)}><option value="">Semua akun</option>{accounts.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</SelectField>
           <SelectField label="Kategori" value={draft.category ?? ""} onChange={(event) => change("category", event.target.value)}><option value="">Semua kategori</option>{categories.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</SelectField>
-          <div className="grid grid-cols-2 gap-3"><Input label="Dari tanggal" type="date" value={draft.from ?? ""} onChange={(event) => change("from", event.target.value)} /><Input label="Sampai tanggal" type="date" value={draft.to ?? ""} onChange={(event) => change("to", event.target.value)} /></div>
+          <div className="grid grid-cols-2 gap-3"><DateField label="Dari tanggal" value={draft.from ?? ""} onChange={(event) => change("from", event.target.value)} /><DateField label="Sampai tanggal" value={draft.to ?? ""} onChange={(event) => change("to", event.target.value)} /></div>
           {draft.from && draft.to && draft.from > draft.to && <p role="alert" className="text-body-sm text-danger">Tanggal akhir harus setelah tanggal awal.</p>}
           <div className="grid grid-cols-2 gap-3"><Button type="button" variant="outline" onClick={() => { setDraft({}); onReset(); setOpen(false); }}>Reset</Button><Button type="submit" disabled={Boolean(draft.from && draft.to && draft.from > draft.to)}>Terapkan filter</Button></div>
         </form>

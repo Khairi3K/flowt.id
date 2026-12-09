@@ -7,8 +7,10 @@ import { Card } from "@/components/ui/card";
 import { AlertDialog } from "@/components/ui/alert-dialog";
 import { useAuthSession, useLogout } from "@/features/auth/hooks";
 import {
+  useMutateAppData,
   useClearRepositoryData,
   useLoadDemoData,
+  useRepositoryData,
 } from "@/data/repositories/hooks";
 import { translate } from "@/i18n/use-t";
 
@@ -18,6 +20,8 @@ export default function SettingsPage() {
   const logout = useLogout();
   const loadDemo = useLoadDemoData();
   const clearData = useClearRepositoryData();
+  const mutateData = useMutateAppData();
+  const { data: appData } = useRepositoryData();
   const [dataMessage, setDataMessage] = useState("");
   const label = translate("id", "authLogout");
   async function signOut() {
@@ -32,6 +36,9 @@ export default function SettingsPage() {
     await clearData.mutateAsync();
     setDataMessage(translate("id", "demoDataCleared"));
   }
+  async function setFreePlan() {
+    await mutateData.mutateAsync((current) => ({ ...current, profile: { ...current.profile, plan: "free" } }));
+  }
   return (
     <div className="flowt-page flowt-page--wide">
       <header className="grid gap-1">
@@ -44,6 +51,10 @@ export default function SettingsPage() {
           <p className="text-body-sm text-muted break-words">{session?.user.email}</p>
         </div>
         <Button variant="outline" loading={logout.isPending} onClick={() => void signOut()} className="text-danger border-danger w-full sm:w-fit">{label}</Button>
+      </Card>
+      <Card className="flex flex-wrap items-center justify-between gap-3">
+        <div><h2 className="text-title font-title">Paket</h2><p className="text-body-sm text-muted">{appData?.profile.plan === "premium" ? "Premium aktif" : "Gratis"}</p></div>
+        {appData?.profile.plan === "premium" && <Button variant="outline" loading={mutateData.isPending} onClick={() => void setFreePlan()}>Gunakan paket Gratis</Button>}
       </Card>
       <Card className="grid gap-3">
         <div className="grid gap-1">

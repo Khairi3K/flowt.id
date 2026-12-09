@@ -106,14 +106,14 @@ export function AccountForm({
         error={form.formState.errors.name?.message}
         {...form.register("name")}
       />
-      <SelectField label="Institusi" error={form.formState.errors.institutionId?.message} {...form.register("institutionId")}>
+      <SelectField label="Institusi" defaultValue={form.getValues("institutionId")} error={form.formState.errors.institutionId?.message} {...form.register("institutionId")}>
         {institutions.map((institution) => <option key={institution.id} value={institution.id}>{institution.name}</option>)}
       </SelectField>
       <div className="grid grid-cols-2 gap-3">
-        <SelectField label="Jenis akun" error={form.formState.errors.type?.message} {...form.register("type")}>
+        <SelectField label="Jenis akun" defaultValue={form.getValues("type")} error={form.formState.errors.type?.message} {...form.register("type")}>
           {accountTypes.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
         </SelectField>
-        <SelectField label="Mata uang" disabled={currencyLocked} error={form.formState.errors.currency?.message} {...form.register("currency")}>
+        <SelectField label="Mata uang" disabled={currencyLocked} defaultValue={form.getValues("currency")} error={form.formState.errors.currency?.message} {...form.register("currency")}>
           {currencies.map((value) => <option key={value} value={value}>{value}</option>)}
         </SelectField>
       </div>
@@ -133,7 +133,7 @@ export function AccountForm({
           </div>
         )}
       />
-      <SelectField label="Warna monogram" error={form.formState.errors.color?.message} {...form.register("color")}>
+      <SelectField label="Warna monogram" defaultValue={form.getValues("color")} error={form.formState.errors.color?.message} {...form.register("color")}>
         {colors.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
       </SelectField>
       {currencyLocked && <p className="text-caption text-muted">Mata uang dikunci karena akun ini sudah memiliki transaksi.</p>}

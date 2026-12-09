@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createDemoData } from "./demo";
 import { institutions } from "./institutions";
 import { getMonthBudget } from "@/domain/budget";
+import { accountBalance } from "@/domain/balances";
 
 describe("demo seed", () => {
   it("is deterministic and contains realistic multi-account history", () => {
@@ -20,6 +21,13 @@ describe("demo seed", () => {
   });
   it("has more than forty supported institutions", () =>
     expect(institutions.length).toBeGreaterThanOrEqual(40));
+  it("keeps non-credit seed balances non-negative and budget limits rounded to Rp10.000", () => {
+    const data = createDemoData("2026-12-09");
+    for (const account of data.accounts.filter((item) => item.type !== "credit")) {
+      expect(accountBalance(account, data.transactions), account.name).toBeGreaterThanOrEqual(0);
+    }
+    for (const budget of data.budgets) expect(budget.limitMinor % 10_000).toBe(0);
+  });
   it("seeds a monthly total, mixed category statuses, unallocated spending, and prior budgets", () => {
     const data = createDemoData("2026-12-08");
     const summary = getMonthBudget({ month: "2026-12", budgets: data.budgets, transactions: data.transactions, categories: data.categories, rates: data.rates, baseCurrency: "IDR", today: "2026-12-08" });

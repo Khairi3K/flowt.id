@@ -18,12 +18,17 @@ import { useAssistantQuota, useConsumeAssistantQuota, useConversations, useRemov
 import { useAssistantClient } from "../provider";
 import type { Account, Category, Transaction } from "@/domain/types";
 import type { AssistantMessage, AssistantPart, ConversationRecord } from "../types";
+import { ModelPicker } from "./model-picker";
+import { resolveFlowtModel, type FlowtModelId } from "../models";
 import { useManualDraftStore } from "@/features/transactions/manual-draft-store";
-import { jakartaDate } from "@/lib/dates";
+import { formatLocalDate, jakartaDate } from "@/lib/dates";
 import { formatMoney } from "@/lib/money";
 import { translate } from "@/i18n/use-t";
+import { useUiStore } from "@/stores/ui-store";
+import { accountBalance } from "@/domain/balances";
+import { FlowPattern } from "@/components/illustrations/flow-pattern";
 
-const t = (key: Parameters<typeof translate>[1]) => translate("id", key);
+const t = (key: Parameters<typeof translate>[1], values?: Record<string, string | number>) => translate("id", key, values);
 const suggestions = [
   ["assistantSuggestionTransaction", "assistantPromptTransaction"],
   ["assistantSuggestionHistory", "assistantPromptHistory"],
@@ -48,7 +53,7 @@ function CardPart({ part, accounts, categories, onSave, onEdit, onCancel, onUndo
     return <Card className="grid gap-3">
       {part.kind === "transaction" && categories.find((item) => item.id === String(p.categoryId ?? "")) && <CategoryIcon category={categories.find((item) => item.id === String(p.categoryId ?? ""))!} size="sm" />}
       <h3 className="text-title font-title text-ink">{saved ? t("assistantSaved") : part.kind === "budget" ? t("assistantBudgetDraft") : part.kind === "bill" ? t("reportBills") : t("assistantTransactionDraft")}</h3>
-      {part.kind === "transaction" ? <dl className="grid grid-cols-2 gap-x-3 gap-y-2 text-body-sm"><dt>{t("assistantAmount")}</dt><dd className="font-title tabular-nums">{formatMoney(Number(p.amountMinor ?? 0))}</dd><dt>{t("assistantAccount")}</dt><dd>{String(p.accountId ?? "â€”")}</dd><dt>{t("assistantCategory")}</dt><dd>{String(p.categoryId ?? "â€”")}</dd><dt>{t("assistantDate")}</dt><dd>{String(p.date ?? "")}</dd>{p.merchant !== undefined && <><dt>{t("assistantDescription")}</dt><dd>{String(p.merchant)}</dd></>}</dl> : part.kind === "bill" ? <p>{String(p.name ?? "")} Â· {String(p.dueDate ?? "")} Â· {formatMoney(Number(p.amountMinor ?? 0))}</p> : <p>{String(p.categoryId ?? t("assistantTotalBudget"))} Â· {formatMoney(Number(p.amountMinor ?? 0))}</p>}
+      {part.kind === "transaction" ? <dl className="grid grid-cols-2 gap-x-3 gap-y-2 text-body-sm"><dt>{t("assistantAmount")}</dt><dd className="font-title tabular-nums">{formatMoney(Number(p.amountMinor ?? 0))}</dd><dt>{t("assistantAccount")}</dt><dd>{accounts.find((account) => account.id === String(p.accountId ?? ""))?.name ?? t("accountDeleted")}</dd><dt>{t("assistantCategory")}</dt><dd>{categories.find((category) => category.id === String(p.categoryId ?? ""))?.name ?? t("budgetUncategorized")}</dd><dt>{t("assistantDate")}</dt><dd>{p.date ? formatLocalDate(String(p.date), "d MMM yyyy") : "—"}</dd>{p.merchant !== undefined && <><dt>{t("assistantDescription")}</dt><dd>{String(p.merchant)}</dd></>}</dl> : part.kind === "bill" ? <p>{String(p.name ?? "")} · {p.dueDate ? formatLocalDate(String(p.dueDate), "d MMM yyyy") : "—"} · {formatMoney(Number(p.amountMinor ?? 0))}</p> : <p>{categories.find((category) => category.id === String(p.categoryId))?.name ?? t("assistantTotalBudget")} · {formatMoney(Number(p.amountMinor ?? 0))}</p>}
       {saved && part.kind === "bill" ? <p role="status">{t("assistantSaved")}</p> : saved && p.savedId ? <div className="flex items-center justify-between gap-2"><Link href={"/transactions/" + String(p.savedId)} className="min-h-11 text-primary underline">{t("assistantViewSaved")}</Link><Button variant="outline" size="sm" onClick={onUndo}>{t("assistantUndo")}</Button></div> : saved ? <Button variant="outline" onClick={onUndo}>{t("assistantUndo")}</Button> : <div className="grid grid-cols-3 gap-2"><Button size="sm" onClick={onSave}>{t("assistantSave")}</Button><Button size="sm" variant="outline" onClick={onEdit}>{t("assistantEdit")}</Button><Button size="sm" variant="ghost" onClick={onCancel}>{t("assistantCancel")}</Button></div>}
     </Card>;
   }
@@ -61,13 +66,13 @@ function CardPart({ part, accounts, categories, onSave, onEdit, onCancel, onUndo
   }
   if (part.kind === "bills") {
     const rows = p.bills as Array<{ id: string; name: string; dueDate: string; amountMinor: number; currency: string }> ?? [];
-    return <Card className="grid gap-2"><h3 className="font-title">{t("assistantBillsReady")}</h3>{rows.length ? rows.slice(0, 5).map((row) => <Link key={row.id} href={"/bills/" + row.id} className="flex min-h-11 items-center justify-between gap-3 border-b border-line py-2 text-body-sm"><span className="min-w-0 truncate">{row.name}{" \u00b7 "}{row.dueDate}</span><Money amountMinor={row.amountMinor} currency={row.currency as never} size="body-sm" /></Link>) : <p className="text-body-sm text-muted">{t("assistantNoResults")}</p>}</Card>;
+    return <Card className="grid gap-2"><h3 className="font-title">{t("assistantBillsReady")}</h3>{rows.length ? rows.slice(0, 5).map((row) => <Link key={row.id} href={"/bills/" + row.id} className="flex min-h-11 items-center justify-between gap-3 border-b border-line py-2 text-body-sm"><span className="min-w-0 truncate">{row.name}{" \u00b7 "}{formatLocalDate(row.dueDate, "d MMM yyyy")}</span><Money amountMinor={row.amountMinor} currency={row.currency as never} size="body-sm" /></Link>) : <p className="text-body-sm text-muted">{t("assistantNoResults")}</p>}</Card>;
   }
   if (part.kind === "goals") {
     const rows = p.goals as Array<{ id: string; name: string; targetAmountMinor: number; currency: string }> ?? [];
     return <Card className="grid gap-2"><h3 className="font-title">{t("assistantGoalsReady")}</h3>{rows.length ? rows.slice(0, 5).map((row) => <Link key={row.id} href="/targets" className="flex min-h-11 items-center justify-between gap-3 border-b border-line py-2 text-body-sm"><span className="min-w-0 truncate">{row.name}</span><Money amountMinor={row.targetAmountMinor} currency={row.currency as never} size="body-sm" /></Link>) : <p className="text-body-sm text-muted">{t("assistantNoResults")}</p>}</Card>;
   }
-  if (part.kind === "simulation") return <Card className="grid gap-2"><h3 className="font-title">{t("assistantSavingsSimulation")}</h3><p>{t("assistantTarget")}: {formatMoney(Number(p.targetAmountMinor))}</p><p>{t("assistantMonthsNeeded")}: {Number(p.months)}</p></Card>;
+  if (part.kind === "simulation") { const scenarios = p.scenarios as number[] | undefined; return <Card className="grid gap-2"><h3 className="font-title">{t("assistantSavingsSimulation")}</h3><p>{t("assistantTarget")}: {formatMoney(Number(p.targetAmountMinor))}</p><p>{t("assistantMonthsNeeded")}: {Number(p.months)}</p>{scenarios && <div className="grid gap-2 border-t border-line pt-2 text-body-sm"><p>{t("assistantScenarioSlow")}: {scenarios[0]} {t("assistantScenarioMonths")}</p><p>{t("assistantScenarioFast")}: {scenarios[1]} {t("assistantScenarioMonths")}</p></div>}</Card>; }
   const summary = p as { incomeMinor?: number; expenseMinor?: number; netMinor?: number; expenseByCategory?: Array<{ name: string; amountMinor: number }> };
   return <Card className="grid gap-2"><h3 className="font-title">{t("assistantPeriodSummary")}</h3><p className="flex items-center justify-between gap-2">{t("reportIncome")}: <Money amountMinor={summary.incomeMinor ?? 0} tone="income" showSign /></p><p className="flex items-center justify-between gap-2">{t("reportExpense")}: <Money amountMinor={summary.expenseMinor ?? 0} tone="expense" /></p><p className="flex items-center justify-between gap-2">{t("assistantNet")}: <Money amountMinor={summary.netMinor ?? 0} showSign /></p>{summary.expenseByCategory?.slice(0, 3).map((c) => <p key={c.name} className="flex items-center justify-between gap-2 text-body-sm"><span>{c.name}</span><Money amountMinor={c.amountMinor} size="body-sm" /></p>)}</Card>;
 }
@@ -82,14 +87,29 @@ export function AssistantChat({ embedded = false }: { embedded?: boolean }) {
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [attachmentOpen, setAttachmentOpen] = useState(false);
   const [activeConversation, setActiveConversation] = useState<ConversationRecord | null>(null);
+  const defaultModelId = useUiStore((state) => state.assistantModelId);
+  const setDefaultModelId = useUiStore((state) => state.setAssistantModelId);
+  const [selectedModelId, setSelectedModelId] = useState<FlowtModelId>(defaultModelId as FlowtModelId);
   const [announcement, setAnnouncement] = useState("");
   const [online, setOnline] = useState(true), [showLatest, setShowLatest] = useState(false);
-  const listRef = useRef<HTMLDivElement>(null), inputRef = useRef<HTMLTextAreaElement>(null), menuRef = useRef<HTMLDetailsElement>(null), controller = useRef<AbortController | null>(null), promptSent = useRef(false), atBottom = useRef(true);
-  const remaining = Math.max(0, assistantQuotaLimit - (quota.data ?? 0));
+  const listRef = useRef<HTMLDivElement>(null), inputRef = useRef<HTMLTextAreaElement>(null), menuRef = useRef<HTMLDivElement>(null), menuTriggerRef = useRef<HTMLButtonElement>(null), controller = useRef<AbortController | null>(null), promptSent = useRef(false), atBottom = useRef(true);
+  const premium = dataQuery.data?.profile.plan === "premium";
+  const requestedModel = resolveFlowtModel(selectedModelId);
+  const activeModel = !premium && requestedModel.tier === "premium" ? resolveFlowtModel("flowt-4-5") : requestedModel;
+  const remaining = premium || activeModel.id !== "flowt-4-5" ? Number.POSITIVE_INFINITY : Math.max(0, assistantQuotaLimit - (quota.data ?? 0));
   const assistantName = dataQuery.data?.profile.name.trim().replace(/^(?:kak|ibu|bapak|pak|bu)\s+/i, "").split(/\s+/)[0] ?? "";
   useEffect(() => { const timer = window.setInterval(() => setToday(jakartaDate()), 60_000); return () => window.clearInterval(timer); }, []);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const outside = (event: PointerEvent) => { if (!menuRef.current?.contains(event.target as Node)) setMenuOpen(false); };
+    const escape = (event: globalThis.KeyboardEvent) => { if (event.key === "Escape") { setMenuOpen(false); menuTriggerRef.current?.focus(); } };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", escape); };
+  }, [menuOpen]);
   useEffect(() => {
     const viewport = window.visualViewport;
     const updateHeight = () => document.documentElement.style.setProperty("--chat-viewport-height", `${viewport?.height ?? window.innerHeight}px`);
@@ -101,13 +121,15 @@ export function AssistantChat({ embedded = false }: { embedded?: boolean }) {
   }, []);
   const persist = useCallback((items: AssistantMessage[], id: string) => {
     const first = items.find((m) => m.role === "user")?.content ?? t("assistantNewChat");
-    void saveConversation.mutateAsync({ id, title: first.slice(0, 40), messages: items, createdAt: items[0]?.createdAt ?? new Date().toISOString(), updatedAt: new Date().toISOString() });
-  }, [saveConversation]);
+    void saveConversation.mutateAsync({ id, title: first.slice(0, 40), messages: items, createdAt: items[0]?.createdAt ?? new Date().toISOString(), updatedAt: new Date().toISOString(), modelId: activeModel.id });
+  }, [saveConversation, activeModel.id]);
   const send = useCallback(async (raw: string) => {
     const text = raw.trim();
-    if (!text || busy || remaining <= 0 || !dataQuery.data) return;
-    const quotaCount = await consumeQuota.mutateAsync();
-    if (quotaCount === null) return;
+    if (!text || busy || (remaining <= 0 && !premium) || !dataQuery.data) return;
+    if (!premium && activeModel.id === "flowt-4-5") {
+      const quotaCount = await consumeQuota.mutateAsync();
+      if (quotaCount === null) return;
+    }
     const now = new Date().toISOString();
     const user: AssistantMessage = { id: uuid(), role: "user", content: text, parts: [{ type: "text", text }], status: "done", createdAt: now };
     const assistant: AssistantMessage = { id: uuid(), role: "assistant", content: "", parts: [], status: "streaming", createdAt: now };
@@ -115,7 +137,7 @@ export function AssistantChat({ embedded = false }: { embedded?: boolean }) {
     const abort = new AbortController(); controller.current = abort;
     let answer = "";
     try {
-      for await (const event of client.send({ conversationId, messages: [...messages, user], context: { data: dataQuery.data, today }, signal: abort.signal })) {
+      for await (const event of client.send({ conversationId, messages: [...messages, user], context: { data: dataQuery.data, today }, signal: abort.signal, modelId: activeModel.id })) {
         if (abort.signal.aborted) break;
         if (event.type === "text-delta") { answer += event.text; setMessages((current) => current.map((m) => m.id === assistant.id ? { ...m, content: answer, parts: [{ type: "text", text: answer }] } : m)); }
         else if (event.type === "card") { setMessages((current) => current.map((m) => m.id === assistant.id ? { ...m, parts: [...m.parts, event.part] } : m)); }
@@ -126,7 +148,7 @@ export function AssistantChat({ embedded = false }: { embedded?: boolean }) {
     } catch {
       setMessages((current) => { const next = current.map((m) => m.id === assistant.id ? { ...m, status: "error" as const, content: t("assistantError"), parts: [{ type: "text" as const, text: t("assistantError") }] } : m); persist(next, conversationId); return next; });
     } finally { setBusy(false); controller.current = null; inputRef.current?.focus(); }
-  }, [busy, remaining, dataQuery.data, consumeQuota, messages, client, conversationId, today, persist]);
+  }, [busy, remaining, premium, activeModel.id, dataQuery.data, consumeQuota, messages, client, conversationId, today, persist]);
   useEffect(() => { if (!listRef.current || !atBottom.current) return; listRef.current.scrollTop = listRef.current.scrollHeight; setShowLatest(false); }, [messages]);
   useEffect(() => {
     const prompt = search.get("prompt");
@@ -134,8 +156,9 @@ export function AssistantChat({ embedded = false }: { embedded?: boolean }) {
   }, [search, send, router, embedded, dataQuery.data, busy]);
   function submit(event: FormEvent) { event.preventDefault(); void send(input); }
   function keyDown(event: KeyboardEvent<HTMLTextAreaElement>) { if (event.key === "Enter" && !event.shiftKey && window.matchMedia("(pointer: fine)").matches) { event.preventDefault(); void send(input); } }
-  function newChat() { controller.current?.abort(); setMessages([]); setConversationId(uuid()); setActiveConversation(null); setHistoryOpen(false); if (menuRef.current) menuRef.current.open = false; }
-  function openConversation(conversation: ConversationRecord) { setMessages(conversation.messages); setConversationId(conversation.id); setActiveConversation(conversation); setHistoryOpen(false); }
+  function newChat() { controller.current?.abort(); setMessages([]); setConversationId(uuid()); setSelectedModelId(premium ? defaultModelId as FlowtModelId : "flowt-4-5"); setActiveConversation(null); setHistoryOpen(false); setMenuOpen(false); }
+  function openConversation(conversation: ConversationRecord) { setMessages(conversation.messages); setConversationId(conversation.id); setSelectedModelId(premium ? resolveFlowtModel(conversation.modelId).id : "flowt-4-5"); setActiveConversation(conversation); setHistoryOpen(false); setMenuOpen(false); }
+  function selectModel(id: FlowtModelId) { setSelectedModelId(id); setDefaultModelId(id); if (activeConversation) { const notice: AssistantMessage = { id: uuid(), role: "assistant", content: t("assistantModelSwitched", { model: resolveFlowtModel(id).label }), parts: [], status: "done", createdAt: new Date().toISOString() }; setMessages((current) => { const messages = [...current, notice]; void saveConversation.mutateAsync({ ...activeConversation, modelId: id, messages, updatedAt: notice.createdAt }); return messages; }); } }
   async function saveDraft(messageId: string, partIndex: number, part: AssistantPart) {
     if (part.type !== "draft") return;
     if (part.kind === "transaction") {
@@ -168,29 +191,31 @@ export function AssistantChat({ embedded = false }: { embedded?: boolean }) {
     useManualDraftStore.getState().setDraft(form); router.push("/add?tab=manual");
   }
   useEffect(() => { const element = inputRef.current; if (!element) return; element.style.height = "auto"; element.style.height = `${Math.min(element.scrollHeight, 120)}px`; }, [input]);
-  const pageClass = embedded ? "assistant-page--embedded mx-auto flex w-full max-w-3xl flex-col" : "assistant-page--full mx-auto flex w-full max-w-page flex-col bg-canvas";
-  return <section className={pageClass}>
-    <header className="flex shrink-0 items-center gap-3 border-b border-line bg-surface px-3 pb-3 safe-top-padding pt-2 text-ink">
+  const pageClass = embedded ? "assistant-page--embedded mx-auto flex w-full max-w-3xl flex-col" : "assistant-page--full assistant-page--desktop mx-auto grid w-full max-w-page bg-canvas";
+  return <section data-ai-mode="mock" className={pageClass}>
+    <header className="assistant-header relative flex shrink-0 items-center gap-3 overflow-hidden px-3 pb-3 safe-top-padding pt-2 text-on-primary">
+      <FlowPattern className="assistant-header__pattern" />
       <Link href={embedded ? "/home" : "/home"} aria-label={t("assistantBack")} className="grid size-11 shrink-0 place-items-center rounded-control hover:bg-surface-muted"><ArrowLeft aria-hidden="true" /></Link>
-      <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-control bg-primary text-on-primary"><span className="size-3 rotate-45 rounded-row bg-current" /></span>
-      <div className="min-w-0 flex-1"><h1 className="text-title font-title leading-tight">Flowt AI</h1><p role="status" className="text-caption text-muted">{online ? t("assistantDemoMode") : t("assistantOffline")}</p></div>
-      <details ref={menuRef} className="relative"><summary className="grid size-11 cursor-pointer list-none place-items-center rounded-control hover:bg-surface-muted" aria-label={t("assistantMenu")}><Ellipsis aria-hidden="true" /></summary><div className="absolute right-0 z-20 grid w-48 gap-1 rounded-control border border-line bg-surface p-2 text-ink shadow-popover"><button className="min-h-11 text-left" onClick={newChat}>{t("assistantNewChat")}</button><button className="min-h-11 text-left" onClick={() => { setHistoryOpen(true); if (menuRef.current) menuRef.current.open = false; }}>{t("assistantHistory")}</button><button className="min-h-11 text-left" onClick={() => { if (activeConversation) void removeConversation.mutateAsync(activeConversation.id); newChat(); }}>{t("assistantDeleteChat")}</button></div></details>
+      <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-control bg-white/10 text-on-primary"><Bot size={20}/></span>
+      <div className="min-w-0 flex-1"><h1 className="text-title font-title leading-tight">Flowt AI</h1><p role="status" className="text-caption text-on-primary/85">{activeModel.label}{!online && <span> · {t("assistantOffline")}</span>}</p></div>
+      <div ref={menuRef} className="relative"><button ref={menuTriggerRef} type="button" aria-label={t("assistantMenu")} aria-expanded={menuOpen} aria-haspopup="menu" onClick={() => setMenuOpen((open) => !open)} className="grid size-11 place-items-center rounded-control hover:bg-white/10"><Ellipsis aria-hidden="true" /></button>{menuOpen && <div role="menu" className="absolute right-0 z-20 grid w-48 gap-1 rounded-control border border-line bg-surface p-2 text-ink shadow-popover"><button role="menuitem" className="min-h-11 text-left" onClick={newChat}>{t("assistantNewChat")}</button><button role="menuitem" className="min-h-11 text-left" onClick={() => { setHistoryOpen(true); setMenuOpen(false); }}>{t("assistantHistory")}</button><button role="menuitem" className="min-h-11 text-left" onClick={() => { if (activeConversation) void removeConversation.mutateAsync(activeConversation.id); newChat(); }}>{t("assistantDeleteChat")}</button></div>}</div>
     </header>
     <div ref={listRef} role="log" aria-label={t("assistantConversation")} onScroll={(event) => { const el = event.currentTarget; atBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < 48; setShowLatest(!atBottom.current); }} className="relative min-h-0 flex-1 overflow-y-auto px-4 py-4">
       {!messages.length ? <div className="mx-auto grid min-h-full w-full max-w-xl content-center gap-4 py-4"><div className="grid gap-1"><h2 className="text-h2 font-h2 text-ink">{t("assistantHello").replace("{name}", assistantName)}</h2><p className="text-body-sm text-muted">{t("assistantSubtitle")}</p></div><div className="grid grid-cols-2 gap-2">{capabilities.map(([title, prompt, Icon]) => <button key={title} onClick={() => void send(t(prompt))} className="grid min-h-24 content-start gap-2 rounded-control border border-line bg-surface p-3 text-left hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus"><Icon size={20} className="text-primary" aria-hidden="true"/><span className="text-body-sm font-title text-ink">{t(title)}</span><span className="line-clamp-2 text-caption text-muted">{t(prompt)}</span></button>)}</div></div>
-        : <ol className="mx-auto grid max-w-3xl gap-4">{messages.map((message, index) => <li key={message.id} className={message.role === "user" ? "ml-auto chat-user-message rounded-panel bg-primary px-4 py-3 text-on-primary" : "grid chat-assistant-message chat-message-grid gap-2"}>{index === 0 || (!messages[index - 1] || jakartaDate(new Date(messages[index - 1]!.createdAt)) !== jakartaDate(new Date(message.createdAt))) ? <span className="col-span-full mx-auto text-caption text-muted">{jakartaDate(new Date(message.createdAt)) === today ? "Hari ini" : jakartaDate(new Date(message.createdAt))}</span> : null}{message.role === "assistant" && <span className="grid size-9 place-items-center rounded-full bg-surface-tint text-primary"><Bot aria-hidden="true" size={20} /></span>}<div className={message.role === "assistant" ? "grid gap-2" : ""}>{message.role === "assistant" && message.content && <TextContent text={message.content} />}{message.role === "user" && <p className="whitespace-pre-wrap">{message.content}</p>}{message.parts.filter((p) => p.type !== "text").map((part, i) => <CardPart key={i} part={part} accounts={dataQuery.data?.accounts ?? []} categories={dataQuery.data?.categories ?? []} onSave={() => void saveDraft(message.id, i + (message.content ? 1 : 0), part)} onEdit={() => editDraft(part)} onCancel={() => updatePart(message.id, i + (message.content ? 1 : 0), { type: "text", text: "" })} onUndo={() => { if (part.type === "draft" && part.payload.savedId) void deleteTransaction.mutateAsync(String(part.payload.savedId)); }} />)}{message.status === "streaming" && <span className="text-caption text-muted">{t("assistantTyping")}</span>}{message.status === "error" && <Button size="sm" variant="outline" onClick={() => void send(messages.filter((m) => m.role === "user").at(-1)?.content ?? "")}>{t("assistantRetry")}</Button>}{message.role === "assistant" && <button className="min-h-11 w-fit text-caption text-muted" aria-label={t("assistantCopy")} onClick={() => void navigator.clipboard.writeText(message.content)}><Copy size={14} /></button>}</div></li>)}</ol>}
+        : <ol className="mx-auto grid max-w-3xl gap-4">{messages.map((message, index) => { const localDate = jakartaDate(new Date(message.createdAt)); const previousDate = messages[index - 1] ? jakartaDate(new Date(messages[index - 1]!.createdAt)) : null; return <li key={message.id} className={message.role === "user" ? "ml-auto chat-user-message rounded-panel bg-primary px-4 py-3 text-on-primary" : "grid chat-assistant-message chat-message-grid gap-2"}>{index === 0 || previousDate !== localDate ? <span className={`col-span-full mx-auto text-caption ${message.role === "user" ? "text-on-primary" : "text-muted"}`}>{localDate === today ? "Hari ini" : formatLocalDate(localDate, "d MMM yyyy")}</span> : null}{message.role === "assistant" && <span className="grid size-9 place-items-center rounded-full bg-surface-tint text-primary"><Bot aria-hidden="true" size={20} /></span>}<div className={message.role === "assistant" ? "grid gap-2" : ""}>{message.role === "assistant" && message.content && <TextContent text={message.content} />}{message.role === "user" && <p className="whitespace-pre-wrap">{message.content}</p>}{message.parts.filter((p) => p.type !== "text").map((part, i) => <CardPart key={i} part={part} accounts={dataQuery.data?.accounts ?? []} categories={dataQuery.data?.categories ?? []} onSave={() => void saveDraft(message.id, i + (message.content ? 1 : 0), part)} onEdit={() => editDraft(part)} onCancel={() => updatePart(message.id, i + (message.content ? 1 : 0), { type: "text", text: "" })} onUndo={() => { if (part.type === "draft" && part.payload.savedId) void deleteTransaction.mutateAsync(String(part.payload.savedId)); }} />)}{message.status === "streaming" && <span className="text-caption text-muted">{t("assistantTyping")}</span>}{message.status === "error" && <Button size="sm" variant="outline" onClick={() => void send(messages.filter((m) => m.role === "user").at(-1)?.content ?? "")}>{t("assistantRetry")}</Button>}{message.role === "assistant" && <button className="min-h-11 w-fit text-caption text-muted" aria-label={t("assistantCopy")} onClick={() => void navigator.clipboard.writeText(message.content)}><Copy size={14} /></button>}</div></li>; })}</ol>}
       {showLatest && <button type="button" onClick={() => { if (listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight; atBottom.current = true; setShowLatest(false); }} className="sticky bottom-1 mx-auto grid min-h-11 place-items-center rounded-pill border border-line bg-surface px-4 text-body-sm text-primary shadow-card focus-visible:outline-2 focus-visible:outline-focus">Ke pesan terbaru</button>}
     </div>
+    {!embedded && dataQuery.data && <aside className="assistant-context-panel" aria-label="Ringkasan akun"><h2 className="text-title font-title">Ringkasan</h2><p className="text-caption text-muted">Saldo per rekening</p><ul className="grid gap-2">{dataQuery.data.accounts.slice(0, 4).map((account) => <li key={account.id} className="flex min-h-12 items-center justify-between gap-2 border-b border-line py-2 text-body-sm"><span className="min-w-0 truncate">{account.name}</span><Money amountMinor={accountBalance(account, dataQuery.data!.transactions)} currency={account.currency} size="body-sm" /></li>)}</ul><Link href="/accounts" className="inline-flex min-h-11 items-center text-body-sm font-title text-primary">Lihat semua akun →</Link><Link href="/reports" className="assistant-context-panel__link"><ChartNoAxesCombined size={18}/> Buka laporan</Link></aside>}
     {!messages.length && <div className="assistant-suggestions mx-auto flex w-full max-w-3xl snap-x gap-2 overflow-x-auto px-4 pb-2" aria-label={t("assistantSuggestions")}>{suggestions.map(([label, prompt]) => <span key={label} className="shrink-0 snap-start"><Chip onClick={() => void send(t(prompt))}>{t(label)}</Chip></span>)}</div>}
     <form onSubmit={submit} className="mx-auto grid w-full max-w-3xl gap-1 px-3 safe-bottom-padding pt-1">
       {remaining <= 0 && <Card className="grid gap-2 text-center"><p>{t("assistantQuotaEmpty")}</p><Button asChild><Link href="/premium">{t("assistantPremium")}</Link></Button></Card>}
       <div className="assistant-composer__grid grid items-end gap-1 rounded-panel border border-border-input bg-surface p-1 focus-within:border-focus focus-within:ring-2 focus-within:ring-focus/20">
         <IconButton label={t("assistantAttach")} type="button" onClick={() => setAttachmentOpen(true)}><Plus size={21}/></IconButton>
         <textarea ref={inputRef} id="assistant-input" aria-label={t("assistantInput")} placeholder={t("assistantPlaceholder")} rows={1} value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={keyDown} disabled={busy || remaining <= 0} enterKeyHint="send" autoCapitalize="sentences" autoComplete="off" className="assistant-composer__textarea min-h-11 w-full resize-none overflow-y-auto border-0 bg-transparent px-2 py-2 text-body text-ink outline-none placeholder:text-muted focus:ring-0 disabled:opacity-60" />
+        <ModelPicker modelId={activeModel.id} premium={premium} disabled={busy} onSelect={selectModel} />
         <IconButton label={busy ? t("assistantStop") : t("assistantSend")} onClick={busy ? () => controller.current?.abort() : undefined} type={busy ? "button" : "submit"} disabled={!busy && !input.trim()} className="assistant-composer__send">{busy ? <Square size={17} /> : <ArrowUp size={21} />}</IconButton>
-        <span className={`col-span-full px-2 pb-1 text-caption ${remaining <= 3 ? "font-title text-warning" : "text-muted"}`}>{t("assistantQuota").replace("{count}", String(remaining))}</span>
       </div>
-      <p className="text-center text-caption text-muted">{t("assistantDisclaimer")}</p>
+      <div className="flex flex-wrap items-center justify-between gap-2 px-2 text-caption text-muted"><p>{t("assistantModelNote")}</p>{!premium && <p>{t("assistantQuota").replace("{count}", String(remaining))}</p>}</div>
       <span aria-live="polite" className="sr-only">{announcement}</span>
     </form>
       <ResponsiveDialog open={attachmentOpen} onOpenChange={setAttachmentOpen} title={t("assistantAttach")} description={t("assistantAttachHint")}><div className="grid gap-1"><Link href="/add?tab=upload" className="flex min-h-12 items-center gap-3 rounded-control px-3 hover:bg-surface-muted"><Camera size={20} aria-hidden="true"/><span>{t("assistantCamera")}</span></Link><Link href="/add?tab=upload" className="flex min-h-12 items-center gap-3 rounded-control px-3 hover:bg-surface-muted"><ImageIcon size={20} aria-hidden="true"/><span>{t("assistantGallery")}</span></Link><Link href="/add?tab=upload" className="flex min-h-12 items-center gap-3 rounded-control px-3 hover:bg-surface-muted"><FileUp size={20} aria-hidden="true"/><span>{t("assistantFile")}</span></Link></div></ResponsiveDialog>

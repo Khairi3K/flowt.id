@@ -1,4 +1,8 @@
 :root {
+  --color-brand-deep: #064e39;
+  --color-brand-mid: #08734e;
+  --color-brand-mint: #27a77a;
+  --color-brand-tint: #e2f4eb;
   /* Hex declarations are fallbacks for browsers that do not parse OKLCH. */
   --color-primary: #175c33;
   --color-primary: oklch(42% 0.095 153);
@@ -181,30 +185,30 @@
    sets remain available to the dev prototype through data-theme. */
 :root,
 [data-theme="bank-green"] {
-  --color-primary: #126b49;
-  --color-primary: oklch(47% 0.105 157);
-  --color-primary-strong: #0e563a;
-  --color-primary-strong: oklch(39% 0.085 157);
+  --color-primary: #08734e;
+  --color-primary: oklch(48% 0.12 157);
+  --color-primary-strong: #07563d;
+  --color-primary-strong: oklch(39% 0.09 157);
   --color-on-primary: #ffffff;
   --color-on-primary: oklch(100% 0 0);
-  --color-accent: #b8e7cd;
-  --color-accent: oklch(88% 0.07 154);
+  --color-accent: #c5f0d7;
+  --color-accent: oklch(91% 0.07 154);
   --color-on-accent: #153a2a;
   --color-on-accent: oklch(32% 0.055 157);
-  --color-canvas: #f3f6f7;
-  --color-canvas: oklch(97% 0.006 220);
+  --color-canvas: #f2f6f5;
+  --color-canvas: oklch(97% 0.008 174);
   --color-surface: #ffffff;
   --color-surface: oklch(100% 0 0);
-  --color-surface-muted: #edf1f3;
-  --color-surface-muted: oklch(95% 0.008 220);
+  --color-surface-muted: #edf3f0;
+  --color-surface-muted: oklch(95% 0.012 170);
   --color-surface-tint: #dcefe5;
   --color-surface-tint: oklch(93% 0.03 157);
   --color-ink: #172820;
   --color-ink: oklch(25% 0.025 157);
   --color-muted: #52616a;
   --color-muted: oklch(48% 0.02 220);
-  --color-line: #d7e0e2;
-  --color-line: oklch(90% 0.01 220);
+  --color-line: #d7e3de;
+  --color-line: oklch(90% 0.018 165);
   --color-border-input: #7c8d91;
   --color-border-input: oklch(62% 0.02 210);
   --color-focus: #126b49;
@@ -213,8 +217,22 @@
   --radius-control: 12px;
   --radius-card: 12px;
   --radius-panel: 20px;
-  --shadow-card: 0 1px 2px rgb(19 43 34 / 5%);
-  --shadow-popover: 0 6px 18px rgb(19 43 34 / 12%);
+  --radius-card: 20px;
+  --radius-panel: 24px;
+  --shadow-card: 0 8px 24px rgb(12 73 51 / 7%);
+  --shadow-popover: 0 12px 32px rgb(12 73 51 / 16%);
+  --shadow-nav: 0 -8px 24px rgb(6 78 57 / 15%);
+  --shadow-tile-inset: inset 0 1px 0 rgb(255 255 255 / 85%);
+  --color-brand-deep: #064e39;
+  --color-brand-deep: oklch(34% 0.085 158);
+  --color-brand-mid: #08734e;
+  --color-brand-mid: oklch(48% 0.12 157);
+  --color-brand-mint: #27a77a;
+  --color-brand-mint: oklch(64% 0.13 157);
+  --color-brand-tint: #e2f4eb;
+  --color-brand-tint: oklch(95% 0.03 157);
+  --color-brand-accent: #e4a83d;
+  --color-brand-accent: oklch(75% 0.14 78);
   --icon-stroke-width: 1.8;
 }
 
@@ -293,3 +311,6 @@
   --shadow-popover: 0 5px 16px rgb(25 42 52 / 14%);
   --icon-stroke-width: 1.7;
 }
+
+[data-theme="leaf"] { --color-primary: #087b53; --color-primary: oklch(51% 0.12 158); --color-primary-strong: #065a3d; --color-primary-strong: oklch(40% 0.09 158); --color-accent: #d0f0d9; --color-accent: oklch(92% 0.06 151); --color-on-accent: #173a2b; --color-on-accent: oklch(32% 0.05 155); --color-canvas: #f1f7f3; --color-canvas: oklch(97% 0.012 155); --color-surface-muted: #eaf3ed; --color-surface-muted: oklch(95% 0.018 155); --color-surface-tint: #dff2e6; --color-surface-tint: oklch(94% 0.04 155); --color-ink: #172a20; --color-ink: oklch(25% 0.03 155); --color-muted: #52635a; --color-muted: oklch(48% 0.025 155); --color-line: #d6e2d9; --color-line: oklch(90% 0.018 155); --color-focus: #087b53; --color-focus: oklch(51% 0.12 158); --color-brand-deep: #07533a; --color-brand-deep: oklch(36% 0.09 157); --color-brand-mid: #087b53; --color-brand-mid: oklch(51% 0.12 158); --color-brand-mint: #42b980; --color-brand-mint: oklch(69% 0.14 157); }
+[data-theme="forest"] { --color-primary: #176947; --color-primary: oklch(45% 0.085 151); --color-primary-strong: #105237; --color-primary-strong: oklch(36% 0.07 151); --color-accent: #d8edc9; --color-accent: oklch(92% 0.06 135); --color-on-accent: #263c27; --color-on-accent: oklch(33% 0.04 145); --color-canvas: #f5f7f2; --color-canvas: oklch(97% 0.01 135); --color-surface-muted: #eef2e9; --color-surface-muted: oklch(95% 0.016 135); --color-surface-tint: #e4efd9; --color-surface-tint: oklch(93% 0.035 140); --color-ink: #232d22; --color-ink: oklch(25% 0.025 145); --color-muted: #5b6657; --color-muted: oklch(48% 0.022 145); --color-line: #dce3d4; --color-line: oklch(90% 0.018 140); --color-focus: #176947; --color-focus: oklch(45% 0.085 151); --color-brand-deep: #154d36; --color-brand-deep: oklch(34% 0.075 150); --color-brand-mid: #176947; --color-brand-mid: oklch(45% 0.085 151); --color-brand-mint: #77b881; --color-brand-mint: oklch(70% 0.1 145); }

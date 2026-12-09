@@ -13,6 +13,7 @@ export interface UserProfile {
   id: string;
   name: string;
   onboardedAt: string | null;
+  plan?: "free" | "premium";
 }
 export interface AuthUser {
   id: string;

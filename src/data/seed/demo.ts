@@ -36,7 +36,7 @@ const accounts: Account[] = [
     institutionId: "gopay",
     type: "ewallet",
     currency: "IDR",
-    openingBalanceMinor: 4_000_000,
+    openingBalanceMinor: 5_000_000,
     color: "cyan",
   },
   {
@@ -103,12 +103,12 @@ function buildTransactions(now: string): Transaction[] {
   ) {
     if (random() < 0.47) {
       const iso = date.toISOString().slice(0, 10);
-      const account =
-        random() < 0.1
-          ? accounts[5]!
-          : random() < 0.62
+      const accountRoll = random();
+      const account = accountRoll < 0.1
+        ? accounts[5]!
+        : accountRoll < 0.38
           ? accounts[2]!
-          : random() < 0.75
+          : accountRoll < 0.68
             ? accounts[0]!
             : accounts[1]!;
       const kind = kinds[Math.floor(random() * kinds.length)]!;
@@ -219,7 +219,7 @@ export function createDemoData(now = jakartaDate()): AppData {
       else if (isCurrent && index === 1 && spent > 0) limitMinor = Number((BigInt(spent) * BigInt(100) + BigInt(89)) / BigInt(90));
       else if (isCurrent && index === 2 && spent > 0) limitMinor = Number(BigInt(spent) * BigInt(3));
       else limitMinor = Math.max(100_000, roundUp(Number(BigInt(spent) * BigInt(2))));
-      return { id: `budget-${month}-${categoryId}`, categoryId, month, limitMinor, currency: "IDR" };
+      return { id: `budget-${month}-${categoryId}`, categoryId, month, limitMinor: roundUp(limitMinor), currency: "IDR" };
     });
   };
   const budgets: Budget[] = [];
@@ -237,7 +237,7 @@ export function createDemoData(now = jakartaDate()): AppData {
       spentTotal += amount;
       if (!transaction.categoryId || !allocatedCategories.has(transaction.categoryId)) uncategorizedSpend += amount;
     }
-    const totalLimit = Math.max(spentTotal + 400_000, allocatedLimit + uncategorizedSpend + 300_000);
+    const totalLimit = roundUp(Math.max(spentTotal + 400_000, allocatedLimit + uncategorizedSpend + 300_000));
     budgets.push({ id: `budget-${month}-total`, categoryId: null, month, limitMinor: totalLimit, currency: "IDR" }, ...allocations);
   }
   const dueDate = (day: number) => `${currentMonth}-${String(Math.min(day, new Date(Date.UTC(Number(currentMonth.slice(0, 4)), Number(currentMonth.slice(5, 7)), 0)).getUTCDate())).padStart(2, "0")}`;

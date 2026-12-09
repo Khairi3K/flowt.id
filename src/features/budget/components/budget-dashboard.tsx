@@ -9,6 +9,7 @@ import { dailyAllowance, getMonthBudget, suggestBudget } from "@/domain/budget";
 import type { Budget, Category, Currency } from "@/domain/types";
 import type { BudgetLine } from "@/domain/budget";
 import { AmountInput } from "@/components/patterns/amount-input";
+import { SelectField } from "@/components/ui/select-field";
 import { CategoryIcon } from "@/components/patterns/category-icon";
 import { EmptyState } from "@/components/patterns/empty-state";
 import { MonthSwitcher } from "@/components/patterns/month-switcher";
@@ -165,7 +166,7 @@ export function BudgetDashboard() {
       <div className="grid gap-4">
         {!summary.total && <p role="alert" className="text-body-sm text-danger">{t("budgetNoTotal")}</p>}
         <Input label={t("budgetCategorySearch")} value={categorySearch} onChange={(event) => setCategorySearch(event.target.value)} />
-        <label className="grid gap-2 text-body-sm font-title text-ink">{t("budgetChooseCategory")}<select className="min-h-control-md rounded-control border border-border-input bg-surface px-3" value={categoryId} onChange={(event) => setCategoryId(event.target.value)}><option value="">{t("budgetChooseCategory")}</option>{categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}</select></label>
+        <SelectField label={t("budgetChooseCategory")} value={categoryId} onChange={(event) => setCategoryId(event.target.value)}><option value="">{t("budgetChooseCategory")}</option>{categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}</SelectField>
         <AmountInput valueMinor={limit} onValueChange={setLimit} label={t("budgetAllocationLimit")} />
         <p className="text-body-sm text-muted">{t("budgetUnallocatedAmount", { amount: formatMoney((summary.uncategorized?.limitMinor ?? summary.totalLimitMinor) - limit) })}</p>
         {pendingBudget && <div role="alert" className="grid gap-2 rounded-control bg-surface-tint p-3 text-body-sm"><p>{t("budgetTotalTooLow", { amount: formatMoney(pendingBudget.limitMinor) })}</p><Button onClick={() => persist(pendingBudget, true)}>{t("budgetRaiseTotal", { amount: formatMoney(pendingBudget.limitMinor) })}</Button><Button variant="outline" onClick={() => setPendingBudget(null)}>{t("budgetAdjustAmount")}</Button></div>}

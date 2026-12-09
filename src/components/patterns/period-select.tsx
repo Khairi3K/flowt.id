@@ -13,23 +13,5 @@ export function PeriodSelect({
   onValueChange,
   label = "Periode laporan",
 }: PeriodSelectProps) {
-  return (
-    <label className="text-body-sm text-muted inline-grid gap-1">
-      {label}
-      <select
-        name="period"
-        value={value}
-        onChange={(event) =>
-          onValueChange(event.currentTarget.value as PeriodSelectProps["value"])
-        }
-        className="min-h-control-sm rounded-control border-border-input bg-surface text-body-sm text-ink focus-visible:outline-focus border px-3 focus-visible:outline-2 focus-visible:outline-offset-2"
-      >
-        {options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
-    </label>
-  );
+  return <fieldset className="grid gap-2"><legend className="text-body-sm text-muted">{label}</legend><div role="group" aria-label={label} className="inline-grid min-h-11 grid-cols-3 rounded-control bg-surface-muted p-1">{options.map((option) => <button key={option.value} type="button" aria-pressed={value === option.value} onClick={() => onValueChange(option.value)} className="min-h-11 rounded-control px-3 text-body-sm text-ink aria-pressed:bg-surface aria-pressed:font-title aria-pressed:text-primary aria-pressed:shadow-card">{option.label}</button>)}</div></fieldset>;
 }

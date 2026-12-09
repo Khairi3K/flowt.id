@@ -6,8 +6,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Kelola keuangan harianmu.",
     start_url: "/",
     display: "standalone",
-    background_color: "rgb(243 246 247)",
-    theme_color: "rgb(18 107 73)",
+    background_color: "#f2f6f5",
+    theme_color: "#08734e",
     icons: [
       {
         src: "/icons/flowt.svg",

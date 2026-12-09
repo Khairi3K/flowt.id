@@ -26,7 +26,7 @@ describe("ManualTransactionForm", () => {
     const amount = screen.getByRole("textbox", { name: "Nominal transaksi" });
     fireEvent.change(amount, { target: { value: "Rp25.000" } });
     fireEvent.change(screen.getByLabelText("Merchant"), { target: { value: "Warung" } });
-    const submit = screen.getByRole("button", { name: "Simpan" });
+    const submit = screen.getByRole("button", { name: "Simpan transaksi" });
     await waitFor(() => expect(submit).toBeEnabled());
     fireEvent.click(submit);
     await waitFor(() => expect(mocks.saveTransaction).toHaveBeenCalledOnce());
@@ -39,8 +39,9 @@ describe("ManualTransactionForm", () => {
     fireEvent.click(screen.getByRole("button", { name: "Pemasukan" }));
     fireEvent.change(screen.getByRole("textbox", { name: "Nominal transaksi" }), { target: { value: "Rp100.000" } });
     fireEvent.change(screen.getByLabelText("Sumber pemasukan"), { target: { value: "Freelance" } });
-    fireEvent.change(screen.getByLabelText("Kategori"), { target: { value: "other-income" } });
-    const submit = screen.getByRole("button", { name: "Simpan" });
+    fireEvent.click(screen.getByRole("button", { name: "Kategori" }));
+    fireEvent.click(screen.getByRole("option", { name: "Pemasukan lain" }));
+    const submit = screen.getByRole("button", { name: "Simpan transaksi" });
     await waitFor(() => expect(submit).toBeEnabled());
     fireEvent.click(submit);
     await waitFor(() => expect(mocks.saveTransaction).toHaveBeenCalledOnce());
@@ -50,8 +51,9 @@ describe("ManualTransactionForm", () => {
   it("shows an error and blocks transfer to the same account", async () => {
     render(<ManualTransactionForm data={data} today="2026-12-08" />);
     fireEvent.click(screen.getByRole("button", { name: "Transfer" }));
-    fireEvent.change(screen.getByLabelText("Akun tujuan"), { target: { value: "acc-bca" } });
-    await waitFor(() => expect(screen.getByRole("button", { name: "Simpan" })).toBeDisabled());
+    fireEvent.click(screen.getByRole("button", { name: "Akun tujuan" }));
+    fireEvent.click(screen.getByRole("option", { name: /Tabungan utama/ }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Simpan transaksi" })).toBeDisabled());
     expect(screen.getAllByText("Akun tujuan harus berbeda dari akun asal.").length).toBeGreaterThan(0);
     expect(mocks.saveTransaction).not.toHaveBeenCalled();
   });

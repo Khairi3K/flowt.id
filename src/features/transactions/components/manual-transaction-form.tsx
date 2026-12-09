@@ -13,6 +13,7 @@ import { AmountInput } from "@/components/patterns/amount-input";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SelectField } from "@/components/ui/select-field";
+import { DateField } from "@/components/ui/date-field";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/toast";
 import { translate } from "@/i18n/use-t";
@@ -62,6 +63,8 @@ export function ManualTransactionForm({ data, today, transaction, relatedFee, on
   const toAccountId = useWatch({ control: form.control, name: "toAccountId" });
   const selectedAccountId = useWatch({ control: form.control, name: "accountId" });
   const selectedBillId = useWatch({ control: form.control, name: "billId" });
+  const selectedCategoryId = useWatch({ control: form.control, name: "categoryId" });
+  const selectedDate = useWatch({ control: form.control, name: "date" });
   const accountId = type === "transfer" ? fromAccountId : selectedAccountId;
   const account = data.accounts.find((item) => item.id === accountId);
   const currency = account?.currency ?? "IDR";
@@ -142,7 +145,7 @@ export function ManualTransactionForm({ data, today, transaction, relatedFee, on
           <span aria-hidden="true" className="size-11" />
         </div>
       </header>}
-      <form onSubmit={form.handleSubmit(onSubmit)} noValidate className={embedded ? "grid gap-5" : "relative mx-auto -mt-4 grid w-full max-w-2xl gap-5 rounded-t-panel bg-surface px-4 pb-8 pt-5 shadow-card sm:rounded-panel sm:p-6"}>
+      <form id={embedded ? "manual-transaction-form" : undefined} onSubmit={form.handleSubmit(onSubmit)} noValidate className={embedded ? "manual-transaction-form manual-transaction-form--sticky grid gap-4" : "relative mx-auto -mt-4 grid w-full max-w-2xl gap-5 rounded-t-panel bg-surface px-4 pb-8 pt-5 shadow-card sm:rounded-panel sm:p-6"}>
         {!transaction && <div role="group" aria-label="Jenis transaksi" className="grid grid-cols-3 gap-2 rounded-control bg-canvas p-1">
           {types.map(({ value, label }) => (
             <button
@@ -170,11 +173,11 @@ export function ManualTransactionForm({ data, today, transaction, relatedFee, on
 
         {type === "transfer" ? (
           <div className="grid gap-4 sm:grid-cols-2">
-            <SelectField label="Akun asal" error={errors.fromAccountId?.message} {...form.register("fromAccountId")}>
+            <SelectField label="Akun asal" error={errors.fromAccountId?.message} {...form.register("fromAccountId")} value={fromAccountId}>
               <option value="">Pilih akun asal</option>
               {data.accounts.map((item) => <option key={item.id} value={item.id}>{item.name} ({item.currency})</option>)}
             </SelectField>
-            <SelectField label="Akun tujuan" error={errors.toAccountId?.message} {...form.register("toAccountId")}>
+            <SelectField label="Akun tujuan" error={errors.toAccountId?.message} {...form.register("toAccountId")} value={toAccountId}>
               <option value="">Pilih akun tujuan</option>
               {data.accounts.map((item) => <option key={item.id} value={item.id}>{item.name} ({item.currency})</option>)}
             </SelectField>
@@ -189,11 +192,11 @@ export function ManualTransactionForm({ data, today, transaction, relatedFee, on
                 const bill = selectedBillId ? data.bills.find((item) => item.id === selectedBillId) : undefined;
                 if (bill && bill.accountId !== selected?.id) form.setValue("billId", "", { shouldValidate: true });
               },
-            })}>
+            })} value={selectedAccountId}>
               <option value="">Pilih akun</option>
               {data.accounts.map((item) => <option key={item.id} value={item.id}>{item.name} ({item.currency})</option>)}
             </SelectField>
-            <SelectField label="Kategori" error={errors.categoryId?.message} {...form.register("categoryId")}>
+            <SelectField label="Kategori" error={errors.categoryId?.message} {...form.register("categoryId")} value={selectedCategoryId}>
               <option value="">Pilih kategori</option>
               {categoriesFor(type).map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
             </SelectField>
@@ -215,7 +218,7 @@ export function ManualTransactionForm({ data, today, transaction, relatedFee, on
                     form.setValue("merchant", bill.name, { shouldValidate: true });
                   }
                 },
-              })}>
+              })} value={selectedBillId}>
                 <option value="">Tidak ada</option>
                 {availableBills.map((bill) => <option key={bill.id} value={bill.id}>{bill.name} · {formatLocalDate(bill.dueDate, "d MMM")} · {bill.currency}</option>)}
               </SelectField>
@@ -236,13 +239,13 @@ export function ManualTransactionForm({ data, today, transaction, relatedFee, on
         )}
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Input label="Tanggal" type="date" max="9999-12-31" error={form.formState.errors.date?.message} {...form.register("date")} />
+          <DateField label="Tanggal" error={form.formState.errors.date?.message} {...form.register("date")} value={selectedDate} />
           <Textarea label="Catatan (opsional)" placeholder="Tambahkan catatan" rows={2} error={form.formState.errors.note?.message} {...form.register("note")} />
         </div>
         {error && <p role="alert" className="text-body-sm text-danger">{error}</p>}
-        <div className="grid grid-cols-2 gap-3">
+        <div className={embedded ? "transaction-sticky-actions" : "grid grid-cols-2 gap-3"}>
           <Button type="button" variant="outline" onClick={() => onCancel ? onCancel() : router.back()}>Batal</Button>
-          <Button type="submit" loading={saveTransaction.isPending || updateTransaction.isPending} disabled={!form.formState.isValid || currencyMismatch}>{transaction ? "Simpan perubahan" : "Simpan"}</Button>
+          <Button type="submit" form={embedded ? "manual-transaction-form" : undefined} loading={saveTransaction.isPending || updateTransaction.isPending} disabled={!form.formState.isValid || currencyMismatch}>{transaction ? "Simpan perubahan" : "Simpan transaksi"}</Button>
         </div>
         {type !== "transfer" && !account && <p className="text-caption text-danger">Pilih akun untuk melihat mata uangnya.</p>}
         {type === "transfer" && fromAccountId && toAccountId && <p className="sr-only">Akun transfer harus memakai mata uang yang sama.</p>}

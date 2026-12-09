@@ -56,7 +56,8 @@ describe("expenses dashboard", () => {
     render(<ExpensesDashboard />);
     fireEvent.click(screen.getByRole("button", { name: "Bulan sebelumnya" }));
     expect(mocks.replace).toHaveBeenCalledWith("/expenses?month=" + moveExpenseMonth(jakartaDate().slice(0, 7), -1), { scroll: false });
-    fireEvent.change(screen.getByRole("combobox", { name: "Akun pengeluaran" }), { target: { value: "acc-wise" } });
+    fireEvent.click(screen.getByRole("button", { name: "Akun pengeluaran" }));
+    fireEvent.click(screen.getByRole("option", { name: /Wise USD/ }));
     expect(mocks.replace).toHaveBeenLastCalledWith("/expenses?account=acc-wise", { scroll: false });
     fireEvent.keyDown(screen.getByRole("tab", { name: "Kategori" }), { key: "ArrowRight" });
     fireEvent.keyDown(screen.getByRole("tab", { name: "Akun" }), { key: "ArrowRight" });

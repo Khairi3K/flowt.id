@@ -12,7 +12,7 @@ const wait = (ms: number, signal: AbortSignal) => new Promise<void>((resolve) =>
 export class MockAssistantClient implements AssistantClient {
   private forcedError = false;
   constructor(private readonly noDelay = false) {}
-  async *send({ messages, context, signal }: Parameters<AssistantClient["send"]>[0]): AsyncIterable<AssistantEvent> {
+  async *send({ messages, context, signal, modelId }: Parameters<AssistantClient["send"]>[0]): AsyncIterable<AssistantEvent> {
     const text = messages.at(-1)?.content.trim() ?? "";
     if (/^__error__$/i.test(text) && !this.forcedError) { this.forcedError = true; yield { type: "error", message: t("assistantError") }; return; }
     if (/^__quota__$/i.test(text)) return;
@@ -65,6 +65,15 @@ export class MockAssistantClient implements AssistantClient {
     } else if (/\b(akun|saldo)\b/.test(s)) {
       const result = executeAssistantTool("list_accounts", {}, context) as { accounts: unknown[] }; response = t("assistantAccountsReady", { count: result.accounts.length }); part = { type: "data", kind: "summary", payload: result };
     } else response = /investasi|saham|kripto|obligasi/i.test(s) ? t("assistantInvestingBoundary") : t("assistantGeneralHelp");
+    if (modelId === "flowt-5-0") response = t("assistantStructuredPrefix") + response;
+    if (modelId === "flowt-5-1") {
+      response = t("assistantAnalysisPrefix") + response;
+      if (part?.type === "data" && part.kind === "simulation") {
+        const monthly = Number(part.payload.monthlyAmountMinor);
+        const target = Number(part.payload.targetAmountMinor);
+        part = { ...part, payload: { ...part.payload, scenarios: [Math.ceil(target / Math.max(1, Math.floor(monthly * 0.9))), Math.ceil(target / Math.max(1, Math.floor(monthly * 1.1)))] } };
+      }
+    }
     for (const chunk of response.split(/(\s+)/).filter(Boolean)) {
       if (signal.aborted) return;
       yield { type: "text-delta", text: chunk };

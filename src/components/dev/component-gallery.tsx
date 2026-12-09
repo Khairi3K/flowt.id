@@ -42,6 +42,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/toast";
 import { useUiStore } from "@/stores/ui-store";
+import { MenuIllustration, type MenuIllustrationName } from "@/components/illustrations/menu-illustration";
+
+const illustrationNames: MenuIllustrationName[] = ["record", "transfer", "upload", "assistant", "report", "cashflow", "budget", "bill", "goal", "account", "recap", "help", "premium", "settings", "share"];
 
 function Section({ id, title, children }: { id: string; title: string; children: import("react").ReactNode }) {
   return <section data-gallery-section={id} aria-labelledby={`${id}-title`} className="grid min-w-0 content-start gap-4 rounded-card border border-line bg-surface p-4 sm:p-5"><h2 id={`${id}-title`} className="text-h2 font-h2 text-ink">{title}</h2><div className="grid min-w-0 gap-4">{children}</div></section>;
@@ -64,6 +67,10 @@ export function ComponentGallery({ data, today, institutions }: { data: AppData;
   const icon = (Icon: typeof Wallet) => <Icon className="size-icon-md" aria-hidden="true" />;
 
   return <div className="grid gap-4">
+    <Section id="ux3-assets" title="Aset Flowt">
+      <p className="text-body-sm text-muted">Ikon vektor dengan grid 46×46, empat nada, dan arah cahaya yang sama.</p>
+      <div className="grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-6">{illustrationNames.map((name) => <div key={name} data-asset={name} className="grid min-h-28 content-center justify-items-center gap-2 rounded-card bg-surface-muted p-3"><span className="grid size-16 place-items-center rounded-panel bg-surface-tint"><MenuIllustration name={name} className="size-12" /></span><span className="text-caption text-center text-ink">{name === "assistant" ? "Flowt AI" : name === "record" ? "Catat transaksi" : name === "cashflow" ? "Arus kas" : name === "recap" ? "Weekly recap" : name[0]?.toUpperCase() + name.slice(1)}</span></div>)}</div>
+    </Section>
     <Section id="ui-button" title="Button"><div className="flex flex-wrap items-center gap-2">{(["primary", "outline", "dark", "danger", "accent", "ghost", "link"] as const).map((variant) => <Button key={variant} variant={variant}>{variant}</Button>)}<Button size="sm">Kecil</Button><Button size="lg">Besar</Button><Button loading>Memuat</Button><Button disabled>Nonaktif</Button><Button asChild variant="outline"><Link href="/home">As child</Link></Button></div></Section>
     <Section id="ui-icon-button" title="Icon button"><div className="flex gap-2"><IconButton label="Tambah" onClick={() => toast.message("Tambah")}>{icon(Plus)}</IconButton><IconButton label="Cari" shape="square">{icon(Search)}</IconButton><IconButton label="Notifikasi" disabled>{icon(Bell)}</IconButton></div></Section>
     <Section id="ui-card" title="Card"><div className="grid gap-3 sm:grid-cols-3"><Card>Permukaan kartu</Card><Card tone="muted">Kartu sekunder</Card><Card tone="tint">Sorotan ringan</Card></div></Section>
