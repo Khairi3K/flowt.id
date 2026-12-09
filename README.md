@@ -128,6 +128,7 @@ Skill agent pihak ketiga yang dipakai saat pengembangan, dengan lisensinya masin
 - [anti-yapping](https://github.com/humanoiseLABS/anti-yapping) oleh humanoiseLABS, MIT.
 - [humanizer](https://github.com/blader/humanizer) oleh blader, MIT.
 - [ponytail](https://github.com/DietrichGebert/ponytail) oleh Dietrich Gebert.
+- [SheetJS Community Edition](https://docs.sheetjs.com/) 0.20.3, Apache-2.0, untuk parsing lokal Excel dan CSV.
 - [last30days](https://github.com/mvanhorn/last30days-skill) oleh Matt Van Horn.
 - [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) oleh Next Level Builder, MIT.
 - [REA](https://github.com/morluto/rea) oleh morluto, MIT.

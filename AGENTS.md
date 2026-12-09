@@ -48,8 +48,8 @@ Kerjakan **hanya** fase yang diminta di prompt. Jangan mengerjakan fase berikutn
 | 8    | Halaman Pengeluaran (grafik, per kategori/akun/merchant)                           | selesai    |
 | 9    | Budget                                                                             | selesai    |
 | 10   | Laporan keuangan + Tagihan + Target                                                | selesai    |
-| 11   | Flowt AI chat (UI + adapter tiruan) + alur Upload                                  | berikutnya |
-| 12   | Weekly Recap, Shared View, Premium, Pengaturan, Pusat Bantuan                      | —          |
+| 11   | Flowt AI chat (UI + adapter tiruan) + alur Upload                                  | selesai    |
+| 12   | Weekly Recap, Shared View, Premium, Pengaturan, Pusat Bantuan                      | berikutnya |
 | 13   | Responsif tablet/desktop, aksesibilitas, pass unslop, PWA                          | —          |
 | 14   | Backend: database, auth, API, ganti repository lokal ke API                        | —          |
 | 15   | Integrasi Gemini asli (chat, catat transaksi lewat chat, baca struk & e-statement) | —          |

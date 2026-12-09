@@ -83,3 +83,15 @@ docs/design/
 ## Batas berikutnya
 
 Fase 2 menyiapkan shell, fondasi domain, route, dan data. Fase 3 menambah token desain, primitif, pola, ilustrasi, dan galeri dev. Fase 4 menambah onboarding dan autentikasi tiruan melalui adapter lokal. Fase 5 membangun Home lewat repository lokal dan domain murni. Halaman bisnis berikutnya, autentikasi server, service worker offline, serta integrasi Gemini tetap dibangun pada fasenya masing-masing.
+
+## Flowt AI dan upload (Fase 11)
+
+`/assistant` memakai satu `AssistantChat`; tab AI dan Upload berada di `/add`. `AssistantClient` mengalirkan event teks/kartu melalui `AssistantProvider`, dengan adapter `MockAssistantClient` lokal. Kontrak tool dan konversi JSON Schema berada di `src/features/assistant/tools.ts`; eksekusi baca memakai data repository/domain, sedangkan perubahan transaksi, budget, dan tagihan hanya muncul sebagai draf yang disimpan setelah tindakan pengguna. Integrasi Gemini belum dipanggil pada fase ini.
+
+Percakapan dan kuota lokal memakai repository (`flowt:conversations:v1`, `flowt:assistant-quota:v1`); hitungan kuota diberi tanggal Jakarta. Penyimpanan percakapan dipisah dari `flowt:data:v2`, dan `clearAll()` menghapus semuanya. Konteks AI hanya memuat nama panggilan, mata uang, akun/saldo, ringkasan bulan, budget, dan tanggal.
+
+`LocalDocumentParser` membaca CSV secara lokal dan memuat SheetJS 0.20.3 secara dinamis untuk XLS/XLSX. Pemetaan kolom dan draf impor disimpan di state UI; repository menulis transaksi berkelompok dengan `source: "upload"` serta `importBatchId`, dan menyediakan penghapusan batch untuk undo. PDF/gambar memakai data demo yang berlabel; tidak ada file dikirim ke layanan jaringan. Keputusan paket tercatat di ADR 0004.
+
+`/add/review` mengumpulkan transaksi impor dalam satu operasi repository. Parsing file dan duplikat berada di `src/features/upload/`; draf Manual yang dipakai tombol Ubah dari chat berada di store Zustand bersama form manual, sehingga kedua jalur berbagi aturan simpan transaksi.
+
+Folder tambahan: `src/features/assistant/` (kontrak, adapter, provider, tools, UI), `src/features/upload/` (parser, store, UI), dan `tests/fixtures/uploads/` (file sintetis). Route `/assistant`, `/add?tab=ai`, `/add?tab=upload`, dan `/add/review` sudah aktif.

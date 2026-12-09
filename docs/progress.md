@@ -105,6 +105,19 @@
 - Verifikasi: `pnpm typecheck`, `pnpm lint`, `pnpm test` (116/116), `pnpm build`, E2E penuh (48/48), E2E Fase 10 (3/3), sweep brand `src/` dan `public/` bersih.
 - Tanpa paket baru. Fase 11 (Flowt AI chat tiruan + alur Upload) berikutnya.
 
+## Fase 11 - selesai (2026-12-09)
+
+- Menambahkan adapter `AssistantClient` tiruan yang mengalirkan teks/kartu, kontrak tool dengan konversi Gemini FunctionDeclaration, konteks minim data, persona Flowt AI, kuota 10 pesan per hari Jakarta, dan repository percakapan demo.
+- Tool aktif: akun, transaksi/riwayat, ringkasan periode, status budget, draf transaksi, draf budget, simulasi tabungan, daftar tagihan, draf tagihan, dan daftar target. Aksi yang mengubah data tetap menunggu tombol Simpan.
+- Pengurai cepat mengenali nominal Indonesia, tanggal Jakarta, akun, kategori, merchant, pemasukan, dan pengeluaran. Draf chat diedit lewat store yang sama dengan form Manual.
+- `/add?tab=ai`, `/assistant`, dan `/add?tab=upload` berbagi satu komponen chat serta tab transaksi yang menahan state. Riwayat percakapan dapat dibuka, diubah nama, dan dihapus; prompt Budget dikirim sekali dan URL dibersihkan.
+- Upload CSV/XLS/XLSX diparse lokal, file asing membuka pemetaan kolom, duplikat berdasarkan tanggal/nominal/akun tidak terpilih, dan impor batch dapat dibatalkan. PDF/gambar hanya menampilkan draf demo. File tidak dikirim ke server.
+- Pilihan SheetJS CE 0.20.3 dari tarball resminya dicatat di `docs/adr/0004-upload-parsing.md`; implementasi Excel dimuat dinamis dan berlisensi Apache-2.0.
+- Screenshot 390Ã—844/360/768/1280 dan layar review/pemetaan ada di `docs/design/screens/phase-11/`. `imgdiff.py` membandingkan chat dan Upload pada 390Ã—696; score layout masing-masing 21.0 dan 13.6, verdict `different` (perbedaan terbesar ada pada posisi hero chat dan komposisi kartu upload; detail diff disimpan bersama screenshot). Audit unslop: tidak ada gradien/glow, emoji menu, atau ikon campuran; mascot Flowt menjadi elemen utama, palet tetap token, dan copy ringkas.
+- Brand sweep `src/` dan `public/` bersih. Fase 10 terdeteksi selesai saat Langkah 0 sehingga tool tagihan/target tidak dilewati.
+- Verifikasi fase: typecheck dan lint lulus; unit 144/144; build lulus; E2E penuh 63/63 (15 skenario Fase 11); Axe serious/critical nol; cek 360/768px tanpa overflow.
+- Fase 12 berikutnya. Belum ada panggilan Gemini atau pengunggahan berkas ke layanan eksternal; integrasi real tetap Fase 15.
+
 ## Utang teknis
 
 - Akun registrasi pada mock kehilangan kredensial verifikasi setelah reload atau logout karena password/digest tidak dipersist; gunakan login demo sampai autentikasi backend Fase 14.
