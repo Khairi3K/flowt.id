@@ -1,3 +1,4 @@
+import { chooseDate, chooseSelectOption } from "./form-controls";
 import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
@@ -74,11 +75,11 @@ test("pencarian, filter kategori/akun/jenis/tanggal dan refresh URL", async ({ p
   await expect(page.getByRole("link", { name: new RegExp(chosen.merchant || "Makanan", "i") }).first()).toBeVisible();
   await page.getByRole("button", { name: /Filter/ }).click();
   await save(page, "transaction-filters.png");
-  await page.getByLabel("Jenis transaksi", { exact: true }).selectOption("expense");
-  await page.getByLabel("Akun").selectOption("acc-bca");
-  await page.getByLabel("Kategori").selectOption("food");
-  await page.getByLabel("Dari tanggal").fill(chosen.date);
-  await page.getByLabel("Sampai tanggal").fill(chosen.date);
+  await chooseSelectOption(page, "Jenis transaksi", "expense");
+  await chooseSelectOption(page, "Akun", "acc-bca");
+  await chooseSelectOption(page, "Kategori", "food");
+  await chooseDate(page, "Dari tanggal", chosen.date);
+  await chooseDate(page, "Sampai tanggal", chosen.date);
   await page.getByRole("button", { name: "Terapkan filter" }).click();
   await expect(page).toHaveURL(/type=expense/);
   await expect(page).toHaveURL(/account=acc-bca/);
@@ -165,7 +166,7 @@ test("hapus pembayaran tagihan mengembalikan status belum dibayar", async ({ pag
   await page.setViewportSize({ width: 390, height: 844 });
   await loginDemo(page);
   await page.goto("/add");
-  await page.getByLabel("Bayar tagihan (opsional)").selectOption("bill-internet");
+  await chooseSelectOption(page, "Bayar tagihan (opsional)", "bill-internet");
   await page.getByRole("button", { name: "Simpan" }).click();
   const payment = (await readData(page)).transactions.find((item) => item.billId === "bill-internet")!;
   expect((await readData(page)).bills.find((item) => item.id === "bill-internet")?.dueDate).toBe("2027-01-12");
@@ -183,8 +184,8 @@ test("hapus transfer beserta biaya admin, urungkan mengembalikan keduanya", asyn
   await page.goto("/add");
   await page.getByRole("button", { name: "Transfer" }).click();
   await page.getByRole("textbox", { name: "Nominal transaksi" }).fill("Rp100.000");
-  await page.getByLabel("Akun asal").selectOption("acc-bca");
-  await page.getByLabel("Akun tujuan").selectOption("acc-mandiri");
+  await chooseSelectOption(page, "Akun asal", "acc-bca");
+  await chooseSelectOption(page, "Akun tujuan", "acc-mandiri");
   await page.getByRole("textbox", { name: "Biaya admin (opsional)" }).fill("Rp2.500");
   await page.getByRole("button", { name: "Simpan" }).click();
   const afterCreate = await readData(page);

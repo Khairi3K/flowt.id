@@ -2,8 +2,9 @@ import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./tests/e2e",
-  testMatch: ["smoke.spec.ts", "components.spec.ts", "auth.spec.ts", "home.spec.ts", "transactions-accounts.spec.ts", "transactions.spec.ts", "expenses.spec.ts", "budget.spec.ts", "phase-10.spec.ts", "phase-11.spec.ts", "ux2.spec.ts"],
+  testMatch: ["smoke.spec.ts", "components.spec.ts", "auth.spec.ts", "home.spec.ts", "transactions-accounts.spec.ts", "transactions.spec.ts", "expenses.spec.ts", "budget.spec.ts", "phase-10.spec.ts", "phase-11.spec.ts", "ux3.spec.ts"],
   fullyParallel: true,
+  workers: 4,
   reporter: "list",
   use: { baseURL: "http://localhost:3000", trace: "retain-on-failure" },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],

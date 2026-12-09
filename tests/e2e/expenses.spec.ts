@@ -1,3 +1,4 @@
+import { chooseSelectOption } from "./form-controls";
 import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
@@ -71,7 +72,7 @@ test("bulan dan akun mengubah total; akun USD memakai mata uangnya sendiri", asy
   await expect(page.getByText("November 2026")).toBeVisible();
   await page.getByRole("button", { name: "Bulan berikutnya" }).click();
   await expect(page).toHaveURL(/month=2026-12/);
-  await page.getByLabel("Akun pengeluaran").selectOption("acc-wise");
+  await chooseSelectOption(page, "Akun pengeluaran", "acc-wise");
   await expect(page).toHaveURL(/account=acc-wise/);
   const data = await readData(page);
   const report = expenseReport(data, "2026-12", "acc-wise");
@@ -83,7 +84,7 @@ test("bulan dan akun mengubah total; akun USD memakai mata uangnya sendiri", asy
   await page.getByRole("tab", { name: "Akun" }).click();
   await expect(page.getByRole("tab", { name: "Akun" })).toHaveAttribute("aria-selected", "true");
   await save(page, "expenses-tab-account-usd.png");
-  await page.getByLabel("Akun pengeluaran").selectOption("");
+  await chooseSelectOption(page, "Akun pengeluaran", "");
   await expect(page).not.toHaveURL(/account=/);
 });
 

@@ -4,9 +4,9 @@
   "cpuThrottle": "4x",
   "generatedAt": "2026-12-09T05:00:00.000Z",
   "longTasksMs": [
-    88,
-    76
+    121,
+    154
   ],
   "over200ms": 0,
-  "maximumMs": 88
+  "maximumMs": 154
 }

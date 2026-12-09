@@ -36,7 +36,7 @@ test("catat long task Home dengan throttling CPU 4x", async ({ browser }) => {
     }
   });
   await page.goto("/home");
-  await page.getByRole("heading", { name: /Hai,/ }).waitFor();
+  await page.getByRole("heading", { name: /Halo,/ }).waitFor();
   await page.waitForTimeout(1_000);
   const tasks = await page.evaluate(() => window.__flowtLongTasks ?? []);
   await mkdir(resolve("docs/design/audit"), { recursive: true });

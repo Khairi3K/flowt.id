@@ -1,3 +1,4 @@
+import { chooseSelectOption } from "./form-controls";
 import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
@@ -21,7 +22,7 @@ async function send(page: Page, text: string) {
 
 test("chat membuat draf, konfirmasi mencatat transaksi sekali dan saldo GoPay berubah", async ({ page }) => {
   await setup(page); const before = await data(page); const beforeBalance = before.accounts.find((a) => a.id === "acc-gopay")!.openingBalanceMinor + before.transactions.filter((tx) => tx.accountId === "acc-gopay").reduce((n, tx) => n + (tx.type === "income" ? tx.amountMinor : tx.type === "expense" ? -tx.amountMinor : 0), 0);
-  await page.goto("/assistant?testNoDelay=1"); await expect(page.getByText("Mode demo")).toBeVisible(); await send(page, "beli kopi 25rb pakai gopay");
+  await page.goto("/assistant?testNoDelay=1"); await expect(page.getByRole("status")).toContainText("Flowt 4.5"); await send(page, "beli kopi 25rb pakai gopay");
   await expect(page.getByText("Draf transaksi")).toBeVisible(); await shot(page, "chat-draft-390.png"); await page.getByRole("button", { name: "Simpan", exact: true }).click();
   await expect(page.getByRole("link", { name: "Lihat transaksi" })).toBeVisible();
   const after = await data(page); const transaction = after.transactions.find((tx) => tx.source === "assistant")!;
@@ -33,8 +34,8 @@ test("chat membuat draf, konfirmasi mencatat transaksi sekali dan saldo GoPay be
 test("draf transaksi dapat diubah di form Manual dan disimpan melalui form yang sama", async ({ page }) => {
   await setup(page); await page.goto("/add?tab=ai&testNoDelay=1"); await send(page, "beli kopi 25rb pakai gopay");
   await expect(page.getByText("Draf transaksi")).toBeVisible(); await page.getByRole("button", { name: "Ubah" }).click();
-  await expect(page).toHaveURL(/\/add\?tab=manual/); await expect(page.getByLabel("Merchant")).toHaveValue("kopi"); await expect(page.getByLabel("Akun")).toHaveValue("acc-gopay");
-  await page.getByRole("button", { name: "Simpan", exact: true }).click(); await expect(page).toHaveURL(/\/add\?tab=ai/);
+  await expect(page).toHaveURL(/\/add\?tab=manual/); await expect(page.getByLabel("Merchant")).toHaveValue("kopi"); await expect(page.getByLabel("Akun")).toContainText("GoPay");
+  await page.getByRole("button", { name: "Simpan transaksi", exact: true }).click(); await expect(page).toHaveURL(/\/add\?tab=ai/);
   expect((await data(page)).transactions.some((tx) => tx.source === "assistant" && tx.merchant === "kopi")).toBe(true);
 });
 
@@ -102,7 +103,7 @@ test("upload CSV menandai duplikat, menyimpan batch, lalu undo menghapus impor",
 test("duplikat berdasarkan tanggal, nominal, dan akun tidak dipilih otomatis", async ({ page }) => {
   await setup(page); await page.goto("/add?tab=upload");
   await page.locator('input[type="file"]').first().setInputFiles("tests/fixtures/uploads/mutasi-duplicate.csv");
-  await page.getByLabel("Akun tujuan").selectOption("acc-wise");
+  await chooseSelectOption(page, "Akun tujuan", "acc-wise");
   await expect(page.getByText("Kemungkinan duplikat")).toBeVisible();
   await expect(page.getByLabel("Pilih transaksi 1")).not.toBeChecked();
   await expect(page.getByRole("button", { name: "Simpan 0 transaksi" })).toBeDisabled();
@@ -111,7 +112,7 @@ test("duplikat berdasarkan tanggal, nominal, dan akun tidak dipilih otomatis", a
 test("CSV dengan header tak dikenal membuka pemetaan kolom dan melanjutkan ke review", async ({ page }) => {
   await setup(page); await page.goto("/add?tab=upload"); await page.locator('input[type="file"]').first().setInputFiles("tests/fixtures/uploads/unknown-header.csv");
   await expect(page.getByRole("heading", { name: "Petakan kolom" })).toBeVisible(); await shot(page, "upload-mapping-390.png");
-  await page.getByLabel("Kolom tanggal").selectOption({ label: "TxnDate" }); await page.getByLabel("Kolom keterangan").selectOption({ label: "Merchant" }); await page.getByLabel("Kolom nominal").selectOption({ label: "Value" });
+  await chooseSelectOption(page, "Kolom tanggal", "TxnDate"); await chooseSelectOption(page, "Kolom keterangan", "Merchant"); await chooseSelectOption(page, "Kolom nominal", "Value");
   await page.getByRole("button", { name: "Tinjau transaksi" }).click(); await expect(page).toHaveURL(/\/add\/review/); await expect(page.getByLabel("Keterangan")).toHaveValue("Coffee shop");
   await accessible(page);
 });
@@ -119,7 +120,7 @@ test("CSV dengan header tak dikenal membuka pemetaan kolom dan melanjutkan ke re
 test("foto struk mendapat label hasil demo dan tidak membuat transaksi otomatis", async ({ page }) => {
   await setup(page); const before = (await data(page)).transactions.length; await page.goto("/add?tab=upload");
   await page.locator('input[type="file"]').nth(1).setInputFiles("tests/fixtures/uploads/struk-demo.png");
-  await expect(page).toHaveURL(/\/add\/review/); await expect(page.getByText("Hasil demo")).toBeVisible(); await expect(page.getByRole("button", { name: "Simpan 1 transaksi" })).toBeVisible();
+  await expect(page).toHaveURL(/\/add\/review/); await expect(page.getByText(/hasil demo|mode demo|mock|tiruan/i)).toHaveCount(0); await expect(page.getByRole("button", { name: "Simpan 1 transaksi" })).toBeVisible();
   expect((await data(page)).transactions).toHaveLength(before); await shot(page, "upload-review-demo-390.png");
 });
 
@@ -148,7 +149,7 @@ test("chat dan layar upload lolos Axe pada layar HP", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 696 }); await shot(page, "upload-choice-reference-390.png"); await page.setViewportSize({ width: 390, height: 844 }); await shot(page, "upload-choice-390.png");
   await page.locator('input[type="file"]').first().setInputFiles("tests/fixtures/uploads/unknown-header.csv");
   await expect(page.getByRole("heading", { name: "Petakan kolom" })).toBeVisible(); await accessible(page);
-  await page.getByLabel("Kolom tanggal").selectOption({ label: "TxnDate" }); await page.getByLabel("Kolom keterangan").selectOption({ label: "Merchant" }); await page.getByLabel("Kolom nominal").selectOption({ label: "Value" }); await page.getByRole("button", { name: "Tinjau transaksi" }).click();
+  await chooseSelectOption(page, "Kolom tanggal", "TxnDate"); await chooseSelectOption(page, "Kolom keterangan", "Merchant"); await chooseSelectOption(page, "Kolom nominal", "Value"); await page.getByRole("button", { name: "Tinjau transaksi" }).click();
   await page.goto("/add?tab=upload"); await page.locator('input[type="file"]').first().setInputFiles("tests/fixtures/uploads/struk-demo.png"); await expect(page).toHaveURL(/\/add\/review/); await accessible(page);
   await page.setViewportSize({ width: 1280, height: 800 }); await page.goto("/add?tab=upload"); await shot(page, "upload-choice-1280.png");
 });

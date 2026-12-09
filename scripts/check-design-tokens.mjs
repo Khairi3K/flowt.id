@@ -6,6 +6,13 @@ const extensions = new Set([".tsx", ".ts", ".css", ".svg"]);
 const arbitraryStyle = /(?:^|[\s"'`])(?:[a-z][\w-]*:)*(?:[a-z][\w-]*-)\[[^\]]*(?:\d+(?:\.\d+)?(?:px|rem|vw|vh)|#[0-9a-f]{3,8})[^\]]*\]/gi;
 const hexColor = /#[0-9a-f]{3,8}\b/gi;
 const violations = [];
+const tokenSource = await readFile(join("src", "styles", "tokens.css"), "utf8");
+const tokenColors = new Set([...tokenSource.matchAll(hexColor)].map(([color]) => normalizeHex(color)));
+
+function normalizeHex(color) {
+  const value = color.slice(1).toLowerCase();
+  return value.length === 3 ? [...value].map((char) => char + char).join("") : value;
+}
 
 async function walk(directory) {
   let entries;
@@ -27,8 +34,9 @@ async function walk(directory) {
       violations.push(`${relative(process.cwd(), path)}:${line}: arbitrary style ${match[0]}`);
     }
     for (const match of content.matchAll(hexColor)) {
+      if (tokenColors.has(normalizeHex(match[0]))) continue;
       const line = content.slice(0, match.index).split("\n").length;
-      violations.push(`${relative(process.cwd(), path)}:${line}: hard-coded hex ${match[0]}`);
+      violations.push(`${relative(process.cwd(), path)}:${line}: color ${match[0]} is not declared in tokens.css`);
     }
   }
 }

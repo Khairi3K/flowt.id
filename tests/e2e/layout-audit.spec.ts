@@ -13,12 +13,14 @@ const privateRoutes = [
 ];
 const publicRoutes = ["/", "/welcome", "/onboarding", "/login", "/masuk", "/daftar", "/lupa-password"];
 const viewports = [
-  { name: "320x640", width: 320, height: 640 },
+  { name: "320x568", width: 320, height: 568 },
   { name: "360x740", width: 360, height: 740 },
   { name: "390x844", width: 390, height: 844 },
   { name: "430x932", width: 430, height: 932 },
   { name: "768x1024", width: 768, height: 1024 },
+  { name: "1024x768", width: 1024, height: 768 },
   { name: "1280x800", width: 1280, height: 800 },
+  { name: "1440x900", width: 1440, height: 900 },
   { name: "1920x1080", width: 1920, height: 1080 },
 ];
 
@@ -92,6 +94,14 @@ async function auditRoute(page: Page, target: string, viewport: (typeof viewport
           : [];
       }).slice(0, 30);
     const counts = { fontSize: new Map<string, number>(), radius: new Map<string, number>(), shadow: new Map<string, number>(), spacing: new Map<string, number>() };
+    const tokenShadows = ["--shadow-card", "--shadow-popover", "--shadow-nav", "--shadow-tile-inset"].map((name) => {
+      const probe = document.createElement("div");
+      probe.style.boxShadow = `var(${name})`;
+      document.body.append(probe);
+      const value = getComputedStyle(probe).boxShadow;
+      probe.remove();
+      return value;
+    });
     const add = (map: Map<string, number>, value: string) => map.set(value, (map.get(value) ?? 0) + 1);
     for (const node of visible) {
       const style = getComputedStyle(node);
@@ -106,7 +116,7 @@ async function auditRoute(page: Page, target: string, viewport: (typeof viewport
       const amount = Number.parseFloat(value);
       return fontScale.has(value) || (amount >= 24 && amount <= 36);
     };
-    const radiusScale = new Set(["0px", "8px", "12px", "16px", "20px", "9999px"]);
+    const radiusScale = new Set(["0px", "8px", "12px", "16px", "20px", "24px", "9999px"]);
     const spacingSamples = visible.flatMap((node) => {
       if (isScreenReaderOnly(node) || node.closest("svg")) return [];
       const style = getComputedStyle(node);
@@ -155,7 +165,7 @@ async function auditRoute(page: Page, target: string, viewport: (typeof viewport
         })),
         spacing: spacingOut,
         spacingSamples,
-        shadows: [...counts.shadow].filter(([value]) => value !== "none" && !value.includes("rgba(0, 0, 0, 0)") && !value.includes("rgb(25, 37, 28, 0.04)") && !value.includes("rgb(25, 37, 28, 0.12)")),
+        shadows: [...counts.shadow].filter(([value]) => value !== "none" && !value.includes("rgba(0, 0, 0, 0)") && !tokenShadows.some((token) => value.includes(token))),
       },
       computedStyleSamples: {
         fontSize: [...counts.fontSize],

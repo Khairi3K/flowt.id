@@ -1,3 +1,4 @@
+import { chooseDate, chooseMonth, chooseSelectOption } from "./form-controls";
 import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
@@ -19,12 +20,12 @@ async function accessible(page: Page) { const results = await new AxeBuilder({ p
 test("buat tagihan, bayar lewat transaksi, kurangi saldo sekali dan majukan jatuh tempo", async ({ page }) => {
   await setup(page); await page.goto("/bills"); await page.getByRole("button", { name: "Tambah tagihan" }).click(); await accessible(page);
   await page.getByLabel("Nama tagihan").fill("PLN rumah"); await page.getByRole("textbox", { name: "Nominal" }).fill("Rp250.000");
-  await page.getByRole("textbox", { name: "Jatuh tempo" }).fill("2026-12-20"); await page.getByLabel("Pengulangan").selectOption("monthly");
-  await page.getByLabel("Kategori").selectOption("bills"); await page.getByLabel("Akun pembayaran").selectOption("acc-bca"); await page.getByRole("button", { name: "Simpan" }).click();
+  await chooseDate(page, "Jatuh tempo", "2026-12-20"); await chooseSelectOption(page, "Pengulangan", "monthly");
+  await chooseSelectOption(page, "Kategori", "bills"); await chooseSelectOption(page, "Akun pembayaran", "acc-bca"); await page.getByRole("button", { name: "Simpan" }).click();
   await expect(page.getByRole("link", { name: "PLN rumah" })).toBeVisible(); await shot(page, "bills-390.png"); await accessible(page);
   const before = await data(page); const balanceBefore = accountBalance(before.accounts.find((item) => item.id === "acc-bca")!, before.transactions); const newBill = before.bills.find((item) => item.name === "PLN rumah")!;
   await page.getByRole("link", { name: "PLN rumah" }).click(); await expect(page.getByRole("heading", { name: "PLN rumah" })).toBeVisible(); await shot(page, "bill-detail-390.png"); await accessible(page); await page.getByRole("link", { name: "Bayar tagihan" }).click();
-  await expect(page.getByLabel("Bayar tagihan (opsional)")).toHaveValue(newBill.id);
+  await expect(page.getByLabel("Bayar tagihan (opsional)")).toHaveAttribute("data-value", newBill.id);
   await page.getByRole("button", { name: "Simpan" }).click(); await expect(page).toHaveURL(/\/bills\//);
   const after = await data(page); const bill = after.bills.find((item) => item.name === "PLN rumah")!;
   expect(after.transactions.filter((item) => item.billId === bill.id)).toHaveLength(1);
@@ -36,7 +37,7 @@ test("buat tagihan, bayar lewat transaksi, kurangi saldo sekali dan majukan jatu
 test("buat target dan setoran menaikkan progres tanpa mengubah saldo akun", async ({ page }) => {
   await setup(page); await page.goto("/targets"); await page.getByRole("button", { name: "Tambah target" }).click(); await accessible(page);
   await page.getByLabel("Nama target").fill("Dana laptop"); await page.getByRole("textbox", { name: "Nominal target" }).fill("Rp5.000.000");
-  await page.getByLabel("Mata uang").selectOption("IDR"); await page.getByLabel("Akun terkait (opsional)").selectOption("acc-bca"); await page.getByRole("button", { name: "Simpan" }).click();
+  await chooseSelectOption(page, "Mata uang", "IDR"); await chooseSelectOption(page, "Akun terkait (opsional)", "acc-bca"); await page.getByRole("button", { name: "Simpan" }).click();
   await expect(page.getByRole("heading", { name: "Dana laptop" })).toBeVisible(); await shot(page, "targets-390.png"); await accessible(page);
   const before = await data(page); const balanceBefore = accountBalance(before.accounts.find((item) => item.id === "acc-bca")!, before.transactions);
   await page.getByRole("button", { name: "Tambah setoran" }).last().click(); await accessible(page); await page.getByRole("textbox", { name: "Nominal setoran" }).fill("Rp500.000"); await page.getByRole("button", { name: "Simpan setoran" }).click();
@@ -55,13 +56,13 @@ test("laporan berubah menurut periode dan akun, transfer tidak masuk arus kas", 
   await page.evaluate((value) => localStorage.setItem("flowt:data:v2", JSON.stringify(value)), fixture); await page.goto("/reports?month=2026-12");
   await expect(page.getByRole("region", { name: "Arus kas bersih" }).getByText("Rp700.000", { exact: true }).first()).toBeVisible(); await expect(page.locator(".recharts-bar-rectangle").last()).toBeVisible(); await shot(page, "report-390.png"); await accessible(page);
   await expect(page.getByRole("region", { name: "Arus kas bersih" })).toContainText("Rp490.000");
-  await page.getByLabel("Akun").selectOption("acc-wise"); await expect(page.getByText("Belum ada transaksi")).toBeVisible();
-  await page.getByLabel("Akun").selectOption("acc-bca"); await expect(page.getByRole("region", { name: "Arus kas bersih" }).getByText("Rp700.000", { exact: true }).first()).toBeVisible();
-  await page.getByLabel("Periode").selectOption("custom");
-  await expect(page.getByLabel("Dari")).toHaveValue("2026-12-01");
-  await page.getByLabel("Sampai").fill("2026-12-02"); await expect(page.getByText("Belum ada transaksi")).toBeVisible();
-  await page.getByLabel("Periode").selectOption("month");
-  await page.getByLabel("Bulan laporan").fill("2026-11"); await expect(page.getByText("Belum ada transaksi")).toBeVisible();
+  await chooseSelectOption(page, "Akun", "acc-wise"); await expect(page.getByText("Belum ada transaksi")).toBeVisible();
+  await chooseSelectOption(page, "Akun", "acc-bca"); await expect(page.getByRole("region", { name: "Arus kas bersih" }).getByText("Rp700.000", { exact: true }).first()).toBeVisible();
+  await chooseSelectOption(page, "Periode", "custom");
+  await expect(page.getByLabel("Dari")).toHaveAttribute("data-date-value", "2026-12-01");
+  await chooseDate(page, "Sampai", "2026-12-02"); await expect(page.getByText("Belum ada transaksi")).toBeVisible();
+  await chooseSelectOption(page, "Periode", "month");
+  await chooseMonth(page, "Bulan", "2026-11"); await expect(page.getByText("Belum ada transaksi")).toBeVisible();
   for (const width of [360, 768]) { await page.setViewportSize({ width, height: 844 }); await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0); }
   for (const route of ["/bills", "/targets"]) { await page.goto(route); for (const width of [360, 768]) { await page.setViewportSize({ width, height: 844 }); await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0); } }
 });

@@ -34,7 +34,7 @@ async function expectNoHorizontalOverflow(page: Page, width: number) {
 test("login demo menampilkan Home dan navigasi sesuai lebar layar", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await loginDemo(page);
-  await expect(page.getByRole("heading", { name: /Hai, Dita/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Halo, Dita/ })).toBeVisible();
   await expect(page.getByRole("region", { name: "Total saldo" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Transaksi terbaru" })).toBeVisible();
   const latestMerchant = await page.evaluate(() => {
@@ -91,7 +91,7 @@ test("Home bisa dikosongkan lalu diisi kembali dengan data demo", async ({ page 
   await save(page, "home-empty.png");
   await page.getByRole("button", { name: "Muat data demo" }).click();
   await expect(page.getByRole("heading", { name: "Transaksi terbaru" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Hai, Dita" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Halo, Dita" })).toBeVisible();
 });
 
 test("Home menampilkan loading, error, dan respons tombol coba lagi", async ({ page }) => {

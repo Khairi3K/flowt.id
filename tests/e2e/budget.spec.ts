@@ -1,3 +1,4 @@
+import { chooseSelectOption } from "./form-controls";
 import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
@@ -65,7 +66,7 @@ test("menambah alokasi, menawarkan kenaikan total, lalu menghapus alokasi ke tan
   await writeData(page, createBudgetReferenceFixture());
   await page.getByRole("button", { name: "+ Tambah" }).click();
   await noSeriousA11y(page);
-  await page.getByLabel("Pilih kategori").selectOption("food");
+  await chooseSelectOption(page, "Pilih kategori", "food");
   await page.getByRole("textbox", { name: "Batas kategori" }).fill("600000");
   await expect(page.getByText("Belum dialokasikan: Rp400.000")).toBeVisible();
   await page.getByRole("button", { name: "Simpan" }).click();
@@ -75,7 +76,7 @@ test("menambah alokasi, menawarkan kenaikan total, lalu menghapus alokasi ke tan
   await page.goto(`/budget?month=${month}`);
 
   await page.getByRole("button", { name: "+ Tambah" }).click();
-  await page.getByLabel("Pilih kategori").selectOption("transport");
+  await chooseSelectOption(page, "Pilih kategori", "transport");
   await page.getByRole("textbox", { name: "Batas kategori" }).fill("500000");
   await page.getByRole("button", { name: "Simpan" }).click();
   await page.getByRole("button", { name: "Naikkan total jadi Rp1.100.000" }).click();
@@ -103,7 +104,7 @@ test("toast ambang muncul setelah menyimpan expense dan transaksi transfer tidak
   await writeData(page, data);
   await page.goto("/add");
   await page.getByRole("textbox", { name: "Nominal transaksi" }).fill("20000");
-  await page.getByRole("button", { name: "Simpan", exact: true }).click();
+  await page.getByRole("button", { name: "Simpan transaksi", exact: true }).click();
   await expect(page).toHaveURL(/\/budget\?month=2026-12$/);
   await page.clock.runFor(150);
   await expect(page.getByText(/Budget Makanan melewati 80%/)).toBeVisible();
@@ -111,8 +112,8 @@ test("toast ambang muncul setelah menyimpan expense dan transaksi transfer tidak
   await page.goto("/add");
   await page.getByRole("button", { name: "Transfer", exact: true }).click();
   await page.getByRole("textbox", { name: "Nominal transaksi" }).fill("200000");
-  await page.getByLabel("Akun tujuan").selectOption("acc-mandiri");
-  await page.getByRole("button", { name: "Simpan", exact: true }).click();
+  await chooseSelectOption(page, "Akun tujuan", "acc-mandiri");
+  await page.getByRole("button", { name: "Simpan transaksi", exact: true }).click();
   await expect(page).toHaveURL(/\/budget\?month=2026-12$/);
   await expect(page.getByText(/Terpakai Rp250\.000 \(/)).toBeVisible();
 });

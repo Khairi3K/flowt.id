@@ -1,3 +1,4 @@
+import { chooseSelectOption } from "./form-controls";
 import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
@@ -88,7 +89,7 @@ test("pemasukan menambah saldo dan tercatat sebagai pemasukan bulan ini", async 
   await save(page, "transaction-income-empty.png");
   await fillAmount(page, "Rp100.000");
   await page.getByLabel("Sumber pemasukan").fill("Honor proyek");
-  await page.getByLabel("Kategori").selectOption("other-income");
+  await chooseSelectOption(page, "Kategori", "other-income");
   await save(page, "transaction-income-filled.png");
   await page.getByRole("button", { name: "Simpan" }).click();
   await expect(page).toHaveURL(/\/home$/);
@@ -103,8 +104,8 @@ test("transfer antar akun mengubah saldo masing-masing tanpa mengubah total Home
   await page.getByRole("button", { name: "Transfer" }).click();
   await save(page, "transaction-transfer-empty.png");
   await fillAmount(page, "Rp100.000");
-  await page.getByLabel("Akun asal").selectOption("acc-bca");
-  await page.getByLabel("Akun tujuan").selectOption("acc-mandiri");
+  await chooseSelectOption(page, "Akun asal", "acc-bca");
+  await chooseSelectOption(page, "Akun tujuan", "acc-mandiri");
   await save(page, "transaction-transfer-filled.png");
   await page.getByRole("button", { name: "Simpan" }).click();
   await expect(page).toHaveURL(/\/home$/);
@@ -121,8 +122,8 @@ test("biaya transfer menjadi pengeluaran terpisah", async ({ page }) => {
   await page.goto("/add");
   await page.getByRole("button", { name: "Transfer" }).click();
   await fillAmount(page, "Rp100.000");
-  await page.getByLabel("Akun asal").selectOption("acc-bca");
-  await page.getByLabel("Akun tujuan").selectOption("acc-mandiri");
+  await chooseSelectOption(page, "Akun asal", "acc-bca");
+  await chooseSelectOption(page, "Akun tujuan", "acc-mandiri");
   await page.getByRole("textbox", { name: "Biaya admin (opsional)" }).fill("Rp2.500");
   await page.getByRole("button", { name: "Simpan" }).click();
   await expect(page).toHaveURL(/\/home$/);
@@ -135,7 +136,7 @@ test("biaya transfer menjadi pengeluaran terpisah", async ({ page }) => {
 test("pembayaran tagihan menautkan billId dan memotong saldo sekali", async ({ page }) => {
   await loginDemo(page);
   await page.goto("/add");
-  await page.getByLabel("Bayar tagihan (opsional)").selectOption("bill-internet");
+  await chooseSelectOption(page, "Bayar tagihan (opsional)", "bill-internet");
   await expect(page.getByLabel("Nominal transaksi")).toHaveValue("Rp385.000");
   await save(page, "transaction-bill-filled.png");
   await page.getByRole("button", { name: "Simpan" }).click();
@@ -153,7 +154,7 @@ test("akun baru muncul di Home dan dapat dipakai untuk transaksi", async ({ page
   await page.goto("/accounts/new?returnTo=%2Fhome");
   await save(page, "account-add-empty.png");
   await page.getByLabel("Nama akun").fill("Dana perjalanan");
-  await page.getByLabel("Institusi").selectOption("other");
+  await chooseSelectOption(page, "Institusi", "other");
   await page.getByRole("textbox", { name: "Saldo awal" }).fill("Rp750.000");
   await save(page, "account-add-filled.png");
   await page.getByRole("button", { name: "Simpan akun" }).click();
@@ -161,7 +162,7 @@ test("akun baru muncul di Home dan dapat dipakai untuk transaksi", async ({ page
   await expect(page.getByRole("region", { name: "Akun" }).getByRole("link", { name: /Dana perjalanan/ })).toBeVisible();
   const accountId = (await readData(page)).accounts.find((item) => item.name === "Dana perjalanan")!.id;
   await page.goto("/add");
-  await page.getByLabel("Akun").selectOption(accountId);
+  await chooseSelectOption(page, "Akun", accountId);
   await fillAmount(page, "Rp50.000");
   await page.getByLabel("Merchant").fill("Toko baru");
   await page.getByRole("button", { name: "Simpan" }).click();
@@ -233,8 +234,8 @@ test("validasi menolak nominal kosong dan transfer ke akun yang sama", async ({ 
   await page.getByRole("textbox", { name: "Nominal transaksi" }).fill("");
   await expect(page.getByRole("button", { name: "Simpan" })).toBeDisabled();
   await page.getByRole("button", { name: "Transfer" }).click();
-  await page.getByLabel("Akun asal").selectOption("acc-bca");
-  await page.getByLabel("Akun tujuan").selectOption("acc-bca");
+  await chooseSelectOption(page, "Akun asal", "acc-bca");
+  await chooseSelectOption(page, "Akun tujuan", "acc-bca");
   await save(page, "transaction-transfer-error.png");
   await expect(page.getByRole("alert").filter({ hasText: "Akun tujuan harus berbeda dari akun asal." })).toBeVisible();
   await expect(page.getByRole("button", { name: "Simpan" })).toBeDisabled();

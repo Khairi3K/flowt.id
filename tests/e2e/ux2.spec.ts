@@ -80,7 +80,7 @@ test("capture layar utama dan state Flowt AI sesudah UX-2", async ({ page }) => 
   await page.getByRole("button", { name: "Kirim pesan" }).click();
   await expect(page.getByRole("heading", { name: "Draf transaksi" })).toBeVisible();
   await page.screenshot({ path: resolve(after, "chat", "draft-390.png"), animations: "disabled" });
-  await page.getByRole("button", { name: "Simpan", exact: true }).click();
+  await page.getByRole("button", { name: "Simpan transaksi", exact: true }).click();
   await expect(page.getByRole("link", { name: "Lihat transaksi" })).toBeVisible();
   await page.screenshot({ path: resolve(after, "chat", "saved-390.png"), animations: "disabled" });
   await openChatMenu(page);
