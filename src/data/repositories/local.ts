@@ -8,11 +8,15 @@ import { createManualTransactions, appendManualTransactions } from "@/domain/man
 import { migrateLegacyBudgetData } from "./migrations";
 import type { ConversationRecord } from "@/features/assistant/types";
 import { demoConversations } from "@/data/seed/demo-conversations";
+import { defaultUserSettings, userSettingsSchema, type UserSettings } from "@/domain/user-settings";
+import type { SharedLink } from "@/domain/shared-view";
 
 const STORAGE_KEY = "flowt:data:v2";
 const LEGACY_STORAGE_KEY = "flowt:data:v1";
 const CONVERSATIONS_KEY = "flowt:conversations:v1";
 const QUOTA_KEY = "flowt:assistant-quota:v1";
+const SETTINGS_KEY = "flowt:user-settings:v1";
+const SHARED_KEY = "flowt:shared-links:v1";
 const emptyData = (): AppData => ({
   profile: { id: "user-local", name: "", onboardedAt: null },
   accounts: [],
@@ -31,6 +35,20 @@ export class LocalRepository implements Repository {
       ? null
       : window.localStorage,
   ) {}
+  async getSettings(): Promise<UserSettings> {
+    const raw = this.storage?.getItem(SETTINGS_KEY);
+    if (!raw) return defaultUserSettings;
+    try { return userSettingsSchema.parse(JSON.parse(raw)); } catch { return defaultUserSettings; }
+  }
+  async getSharedLinks(): Promise<SharedLink[]> {
+    try { return JSON.parse(this.storage?.getItem(SHARED_KEY) ?? "[]") as SharedLink[]; } catch { return []; }
+  }
+  async saveSharedLinks(links: SharedLink[]): Promise<void> {
+    this.storage?.setItem(SHARED_KEY, JSON.stringify(links));
+  }
+  async saveSettings(settings: UserSettings): Promise<void> {
+    this.storage?.setItem(SETTINGS_KEY, JSON.stringify(userSettingsSchema.parse(settings)));
+  }
   async getData(): Promise<AppData> {
     const raw = this.storage?.getItem(STORAGE_KEY);
     if (raw) {
@@ -87,6 +105,7 @@ export class LocalRepository implements Repository {
     this.storage?.removeItem(LEGACY_STORAGE_KEY);
     this.storage?.removeItem(CONVERSATIONS_KEY);
     this.storage?.removeItem(QUOTA_KEY);
+    this.storage?.removeItem(SHARED_KEY);
   }
   async listTransactions(filters: import("@/domain/transaction-list").TransactionFilters, offset: number, limit: number) {
     const data = await this.getData();

@@ -10,6 +10,36 @@ import type { DeletedTransactionSnapshot } from "@/domain/transaction-mutations"
 import type { TransactionFilters } from "@/domain/transaction-list";
 import { useRepository } from "./provider";
 import { queryKeys } from "./query-keys";
+import type { UserSettings } from "@/domain/user-settings";
+import type { SharedLink } from "@/domain/shared-view";
+
+export function useSharedLinks() {
+  const repository = useRepository();
+  return useQuery({ queryKey: ["shared-links"], queryFn: () => repository.getSharedLinks() });
+}
+
+export function useSaveSharedLinks() {
+  const repository = useRepository();
+  const client = useQueryClient();
+  return useMutation({ mutationFn: (links: SharedLink[]) => repository.saveSharedLinks(links), onSuccess: async (_, links) => { client.setQueryData(["shared-links"], links); await client.invalidateQueries({ queryKey: ["shared-links"] }); } });
+}
+
+export function useUserSettings() {
+  const repository = useRepository();
+  return useQuery({ queryKey: ["user-settings"], queryFn: () => repository.getSettings() });
+}
+
+export function useSaveUserSettings() {
+  const repository = useRepository();
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (settings: UserSettings) => repository.saveSettings(settings),
+    onSuccess: async (_, settings) => {
+      client.setQueryData(["user-settings"], settings);
+      await client.invalidateQueries({ queryKey: ["user-settings"] });
+    },
+  });
+}
 
 async function syncData(queryClient: QueryClient, data: AppData) {
   queryClient.setQueryData(queryKeys.data(), data);

@@ -3,8 +3,14 @@ import type { TransactionFilters, TransactionPage } from "@/domain/transaction-l
 import type { DeletedTransactionSnapshot } from "@/domain/transaction-mutations";
 import type { ManualTransactionForm } from "@/domain/schemas";
 import type { ConversationRecord } from "@/features/assistant/types";
+import type { UserSettings } from "@/domain/user-settings";
+import type { SharedLink } from "@/domain/shared-view";
 
 export interface Repository {
+  getSharedLinks(): Promise<SharedLink[]>;
+  saveSharedLinks(links: SharedLink[]): Promise<void>;
+  getSettings(): Promise<UserSettings>;
+  saveSettings(settings: UserSettings): Promise<void>;
   getData(): Promise<AppData>;
   saveData(data: AppData): Promise<void>;
   loadDemo(): Promise<AppData>;
