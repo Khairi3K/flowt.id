@@ -7,6 +7,7 @@ import { LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { AlertDialog } from "@/components/ui/alert-dialog";
+import { Input } from "@/components/ui/input";
 import { useAuthSession, useLogout } from "@/features/auth/hooks";
 import {
   useMutateAppData,
@@ -56,13 +57,14 @@ export default function SettingsPage() {
           <h2 className="text-title font-title text-ink">{session?.user.name}</h2>
           <p className="text-body-sm text-muted break-words">{session?.user.email}</p>
         </div>
+        <form className="grid gap-2 sm:grid-cols-[1fr_auto]" onSubmit={(event) => { event.preventDefault(); const value = new FormData(event.currentTarget).get("nickname"); if (typeof value === "string" && value.trim()) void mutateData.mutateAsync((current) => ({ ...current, profile: { ...current.profile, name: value.trim() } })); }}><Input label="Nama panggilan" name="nickname" defaultValue={appData?.profile.name ?? session?.user.name ?? ""} /><Button type="submit" loading={mutateData.isPending}>Simpan nama</Button></form>
         <Button variant="outline" loading={logout.isPending} onClick={() => void signOut()} className="text-danger border-danger w-full sm:w-fit"><LogOut size={18} aria-hidden="true" />{label}</Button>
       </Card>
       <Card className="flex flex-wrap items-center justify-between gap-3">
         <div><h2 className="text-title font-title">Paket</h2><p className="text-body-sm text-muted">{appData?.profile.plan === "premium" ? "Premium aktif" : "Gratis"}</p></div>
         {appData?.profile.plan === "premium" && <Button variant="outline" loading={mutateData.isPending} onClick={() => void setFreePlan()}>Gunakan paket Gratis</Button>}
       </Card>
-      {settingsQuery.data && <Card className="grid gap-3"><h2 className="text-title font-title">Preferensi dan pengingat</h2><p className="text-body-sm text-muted">Bahasa aktif: Indonesia · Mata uang dasar: IDR</p><label className="flex min-h-11 items-center justify-between gap-3 text-body-sm">Pengingat tagihan<input type="checkbox" checked={settingsQuery.data.billReminders} onChange={(event) => void saveSettings.mutateAsync({ ...settingsQuery.data!, billReminders: event.target.checked })} /></label><label className="flex min-h-11 items-center justify-between gap-3 text-body-sm">Pengingat rekap mingguan<input type="checkbox" checked={settingsQuery.data.weeklyRecapReminder} onChange={(event) => void saveSettings.mutateAsync({ ...settingsQuery.data!, weeklyRecapReminder: event.target.checked })} /></label><nav className="flex flex-wrap gap-4 text-body-sm text-primary"><Link href="/premium">Lihat paket</Link><Link href="/help">Pusat bantuan</Link><Link href="/recap">Rekap mingguan</Link><Link href="/shared">Tampilan bersama</Link><Link href="/settings/about">Tentang Flowt</Link></nav></Card>}
+      {settingsQuery.data && <Card className="grid gap-3"><h2 className="text-title font-title">Preferensi dan pengingat</h2><p className="text-body-sm text-muted">Bahasa aktif: Indonesia</p><fieldset className="grid gap-2"><legend className="text-body-sm font-title">Mata uang default</legend><div className="flex flex-wrap gap-2">{(["IDR", "USD", "SGD", "MYR"] as const).map((currency) => <Button key={currency} type="button" variant={settingsQuery.data.defaultCurrency === currency ? "primary" : "outline"} aria-pressed={settingsQuery.data.defaultCurrency === currency} onClick={() => void saveSettings.mutateAsync({ ...settingsQuery.data!, defaultCurrency: currency })}>{currency}</Button>)}</div></fieldset><label className="flex min-h-11 items-center justify-between gap-3 text-body-sm">Pengingat tagihan<input type="checkbox" checked={settingsQuery.data.billReminders} onChange={(event) => void saveSettings.mutateAsync({ ...settingsQuery.data!, billReminders: event.target.checked })} /></label><label className="flex min-h-11 items-center justify-between gap-3 text-body-sm">Pengingat rekap mingguan<input type="checkbox" checked={settingsQuery.data.weeklyRecapReminder} onChange={(event) => void saveSettings.mutateAsync({ ...settingsQuery.data!, weeklyRecapReminder: event.target.checked })} /></label><nav className="flex flex-wrap gap-4 text-body-sm text-primary"><Link href="/premium">Lihat paket</Link><Link href="/help">Pusat bantuan</Link><Link href="/recap">Rekap mingguan</Link><Link href="/shared">Tampilan bersama</Link><Link href="/settings/about">Tentang Flowt</Link></nav></Card>}
       <Card className="grid gap-3">
         <div className="grid gap-1">
           <h2 className="text-title font-title text-ink">{translate("id", "demoData")}</h2>

@@ -1,8 +1,9 @@
 "use client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRepository } from "@/data/repositories/provider";
+import { planLimit } from "@/domain/plan";
 import type { ConversationRecord } from "./types";
-export const assistantQuotaLimit = 10;
+export const assistantQuotaLimit = planLimit("free", "assistantMessages") ?? 10;
 export function useConversations() {
   const repository = useRepository();
   return useQuery({ queryKey: ["conversations"], queryFn: () => repository.listConversations() });

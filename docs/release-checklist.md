@@ -1,5 +1,13 @@
 # Checklist rilis Flowt AI
 
+## Paket dan Tampilan Bersama
+
+- [ ] Tentukan harga Premium, pilih penyedia pembayaran, lalu verifikasi paket/kuota di server.
+- [ ] Ganti aktivasi paket lokal dengan pembayaran dan entitlement server.
+- [ ] Ganti Shared View lokal dengan token server acak, expiry, pencabutan server, dan otorisasi per akun pada setiap permintaan.
+- [ ] Tetapkan `SUPPORT_EMAIL` yang resmi sebelum mengaktifkan jalur dukungan.
+- [ ] Pastikan kunci aplikasi/PIN tidak dianggap sebagai pengganti autentikasi server.
+
 Sebelum mengaktifkan Gemini atau Premium untuk pengguna:
 
 - [ ] Simpan `GEMINI_API_KEY` hanya di secret manager server; jangan kirim ke browser, log, atau screenshot.

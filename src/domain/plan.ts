@@ -10,9 +10,9 @@ export const PLAN_LIMITS: Record<PlanFeature, Record<PlanTier, number | null>> =
   recapWeeks: { free: 4, premium: 52 },
   dataExport: { free: null, premium: null },
   advancedModels: { free: 0, premium: null },
-  accounts: { free: 5, premium: null },
+  accounts: { free: 10, premium: null },
   budgets: { free: 5, premium: null },
-  targets: { free: 2, premium: null },
+  targets: { free: 3, premium: null },
 };
 
 export const PLAN_PRICING = {

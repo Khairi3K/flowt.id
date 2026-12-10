@@ -26,6 +26,7 @@ import { formatMoney } from "@/lib/money";
 import { translate } from "@/i18n/use-t";
 import { useUiStore } from "@/stores/ui-store";
 import { accountBalance } from "@/domain/balances";
+import { canUsePlanFeature } from "@/domain/plan";
 import { FlowPattern } from "@/components/illustrations/flow-pattern";
 import { FlowtMark } from "@/components/illustrations/flowt-mark";
 
@@ -91,7 +92,7 @@ export function AssistantChat({ embedded = false }: { embedded?: boolean }) {
   const [announcement, setAnnouncement] = useState("");
   const [online, setOnline] = useState(true), [showLatest, setShowLatest] = useState(false);
   const listRef = useRef<HTMLDivElement>(null), inputRef = useRef<HTMLTextAreaElement>(null), menuRef = useRef<HTMLDivElement>(null), menuTriggerRef = useRef<HTMLButtonElement>(null), controller = useRef<AbortController | null>(null), promptSent = useRef(false), atBottom = useRef(true);
-  const premium = dataQuery.data?.profile.plan === "premium";
+  const premium = canUsePlanFeature(dataQuery.data?.profile.plan, "advancedModels");
   const requestedModel = resolveFlowtModel(selectedModelId);
   const activeModel = !premium && requestedModel.tier === "premium" ? resolveFlowtModel("flowt-4-5") : requestedModel;
   const remaining = premium || activeModel.id !== "flowt-4-5" ? Number.POSITIVE_INFINITY : Math.max(0, assistantQuotaLimit - (quota.data ?? 0));

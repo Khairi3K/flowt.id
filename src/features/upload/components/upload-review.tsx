@@ -14,6 +14,8 @@ import { useImportDraftStore, markImportDuplicates } from "../draft-store";
 import { transactionDraftToForm, type TransactionDraft } from "../parser";
 import { toast } from "@/components/ui/toast";
 import { translate } from "@/i18n/use-t";
+import { canUsePlanFeature, getImportUsage } from "@/domain/plan";
+import { jakartaDate } from "@/lib/dates";
 const t = (key: Parameters<typeof translate>[1], values?: Record<string, string | number>) => translate("id", key, values);
 export function UploadReview() {
   const router = useRouter(), query = useRepositoryData(), importer = useImportTransactions(), undo = useUndoImport();
@@ -29,6 +31,11 @@ export function UploadReview() {
   function update(index: number, change: Partial<TransactionDraft>) { const id = drafts[index]?.id; if (id) setEdits((rows) => ({ ...rows, [id]: { ...rows[id], ...change } })); }
   async function save() {
     if (!accountId || picked.length === 0) return;
+    const importCount = getImportUsage(query.data?.transactions ?? [], jakartaDate().slice(0, 7));
+    if (!canUsePlanFeature(query.data?.profile.plan, "monthlyImports", importCount)) {
+      router.push("/premium?from=import");
+      return;
+    }
     const batchId = crypto.randomUUID();
     try {
       await importer.mutateAsync({ batchId, inputs: picked.map((draft) => transactionDraftToForm(draft, accountId)) });

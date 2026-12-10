@@ -8,7 +8,7 @@ const privateRoutes = [
   "/home", "/expenses", "/budget", "/transactions", "/accounts", "/reports",
   "/bills", "/targets", "/assistant", "/settings", "/help", "/premium", "/recap",
   "/add", "/add?tab=ai", "/add?tab=upload", "/add/review", "/accounts/new", "/accounts/",
-  "/transactions/", "/budget/", "/bills/", "/dev/components", "/dev/directions", "/dev/home-preview",
+  "/transactions/", "/budget/", "/bills/", "/shared", "/shared/view/invalid", "/settings/about", "/dev/components", "/dev/directions", "/dev/home-preview",
   "/dev/expenses-preview", "/dev/transactions-preview", "/ux-audit-not-found",
 ];
 const publicRoutes = ["/", "/welcome", "/onboarding", "/login", "/masuk", "/daftar", "/lupa-password"];

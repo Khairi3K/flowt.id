@@ -57,7 +57,7 @@ export function AccountForm({
   const router = useRouter();
   const saveAccount = useSaveAccount();
   const dataQuery = useRepositoryData();
-  const accountLimitReached = !initial && !canUsePlanFeature(dataQuery.data?.profile.plan, "accounts", dataQuery.data?.accounts.length ?? 0);
+  const accountLimitReached = !initial && Boolean(dataQuery.data) && !canUsePlanFeature(dataQuery.data?.profile.plan, "accounts", dataQuery.data?.accounts.length ?? 0);
   const form = useForm<AccountFormValues>({
     resolver: zodResolver(accountFormSchema),
     mode: "onChange",

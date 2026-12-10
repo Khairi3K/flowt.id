@@ -9,6 +9,9 @@ describe("plan limits", () => {
     expect(planLimit("free", "dataExport")).toBeNull();
     expect(canUsePlanFeature("free", "assistantMessages", 9)).toBe(true);
     expect(canUsePlanFeature("free", "assistantMessages", 10)).toBe(false);
+    expect(canUsePlanFeature("free", "accounts", 10)).toBe(false);
+    expect(canUsePlanFeature("free", "targets", 3)).toBe(false);
+    expect(canUsePlanFeature("premium", "targets", 3)).toBe(true);
   });
 
   it("counts distinct import batches within the selected month only", () => {

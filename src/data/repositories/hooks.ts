@@ -34,10 +34,7 @@ export function useSaveUserSettings() {
   const client = useQueryClient();
   return useMutation({
     mutationFn: (settings: UserSettings) => repository.saveSettings(settings),
-    onSuccess: async (_, settings) => {
-      client.setQueryData(["user-settings"], settings);
-      await client.invalidateQueries({ queryKey: ["user-settings"] });
-    },
+    onSuccess: (_, settings) => { client.setQueryData(["user-settings"], settings); },
   });
 }
 
