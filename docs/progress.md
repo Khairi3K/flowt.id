@@ -175,7 +175,7 @@
 - Home hero mempertahankan pola kurva Flowt yang juga dipakai header Flowt AI. Strip saldo Home memakai aset SVG kedua dengan geometri diagonal lebih rapat dan kontras rendah; hero dan strip menggunakan bidang hijau solid yang sama agar tidak membentuk seam. Komponen header AI tidak diubah.
 - Elevasi kartu memakai dua lapis netral tanpa spread. Primitive `Card` kini menerapkan elevasi level 1 dan garis batas; kontrol, baris daftar, tile, navigasi, dan ikon tidak memakai bayangan. `design:check` menolak nilai `box-shadow` langsung di luar token.
 - Inventaris overlay, elevasi, dan skill ada di `docs/design/ux5/`. Screenshot baseline dan hasil ukuran 320×568, 360×740, 390×844, 430×932, 768×1024, serta 1280×800, crop Tambah DPR 1/2/3, dan contact sheet tersimpan di `docs/design/ux5/`. Perbandingan individual Home, logout, model picker, dan tombol Tambah diperiksa; header Flowt AI tidak menunjukkan perubahan visual.
-- Fase 12 belum dimulai. Cek iOS/Android fisik untuk safe-area nyata dan picker native tetap perlu dilakukan.
+- Catatan UX-5 saat itu: Fase 12 belum dimulai. Cek iOS/Android fisik untuk safe-area nyata dan picker native tetap perlu dilakukan.
 
 ### Verifikasi UX-5
 
@@ -192,6 +192,24 @@
 - Diagnosis, keputusan visual, pengukuran, dan daftar screenshot tercatat di `docs/design/ux5/notes.md`; penggunaan skill lanjutan ada di `skill-log.md`.
 - Verifikasi lanjutan: typecheck, lint, unit 153/153, build, E2E 74 lulus/1 baseline lama dilewati, layout 315 pasangan (0 temuan Axe/layout), E2E produksi 1/1, `design:check`, dan brand sweep lulus. Reduced motion tetap lulus; visual diperiksa sebelum/sesudah pada 390px dan sesudah pada 320/1920px, serta Flowt AI.
 - Perubahan ini hanya melanjutkan sisipan UX-5; Fase 12 tetap berikutnya dan tidak dikerjakan.
+
+## Fase 12 — selesai (2026-12-10)
+
+- Menyelesaikan Weekly Recap, Shared View, Premium, Pengaturan, dan Pusat Bantuan pada repository lokal. Pengaturan menyediakan preferensi, serta muat/kosongkan data demo.
+- Shared View menyimpan pilihan akun dan dapat dicabut; halaman penerima hanya menampilkan data yang dibagikan dalam mode baca.
+- Verifikasi lanjutan Fase 12 mencakup alur E2E serta reload data demo; rincian commit ada di riwayat Git sebelum Fase 13.
+
+## Fase 13 — selesai (2026-12-10)
+
+- Menyatukan definisi navigasi bawah HP dan sidebar desktop. Tablet memakai gutter 24px dan grid kartu berpasangan; desktop memakai sidebar 256px dan konten hingga 1200px. Tampilan tetap satu kolom utama di HP.
+- Memperbaiki target sentuh dan label aksesibel, pemulihan fokus pada dialog, akses keyboard, reduced motion, fokus terlihat, serta judul halaman Shared View saat navigasi klien. `/` kini meneruskan ke onboarding.
+- Menambahkan manifest PWA berbahasa Indonesia, ikon Flowt 192/512/maskable/Apple, service worker produksi, shell offline, dan notifikasi update. Cache hanya mencakup shell/aset allowlist; API, data Next.js, Shared View penerima, dan data localStorage tidak di-cache. Service worker tidak aktif saat development.
+- Screenshot baseline dan akhir untuk 28 route pada 360×740, 390×844, 768×1024, 1024×768, 1440×900, dan 844×390 ada di `docs/design/screens/phase-13/`.
+- Audit layout: 380 pasangan route/viewport pada 10 ukuran layar; 0 overflow horizontal, target kecil, teks terpotong, elemen di luar viewport, fixed overlap, atau temuan Axe. Audit kontras AA ada di `docs/design/audit/phase-13-contrast.md`.
+- Lighthouse 13.8 mobile pada onboarding: Performance 93, Accessibility 100, Best Practices 96, SEO 100. Sinyal PWA (manifest, ikon, standalone, service worker, offline shell) diverifikasi melalui E2E produksi.
+- Verifikasi: `pnpm typecheck`, `pnpm lint`, `pnpm test` (160/160), `pnpm build`, E2E lengkap (83 lulus, 1 baseline lama dilewati), E2E produksi (2/2), audit layout, `pnpm design:check`, dan brand sweep: lulus.
+- Memperbaiki asumsi test transfer admin yang bergantung pada urutan transaksi; kini test mencari biaya melalui `relatedTransactionId`.
+- Belum diuji pada perangkat fisik untuk safe-area notch, keyboard OS, dan picker native. Data tetap lokal tiruan; sinkronisasi/backend berada pada Fase 14.
 
 ## Utang teknis
 
