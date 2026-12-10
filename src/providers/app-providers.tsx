@@ -7,6 +7,7 @@ import { ToastViewport } from "@/components/ui/toast";
 import { AuthClientProvider } from "@/data/auth/provider";
 import { AuthRouteGuard } from "@/components/layout/auth-route-guard";
 import { AssistantProvider } from "@/features/assistant/provider";
+import { PwaServiceWorker } from "@/components/layout/pwa-service-worker";
 
 export function AppProviders({ children }: { children: ReactNode }) {
   const [client] = useState(
@@ -21,6 +22,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
         <AssistantProvider>
           <AuthClientProvider>
             <AuthRouteGuard>{children}</AuthRouteGuard>
+            <PwaServiceWorker />
             <ToastViewport />
           </AuthClientProvider>
         </AssistantProvider>

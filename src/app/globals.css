@@ -145,6 +145,11 @@ select,
 textarea {
   touch-action: manipulation;
 }
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-primary);
+}
 .app-shell-content > :is(main, section, .flowt-page),
 .focus-shell > :is(main, section, .flowt-page) {
   display: grid;
@@ -359,6 +364,35 @@ body:has(.assistant-page--embedded) .side-nav,
 .skip-link:focus-visible {
   transform: translateY(0);
 }
+.pwa-update-notice {
+  position: fixed;
+  z-index: var(--z-toast);
+  top: 8px;
+  right: 8px;
+  left: 8px;
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: var(--radius-card);
+  background: var(--color-primary-strong);
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-popover);
+}
+.pwa-update-notice__action,
+.pwa-update-notice__dismiss {
+  min-height: 44px;
+  padding-inline: 12px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-control);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.pwa-update-notice__action { background: var(--color-primary); font-weight: 600; }
+.pwa-update-notice__dismiss { background: transparent; }
 .app-shell-content {
   min-width: 0;
   padding-bottom: calc(88px + env(safe-area-inset-bottom));
@@ -372,7 +406,7 @@ body:has(.assistant-page--embedded) .side-nav,
   inset: auto 0 0;
   border: 1px solid rgb(255 255 255 / 12%);
   border-bottom: 0;
-  border-radius: 24px 24px 0 0;
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
   background: var(--color-brand-deep);
   padding: 12px 0 max(8px, env(safe-area-inset-bottom));
   box-shadow: none;
@@ -429,7 +463,7 @@ body:has(.assistant-page--embedded) .side-nav,
   justify-self: center;
   align-self: center;
   border: 3px solid var(--color-canvas);
-  border-radius: 20px;
+  border-radius: var(--radius-panel);
   background: var(--color-primary);
   color: var(--color-on-primary);
   box-shadow: none;
@@ -538,7 +572,7 @@ body:has(.assistant-page--embedded) .side-nav,
   }
   .bottom-nav { display: none; }
   .brand-topbar { display: none; }
-  .home-brand-hero { min-height: 230px; padding-bottom: 84px; border-radius: 0 0 24px 24px; }
+  .home-brand-hero { min-height: 230px; padding-bottom: 84px; border-radius: 0 0 var(--radius-panel) var(--radius-panel); }
   .home-brand-hero__greeting { margin-top: 36px; }
   .home-overlap-card { margin-top: -16px; }
   .assistant-page--desktop { grid-template-columns: minmax(0, 3fr) minmax(220px, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto; column-gap: 24px; }
@@ -571,8 +605,9 @@ body:has(.assistant-page--embedded) .side-nav,
   *::before,
   *::after {
     scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
+    animation: none !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
   .flowt-progress-fill { animation: none; transition: none; }
   .flowt-chart-enter { animation: none; }
