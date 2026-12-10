@@ -18,16 +18,19 @@ import { AmountInput } from "@/components/patterns/amount-input";
 import { ProgressBar } from "@/components/ui/progress-bar";
 import { EmptyState } from "@/components/patterns/empty-state";
 import { translate } from "@/i18n/use-t";
+import { useRouter } from "next/navigation";
+import { canUsePlanFeature } from "@/domain/plan";
 
 const t = (key: Parameters<typeof translate>[1], values?: Record<string, string | number>) => translate("id", key, values);
 
 export function TargetsDashboard() {
   const query = useRepositoryData(); const mutate = useMutateAppData(); const today = jakartaDate();
+  const router = useRouter();
   const [open, setOpen] = useState(false); const [contributeOpen, setContributeOpen] = useState(false); const [editing, setEditing] = useState<Goal | null>(null); const [activeGoal, setActiveGoal] = useState<Goal | null>(null);
   const form = useForm<GoalFormValues>({ resolver: zodResolver(goalFormSchema), defaultValues: { name: "", targetAmountMinor: 0, currency: "IDR", dueDate: "", accountId: "" } });
   const contributionForm = useForm<GoalContributionForm>({ resolver: zodResolver(goalContributionSchema), defaultValues: { goalId: "", date: today, amountMinor: 0, currency: "IDR", note: "" } });
   const data = query.data;
-  function create() { setEditing(null); form.reset({ name: "", targetAmountMinor: 0, currency: "IDR", dueDate: "", accountId: "" }); setOpen(true); }
+  function create() { if (!canUsePlanFeature(query.data?.profile.plan, "targets", query.data?.goals.length ?? 0)) { router.push("/premium?from=targets"); return; } setEditing(null); form.reset({ name: "", targetAmountMinor: 0, currency: "IDR", dueDate: "", accountId: "" }); setOpen(true); }
   function edit(goal: Goal) { setEditing(goal); form.reset({ name: goal.name, targetAmountMinor: goal.targetAmountMinor, currency: goal.currency, dueDate: goal.dueDate ?? "", accountId: goal.accountId ?? "" }); setOpen(true); }
   async function save(values: GoalFormValues) { const goal: Goal = { id: editing?.id ?? crypto.randomUUID(), name: values.name, targetAmountMinor: values.targetAmountMinor, currency: values.currency, ...(values.dueDate ? { dueDate: values.dueDate } : {}), ...(values.accountId ? { accountId: values.accountId } : {}) }; await mutate.mutateAsync((current) => ({ ...current, goals: editing ? current.goals.map((item) => item.id === goal.id ? goal : item) : [...current.goals, goal] })); setOpen(false); }
   function addContribution(goal: Goal) { setActiveGoal(goal); contributionForm.reset({ goalId: goal.id, date: today, amountMinor: 0, currency: goal.currency, note: "" }); setContributeOpen(true); }

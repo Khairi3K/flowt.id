@@ -11,6 +11,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SelectField } from "@/components/ui/select-field";
 import { toast } from "@/components/ui/toast";
+import Link from "next/link";
+import { useRepositoryData } from "@/data/repositories/hooks";
+import { canUsePlanFeature, planLimit } from "@/domain/plan";
 
 const accountTypes = [
   ["bank", "Bank"],
@@ -53,6 +56,8 @@ export function AccountForm({
 }: AccountFormProps) {
   const router = useRouter();
   const saveAccount = useSaveAccount();
+  const dataQuery = useRepositoryData();
+  const accountLimitReached = !initial && !canUsePlanFeature(dataQuery.data?.profile.plan, "accounts", dataQuery.data?.accounts.length ?? 0);
   const form = useForm<AccountFormValues>({
     resolver: zodResolver(accountFormSchema),
     mode: "onChange",
@@ -74,6 +79,7 @@ export function AccountForm({
     || "FL";
 
   async function onSubmit(values: AccountFormValues) {
+    if (accountLimitReached) return;
     try {
       await saveAccount.mutateAsync({
         ...values,
@@ -87,6 +93,7 @@ export function AccountForm({
     }
   }
 
+  if (accountLimitReached) return <div role="status" className="grid gap-3"><p className="text-body-sm text-muted">Paket Gratis mencakup hingga {planLimit(dataQuery.data?.profile.plan, "accounts")} akun. Akun yang sudah ada tetap bisa digunakan.</p><Link href="/premium?from=accounts" className="min-h-11 text-primary underline">Lihat Premium</Link></div>;
   return (
     <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-5" noValidate>
       <div className="flex items-center gap-3 rounded-card bg-canvas p-4">

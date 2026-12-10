@@ -16,6 +16,9 @@ const featureLabels: Record<PlanFeature, string> = {
   recapWeeks: "Arsip Rekap mingguan",
   dataExport: "Ekspor dan cadangan data",
   advancedModels: "Model Flowt AI 5.0 dan 5.1",
+  accounts: "Jumlah akun",
+  budgets: "Alokasi budget",
+  targets: "Target tabungan",
 };
 const value = (limit: number | null) => limit === null ? "Tanpa batas" : limit === 0 ? "—" : String(limit);
 

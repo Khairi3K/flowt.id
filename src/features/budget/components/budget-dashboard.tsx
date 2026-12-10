@@ -23,6 +23,7 @@ import { ResponsiveDialog } from "@/components/ui/responsive-dialog";
 import { toast } from "@/components/ui/toast";
 import { translate } from "@/i18n/use-t";
 import { jakartaDate } from "@/lib/dates";
+import { canUsePlanFeature } from "@/domain/plan";
 import { formatMoney } from "@/lib/money";
 
 const t = (key: Parameters<typeof translate>[1], values?: Record<string, string | number>) => translate("id", key, values);
@@ -149,7 +150,7 @@ export function BudgetDashboard() {
     </section>
 
     {!emptyMonth && <section className="grid content-start gap-3">
-      <SectionHeader title={t("budgetCategories")} actionLabel={t("budgetAddAllocation")} onAction={() => { setCategoryId(""); setCategorySearch(""); setLimit(0); setAllocationDialog(true); }} />
+      <SectionHeader title={t("budgetCategories")} actionLabel={t("budgetAddAllocation")} onAction={() => { if (!canUsePlanFeature(data?.profile.plan, "budgets", data?.budgets.filter((item) => item.month === month && item.categoryId !== null).length ?? 0)) { router.push("/premium?from=budget"); return; } setCategoryId(""); setCategorySearch(""); setLimit(0); setAllocationDialog(true); }} />
       <ul className="divide-line divide-y overflow-hidden rounded-card border border-line bg-surface p-1">
         {orderedAllocations.map((line) => <BudgetLineCard key={line.budgetId} line={line} href={`/budget/${line.budgetId}`} label={line.label} currency="IDR" category={data.categories.find((category) => category.id === line.categoryId)} />)}
         {summary.uncategorized && <BudgetLineCard line={summary.uncategorized} href="/budget/uncategorized" label={t("budgetUncategorized")} currency="IDR" />}

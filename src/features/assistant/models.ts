@@ -1,5 +1,6 @@
 export type FlowtModelId = "flowt-4-5" | "flowt-5-0" | "flowt-5-1";
 export type PlanTier = "free" | "premium";
+import { canUsePlanFeature } from "@/domain/plan";
 
 export interface FlowtModel {
   id: FlowtModelId;
@@ -24,5 +25,5 @@ export function resolveFlowtModel(modelId?: string): FlowtModel {
 
 export function canUseFlowtModel(plan: PlanTier, modelId: string): boolean {
   const model = resolveFlowtModel(modelId);
-  return plan === "premium" || model.tier === "free";
+  return model.tier === "free" || canUsePlanFeature(plan, "advancedModels");
 }

@@ -1,6 +1,6 @@
 import type { Transaction, UserProfile } from "./types";
 
-export type PlanFeature = "assistantMessages" | "monthlyImports" | "sharedMembers" | "recapWeeks" | "dataExport" | "advancedModels";
+export type PlanFeature = "assistantMessages" | "monthlyImports" | "sharedMembers" | "recapWeeks" | "dataExport" | "advancedModels" | "accounts" | "budgets" | "targets";
 export type PlanTier = NonNullable<UserProfile["plan"]>;
 
 export const PLAN_LIMITS: Record<PlanFeature, Record<PlanTier, number | null>> = {
@@ -10,6 +10,9 @@ export const PLAN_LIMITS: Record<PlanFeature, Record<PlanTier, number | null>> =
   recapWeeks: { free: 4, premium: 52 },
   dataExport: { free: null, premium: null },
   advancedModels: { free: 0, premium: null },
+  accounts: { free: 5, premium: null },
+  budgets: { free: 5, premium: null },
+  targets: { free: 2, premium: null },
 };
 
 export const PLAN_PRICING = {
