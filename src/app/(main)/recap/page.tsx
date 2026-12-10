@@ -1,4 +1,5 @@
-﻿import { PageStub } from "@/components/layout/page-stub";
+import { WeeklyRecapScreen } from "@/features/recap/weekly-recap-screen";
+
 export default function Page() {
-  return <PageStub title="Ringkasan mingguan" phase={12} />;
+  return <WeeklyRecapScreen />;
 }

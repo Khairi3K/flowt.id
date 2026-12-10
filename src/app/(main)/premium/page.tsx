@@ -1,20 +1,35 @@
 "use client";
-import { Button } from "@/components/ui/button";
+
+import { useState } from "react";
 import { Card } from "@/components/ui/card";
-import { useMutateAppData, useRepositoryData } from "@/data/repositories/hooks";
-import { MenuIllustration } from "@/components/illustrations/menu-illustration";
+import { Button } from "@/components/ui/button";
+import { AlertDialog } from "@/components/ui/alert-dialog";
 import { FlowPattern } from "@/components/illustrations/flow-pattern";
+import { MenuIllustration } from "@/components/illustrations/menu-illustration";
+import { useMutateAppData, useRepositoryData } from "@/data/repositories/hooks";
+import { PLAN_LIMITS, type PlanFeature } from "@/domain/plan";
+
+const featureLabels: Record<PlanFeature, string> = {
+  assistantMessages: "Pesan Flowt AI per hari",
+  monthlyImports: "Impor dokumen per bulan",
+  sharedMembers: "Anggota Tampilan Bersama",
+  recapWeeks: "Arsip Rekap mingguan",
+  dataExport: "Ekspor dan cadangan data",
+  advancedModels: "Model Flowt AI 5.0 dan 5.1",
+};
+const value = (limit: number | null) => limit === null ? "Tanpa batas" : limit === 0 ? "—" : String(limit);
 
 export default function Page() {
   const query = useRepositoryData();
   const mutate = useMutateAppData();
   const premium = query.data?.profile.plan === "premium";
-  async function setPlan(plan: "free" | "premium") {
-    await mutate.mutateAsync((data) => ({ ...data, profile: { ...data.profile, plan } }));
-  }
-  return <main className="flowt-page flowt-page--wide">
-    <header className="premium-hero relative overflow-hidden rounded-panel p-6 text-on-primary"><FlowPattern className="pointer-events-none absolute inset-0 size-full"/><div className="relative grid gap-3"><MenuIllustration name="premium" className="size-14"/><p className="text-caption font-title">Paket Flowt</p><h1 className="text-h1 font-h1">Keuanganmu, dengan ruang lebih luas</h1><p className="max-w-xl text-body-sm text-on-primary/85">Gunakan Flowt 5.0 dan 5.1 untuk analisis yang lebih teliti dan simulasi yang lebih mendalam.</p></div></header>
-    <Card className="grid gap-4"><h2 className="text-h2 font-h2">Yang kamu dapatkan</h2><ul className="grid gap-3 text-body-sm sm:grid-cols-3"><li className="rounded-control bg-surface-muted p-4">Analisis pengeluaran per kategori dan perbandingan periode.</li><li className="rounded-control bg-surface-muted p-4">Simulasi target dengan dua pilihan skenario.</li><li className="rounded-control bg-surface-muted p-4">Pemakaian Flowt AI tanpa kuota harian.</li></ul><p role="status" className="text-body-sm text-muted">{premium ? "Paket Premium aktif di perangkat ini." : "Aktivasi lokal untuk pratinjau. Pembayaran belum tersedia."}</p><Button disabled={mutate.isPending || premium} onClick={() => void setPlan("premium")}>{premium ? "Paket aktif" : "Aktifkan Premium"}</Button></Card>
-    <p className="text-caption text-muted">Paket tersimpan di perangkat ini untuk pratinjau. Pengaturan paket pada akun server menjadi bagian integrasi backend.</p>
+  const [annual, setAnnual] = useState(false);
+  const setPlan = (plan: "free" | "premium") => mutate.mutateAsync((data) => ({ ...data, profile: { ...data.profile, plan } }));
+  return <main className="flowt-page flowt-page--wide grid gap-5" data-billing-mode="mock">
+    <header className="premium-hero relative overflow-hidden rounded-panel p-6 text-on-primary"><FlowPattern className="pointer-events-none absolute inset-0 size-full"/><div className="relative grid max-w-2xl gap-3"><MenuIllustration name="premium" className="size-14"/><p className="text-caption font-title">Paket Flowt</p><h1 className="text-h1 font-h1">Lebih banyak ruang untuk mengelola uang</h1><p className="text-body-sm text-on-primary/85">Pilih kapasitas yang sesuai dengan caramu memakai Flowt.</p></div></header>
+    <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-h2 font-h2">Bandingkan paket</h2><div className="flex gap-2" role="group" aria-label="Periode paket"><Button variant={annual ? "outline" : "primary"} aria-pressed={!annual} onClick={() => setAnnual(false)}>Bulanan</Button><Button variant={annual ? "primary" : "outline"} aria-pressed={annual} onClick={() => setAnnual(true)}>Tahunan</Button></div></div>
+    <Card className="overflow-x-auto"><table className="w-full min-w-[32rem] text-left text-body-sm"><thead><tr><th className="p-3">Fitur</th><th className="p-3">Gratis</th><th className="p-3">Premium</th></tr></thead><tbody>{(Object.keys(PLAN_LIMITS) as PlanFeature[]).map((feature) => <tr key={feature} className="border-t border-line"><th scope="row" className="p-3 font-medium">{featureLabels[feature]}</th><td className="p-3">{value(PLAN_LIMITS[feature].free)}</td><td className="p-3">{value(PLAN_LIMITS[feature].premium)}</td></tr>)}</tbody></table></Card>
+    <Card className="grid gap-4"><div><h2 className="text-h2 font-h2">{premium ? "Premium aktif" : "Aktifkan Premium"}</h2><p className="mt-1 text-body-sm text-muted">{annual ? "Paket tahunan" : "Paket bulanan"}. Harga dan pembayaran akan tersedia setelah peluncuran.</p></div>{premium ? <AlertDialog title="Kembali ke paket Gratis?" description="Model 5.0 dan 5.1 serta batas pemakaian Premium akan terkunci kembali. Data kamu tetap tersimpan." confirmLabel="Gunakan Gratis" onConfirm={() => void setPlan("free")} trigger={<Button variant="outline" loading={mutate.isPending}>Kembali ke Gratis</Button>}/> : <Button loading={mutate.isPending} onClick={() => void setPlan("premium")}>Aktifkan Premium</Button>}</Card>
+    <p className="text-caption text-muted">Ekspor dan cadangan data tetap gratis. Aktivasi paket saat ini belum memproses pembayaran.</p>
   </main>;
 }
