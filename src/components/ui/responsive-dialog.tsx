@@ -41,6 +41,7 @@ export function ResponsiveDialog({
     getServerSnapshot,
   );
   const touchStart = useRef(0);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
   function onTouchStart(event: TouchEvent<HTMLDivElement>) {
     touchStart.current = event.touches[0]?.clientY ?? 0;
   }
@@ -53,6 +54,16 @@ export function ResponsiveDialog({
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="bg-scrim fixed inset-0 z-40 overscroll-contain" />
         <DialogPrimitive.Content
+          onOpenAutoFocus={() => {
+            returnFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+          }}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            const target = returnFocusRef.current;
+            requestAnimationFrame(() => {
+              if (target?.isConnected) target.focus();
+            });
+          }}
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
           style={contentStyle}

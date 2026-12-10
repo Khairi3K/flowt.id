@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useRepositoryData, useSharedLinks } from "@/data/repositories/hooks";
 import { filterSharedData } from "@/domain/shared-view";
 import { Card } from "@/components/ui/card";
@@ -9,6 +9,9 @@ import { accountBalance } from "@/domain/balances";
 import { formatLocalDate } from "@/lib/dates";
 
 export function SharedPreview({ token }: { token: string }) {
+  useEffect(() => {
+    document.title = "Tampilan bersama | Flowt";
+  }, []);
   const data = useRepositoryData();
   const links = useSharedLinks();
   const link = links.data?.find((item) => item.token === token);

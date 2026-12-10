@@ -19,6 +19,14 @@ import {
 } from "@/data/repositories/hooks";
 import { translate } from "@/i18n/use-t";
 
+const settingsLinks = [
+  { href: "/premium", label: "Lihat paket" },
+  { href: "/help", label: "Pusat bantuan" },
+  { href: "/recap", label: "Rekap mingguan" },
+  { href: "/shared", label: "Tampilan bersama" },
+  { href: "/settings/about", label: "Tentang Flowt" },
+] as const;
+
 export default function SettingsPage() {
   const router = useRouter();
   const { data: session } = useAuthSession();
@@ -64,7 +72,7 @@ export default function SettingsPage() {
         <div><h2 className="text-title font-title">Paket</h2><p className="text-body-sm text-muted">{appData?.profile.plan === "premium" ? "Premium aktif" : "Gratis"}</p></div>
         {appData?.profile.plan === "premium" && <Button variant="outline" loading={mutateData.isPending} onClick={() => void setFreePlan()}>Gunakan paket Gratis</Button>}
       </Card>
-      {settingsQuery.data && <Card className="grid gap-3"><h2 className="text-title font-title">Preferensi dan pengingat</h2><p className="text-body-sm text-muted">Bahasa aktif: Indonesia</p><fieldset className="grid gap-2"><legend className="text-body-sm font-title">Mata uang default</legend><div className="flex flex-wrap gap-2">{(["IDR", "USD", "SGD", "MYR"] as const).map((currency) => <Button key={currency} type="button" variant={settingsQuery.data.defaultCurrency === currency ? "primary" : "outline"} aria-pressed={settingsQuery.data.defaultCurrency === currency} onClick={() => void saveSettings.mutateAsync({ ...settingsQuery.data!, defaultCurrency: currency })}>{currency}</Button>)}</div></fieldset><label className="flex min-h-11 items-center justify-between gap-3 text-body-sm">Pengingat tagihan<input type="checkbox" checked={settingsQuery.data.billReminders} onChange={(event) => void saveSettings.mutateAsync({ ...settingsQuery.data!, billReminders: event.target.checked })} /></label><label className="flex min-h-11 items-center justify-between gap-3 text-body-sm">Pengingat rekap mingguan<input type="checkbox" checked={settingsQuery.data.weeklyRecapReminder} onChange={(event) => void saveSettings.mutateAsync({ ...settingsQuery.data!, weeklyRecapReminder: event.target.checked })} /></label><nav className="flex flex-wrap gap-4 text-body-sm text-primary"><Link href="/premium">Lihat paket</Link><Link href="/help">Pusat bantuan</Link><Link href="/recap">Rekap mingguan</Link><Link href="/shared">Tampilan bersama</Link><Link href="/settings/about">Tentang Flowt</Link></nav></Card>}
+      {settingsQuery.data && <Card className="grid gap-3"><h2 className="text-title font-title">Preferensi dan pengingat</h2><p className="text-body-sm text-muted">Bahasa aktif: Indonesia</p><fieldset className="grid gap-2"><legend className="text-body-sm font-title">Mata uang default</legend><div className="flex flex-wrap gap-2">{(["IDR", "USD", "SGD", "MYR"] as const).map((currency) => <Button key={currency} type="button" variant={settingsQuery.data.defaultCurrency === currency ? "primary" : "outline"} aria-pressed={settingsQuery.data.defaultCurrency === currency} onClick={() => void saveSettings.mutateAsync({ ...settingsQuery.data!, defaultCurrency: currency })}>{currency}</Button>)}</div></fieldset><label className="flex min-h-11 items-center justify-between gap-3 text-body-sm">Pengingat tagihan<input type="checkbox" checked={settingsQuery.data.billReminders} onChange={(event) => void saveSettings.mutateAsync({ ...settingsQuery.data!, billReminders: event.target.checked })} /></label><label className="flex min-h-11 items-center justify-between gap-3 text-body-sm">Pengingat rekap mingguan<input type="checkbox" checked={settingsQuery.data.weeklyRecapReminder} onChange={(event) => void saveSettings.mutateAsync({ ...settingsQuery.data!, weeklyRecapReminder: event.target.checked })} /></label><nav className="flex flex-wrap gap-4 text-body-sm text-primary">{settingsLinks.map(({ href, label: text }) => <Link key={href} className="inline-flex min-h-11 items-center" href={href}>{text}</Link>)}</nav></Card>}
       <Card className="grid gap-3">
         <div className="grid gap-1">
           <h2 className="text-title font-title text-ink">{translate("id", "demoData")}</h2>

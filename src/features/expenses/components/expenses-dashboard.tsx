@@ -100,7 +100,6 @@ function ExpenseBreakdownList({
         <li key={item.id}>
           <Link
             href={filterUrl(month, accountId, tab, item)}
-            aria-label={item.label + ", " + formatMoney(item.amountMinor, currency) + ", " + item.percentage + "%"}
             className="focus-visible:ring-focus hover:bg-canvas flex min-h-14 items-center gap-3 rounded-control px-2 focus-visible:ring-2"
           >
             <span aria-hidden="true" className={"size-3 shrink-0 rounded-full " + colors[index % colors.length]} />

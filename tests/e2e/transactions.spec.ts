@@ -189,7 +189,7 @@ test("hapus transfer beserta biaya admin, urungkan mengembalikan keduanya", asyn
   await page.getByRole("textbox", { name: "Biaya admin (opsional)" }).fill("Rp2.500");
   await page.getByRole("button", { name: "Simpan" }).click();
   const afterCreate = await readData(page);
-  const fee = afterCreate.transactions.at(-1)!;
+  const fee = afterCreate.transactions.find((item) => item.relatedTransactionId)!;
   const transfer = afterCreate.transactions.find((item) => item.id === fee.relatedTransactionId)!;
   await page.goto(`/transactions/${transfer.id}`);
   await expect(page.getByText("Biaya admin terkait")).toBeVisible();

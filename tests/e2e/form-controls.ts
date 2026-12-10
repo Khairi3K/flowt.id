@@ -18,7 +18,7 @@ export async function chooseDate(page: Page, label: string, isoDate: string) {
 }
 
 export async function chooseMonth(page: Page, label: string, month: string) {
-  await page.getByRole("button", { name: label, exact: true }).click();
+  await page.getByRole("button", { name: new RegExp(`^${label}(?:,|$)`) }).click();
   const calendar = page.locator("[data-calendar-month]");
   const currentMonth = await calendar.getAttribute("data-calendar-month");
   const currentYear = Number(currentMonth?.slice(0, 4));
