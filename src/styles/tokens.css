@@ -3,6 +3,8 @@
   --color-brand-mid: #08734e;
   --color-brand-mint: #27a77a;
   --color-brand-tint: #e2f4eb;
+  --color-brand-mark-detail: #a8d9be;
+  --color-brand-mark-detail: oklch(84.3% 0.063 160.6);
   /* Hex declarations are fallbacks for browsers that do not parse OKLCH. */
   --color-primary: #175c33;
   --color-primary: oklch(42% 0.095 153);
@@ -216,10 +218,8 @@
   --color-focus: oklch(47% 0.105 157);
   --radius-row: 8px;
   --radius-control: 12px;
-  --radius-card: 12px;
+  --radius-card: 16px;
   --radius-panel: 20px;
-  --radius-card: 20px;
-  --radius-panel: 24px;
   --shadow-card: 0 1px 2px rgb(30 43 36 / 5%), 0 4px 12px rgb(30 43 36 / 3%);
   --shadow-popover: 0 1px 2px rgb(30 43 36 / 6%), 0 8px 20px rgb(30 43 36 / 8%);
   --shadow-nav: none;

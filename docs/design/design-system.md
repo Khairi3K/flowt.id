@@ -12,8 +12,9 @@ Warna sumber ditulis dalam OKLCH di `tokens.css`; nilai hex tepat sebelum deklar
 
 | Peran | Token | Fallback |
 |---|---|---|
+| Merek | `brand-deep`, `brand-mid`, `brand-mint`, `brand-tint` | `#064E39`, `#08734E`, `#27A77A`, `#E2F4EB` |
 | Aksi utama | `primary`, `primary-strong`, `on-primary` | `#08734E`, `#07563D`, `#FFFFFF` |
-| Aksen | `accent`, `on-accent` | `#C5F0D7`, `#153A2A` |
+| Aksen | `accent`, `on-accent`, `brand-mark-detail` | `#C5F0D7`, `#153A2A`, `#A8D9BE` |
 | Latar | `canvas`, `surface`, `surface-muted`, `surface-tint` | `#F2F6F5`, `#FFFFFF`, `#EDF3F0`, `#DCEFE5` |
 | Teks | `ink`, `muted`, `line`, `border-input` | `#172820`, `#52616A`, `#D7E3DE`, `#7C8D91` |
 | Semantik | `income`, `expense`, `warning`, `info` | token semantic di `tokens.css`; tanda arus selalu menyertai warna |
@@ -28,7 +29,7 @@ Laporan kontras UX-2 untuk ketiga tema ada di [`ux2/contrast.json`](ux2/contrast
 - Plus Jakarta Sans dipakai untuk antarmuka dan nominal, dimuat mandiri saat build via `next/font`; uang memakai fitur angka tabular `tnum`. Keputusan dan perbandingan spesimen tercatat di [`0005-typography.md`](../adr/0005-typography.md).
 - Skala teks: 12 / 14 / 16 / 20 / 28 / 36px. Display memakai `clamp()` supaya nilai panjang tetap muat pada layar sempit.
 - Skala ruang dasar 4px. Ritme bagian 8 / 16 / 24 / 32px; tinggi baris daftar 56 atau 64px.
-- Radius utama 8 / 12 / 20 / 24px. Lingkaran hanya untuk avatar, ikon, atau indikator kecil yang memang bundar. Elevasi terbatas pada bayangan kartu ringan dan popover.
+- Radius utama 8 / 12 / 16 / 20px. Lingkaran hanya untuk avatar, ikon, atau indikator kecil yang memang bundar. Elevasi terbatas pada bayangan kartu ringan dan popover.
 - Ikon utilitas Lucide memakai grid 16 / 20 / 24px dan stroke seragam. Menu memakai 15 ilustrasi SVG React orisinal pada grid 46 × 46px; setiap aset diuji 1× dan 3×.
 - Pola Flowt berupa 2–3 kurva statis dengan opasitas rendah, hanya pada hero/banner/empty state/onboarding. Gradien satu keluarga hijau, maksimal dua stop.
 
@@ -50,7 +51,7 @@ Warna, jarak, radius, dan bayangan halaman tidak ditulis sebagai nilai arbitrer.
 - Tekan tombol/baris: skala singkat 80ms. Perubahan warna dasar 120ms.
 - Progress memakai transform dan berlangsung maksimal 400ms saat pertama tampil atau nilainya berubah. Skeleton memakai satu sapuan netral lalu berhenti.
 - Grafik tidak berulang dan menghormati reduced motion. Transisi yang bukan umpan balik aksi dibiarkan singkat atau statis agar navigasi tidak tertahan.
-- `prefers-reduced-motion: reduce` mematikan shimmer, animasi progress, transisi, dan scroll halus.
+- `prefers-reduced-motion: reduce` mematikan animasi, transisi dipersingkat, dan scroll halus dinonaktifkan.
 - Loading/error/empty menggunakan struktur dan bahasa yang konsisten. Empty state menunjukkan apa yang bisa dilakukan berikutnya.
 
 ## Copy dan komponen

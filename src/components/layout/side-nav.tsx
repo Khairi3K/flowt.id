@@ -5,21 +5,16 @@ import { usePathname } from "next/navigation";
 import {
   BarChart3,
   Bot,
-  House,
   Plus,
   ReceiptText,
   Settings,
   Target,
   Wallet,
-  WalletCards,
   Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-const links = [
-  ["/home", "Home", House],
-  ["/expenses", "Pengeluaran", BarChart3],
-  ["/budget", "Budget", WalletCards],
-  ["/transactions", "Transaksi", ReceiptText],
+import { mainNavItems, isMainNavActive } from "./main-nav-items";
+const secondaryLinks = [
   ["/accounts", "Akun", Wallet],
   ["/reports", "Laporan", BarChart3],
   ["/bills", "Tagihan", ReceiptText],
@@ -45,18 +40,19 @@ export function SideNav() {
         </Link>
       </Button>
       <nav aria-label="Navigasi utama" className="flex flex-1 flex-col gap-1">
-        {links.map(([href, label, Icon]) => (
+        {mainNavItems.filter((item) => !item.add).map(({ href, label, Icon }) => (
           <Link
             key={href}
             href={href}
-            aria-current={pathname === href || (href === "/transactions" && pathname.startsWith("/transactions/")) ? "page" : undefined}
-            className={`rounded-control hover:bg-canvas hover:text-ink text-body-sm flex min-h-control-md items-center gap-3 px-3 transition-[color,background-color] duration-fast ${pathname === href || (href === "/transactions" && pathname.startsWith("/transactions/")) ? "bg-surface-tint text-primary" : "text-muted"}`}
+            aria-current={isMainNavActive(pathname, href) ? "page" : undefined}
+            className={`rounded-control hover:bg-canvas hover:text-ink text-body-sm flex min-h-control-md items-center gap-3 px-3 transition-[color,background-color] duration-fast ${isMainNavActive(pathname, href) ? "bg-surface-tint text-primary" : "text-muted"}`}
           >
             <Icon size={19} aria-hidden="true" />
             {label}
           </Link>
         ))}
       </nav>
+      <nav aria-label="Fitur lainnya" className="mb-3 flex flex-col gap-1">{secondaryLinks.map(([href, label, Icon]) => <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} className={`flex min-h-11 items-center gap-3 rounded-control px-3 text-body-sm ${pathname === href ? "bg-surface-tint text-primary" : "text-muted hover:bg-canvas"}`}><Icon size={19} aria-hidden="true"/>{label}</Link>)}</nav>
       <Link
         href="/premium"
         className="rounded-control bg-canvas text-body-sm flex min-h-11 items-center gap-2 px-3"
