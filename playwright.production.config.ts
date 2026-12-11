@@ -8,7 +8,8 @@ export default defineConfig({
   webServer: {
     command: "pnpm start --hostname 127.0.0.1 --port 3001",
     url: "http://127.0.0.1:3001",
-    reuseExistingServer: !process.env.CI,
+    env: { NODE_OPTIONS: "", BETTER_AUTH_URL: "http://127.0.0.1:3001" },
+    reuseExistingServer: false,
     timeout: 120_000,
   },
 });

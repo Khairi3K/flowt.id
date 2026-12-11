@@ -77,7 +77,11 @@ test("menambah alokasi, menawarkan kenaikan total, lalu menghapus alokasi ke tan
 
   await page.getByRole("button", { name: "+ Tambah" }).click();
   await chooseSelectOption(page, "Pilih kategori", "transport");
-  await page.getByRole("textbox", { name: "Batas kategori" }).fill("500000");
+  const limitInput = page.getByRole("textbox", { name: "Batas kategori" });
+  await limitInput.click();
+  await expect(limitInput).toHaveValue("");
+  await limitInput.fill("500000");
+  await expect(page.locator('section[aria-label="Masukkan nominal"]').last().locator('[aria-live="polite"]')).toHaveText("Rp500.000");
   await page.getByRole("button", { name: "Simpan" }).click();
   await page.getByRole("button", { name: "Naikkan total jadi Rp1.100.000" }).click();
   await expect(page.getByText("Rp1.100.000", { exact: true }).first()).toBeVisible();

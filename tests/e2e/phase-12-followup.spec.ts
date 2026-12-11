@@ -37,7 +37,7 @@ test("Fase 12: Shared View hanya merender akun terpilih dan dapat dicabut", asyn
   const hidden = accounts[1].name;
   await page.getByLabel(first).check();
   await page.getByRole("button", { name: "Buat tautan" }).click();
-  const preview = page.getByRole("link", { name: "Pratinjau penerima" });
+  const preview = page.getByRole("link", { name: "Buka tautan" });
   const previewHref = await preview.getAttribute("href");
   await preview.click();
   await expect(page.getByRole("heading", { name: "Ringkasan bersama" })).toBeVisible();

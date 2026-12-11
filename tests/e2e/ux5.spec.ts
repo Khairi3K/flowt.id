@@ -106,7 +106,7 @@ test("UX-5 captures Home and assistant across target viewport sizes", async ({ p
   for (const deviceScaleFactor of [1, 2, 3]) {
     const context = await page.context().browser()!.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor });
     const dprPage = await context.newPage();
-    await dprPage.goto("http://localhost:3000");
+    await dprPage.goto(new URL("/", page.url()).href);
     await dprPage.getByRole("button", { name: "Lewati" }).click();
     await dprPage.getByRole("button", { name: "Coba akun demo" }).click();
     await dprPage.waitForURL(/\/home$/);
@@ -224,12 +224,12 @@ test("UX-5 continuation keeps shared flow lines edge-to-edge and the balance str
       if (!browser) throw new Error("Playwright browser tidak tersedia untuk capture DPR 3.");
       const context = await browser.newContext({ viewport: size, deviceScaleFactor: 3 });
       const dprPage = await context.newPage();
-      await dprPage.goto("http://localhost:3000");
+      await dprPage.goto(new URL("/", page.url()).href);
       await dprPage.getByRole("button", { name: "Lewati" }).click();
       await dprPage.getByRole("button", { name: "Coba akun demo" }).click();
       await dprPage.waitForURL(/\/home$/);
       await dprPage.locator(".home-brand-hero").screenshot({ path: resolve("docs/design/ux5/after-b/home-hero-390-dpr3.png") });
-      await dprPage.goto("http://localhost:3000/assistant");
+      await dprPage.goto(new URL("/assistant", dprPage.url()).href);
       await dprPage.locator(".assistant-header").screenshot({ path: resolve("docs/design/ux5/after-b/assistant-header-390-dpr3.png") });
       await context.close();
     }

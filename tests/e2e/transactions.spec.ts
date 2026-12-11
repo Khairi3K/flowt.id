@@ -186,7 +186,9 @@ test("hapus transfer beserta biaya admin, urungkan mengembalikan keduanya", asyn
   await page.getByRole("textbox", { name: "Nominal transaksi" }).fill("Rp100.000");
   await chooseSelectOption(page, "Akun asal", "acc-bca");
   await chooseSelectOption(page, "Akun tujuan", "acc-mandiri");
-  await page.getByRole("textbox", { name: "Biaya admin (opsional)" }).fill("Rp2.500");
+  const feeInput = page.getByRole("textbox", { name: "Biaya admin (opsional)" });
+  await feeInput.fill("2500");
+  await expect(page.locator('section[aria-label="Masukkan nominal"]').last().locator('[aria-live="polite"]')).toHaveText("Rp2.500");
   await page.getByRole("button", { name: "Simpan" }).click();
   const afterCreate = await readData(page);
   const fee = afterCreate.transactions.find((item) => item.relatedTransactionId)!;

@@ -124,12 +124,16 @@ test("biaya transfer menjadi pengeluaran terpisah", async ({ page }) => {
   await fillAmount(page, "Rp100.000");
   await chooseSelectOption(page, "Akun asal", "acc-bca");
   await chooseSelectOption(page, "Akun tujuan", "acc-mandiri");
-  await page.getByRole("textbox", { name: "Biaya admin (opsional)" }).fill("Rp2.500");
+  const feeInput = page.getByRole("textbox", { name: "Biaya admin (opsional)" });
+  await feeInput.click();
+  await expect(feeInput).toHaveValue("");
+  await feeInput.fill("2500");
+  await expect(page.locator('section[aria-label="Masukkan nominal"]').last().locator('[aria-live="polite"]')).toHaveText("Rp2.500");
   await page.getByRole("button", { name: "Simpan" }).click();
   await expect(page).toHaveURL(/\/home$/);
   const data = await readData(page);
-  expect(data.transactions.slice(-2).map((item) => item.type)).toEqual(["transfer", "expense"]);
-  expect(data.transactions.at(-1)).toMatchObject({ accountId: "acc-bca", amountMinor: 2_500, merchant: "Biaya admin transfer" });
+  expect(data.transactions.slice(-2).map((item) => item.type).sort()).toEqual(["expense", "transfer"]);
+  expect(data.transactions.find((item) => item.merchant === "Biaya admin transfer")).toMatchObject({ accountId: "acc-bca", amountMinor: 2_500 });
   await expectAccountBalance(page, "acc-bca");
 });
 

@@ -77,7 +77,7 @@ test("UX-3 icon assets render at 1x and 3x and fit narrow and tablet layouts", a
   await mkdir(resolve(root, "assets/3x"), { recursive: true });
   const context = await browser.newContext({ deviceScaleFactor: 3, viewport: { width: 390, height: 844 } });
   const page3x = await context.newPage();
-  await page3x.goto("http://localhost:3000/dev/components");
+  await page3x.goto(new URL("/dev/components", page.url()).href);
   for (const item of await sheet.locator("[data-asset]").all()) {
     const name = await item.getAttribute("data-asset");
     const icon = item.locator("svg");

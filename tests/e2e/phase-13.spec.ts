@@ -48,7 +48,7 @@ test("Fase 13: route utama dan Fase 12 bebas dari Axe serious/critical di HP dan
     await page.getByRole("button", { name: "Buat tautan" }).click();
     const senderAudit = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
     expect(senderAudit.violations.filter((item) => item.impact === "serious" || item.impact === "critical"), `shared sender at ${viewport.width}px`).toEqual([]);
-    await page.getByRole("link", { name: "Pratinjau penerima" }).click();
+    await page.getByRole("link", { name: "Buka tautan" }).click();
     await expect(page).toHaveTitle("Tampilan bersama | Flowt");
     const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
     expect(result.violations.filter((item) => item.impact === "serious" || item.impact === "critical"), `shared receiver at ${viewport.width}px`).toEqual([]);

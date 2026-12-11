@@ -119,7 +119,7 @@ test("lupa kata sandi hanya menampilkan status simulasi", async ({ page }) => {
   await page.getByLabel("Email").fill("dita@flowt.id");
   await page.getByRole("button", { name: "Kirim tautan" }).click();
   await expect(page.getByRole("status")).toContainText("Tautan dikirim");
-  await expect(page.getByRole("status")).toContainText("Email pemulihan tidak benar-benar dikirim.");
+  await expect(page.getByRole("status")).toContainText("Pengiriman email pemulihan belum tersedia.");
   await expectAccessible(page);
   await save(page, "lupa-password.png");
 });
