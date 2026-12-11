@@ -2,7 +2,7 @@
 
 ## Aliran data
 
-`UI → hooks TanStack Query → interface Repository → LocalRepository (localStorage)`. Fase 14 akan menambah implementasi API tanpa mengganti komponen. Komponen tidak membaca seed ataupun localStorage secara langsung.
+`UI → hooks TanStack Query → interface Repository → LocalRepository (localStorage) atau ApiRepository (Route Handlers)`. Pilihan implementasi diatur oleh `NEXT_PUBLIC_REPOSITORY_MODE`; data seed dan localStorage hanya dibaca oleh adapter lokal atau alur impor satu kali.
 
 Home mengambil `AppData` melalui `useRepositoryData`; mutasi untuk memuat dan mengosongkan data demo memperbarui cache Query. Perhitungan saldo per akun, total IDR, ringkasan bulan, dan tagihan terdekat berada di `src/domain/`. Route `/dev/home-preview` menyediakan state pratinjau Home hanya selama development.
 
@@ -18,15 +18,23 @@ Laporan memakai agregasi murni `src/domain/financial-report.ts`, filter bulan/re
 
 Tagihan disimpan di `AppData.bills` dengan tanggal jatuh tempo berikutnya, pengulangan, kategori, akun bayar, dan pengingat. `src/domain/bills.ts` menghitung status dari transaksi bertaut dan memajukan tanggal untuk sekali, mingguan, bulanan, atau tahunan; anchor tanggal mempertahankan 31 saat melewati Februari. `/bills/[billId]` menampilkan riwayat pembayaran. Target disimpan di `AppData.goals`; `goalContributions` hanya mencatat alokasi tanpa transaksi atau perubahan saldo akun. Migrasi localStorage menormalkan data bill/goal lama.
 
-Autentikasi memakai hooks TanStack Query yang memanggil interface `AuthClient`; `LocalAuthClient` menyimpan sesi/profil demo di localStorage untuk Fase 4. `AuthRouteGuard` mengarahkan pengguna sesuai sesi dan status onboarding. Fase 14 mengganti adapter ini dengan autentikasi backend.
+Autentikasi memakai hooks TanStack Query yang memanggil interface `AuthClient`. `LocalAuthClient` mempertahankan mode demo lokal, sedangkan `ApiAuthClient` memakai Better Auth dengan sesi cookie httpOnly. `AuthRouteGuard` melindungi shell dan membiarkan halaman penerima `/shared/view/[token]` terbuka. Proxy Next.js memberi pemeriksaan awal; setiap Route Handler tetap memeriksa sesi serta kepemilikan data di server.
 
-`src/domain/` berisi tipe, schema, dan fungsi murni tanpa React atau I/O. `src/data/seed/` menyimpan seluruh data demo. `src/data/repositories/` mengimplementasikan penyimpanan lokal dan menjadi batas integrasi backend. `src/lib/` memuat helper uang, tanggal, dan random deterministik.
+`src/domain/` berisi tipe, schema, dan fungsi murni tanpa React atau I/O. `src/data/seed/` menyimpan seluruh data demo. `src/data/repositories/` berisi kontrak, adapter lokal, dan adapter API; semua fitur memakai kontrak yang sama. `src/lib/` memuat helper uang, tanggal, dan random deterministik.
+
+## Backend (Fase 14)
+
+Route Handlers di `src/app/api/` menyediakan autentikasi, profil/onboarding, data keuangan, preferensi, paket, percakapan/kuota, impor lokal, dan tautan Shared View. `src/server/` berisi konfigurasi env yang divalidasi saat server dimulai, Better Auth, pemeriksaan sesi/otorisasi, respons HTTP, serta akses Drizzle. `src/server/db/schema.ts` dan `drizzle/` mendefinisikan skema PostgreSQL dan migrasi. Penggantian `AppData` memakai transaksi database dan nomor revisi agar konflik antar-perangkat ditolak tanpa menulis data setengah jadi.
+
+PGlite memakai skema dan migrasi PostgreSQL yang sama untuk development serta tes integrasi terisolasi. `docker-compose.yml` menyediakan PostgreSQL lokal; deployment harus memakai PostgreSQL persisten melalui `DATABASE_URL`. `pnpm db:migrate` menerapkan migrasi dan `pnpm db:reset` mereset database lokal yang diizinkan. Alur `/api/import-local` hanya mengimpor data localStorage satu kali, memetakan ID ke akun baru, dan membiarkan sumber lokal sebagai cadangan.
+
+Shared View menghasilkan token acak yang hanya dikirim saat dibuat; database menyimpan hash SHA-256, batas kedaluwarsa, pencabutan, dan pilihan akun. Endpoint publik mengembalikan data yang sudah difilter tanpa ID akun tersembunyi dan memberi respons 404 seragam untuk token tak valid, kedaluwarsa, atau dicabut. Email reset/verifikasi dan pilihan paket masih adapter demo; pembatasan laju saat ini disimpan per proses dan perlu penyimpanan bersama sebelum skala multi-instance.
 
 ## Layout dan identitas visual
 
 `src/components/layout/page.tsx` menyediakan `Page` dan `Section` untuk lebar konten, gutter, dan ritme bagian. Pola `Money` dan `ListGroup` menyediakan nominal tabular dan daftar transaksi dalam satu permukaan. `AppShell` memakai definisi tunggal `main-nav-items.ts`: navigasi bawah untuk layar di bawah 640px dan sidebar 256px mulai 1024px. Gutter bertambah pada tablet, sedangkan konten lebar dibatasi 1200px. Halaman fokus memakai lebar maksimum 760px. Token warna, ukuran, radius, elevasi, serta gerak berada di `src/styles/tokens.css`; arah visual aktif dijelaskan di `docs/design/ux3/direction-v3.md` dan `docs/design/design-system.md`.
 
-Flowt AI memilih `FlowtModelId` dari registry `src/features/assistant/models.ts`; nilai tier di klien hanya untuk pengalaman pemilih pada fase lokal. `GEMINI_MODEL_FLOWT_4_5`, `GEMINI_MODEL_FLOWT_5_0`, dan `GEMINI_MODEL_FLOWT_5_1` dipetakan ke ID Gemini server saat Fase 15. Server Fase 14/15 wajib memvalidasi tier, kuota, entitlement, dan model setiap request. Sampai itu tersedia, chat tetap memakai `AssistantClient` lokal.
+Flowt AI memilih `FlowtModelId` dari registry `src/features/assistant/models.ts`. Fase 14 menyimpan percakapan dan menegakkan kuota/paket lewat server dengan entitlement demo, tetapi tetap memakai `AssistantClient` tiruan. Integrasi Gemini dan pemetaan `GEMINI_MODEL_FLOWT_4_5`, `GEMINI_MODEL_FLOWT_5_0`, serta `GEMINI_MODEL_FLOWT_5_1` tetap di Fase 15.
 
 ## Peta folder
 
@@ -92,11 +100,11 @@ docs/design/
 
 `src/app/manifest.ts` menghasilkan manifest dari metadata Next.js, dan ikon Flowt
 orisinal bersumber dari `public/icons/flowt-mark.svg`. `public/sw.js` hanya
-terdaftar pada build produksi. Service worker meng-cache halaman shell yang
-diizinkan, aset build statis, ikon, dan halaman offline; cache HTML dibatasi pada
-route aplikasi lokal. API, data Next.js, URL Shared View penerima, serta
-localStorage tidak pernah masuk cache service worker. Jika jaringan tidak
-tersedia, navigasi yang tidak tersimpan membuka `public/offline.html`.
+terdaftar pada build produksi. Service worker hanya menyimpan halaman offline,
+ikon, dan aset build statis yang pernah dimuat. Navigasi selalu meminta jaringan;
+ketika offline, halaman statis `public/offline.html` tampil. API, HTML privat,
+data Next.js, URL Shared View penerima, serta localStorage tidak pernah masuk
+cache service worker.
 
 Saat versi worker baru menunggu, UI menampilkan pemberitahuan Bahasa Indonesia;
 pengguna memilih muat ulang untuk berpindah versi. Dalam development, worker
@@ -104,7 +112,7 @@ dinonaktifkan dan cache shell lama dibersihkan agar HMR tetap bekerja.
 
 ## Batas berikutnya
 
-Fase 2 menyiapkan shell, fondasi domain, route, dan data. Fase 3 menambah token desain, primitif, pola, ilustrasi, dan galeri dev. Fase 4 menambah onboarding dan autentikasi tiruan melalui adapter lokal. Fase 5 membangun Home lewat repository lokal dan domain murni. Halaman bisnis berikutnya, autentikasi server, service worker offline, serta integrasi Gemini tetap dibangun pada fasenya masing-masing.
+Fase 2–13 menyiapkan shell, domain, fitur produk, desain responsif, aksesibilitas, dan PWA. Fase 14 menambahkan database, autentikasi server, Route Handlers, repository API, serta impor data lokal. Fase 15 berikutnya menghubungkan Flowt AI ke Gemini; Fase 16 mencakup E2E akhir, audit keamanan, dan deployment.
 
 ## Flowt AI dan upload (Fase 11)
 
