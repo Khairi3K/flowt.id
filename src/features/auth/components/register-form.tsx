@@ -17,6 +17,7 @@ import { useRegister } from "../hooks";
 import { AuthPanel } from "./auth-panel";
 
 const t = (key: Parameters<typeof translate>[1]) => translate("id", key);
+const apiMode = process.env.NEXT_PUBLIC_REPOSITORY_MODE === "api";
 
 export function RegisterForm() {
   const router = useRouter();
@@ -36,7 +37,7 @@ export function RegisterForm() {
   }
 
   return (
-    <AuthPanel title={t("authRegisterTitle")} description={t("authMockNotice")}>
+    <AuthPanel title={t("authRegisterTitle")} description={apiMode ? t("authApiNotice") : t("authMockNotice")}>
       <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="grid gap-4">
         <Input label={t("authFullName")} autoComplete="name" placeholder={t("authFullNamePlaceholder")} error={form.formState.errors.name?.message} {...form.register("name")} />
         <Input label={t("authEmail")} type="email" autoComplete="email" inputMode="email" spellCheck={false} placeholder={t("authEmailPlaceholder")} error={form.formState.errors.email?.message} {...form.register("email")} />

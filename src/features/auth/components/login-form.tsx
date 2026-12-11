@@ -18,6 +18,7 @@ import { useDemoLogin, useLogin } from "../hooks";
 import { AuthPanel } from "./auth-panel";
 
 const t = (key: Parameters<typeof translate>[1]) => translate("id", key);
+const apiMode = process.env.NEXT_PUBLIC_REPOSITORY_MODE === "api";
 
 export function LoginForm() {
   const router = useRouter();
@@ -47,7 +48,7 @@ export function LoginForm() {
   }
 
   return (
-    <AuthPanel title={t("authLoginTitle")} description={t("authMockNotice")}>
+    <AuthPanel title={t("authLoginTitle")} description={apiMode ? t("authApiNotice") : t("authMockNotice")}>
       <form onSubmit={form.handleSubmit(signIn)} noValidate className="grid gap-4">
         <Input label={t("authEmail")} type="email" autoComplete="email" inputMode="email" spellCheck={false} placeholder={t("authEmailPlaceholder")} error={form.formState.errors.email?.message} {...form.register("email")} />
         <Input
@@ -75,10 +76,10 @@ export function LoginForm() {
         <p className="text-caption text-muted">{t("authGoogleUnavailable")}. {t("authAppleUnavailable")}.</p>
       </div>
 
-      <Card tone="tint" padding="sm" className="grid gap-2">
+      {!apiMode && <Card tone="tint" padding="sm" className="grid gap-2">
         <p className="text-body-sm font-title text-ink">{t("authDemoNote")}</p>
         <Button type="button" variant="outline" loading={demoLogin.isPending} onClick={() => void signInDemo()} fullWidth>{t("authTryDemo")}</Button>
-      </Card>
+      </Card>}
       <p className="text-body-sm text-muted text-center">{t("authNoAccount")} <Link href="/daftar" className="text-primary font-title underline-offset-4 hover:underline">{t("authRegisterAction")}</Link></p>
     </AuthPanel>
   );

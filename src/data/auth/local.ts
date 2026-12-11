@@ -125,4 +125,6 @@ export class LocalAuthClient implements AuthClient {
   async completeOnboarding(): Promise<void> {
     this.storage?.setItem(ONBOARDING_STORAGE_KEY, "true");
   }
+
+  async requestPasswordReset(): Promise<void> {}
 }

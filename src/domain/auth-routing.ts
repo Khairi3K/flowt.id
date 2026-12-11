@@ -13,6 +13,7 @@ export function getAuthRedirect(
   onboarding: OnboardingRouteState,
 ): string | null {
   if (pathname.startsWith("/dev/")) return null;
+  if (pathname.startsWith("/shared/view/")) return null;
   if (pathname === "/") {
     if (!onboarding.complete) return "/onboarding";
     return session ? "/home" : "/masuk";

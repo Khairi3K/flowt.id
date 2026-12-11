@@ -30,4 +30,8 @@ describe("getAuthRedirect", () => {
     expect(getAuthRedirect("/welcome", null, fresh)).toBe("/onboarding");
     expect(getAuthRedirect("/login", null, completed)).toBe("/masuk");
   });
+
+  it("leaves public shared views accessible without signing in", () => {
+    expect(getAuthRedirect("/shared/view/opaque-token", null, fresh)).toBeNull();
+  });
 });

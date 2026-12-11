@@ -2,12 +2,13 @@
 
 import { createContext, useContext, useMemo, type ReactNode } from "react";
 import { LocalAuthClient } from "./local";
+import { ApiAuthClient } from "./api";
 import type { AuthClient } from "./types";
 
 const AuthClientContext = createContext<AuthClient | null>(null);
 
 export function AuthClientProvider({ children }: { children: ReactNode }) {
-  const client = useMemo(() => new LocalAuthClient(), []);
+  const client = useMemo(() => process.env.NEXT_PUBLIC_REPOSITORY_MODE === "api" ? new ApiAuthClient() : new LocalAuthClient(), []);
   return <AuthClientContext value={client}>{children}</AuthClientContext>;
 }
 

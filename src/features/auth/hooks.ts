@@ -53,7 +53,7 @@ export function useRegister() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (input: RegisterInput) => client.register(input),
-    onSuccess: (session: AuthSession) => queryClient.setQueryData(authQueryKeys.session, session),
+    onSuccess: (session: AuthSession) => { queryClient.clear(); queryClient.setQueryData(authQueryKeys.session, session); },
   });
 }
 
@@ -62,7 +62,7 @@ export function useLogin() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (input: LoginInput) => client.login(input),
-    onSuccess: (session: AuthSession) => queryClient.setQueryData(authQueryKeys.session, session),
+    onSuccess: (session: AuthSession) => { queryClient.clear(); queryClient.setQueryData(authQueryKeys.session, session); },
   });
 }
 
@@ -80,6 +80,7 @@ export function useDemoLogin() {
       return { session, data };
     },
     onSuccess: ({ session, data }) => {
+      queryClient.clear();
       queryClient.setQueryData(authQueryKeys.session, session);
       queryClient.setQueryData(queryKeys.data(), data);
     },
@@ -91,6 +92,11 @@ export function useLogout() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: () => client.logout(),
-    onSuccess: () => queryClient.setQueryData(authQueryKeys.session, null),
+    onSuccess: () => { queryClient.clear(); queryClient.setQueryData(authQueryKeys.session, null); },
   });
+}
+
+export function useRequestPasswordReset() {
+  const client = useAuthClient();
+  return useMutation({ mutationFn: (email: string) => client.requestPasswordReset(email) });
 }

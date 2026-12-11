@@ -5,7 +5,7 @@ import type { z } from "zod";
 export type LoginInput = z.infer<typeof loginSchema>;
 export type RegisterInput = z.infer<typeof registerSchema>;
 
-export type AuthErrorCode = "email_in_use" | "invalid_credentials" | "invalid_input";
+export type AuthErrorCode = "email_in_use" | "invalid_credentials" | "invalid_input" | "unavailable";
 
 export class AuthClientError extends Error {
   constructor(public readonly code: AuthErrorCode) {
@@ -22,4 +22,5 @@ export interface AuthClient {
   getSession(): Promise<AuthSession | null>;
   getOnboardingComplete(): Promise<boolean>;
   completeOnboarding(): Promise<void>;
+  requestPasswordReset(email: string): Promise<void>;
 }
