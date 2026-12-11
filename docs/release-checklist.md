@@ -1,5 +1,11 @@
 # Checklist rilis Flowt AI
 
+## Bahasa dan konten
+
+- [ ] Tinjau seluruh terjemahan Inggris oleh penutur asli; pastikan Help dan konten legal punya padanan lengkap.
+- [ ] Jalankan pemindaian string literal, kunci locale yang tidak lengkap, serta layout untuk teks panjang pada semua route.
+- [ ] Tandai bahasa selain `id` sebagai beta sampai terjemahan dan dukungan operasional ditinjau.
+
 ## Paket dan Tampilan Bersama
 
 - [ ] Tentukan harga Premium, pilih penyedia pembayaran, lalu verifikasi paket/kuota di server.

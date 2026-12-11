@@ -5,6 +5,7 @@ export const assistantRequestSchema = z.object({
   conversationId: z.string().min(1).max(120),
   messages: z.array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().max(4_000) })).min(1).max(40),
   modelId: z.string().max(40).optional(),
+  locale: z.enum(["id", "en"]).default("id"),
 }).refine((value) => value.messages.at(-1)?.role === "user", "Pesan terakhir harus dari pengguna.");
 
 export function trimHistory(messages: Array<{ role: "user" | "assistant"; content: string }>) {

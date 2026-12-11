@@ -1,0 +1,1611 @@
+{
+  "generatedAt": "2026-12-11T08:57:10.069Z",
+  "requiredViewports": [
+    360,
+    390,
+    768,
+    1280
+  ],
+  "requiredLocales": [
+    "id",
+    "en"
+  ],
+  "routeCount": 35,
+  "expectedScreenshotCells": 560,
+  "missingScreenshotCells": 500,
+  "duplicateLocaleCells": 30,
+  "missingRubricRoutes": [],
+  "complete": false,
+  "routes": [
+    {
+      "route": "/",
+      "file": "src/app/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [
+              "docs/design/ux4/before/390/home.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/home.png"
+            ]
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [
+              "docs/design/ux4/after/390/home.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/home.png"
+            ]
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/accounts",
+      "file": "src/app/(main)/accounts/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [
+              "docs/design/ux4/before/390/accounts.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/accounts.png"
+            ]
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [
+              "docs/design/ux4/after/390/accounts.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/accounts.png"
+            ]
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/accounts/:id",
+      "file": "src/app/(main)/accounts/[id]/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/accounts/new",
+      "file": "src/app/(focus)/accounts/new/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/add",
+      "file": "src/app/(focus)/add/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [
+              "docs/design/ux4/before/390/add.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/add.png"
+            ]
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [
+              "docs/design/ux4/after/390/add.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/add.png"
+            ]
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/add/review",
+      "file": "src/app/(focus)/add/review/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/assistant",
+      "file": "src/app/(focus)/assistant/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [
+              "docs/design/ux4/before/390/assistant.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/assistant.png"
+            ]
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [
+              "docs/design/ux4/after/390/assistant.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/assistant.png"
+            ]
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/bills",
+      "file": "src/app/(main)/bills/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [
+              "docs/design/ux4/before/390/bills.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/bills.png"
+            ]
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [
+              "docs/design/ux4/after/390/bills.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/bills.png"
+            ]
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/bills/:billId",
+      "file": "src/app/(main)/bills/[billId]/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/budget",
+      "file": "src/app/(main)/budget/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [
+              "docs/design/ux4/before/390/budget.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/budget.png"
+            ]
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [
+              "docs/design/ux4/after/390/budget.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/budget.png"
+            ]
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/budget/:budgetId",
+      "file": "src/app/(main)/budget/[budgetId]/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/daftar",
+      "file": "src/app/(onboarding)/daftar/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/dev/components",
+      "file": "src/app/(dev)/dev/components/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/dev/directions",
+      "file": "src/app/(dev)/dev/directions/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/dev/expenses-preview",
+      "file": "src/app/(dev)/dev/expenses-preview/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/dev/home-preview",
+      "file": "src/app/(dev)/dev/home-preview/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/dev/transactions-preview",
+      "file": "src/app/(dev)/dev/transactions-preview/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/expenses",
+      "file": "src/app/(main)/expenses/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [
+              "docs/design/ux4/before/390/expenses.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/expenses.png"
+            ]
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [
+              "docs/design/ux4/after/390/expenses.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/expenses.png"
+            ]
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/help",
+      "file": "src/app/(main)/help/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [
+              "docs/design/ux4/before/390/help.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/help.png"
+            ]
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [
+              "docs/design/ux4/after/390/help.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/help.png"
+            ]
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/home",
+      "file": "src/app/(main)/home/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [
+              "docs/design/ux4/before/390/home.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/home.png"
+            ]
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [
+              "docs/design/ux4/after/390/home.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/home.png"
+            ]
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/login",
+      "file": "src/app/(onboarding)/login/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/lupa-password",
+      "file": "src/app/(onboarding)/lupa-password/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/masuk",
+      "file": "src/app/(onboarding)/masuk/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/onboarding",
+      "file": "src/app/(onboarding)/onboarding/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/premium",
+      "file": "src/app/(main)/premium/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [
+              "docs/design/ux4/before/390/premium.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/premium.png"
+            ]
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [
+              "docs/design/ux4/after/390/premium.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/premium.png"
+            ]
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/recap",
+      "file": "src/app/(main)/recap/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [
+              "docs/design/ux4/before/390/recap.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/recap.png"
+            ]
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [
+              "docs/design/ux4/after/390/recap.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/recap.png"
+            ]
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/reports",
+      "file": "src/app/(main)/reports/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [
+              "docs/design/ux4/before/390/reports.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/reports.png"
+            ]
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [
+              "docs/design/ux4/after/390/reports.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/reports.png"
+            ]
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/settings",
+      "file": "src/app/(main)/settings/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [
+              "docs/design/ux4/before/390/settings.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/settings.png"
+            ]
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [
+              "docs/design/ux4/after/390/settings.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/settings.png"
+            ]
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/settings/about",
+      "file": "src/app/(main)/settings/about/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/shared",
+      "file": "src/app/(main)/shared/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/shared/view/:token",
+      "file": "src/app/(main)/shared/view/[token]/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/targets",
+      "file": "src/app/(main)/targets/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [
+              "docs/design/ux4/before/390/targets.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/targets.png"
+            ]
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [
+              "docs/design/ux4/after/390/targets.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/targets.png"
+            ]
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/transactions",
+      "file": "src/app/(main)/transactions/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [
+              "docs/design/ux4/before/390/transactions.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/transactions.png"
+            ]
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [
+              "docs/design/ux4/after/390/transactions.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/transactions.png"
+            ]
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/transactions/:id",
+      "file": "src/app/(main)/transactions/[id]/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    },
+    {
+      "route": "/welcome",
+      "file": "src/app/(onboarding)/welcome/page.tsx",
+      "screenshots": {
+        "before": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        },
+        "after": {
+          "360": {
+            "id": [],
+            "en": []
+          },
+          "390": {
+            "id": [],
+            "en": []
+          },
+          "768": {
+            "id": [],
+            "en": []
+          },
+          "1280": {
+            "id": [],
+            "en": []
+          }
+        }
+      }
+    }
+  ]
+}

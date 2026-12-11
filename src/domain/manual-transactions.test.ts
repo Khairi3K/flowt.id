@@ -11,7 +11,7 @@ const ids = {
   createdAt: "2026-12-08T10:00:00.000Z",
 };
 const expense: ManualTransactionForm = {
-  type: "expense", amountMinor: 25_000, accountId: "acc-bca", categoryId: "food",
+  type: "expense", amountMinor: 25_000, accountId: "acc-bca", categoryId: "exp-dining",
   merchant: "Warung", date: "2026-12-31", note: "Makan", billId: "",
 };
 
@@ -31,7 +31,7 @@ describe("manual transaction domain", () => {
       data.accounts[0]!.openingBalanceMinor - expense.amountMinor,
     );
     const income = createManualTransactions({
-      ...expense, type: "income", categoryId: "salary", merchant: "Freelance",
+      ...expense, type: "income", categoryId: "inc-salary", merchant: "Freelance",
     }, data, ids);
     expect(accountBalance(data.accounts[0]!, income)).toBe(
       data.accounts[0]!.openingBalanceMinor + expense.amountMinor,
@@ -79,7 +79,7 @@ describe("manual transaction domain", () => {
     const data = createDemoData();
     const bill = data.bills[0]!;
     const records = createManualTransactions({
-      ...expense, amountMinor: bill.amountMinor, categoryId: "bills", billId: bill.id,
+      ...expense, amountMinor: bill.amountMinor, categoryId: "exp-utilities", billId: bill.id,
     }, data, ids);
     const next = appendManualTransactions(data, records);
     expect(next.transactions.at(-1)?.billId).toBe(bill.id);
@@ -88,7 +88,7 @@ describe("manual transaction domain", () => {
       accountBalance(data.accounts[0]!, data.transactions) - bill.amountMinor,
     );
     expect(createManualTransactions({
-      ...expense, amountMinor: bill.amountMinor, categoryId: "bills", billId: bill.id,
+      ...expense, amountMinor: bill.amountMinor, categoryId: "exp-utilities", billId: bill.id,
     }, next, { ...ids, transactionId: "second" })[0]?.billDueDate).toBe("2027-01-12");
     const oneTime = { ...bill, recurrence: "once" as const };
     const single = { ...data, bills: [oneTime, ...data.bills.slice(1)] };

@@ -26,7 +26,7 @@ test("chat membuat draf, konfirmasi mencatat transaksi sekali dan saldo GoPay be
   await expect(page.getByText("Draf transaksi")).toBeVisible(); await shot(page, "chat-draft-390.png"); await page.getByRole("button", { name: "Simpan", exact: true }).click();
   await expect(page.getByRole("link", { name: "Lihat transaksi" })).toBeVisible();
   const after = await data(page); const transaction = after.transactions.find((tx) => tx.source === "assistant")!;
-  expect(transaction).toMatchObject({ type: "expense", amountMinor: 25_000, accountId: "acc-gopay", categoryId: "food", merchant: "kopi" });
+  expect(transaction).toMatchObject({ type: "expense", amountMinor: 25_000, accountId: "acc-gopay", categoryId: "exp-coffee", merchant: "kopi" });
   expect(after.accounts.find((a) => a.id === "acc-gopay")!.openingBalanceMinor + after.transactions.filter((tx) => tx.accountId === "acc-gopay").reduce((n, tx) => n + (tx.type === "income" ? tx.amountMinor : tx.type === "expense" ? -tx.amountMinor : 0), 0)).toBe(beforeBalance - 25_000);
   await page.setViewportSize({ width: 1280, height: 800 }); await shot(page, "chat-filled-1280.png");
 });
@@ -51,14 +51,14 @@ test("ringkasan pengeluaran minggu ini mengikuti agregasi transaksi non-transfer
 test("pencarian transaksi makan bulan lalu memberi kartu dan filter lanjutan", async ({ page }) => {
   await setup(page); await page.goto("/assistant?testNoDelay=1"); await send(page, "transaksi makan bulan lalu");
   await expect(page.getByRole("heading", { name: "Transaksi terkait" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Lihat semua" })).toHaveAttribute("href", /from=2026-11-01.*to=2026-11-30.*category=food/);
+  await expect(page.getByRole("link", { name: "Lihat semua" })).toHaveAttribute("href", /from=2026-11-01.*to=2026-11-30.*category=exp-dining/);
 });
 
 test("draf budget menunggu persetujuan, lalu memperbarui alokasi bulan ini", async ({ page }) => {
   await setup(page); await page.goto("/assistant?testNoDelay=1"); await send(page, "budget makan 1,5 juta");
-  await expect(page.getByRole("heading", { name: "Draf budget" })).toBeVisible(); expect((await data(page)).budgets.find((b) => b.month === "2026-12" && b.categoryId === "food")?.limitMinor).not.toBe(1_500_000);
+  await expect(page.getByRole("heading", { name: "Draf budget" })).toBeVisible(); expect((await data(page)).budgets.find((b) => b.month === "2026-12" && b.categoryId === "exp-dining")?.limitMinor).not.toBe(1_500_000);
   await page.getByRole("button", { name: "Simpan", exact: true }).click();
-  await expect.poll(async () => (await data(page)).budgets.find((b) => b.month === "2026-12" && b.categoryId === "food")?.limitMinor).toBe(1_500_000);
+  await expect.poll(async () => (await data(page)).budgets.find((b) => b.month === "2026-12" && b.categoryId === "exp-dining")?.limitMinor).toBe(1_500_000);
 });
 
 test("tagihan dari chat hanya tersimpan setelah dikonfirmasi", async ({ page }) => {

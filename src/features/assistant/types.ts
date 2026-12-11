@@ -7,4 +7,4 @@ export interface AssistantMessage { id: string; role: "user" | "assistant"; cont
 export interface ConversationRecord { id: string; title: string; messages: AssistantMessage[]; createdAt: string; updatedAt: string; modelId?: "flowt-4-5" | "flowt-5-0" | "flowt-5-1" }
 export type AssistantEvent = { type: "text-delta"; text: string } | { type: "tool"; name: string } | { type: "card"; part: AssistantPart } | { type: "done" } | { type: "error"; message: string };
 export interface AssistantContext { data: AppData; today: string }
-export interface AssistantClient { send(input: { conversationId: string; messages: AssistantMessage[]; context: AssistantContext; signal: AbortSignal; modelId?: string }): AsyncIterable<AssistantEvent> }
+export interface AssistantClient { send(input: { conversationId: string; messages: AssistantMessage[]; context: AssistantContext; signal: AbortSignal; modelId?: string; locale?: "id" | "en" }): AsyncIterable<AssistantEvent> }

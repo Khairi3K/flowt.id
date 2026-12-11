@@ -6,17 +6,17 @@ describe("transaction list domain", () => {
   const data = createDemoData();
 
   it("searches merchant, note, and category and applies filters", () => {
-    const target = data.transactions.find((transaction) => transaction.categoryId === "food")!;
-    const filtered = filterTransactions(data.transactions, { q: data.categories.find((item) => item.id === "food")!.name, type: "expense", category: "food" }, data.categories);
+    const target = data.transactions.find((transaction) => transaction.categoryId === "exp-dining")!;
+    const filtered = filterTransactions(data.transactions, { q: data.categories.find((item) => item.id === "exp-dining")!.name, type: "expense", category: "exp-dining" }, data.categories);
     expect(filtered.length).toBeGreaterThan(0);
-    expect(filtered.every((transaction) => transaction.type === "expense" && transaction.categoryId === "food")).toBe(true);
+    expect(filtered.every((transaction) => transaction.type === "expense" && transaction.categoryId === "exp-dining")).toBe(true);
     expect(filterTransactions(data.transactions, { q: target.merchant }, data.categories)).toContainEqual(target);
   });
 
   it("filters exact merchants, empty merchants, and multiple categories", () => {
     const emptyMerchant = data.transactions.find((item) => item.type === "expense" && item.merchant === "")!;
     expect(filterTransactions(data.transactions, { merchant: "__empty__", from: emptyMerchant.date, to: emptyMerchant.date }, data.categories)).toContainEqual(emptyMerchant);
-    expect(filterTransactions(data.transactions, { categories: "food,transport" }, data.categories).every((item) => ["food", "transport"].includes(item.categoryId ?? ""))).toBe(true);
+    expect(filterTransactions(data.transactions, { categories: "food,transport" }, data.categories).every((item) => ["exp-dining", "exp-ride"].includes(item.categoryId ?? ""))).toBe(true);
     expect(filterTransactions(data.transactions, { merchant: "spotify" }, data.categories).every((item) => item.merchant.toLowerCase() === "spotify")).toBe(true);
     expect(filterTransactions(data.transactions, { accounts: "acc-wise,acc-bca" }, data.categories).every((item) => ["acc-wise", "acc-bca"].includes(item.accountId))).toBe(true);
     expect(filterTransactions(data.transactions, { merchants: "spotify,__empty__" }, data.categories).every((item) => ["spotify", ""].includes(item.merchant.toLowerCase()))).toBe(true);

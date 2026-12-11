@@ -22,9 +22,9 @@ describe("assistant tools and mock", () => {
   it("returns drafts without writing to the provided financial data", () => {
     const before = structuredClone(context.data);
     const draft = executeAssistantTool("create_transaction_draft", { text: "beli kopi 25rb pakai gopay" }, context);
-    expect(draft).toMatchObject({ type: "draft", kind: "transaction", payload: { amountMinor: 25_000, accountId: "acc-gopay", categoryId: "food" } });
+    expect(draft).toMatchObject({ type: "draft", kind: "transaction", payload: { amountMinor: 25_000, accountId: "acc-gopay", categoryId: "exp-coffee" } });
     expect(context.data).toEqual(before);
-    const budget = executeAssistantTool("create_budget_draft", { month: "2026-12", amountMinor: 1_500_000, categoryId: "food" }, context);
+    const budget = executeAssistantTool("create_budget_draft", { month: "2026-12", amountMinor: 1_500_000, categoryId: "exp-dining" }, context);
     expect(budget).toMatchObject({ type: "draft", kind: "budget" });
     expect(context.data).toEqual(before);
   });

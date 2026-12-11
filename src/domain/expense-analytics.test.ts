@@ -20,7 +20,7 @@ const sample: Transaction = {
   date: "2024-02-29",
   createdAt: "2024-03-01T00:05:00.000Z",
   merchant: "Warung",
-  categoryId: "food",
+  categoryId: "exp-dining",
   note: "",
 };
 const withTransactions = (transactions: Transaction[]) => ({ ...data, transactions });
@@ -43,8 +43,8 @@ describe("expense analytics domain", () => {
   it("counts expenses once, ignores income and transfer, and converts combined total to IDR", () => {
     const report = expenseReport(withTransactions([
       sample,
-      { ...sample, id: "bill", accountId: "acc-mandiri", amountMinor: 100_000, categoryId: "bills", billId: "bill-internet" },
-      { ...sample, id: "usd", accountId: "acc-wise", amountMinor: 1_250, currency: "USD", categoryId: "entertainment", merchant: "Spotify" },
+      { ...sample, id: "bill", accountId: "acc-mandiri", amountMinor: 100_000, categoryId: "exp-utilities", billId: "bill-internet" },
+      { ...sample, id: "usd", accountId: "acc-wise", amountMinor: 1_250, currency: "USD", categoryId: "exp-entertainment", merchant: "Spotify" },
       { ...sample, id: "transfer-fee", amountMinor: 2_500, note: "Biaya admin", relatedTransactionId: "transfer" },
       { ...sample, id: "income", type: "income", amountMinor: 9_000_000 },
       { ...sample, id: "transfer", type: "transfer", amountMinor: 5_000_000 },

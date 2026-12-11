@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import { cookies } from "next/headers";
 import { AppProviders } from "@/providers/app-providers";
 import "./globals.css";
 
@@ -22,11 +23,12 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
 };
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const locale = (await cookies()).get("flowt-locale")?.value === "en" ? "en" : "id";
   return (
-    <html lang="id" className={sans.variable}>
+    <html lang={locale} className={sans.variable}>
       <body>
         <AppProviders>{children}</AppProviders>
       </body>

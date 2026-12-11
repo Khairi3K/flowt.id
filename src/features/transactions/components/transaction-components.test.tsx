@@ -19,7 +19,7 @@ vi.mock("next/link", () => ({ default: ({ href, children, ...props }: React.Anch
 vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: mocks.replace, back: vi.fn() }), usePathname: () => "/transactions", useSearchParams: () => mocks.params }));
 vi.mock("@tanstack/react-query", () => ({ useQueryClient: () => ({ invalidateQueries: vi.fn() }) }));
 vi.mock("@/components/ui/responsive-dialog", () => ({ ResponsiveDialog: ({ open, title, children }: { open: boolean; title: string; children: React.ReactNode }) => open ? <section role="dialog" aria-label={title}>{children}</section> : null }));
-vi.mock("@/data/repositories/hooks", () => ({ useRepositoryData: () => mocks.dataQuery, useTransactionPages: () => mocks.pages, useDeleteTransaction: () => ({ mutateAsync: mocks.deleteTransaction, isPending: false }), useRestoreTransaction: () => ({ mutateAsync: mocks.restoreTransaction }), useSaveManualTransaction: () => ({ mutateAsync: vi.fn(), isPending: false }), useUpdateTransaction: () => ({ mutateAsync: vi.fn(), isPending: false }) }));
+vi.mock("@/data/repositories/hooks", () => ({ useRepositoryData: () => mocks.dataQuery, useTransactionPages: () => mocks.pages, useDeleteTransaction: () => ({ mutateAsync: mocks.deleteTransaction, isPending: false }), useRestoreTransaction: () => ({ mutateAsync: mocks.restoreTransaction }), useSaveManualTransaction: () => ({ mutateAsync: vi.fn(), isPending: false }), useUpdateTransaction: () => ({ mutateAsync: vi.fn(), isPending: false }), useMutateAppData: () => ({ mutateAsync: vi.fn(), isPending: false }) }));
 const data = createDemoData("2026-12-08");
 
 function resetMocks() {

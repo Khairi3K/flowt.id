@@ -29,13 +29,13 @@ describe("budget repository hooks", () => {
     repositoryData = data;
     const { result } = renderHook(() => ({ save: useSaveBudget(), copy: useCopyBudgets(), remove: useDeleteBudget(), data: useRepositoryData() }), { wrapper });
 
-    await act(async () => { await result.current.save.mutateAsync({ budget: { id: "dec-food", month: "2026-12", categoryId: "food", limitMinor: 300_000, currency: "IDR" } }); });
-    await waitFor(() => expect(result.current.data.data?.budgets.some((item) => item.categoryId === "food" && item.month === "2026-12")).toBe(true));
+    await act(async () => { await result.current.save.mutateAsync({ budget: { id: "dec-food", month: "2026-12", categoryId: "exp-dining", limitMinor: 300_000, currency: "IDR" } }); });
+    await waitFor(() => expect(result.current.data.data?.budgets.some((item) => item.categoryId === "exp-dining" && item.month === "2026-12")).toBe(true));
 
     await act(async () => { await result.current.copy.mutateAsync({ from: "2026-12", to: "2027-01" }); });
     await waitFor(() => expect(result.current.data.data?.budgets.filter((item) => item.month === "2027-01")).toHaveLength(2));
-    await act(async () => { await result.current.remove.mutateAsync("budget-2027-01-food"); });
-    await waitFor(() => expect(result.current.data.data?.budgets.some((item) => item.id === "budget-2027-01-food")).toBe(false));
+    await act(async () => { await result.current.remove.mutateAsync("budget-2027-01-exp-dining"); });
+    await waitFor(() => expect(result.current.data.data?.budgets.some((item) => item.id === "budget-2027-01-exp-dining")).toBe(false));
   });
 
   it("refuses a category allocation that exceeds the monthly total", async () => {
@@ -43,6 +43,6 @@ describe("budget repository hooks", () => {
     data.budgets = [{ id: "dec-total", month: "2026-12", categoryId: null, limitMinor: 100_000, currency: "IDR" }];
     repositoryData = data;
     const { result } = renderHook(() => useSaveBudget(), { wrapper });
-    await expect(result.current.mutateAsync({ budget: { id: "dec-food", month: "2026-12", categoryId: "food", limitMinor: 150_000, currency: "IDR" } })).rejects.toThrow(/Total alokasi/);
+    await expect(result.current.mutateAsync({ budget: { id: "dec-food", month: "2026-12", categoryId: "exp-dining", limitMinor: 150_000, currency: "IDR" } })).rejects.toThrow(/Total alokasi/);
   });
 });

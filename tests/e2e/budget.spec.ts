@@ -66,17 +66,19 @@ test("menambah alokasi, menawarkan kenaikan total, lalu menghapus alokasi ke tan
   await writeData(page, createBudgetReferenceFixture());
   await page.getByRole("button", { name: "+ Tambah" }).click();
   await noSeriousA11y(page);
-  await chooseSelectOption(page, "Pilih kategori", "food");
+  await chooseSelectOption(page, "Pilih kategori", "exp-dining");
   await page.getByRole("textbox", { name: "Batas kategori" }).fill("600000");
   await expect(page.getByText("Belum dialokasikan: Rp400.000")).toBeVisible();
   await page.getByRole("button", { name: "Simpan" }).click();
-  await expect(page.getByRole("link", { name: /Makanan/ })).toBeVisible();
-  await page.goto("/budget/budget-2026-12-food");
+  await expect(page.getByRole("link", { name: /Makan di luar/ })).toBeVisible();
+  await expect.poll(async () => (await page.evaluate(() => JSON.parse(localStorage.getItem("flowt:data:v2") ?? "{}"))).budgets.find((budget: { categoryId: string; month: string }) => budget.month === month && budget.categoryId === "exp-dining")?.id).toBeTruthy();
+  const foodBudgetId = await page.evaluate((targetMonth) => (JSON.parse(localStorage.getItem("flowt:data:v2") ?? "{}").budgets as Array<{ id: string; categoryId: string; month: string }>).find((budget) => budget.month === targetMonth && budget.categoryId === "exp-dining")?.id, month);
+  await page.goto(`/budget/${foodBudgetId}`);
   await noSeriousA11y(page);
   await page.goto(`/budget?month=${month}`);
 
   await page.getByRole("button", { name: "+ Tambah" }).click();
-  await chooseSelectOption(page, "Pilih kategori", "transport");
+  await chooseSelectOption(page, "Pilih kategori", "exp-transit");
   const limitInput = page.getByRole("textbox", { name: "Batas kategori" });
   await limitInput.click();
   await expect(limitInput).toHaveValue("");
@@ -87,10 +89,10 @@ test("menambah alokasi, menawarkan kenaikan total, lalu menghapus alokasi ke tan
   await expect(page.getByText("Rp1.100.000", { exact: true }).first()).toBeVisible();
 
   const food = createBudgetReferenceFixture();
-  food.budgets.push({ id: "budget-2026-12-food", month, categoryId: "food", limitMinor: 300_000, currency: "IDR" });
-  food.transactions.push({ id: "food-history", accountId: "acc-bca", type: "expense", amountMinor: 80_000, currency: "IDR", date: "2026-12-06", createdAt: "2026-12-06T12:00:00+07:00", merchant: "Warung", categoryId: "food", note: "" });
+  food.budgets.push({ id: "budget-2026-12-exp-dining", month, categoryId: "exp-dining", limitMinor: 300_000, currency: "IDR" });
+  food.transactions.push({ id: "food-history", accountId: "acc-bca", type: "expense", amountMinor: 80_000, currency: "IDR", date: "2026-12-06", createdAt: "2026-12-06T12:00:00+07:00", merchant: "Warung", categoryId: "exp-dining", note: "" });
   await writeData(page, food);
-  await page.goto("/budget/budget-2026-12-food");
+  await page.goto("/budget/budget-2026-12-exp-dining");
   await page.getByRole("button", { name: "Hapus alokasi" }).click();
   const dialog = page.getByRole("alertdialog");
   await expect(dialog.getByText("Pengeluaran kategori ini akan masuk ke Budget tanpa kategori.")).toBeVisible();
@@ -105,15 +107,15 @@ test("menambah alokasi, menawarkan kenaikan total, lalu menghapus alokasi ke tan
 test("toast ambang muncul setelah menyimpan expense dan transaksi transfer tidak dihitung", async ({ page }) => {
   await loginDemo(page);
   const data = createBudgetReferenceFixture();
-  data.budgets.push({ id: "budget-2026-12-food", month, categoryId: "food", limitMinor: 300_000, currency: "IDR" });
-  data.transactions.push({ id: "food-before", accountId: "acc-bca", type: "expense", amountMinor: 230_000, currency: "IDR", date: "2026-12-05", createdAt: "2026-12-05T12:00:00+07:00", merchant: "Belanja", categoryId: "food", note: "" });
+  data.budgets.push({ id: "budget-2026-12-exp-dining", month, categoryId: "exp-dining", limitMinor: 300_000, currency: "IDR" });
+  data.transactions.push({ id: "food-before", accountId: "acc-bca", type: "expense", amountMinor: 230_000, currency: "IDR", date: "2026-12-05", createdAt: "2026-12-05T12:00:00+07:00", merchant: "Belanja", categoryId: "exp-dining", note: "" });
   await writeData(page, data);
   await page.goto("/add");
   await page.getByRole("textbox", { name: "Nominal transaksi" }).fill("20000");
   await page.getByRole("button", { name: "Simpan transaksi", exact: true }).click();
   await expect(page).toHaveURL(/\/budget\?month=2026-12$/);
   await page.clock.runFor(150);
-  await expect(page.getByText(/Budget Makanan melewati 80%/)).toBeVisible();
+  await expect(page.getByText(/Makan di luar.*melewati 80%/)).toBeVisible();
 
   await page.goto("/add");
   await page.getByRole("button", { name: "Transfer", exact: true }).click();

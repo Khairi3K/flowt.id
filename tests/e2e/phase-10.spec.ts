@@ -21,7 +21,7 @@ test("buat tagihan, bayar lewat transaksi, kurangi saldo sekali dan majukan jatu
   await setup(page); await page.goto("/bills"); await page.getByRole("button", { name: "Tambah tagihan" }).click(); await accessible(page);
   await page.getByLabel("Nama tagihan").fill("PLN rumah"); await page.getByRole("textbox", { name: "Nominal" }).fill("Rp250.000");
   await chooseDate(page, "Jatuh tempo", "2026-12-20"); await chooseSelectOption(page, "Pengulangan", "monthly");
-  await chooseSelectOption(page, "Kategori", "bills"); await chooseSelectOption(page, "Akun pembayaran", "acc-bca"); await page.getByRole("button", { name: "Simpan" }).click();
+  await chooseSelectOption(page, "Kategori", "exp-utilities"); await chooseSelectOption(page, "Akun pembayaran", "acc-bca"); await page.getByRole("button", { name: "Simpan" }).click();
   await expect(page.getByRole("link", { name: "PLN rumah" })).toBeVisible(); await shot(page, "bills-390.png"); await accessible(page);
   const before = await data(page); const balanceBefore = accountBalance(before.accounts.find((item) => item.id === "acc-bca")!, before.transactions); const newBill = before.bills.find((item) => item.name === "PLN rumah")!;
   await page.getByRole("link", { name: "PLN rumah" }).click(); await expect(page.getByRole("heading", { name: "PLN rumah" })).toBeVisible(); await shot(page, "bill-detail-390.png"); await accessible(page); await page.getByRole("link", { name: "Bayar tagihan" }).click();
@@ -50,8 +50,8 @@ test("buat target dan setoran menaikkan progres tanpa mengubah saldo akun", asyn
 test("laporan berubah menurut periode dan akun, transfer tidak masuk arus kas", async ({ page }) => {
   await setup(page); const fixture = createDemoData("2026-12-08");
   fixture.transactions = [];
-  fixture.transactions.push({ id: "phase10-income", accountId: "acc-bca", type: "income", amountMinor: 700_000, currency: "IDR", date: "2026-12-03", createdAt: "2026-12-03T00:00:00.000Z", merchant: "Gaji", categoryId: "salary", note: "" });
-  fixture.transactions.push({ id: "phase10-expense", accountId: "acc-bca", type: "expense", amountMinor: 210_000, currency: "IDR", date: "2026-12-04", createdAt: "2026-12-04T00:00:00.000Z", merchant: "Belanja", categoryId: "food", note: "" });
+  fixture.transactions.push({ id: "phase10-income", accountId: "acc-bca", type: "income", amountMinor: 700_000, currency: "IDR", date: "2026-12-03", createdAt: "2026-12-03T00:00:00.000Z", merchant: "Gaji", categoryId: "inc-salary", note: "" });
+  fixture.transactions.push({ id: "phase10-expense", accountId: "acc-bca", type: "expense", amountMinor: 210_000, currency: "IDR", date: "2026-12-04", createdAt: "2026-12-04T00:00:00.000Z", merchant: "Belanja", categoryId: "exp-dining", note: "" });
   fixture.transactions.push({ id: "phase10-transfer", accountId: "acc-bca", type: "transfer", amountMinor: 900_000, currency: "IDR", date: "2026-12-03", createdAt: "2026-12-03T00:00:00.000Z", merchant: "Transfer", categoryId: null, note: "", fromAccountId: "acc-bca", toAccountId: "acc-mandiri" });
   await page.evaluate((value) => localStorage.setItem("flowt:data:v2", JSON.stringify(value)), fixture); await page.goto("/reports?month=2026-12");
   await expect(page.getByRole("region", { name: "Arus kas bersih" }).getByText("Rp700.000", { exact: true }).first()).toBeVisible(); await expect(page.locator(".recharts-bar-rectangle").last()).toBeVisible(); await shot(page, "report-390.png"); await accessible(page);

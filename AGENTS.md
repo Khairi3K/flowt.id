@@ -146,6 +146,7 @@ Agent **diizinkan mengarang** data (nama, tanggal, saldo, merchant, kurs) supaya
 - Maksimal dua tingkat bingkai, satu CTA utama per tampilan, maksimal tiga warna berkroma tinggi. Jangan pakai nilai warna/ukuran/radius/bayangan arbitrer di komponen.
 - Gerak mikro 80–160ms, standar 200–280ms, maksimum 450ms. Animasikan transform/opacity, hanya saat memberi umpan balik; hormati `prefers-reduced-motion`.
 - Target sentuh minimal 44px, kontras WCAG AA, fokus terlihat, setiap input punya label.
+- Semua teks UI lewat kamus i18n; kategori bawaan memakai ID stabil; fitur baru wajib menyertakan `id` dan `en`.
 
 **Dilarang (anti-slop):** gradien ungu/indigo/biru-ke-ungu atau biru-ke-teal, teks gradien, glow, neon, glassmorphism dekoratif, blob/orb, bentuk 3D acak, radius ekstrem, kartu bertingkat, bayangan tebal, garis di setiap baris, emoji sebagai ikon/menu, badge/pil berwarna tanpa arti, CTA ganda, ilustrasi generik/stok, copy promosi kosong, animasi berulang/parallax/confetti, dan nilai arbitrer. Emoji hanya untuk konten buatan user.
 

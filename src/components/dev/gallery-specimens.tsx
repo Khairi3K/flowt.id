@@ -49,7 +49,7 @@ export function AddAccountSpecimen({ institutions }: { institutions: Institution
 export function AddTransactionSpecimen({ accounts, categories, today }: { accounts: Account[]; categories: Category[]; today: string }) {
   const [amountMinor, setAmountMinor] = useState(0);
   const [date, setDate] = useState(today);
-  const [category, setCategory] = useState(categories.find((item) => item.id === "food") ?? categories[0]!);
+  const [category, setCategory] = useState(categories.find((item) => item.id === "exp-dining") ?? categories[0]!);
   const [accountId, setAccountId] = useState(accounts[0]?.id ?? "");
   const account = accounts.find((item) => item.id === accountId) ?? accounts[0];
   return <section data-gallery-section="specimen-add-transaction" className="-mx-4 overflow-hidden border-y border-line bg-surface sm:mx-0 sm:rounded-card sm:border">

@@ -14,6 +14,7 @@ import { IconButton } from "@/components/ui/icon-button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { TransactionFiltersBar, TransactionTypeChips } from "./transaction-filters";
+import { EmptyState } from "@/components/patterns/empty-state";
 import { TransactionRow } from "./transaction-row";
 import { ListGroup } from "@/components/patterns/list-group";
 
@@ -52,7 +53,7 @@ export function TransactionListPage() {
   }
   return (
     <main className="flowt-page flowt-page--wide">
-      <header className="flex items-center justify-between gap-3"><div><p className="text-caption text-muted">Riwayat keuangan</p><h1 className="text-h1 font-h1 text-ink">Transaksi</h1></div><Button asChild variant="accent"><Link href="/add">Tambah</Link></Button></header>
+      <header className="flex items-center gap-3"><h1 className="text-title font-title text-ink">Transaksi</h1></header>
       <section className="grid min-w-0 gap-3" aria-label="Cari dan filter transaksi">
         <div className="flex min-w-0 items-center gap-2"><SearchForm key={rawQuery} value={rawQuery} onSearch={(q) => applyFilters({ ...filters, q: q || undefined })} onClear={() => applyFilters({ ...filters, q: undefined })} />{data && <TransactionFiltersBar filters={filters} accounts={data.accounts} categories={data.categories} onApply={applyFilters} onReset={() => applyFilters({})} />}</div>
         {data && <TransactionTypeChips filters={filters} onApply={applyFilters} />}
@@ -60,7 +61,7 @@ export function TransactionListPage() {
       {pages.isError || dataQuery.isError ? <Card role="alert" className="grid justify-items-center gap-3 text-center"><h2 className="text-title font-title text-ink">Transaksi belum bisa dimuat</h2><p className="text-body-sm text-muted">Coba muat ulang daftar transaksi.</p><Button onClick={() => { void pages.refetch(); void dataQuery.refetch(); }}>Coba lagi</Button></Card> : null}
       {(pages.isPending || dataQuery.isPending) && <div role="status" aria-label="Memuat transaksi" className="grid gap-3">{[0, 1, 2, 3].map((item) => <Card key={item} className="flex items-center gap-3"><Skeleton className="size-11 rounded-full" /><div className="grid flex-1 gap-2"><Skeleton className="h-4 w-40" /><Skeleton className="h-3 w-24" /></div><Skeleton className="h-4 w-24" /></Card>)}</div>}
       {data && !pages.isPending && !pages.isError && !dataQuery.isError && count === 0 && (
-        <Card className="grid justify-items-center gap-2 py-10 text-center"><h2 className="text-title font-title text-ink">{data.transactions.length === 0 ? "Belum ada transaksi" : "Tidak ada hasil"}</h2><p className="text-body-sm text-muted">{data.transactions.length === 0 ? "Transaksi yang kamu catat akan muncul di sini." : "Coba ubah pencarian atau filter."}</p>{data.transactions.length === 0 ? <Button asChild><Link href="/add">Tambah transaksi</Link></Button> : <Button variant="outline" onClick={() => applyFilters({})}>Reset pencarian & filter</Button>}</Card>
+        <Card className="grid justify-items-center gap-2"><EmptyState title={data.transactions.length === 0 ? "Belum ada transaksi" : "Tidak ada hasil"} description={data.transactions.length === 0 ? "Transaksi yang kamu catat akan muncul di sini." : "Coba ubah pencarian atau filter."} actionLabel={data.transactions.length === 0 ? "Tambah transaksi" : "Reset pencarian & filter"} href={data.transactions.length === 0 ? "/add" : undefined} onAction={data.transactions.length === 0 ? undefined : () => applyFilters({})} />{data.transactions.length === 0 && <Button asChild variant="outline"><Link href="/add?tab=upload">Impor transaksi</Link></Button>}</Card>
       )}
       {groups.length > 0 && data && <section aria-label="Daftar transaksi" className="grid gap-5">
         {groups.map((group) => {

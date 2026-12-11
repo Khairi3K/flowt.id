@@ -224,9 +224,6 @@ input[type="checkbox"] {
 .home-promo__pattern { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--color-brand-mint); }
 .home-promo__illustration { position: absolute; right: 16px; top: 20px; width: 88px; height: 88px; opacity: .92; }
 .home-promo > span { z-index: 1; max-width: calc(100% - 104px); overflow-wrap: break-word; }
-.brand-topbar { position: relative; z-index: var(--z-sticky); display: flex; min-height: 64px; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: -24px; padding: max(8px, env(safe-area-inset-top)) var(--layout-gutter) 8px; color: var(--color-on-primary); background: linear-gradient(132deg, var(--color-brand-deep), var(--color-brand-mid)); }
-.brand-topbar__action { display: grid; width: 44px; min-width: 44px; min-height: 44px; place-items: center; border-radius: var(--radius-control); color: var(--color-on-primary); }
-.brand-topbar__action:hover { background: rgb(255 255 255 / 12%); }
 .flowt-section {
   display: grid;
   min-width: 0;
@@ -260,10 +257,7 @@ input[type="checkbox"] {
 .assistant-header__pattern { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--color-brand-mint); pointer-events: none; }
 .assistant-header > :not(svg) { position: relative; }
 .assistant-context-panel { display: none; }
-.assistant-model-glyph { display: inline-flex; align-items: end; gap: 4px; width: 20px; height: 16px; color: var(--color-primary); }
-.assistant-model-glyph i { display: block; width: 4px; height: 8px; border-radius: var(--radius-pill); background: currentColor; }
-.assistant-model-glyph i:nth-child(2) { height: 12px; }
-.assistant-model-glyph i:nth-child(3) { height: 16px; }
+.assistant-model-glyph { display: block; flex: none; width: 20px; height: 16px; color: var(--color-primary); }
 .assistant-model-name-wide { display: none; }
 .assistant-model-name-short { display: inline; }
 @media (min-width: 400px) { .assistant-model-name-wide { display: inline; } .assistant-model-name-short { display: none; } }
@@ -457,24 +451,13 @@ body:has(.assistant-page--embedded) .side-nav,
   font-weight: 600;
 }
 .bottom-nav__add {
-  width: 58px;
-  min-height: 58px;
-  margin-top: -26px;
-  justify-self: center;
-  align-self: center;
-  border: 3px solid var(--color-canvas);
-  border-radius: var(--radius-panel);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  box-shadow: none;
-  transition: color var(--motion-fast) ease-out, background-color var(--motion-fast) ease-out, transform var(--motion-fast) ease-out;
+  position: relative;
+  min-height: 56px;
+  color: white;
 }
-.bottom-nav__add:active { transform: scale(.96); }
+.bottom-nav__add-glyph { position: absolute; top: -32px; left: 50%; display: grid; width: 56px; height: 56px; transform: translateX(-50%); place-items: center; border: 3px solid var(--color-canvas); border-radius: var(--radius-panel); background: var(--color-primary); color: var(--color-on-primary); font-size: 28px; line-height: 1; }
+.bottom-nav__add:active .bottom-nav__add-glyph { transform: translateX(-50%) scale(.96); }
 .bottom-nav__add:focus-visible { outline: 2px solid var(--color-on-primary); outline-offset: 3px; }
-.bottom-nav__add:hover {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-}
 .focus-shell {
   min-height: 100dvh;
   background: var(--color-canvas);
@@ -540,7 +523,6 @@ body:has(.assistant-page--embedded) .side-nav,
     padding-inline: var(--layout-gutter-wide);
   }
   .home-brand-hero { margin-inline: calc(var(--layout-gutter-wide) * -1); padding-inline: var(--layout-gutter-wide); }
-  .brand-topbar { padding-inline: var(--layout-gutter-wide); }
 }
 @media (max-width: 639px) {
   .flowt-alert-dialog {
@@ -571,7 +553,6 @@ body:has(.assistant-page--embedded) .side-nav,
     margin-left: 256px;
   }
   .bottom-nav { display: none; }
-  .brand-topbar { display: none; }
   .home-brand-hero { min-height: 230px; padding-bottom: 84px; border-radius: 0 0 var(--radius-panel) var(--radius-panel); }
   .home-brand-hero__greeting { margin-top: 36px; }
   .home-overlap-card { margin-top: -16px; }

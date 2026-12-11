@@ -89,7 +89,7 @@ test("pemasukan menambah saldo dan tercatat sebagai pemasukan bulan ini", async 
   await save(page, "transaction-income-empty.png");
   await fillAmount(page, "Rp100.000");
   await page.getByLabel("Sumber pemasukan").fill("Honor proyek");
-  await chooseSelectOption(page, "Kategori", "other-income");
+  await chooseSelectOption(page, "Kategori", "inc-other");
   await save(page, "transaction-income-filled.png");
   await page.getByRole("button", { name: "Simpan" }).click();
   await expect(page).toHaveURL(/\/home$/);

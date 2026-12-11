@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { LogOut } from "lucide-react";
@@ -40,8 +40,14 @@ export default function SettingsPage() {
   const importLocal = useImportLocalData();
   const { data: appData } = useRepositoryData();
   const settingsQuery = useUserSettings();
+  const activeLocale = settingsQuery.data?.locale;
   const saveSettings = useSaveUserSettings();
   const [dataMessage, setDataMessage] = useState("");
+  useEffect(() => {
+    if (!activeLocale) return;
+    document.documentElement.lang = activeLocale;
+    document.cookie = `flowt-locale=${activeLocale}; Path=/; Max-Age=31536000; SameSite=Lax`;
+  }, [activeLocale]);
   const label = translate("id", "authLogout");
   async function signOut() {
     await logout.mutateAsync();
@@ -66,6 +72,10 @@ export default function SettingsPage() {
   async function setFreePlan() {
     await savePlan.mutateAsync("free");
   }
+  async function setLocale(locale: "id" | "en") {
+    if (!settingsQuery.data) return;
+    await saveSettings.mutateAsync({ ...settingsQuery.data, locale });
+  }
   return (
     <div className="flowt-page flowt-page--wide">
       <header className="grid gap-1">
@@ -84,7 +94,7 @@ export default function SettingsPage() {
         <div><h2 className="text-title font-title">Paket</h2><p className="text-body-sm text-muted">{appData?.profile.plan === "premium" ? "Premium aktif" : "Gratis"}</p></div>
         {appData?.profile.plan === "premium" && <Button variant="outline" loading={savePlan.isPending} onClick={() => void setFreePlan()}>Gunakan paket Gratis</Button>}
       </Card>
-      {settingsQuery.data && <Card className="grid gap-3"><h2 className="text-title font-title">Preferensi dan pengingat</h2><p className="text-body-sm text-muted">Bahasa aktif: Indonesia</p><fieldset className="grid gap-2"><legend className="text-body-sm font-title">Mata uang default</legend><div className="flex flex-wrap gap-2">{(["IDR", "USD", "SGD", "MYR"] as const).map((currency) => <Button key={currency} type="button" variant={settingsQuery.data.defaultCurrency === currency ? "primary" : "outline"} aria-pressed={settingsQuery.data.defaultCurrency === currency} onClick={() => void saveSettings.mutateAsync({ ...settingsQuery.data!, defaultCurrency: currency })}>{currency}</Button>)}</div></fieldset><label className="flex min-h-11 items-center justify-between gap-3 text-body-sm">Pengingat tagihan<input type="checkbox" checked={settingsQuery.data.billReminders} onChange={(event) => void saveSettings.mutateAsync({ ...settingsQuery.data!, billReminders: event.target.checked })} /></label><label className="flex min-h-11 items-center justify-between gap-3 text-body-sm">Pengingat rekap mingguan<input type="checkbox" checked={settingsQuery.data.weeklyRecapReminder} onChange={(event) => void saveSettings.mutateAsync({ ...settingsQuery.data!, weeklyRecapReminder: event.target.checked })} /></label><nav className="flex flex-wrap gap-4 text-body-sm text-primary">{settingsLinks.map(({ href, label: text }) => <Link key={href} className="inline-flex min-h-11 items-center" href={href}>{text}</Link>)}</nav></Card>}
+      {settingsQuery.data && <Card className="grid gap-3"><h2 className="text-title font-title text-ink">{settingsQuery.data.locale === "en" ? "Preferences and reminders" : "Preferensi dan pengingat"}</h2><fieldset className="grid gap-2"><legend className="text-body-sm font-title">{settingsQuery.data.locale === "en" ? "Language" : "Bahasa"}</legend><div className="flex flex-wrap gap-2">{([ ["id", "Bahasa Indonesia"], ["en", "English"] ] as const).map(([locale, label]) => <Button key={locale} type="button" variant={settingsQuery.data!.locale === locale ? "primary" : "outline"} aria-pressed={settingsQuery.data!.locale === locale} onClick={() => void setLocale(locale)}>{label}</Button>)}</div></fieldset><fieldset className="grid gap-2"><legend className="text-body-sm font-title">{settingsQuery.data.locale === "en" ? "Default currency" : "Mata uang default"}</legend><div className="flex flex-wrap gap-2">{(["IDR", "USD", "SGD", "MYR"] as const).map((currency) => <Button key={currency} type="button" variant={settingsQuery.data.defaultCurrency === currency ? "primary" : "outline"} aria-pressed={settingsQuery.data.defaultCurrency === currency} onClick={() => void saveSettings.mutateAsync({ ...settingsQuery.data!, defaultCurrency: currency })}>{currency}</Button>)}</div></fieldset><label className="flex min-h-11 items-center justify-between gap-3 text-body-sm">{settingsQuery.data.locale === "en" ? "Bill reminders" : "Pengingat tagihan"}<input type="checkbox" checked={settingsQuery.data.billReminders} onChange={(event) => void saveSettings.mutateAsync({ ...settingsQuery.data!, billReminders: event.target.checked })} /></label><label className="flex min-h-11 items-center justify-between gap-3 text-body-sm">{settingsQuery.data.locale === "en" ? "Weekly recap reminders" : "Pengingat rekap mingguan"}<input type="checkbox" checked={settingsQuery.data.weeklyRecapReminder} onChange={(event) => void saveSettings.mutateAsync({ ...settingsQuery.data!, weeklyRecapReminder: event.target.checked })} /></label><nav className="flex flex-wrap gap-4 text-body-sm text-primary">{settingsLinks.map(({ href, label: text }) => <Link key={href} className="inline-flex min-h-11 items-center" href={href}>{text}</Link>)}</nav></Card>}
       <Card className="grid gap-3">
         <div className="grid gap-1">
           <h2 className="text-title font-title text-ink">{translate("id", "demoData")}</h2>

@@ -67,7 +67,10 @@ export function ManualTransactionForm({ data, today, transaction, relatedFee, on
     }
   }, [assistantDraft, assistantServerDraftId, form, transaction]);
   const type = useWatch({ control: form.control, name: "type" });
+  const merchantValue = useWatch({ control: form.control, name: "merchant" });
   const recentCategories = [...new Set(data.transactions.filter((item) => item.type === type && item.categoryId).toSorted((a, b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt)).map((item) => item.categoryId!))].slice(0, 6);
+  const suggestedCategoryId = type === "expense" && merchantValue.trim() ? data.transactions.filter((item) => item.type === "expense" && item.categoryId && item.merchant.trim().toLocaleLowerCase() === merchantValue.trim().toLocaleLowerCase()).toSorted((a, b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt))[0]?.categoryId : null;
+  const suggestedCategory = suggestedCategoryId ? categoriesFor("expense").find((item) => item.id === suggestedCategoryId) : undefined;
   async function createCategory(name: string, icon: string, colorGroup: "food" | "transport" | "homeBills" | "shopping" | "healthEducation" | "lifestyle" | "familySocial" | "finance" | "other" | "income") {
     const id = crypto.randomUUID();
     await mutateData.mutateAsync((current) => ({ ...current, categories: [...current.categories, { id, name, kind: type === "income" ? "income" : "expense", icon, colorGroup: type === "income" ? "income" : colorGroup }] }));
@@ -229,6 +232,7 @@ export function ManualTransactionForm({ data, today, transaction, relatedFee, on
               error={errors.merchant?.message}
               {...form.register("merchant")}
             />
+            {suggestedCategory && suggestedCategory.id !== selectedCategoryId && <button type="button" onClick={() => form.setValue("categoryId", suggestedCategory.id, { shouldDirty: true, shouldValidate: true })} className="-mt-3 min-h-11 w-fit text-left text-body-sm font-title text-primary underline-offset-2 hover:underline">{t("categorySuggestionUse", { category: categoryName(suggestedCategory.id, suggestedCategory.name), merchant: merchantValue.trim() })}</button>}
             {type === "expense" && availableBills.length > 0 && (
               <SelectField label="Bayar tagihan (opsional)" {...form.register("billId", {
                 onChange: (event) => {

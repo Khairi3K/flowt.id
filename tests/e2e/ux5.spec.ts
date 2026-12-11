@@ -137,7 +137,7 @@ test("UX-5 add navigation keeps keyboard focus, press feedback, and reduced moti
   if (box) {
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
     await page.mouse.down();
-    const pressed = await add.evaluate((element) => getComputedStyle(element).transform);
+    const pressed = await add.locator(".bottom-nav__add-glyph").evaluate((element) => getComputedStyle(element).transform);
     expect(pressed).not.toBe("none");
     await page.mouse.up();
   }

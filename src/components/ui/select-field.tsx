@@ -19,7 +19,7 @@ export function SelectField({ label, labelClassName = "", error, id, children, c
   const [creating, setCreating] = useState(false), [newName, setNewName] = useState(""), [newIcon, setNewIcon] = useState("shapes"), [newColor, setNewColor] = useState<CategoryColor>("other"), [savingNew, setSavingNew] = useState(false);
   const optionsRef = useRef<HTMLDivElement>(null);
   const selectedValue = value ?? internalValue;
-  const options = Children.toArray(children).filter((child): child is ReactElement<OptionProps> => isValidElement<OptionProps>(child) && child.type === "option").map((child) => ({ value: String(child.props.value ?? child.props.children ?? ""), label: child.props.children, disabled: child.props.disabled, icon: child.props["data-icon"], group: child.props["data-group"], kind: child.props["data-kind"] }));
+  const options = Children.toArray(children).filter((child): child is ReactElement<OptionProps> => isValidElement<OptionProps>(child) && child.type === "option").map((child) => ({ value: String(child.props.value ?? child.props.children ?? ""), label: child.props.children, disabled: child.props.disabled, icon: child.props["data-icon"], group: child.props["data-group"], kind: child.props["data-kind"] })).filter((option) => option.value !== "" || !/^pilih\b/i.test(optionText(option.label)));
   const selected = options.find((option) => option.value === selectedValue);
   const visibleOptions = options.filter((option) => !search || optionText(option.label).toLocaleLowerCase("id-ID").includes(search.toLocaleLowerCase("id-ID")));
   const recentOptions = recentValues.map((value) => visibleOptions.find((option) => option.value === value)).filter((option) => option !== undefined);

@@ -5,7 +5,7 @@ import { deleteTransactionData, restoreTransactionData, updateTransactionData } 
 import { appendManualTransactions, createManualTransactions } from "./manual-transactions";
 import type { ManualTransactionForm } from "./schemas";
 
-const expense: ManualTransactionForm = { type: "expense", amountMinor: 40_000, accountId: "acc-bca", categoryId: "food", merchant: "Toko", date: "2026-12-08", note: "" };
+const expense: ManualTransactionForm = { type: "expense", amountMinor: 40_000, accountId: "acc-bca", categoryId: "exp-dining", merchant: "Toko", date: "2026-12-08", note: "" };
 const ids = { transactionId: "tx-one", feeTransactionId: "tx-fee", createdAt: "2026-12-08T12:00:00.000Z" };
 
 describe("transaction mutations", () => {
@@ -16,7 +16,7 @@ describe("transaction mutations", () => {
     const changed = updateTransactionData(before, tx.id, { ...expense, amountMinor: 75_000, merchant: "Pasar" }, "new-fee", ids.createdAt);
     expect(changed.transactions.find((item) => item.id === tx.id)).toMatchObject({ amountMinor: 75_000, merchant: "Pasar" });
     expect(accountBalance(data.accounts[0]!, changed.transactions)).toBe(accountBalance(data.accounts[0]!, before.transactions) - 35_000);
-    expect(() => updateTransactionData(before, tx.id, { type: "income", amountMinor: 75_000, accountId: "acc-bca", categoryId: "salary", merchant: "Gaji", date: tx.date, note: "" }, "new-fee", ids.createdAt)).toThrow(/Jenis transaksi/);
+    expect(() => updateTransactionData(before, tx.id, { type: "income", amountMinor: 75_000, accountId: "acc-bca", categoryId: "inc-salary", merchant: "Gaji", date: tx.date, note: "" }, "new-fee", ids.createdAt)).toThrow(/Jenis transaksi/);
   });
 
   it("updates or removes transfer fees as a linked expense", () => {
@@ -41,7 +41,7 @@ describe("transaction mutations", () => {
   it("deletes a bill payment and undo restores its due date and balance", () => {
     const data = createDemoData();
     const bill = data.bills[0]!;
-    const payment = createManualTransactions({ ...expense, amountMinor: bill.amountMinor, categoryId: "bills", merchant: bill.name, billId: bill.id }, data, ids)[0]!;
+    const payment = createManualTransactions({ ...expense, amountMinor: bill.amountMinor, categoryId: "exp-utilities", merchant: bill.name, billId: bill.id }, data, ids)[0]!;
     const before = appendManualTransactions(data, [payment]);
     const removed = deleteTransactionData(before, payment.id);
     expect(removed.data.bills.find((item) => item.id === bill.id)?.dueDate).toBe(bill.dueDate);

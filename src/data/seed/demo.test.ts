@@ -16,7 +16,7 @@ describe("demo seed", () => {
       true,
     );
     expect(first.transactions.some((transaction) => transaction.accountId === "acc-wise" && transaction.type === "expense" && transaction.currency === "USD")).toBe(true);
-    expect(first.transactions.some((transaction) => transaction.date.startsWith("2026-12") && transaction.type === "income" && transaction.categoryId === "salary")).toBe(true);
+    expect(first.transactions.some((transaction) => transaction.date.startsWith("2026-12") && transaction.type === "income" && transaction.categoryId === "inc-salary")).toBe(true);
     expect(first.transactions.some((transaction) => transaction.accountId === "acc-credit" && transaction.type === "expense")).toBe(true);
   });
   it("has more than forty supported institutions", () =>
@@ -31,11 +31,11 @@ describe("demo seed", () => {
   it("includes salary in every seeded calendar month and realistic entertainment subscription data", () => {
     const data = createDemoData("2026-12-09");
     for (const month of ["2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"]) {
-      expect(data.transactions.some((item) => item.type === "income" && item.categoryId === "salary" && item.date.startsWith(month))).toBe(true);
+      expect(data.transactions.some((item) => item.type === "income" && item.categoryId === "inc-salary" && item.date.startsWith(month))).toBe(true);
     }
     const subscriptions = data.transactions.filter((item) => item.merchant === "Netflix");
     expect(subscriptions.length).toBeGreaterThan(0);
-    expect(subscriptions.every((item) => item.amountMinor === 65_000 && item.categoryId === "entertainment")).toBe(true);
+    expect(subscriptions.every((item) => item.amountMinor === 65_000 && item.categoryId === "exp-subscriptions")).toBe(true);
   });
   it("seeds a monthly total, mixed category statuses, unallocated spending, and prior budgets", () => {
     const data = createDemoData("2026-12-08");

@@ -80,15 +80,21 @@ const merchants = [
   "Netflix",
 ];
 const kinds = [
-  "food",
-  "transport",
-  "shopping",
-  "bills",
-  "home",
-  "health",
-  "entertainment",
-  "other-expense",
+  "exp-dining",
+  "exp-ride",
+  "exp-online",
+  "exp-utilities",
+  "exp-home",
+  "exp-health",
+  "exp-subscriptions",
+  "exp-other",
 ] as const;
+const merchantCategories: Record<string, string> = {
+  "Kopi Kenangan": "exp-coffee", GoFood: "exp-dining", "Pertamina": "exp-fuel",
+  Transjakarta: "exp-transit", PLN: "exp-utilities", Netflix: "exp-subscriptions",
+  Spotify: "exp-subscriptions", Indomaret: "exp-groceries", Superindo: "exp-groceries",
+  Shopee: "exp-online", Tokopedia: "exp-online",
+};
 
 function buildTransactions(now: string): Transaction[] {
   const random = seededRandom(20261208);
@@ -123,7 +129,7 @@ function buildTransactions(now: string): Transaction[] {
         date: iso,
         createdAt: `${iso}T12:00:00.000+07:00`,
         merchant: result.length % 31 === 0 ? "" : merchant,
-        categoryId: merchant === "Netflix" ? "entertainment" : kind,
+        categoryId: merchantCategories[merchant] ?? kind,
         note: "",
       });
     }
@@ -138,7 +144,7 @@ function buildTransactions(now: string): Transaction[] {
         date: iso,
         createdAt: iso + "T18:00:00.000+07:00",
         merchant: "Spotify",
-        categoryId: "entertainment",
+        categoryId: "exp-subscriptions",
         note: "",
       });
     }
@@ -172,7 +178,7 @@ function buildTransactions(now: string): Transaction[] {
         date: iso,
         createdAt: `${iso}T09:00:00.000+07:00`,
         merchant: "Gaji bulanan",
-        categoryId: "salary",
+        categoryId: "inc-salary",
         note: "",
       });
     }
@@ -202,7 +208,7 @@ export function createDemoData(now = jakartaDate()): AppData {
       date: yesterdayDate,
       createdAt: `${yesterdayDate}T17:00:00.000+07:00`,
       merchant: "Kopi Kenangan",
-      categoryId: "food",
+      categoryId: "exp-coffee",
       note: "Kopi sore",
     });
   }
@@ -228,7 +234,7 @@ export function createDemoData(now = jakartaDate()): AppData {
       spend.set(transaction.categoryId, (spend.get(transaction.categoryId) ?? 0) + convertToIdr(transaction.amountMinor, transaction.currency, rate));
     }
     const active = [...spend.entries()].filter(([, amount]) => amount > 0).toSorted((a, b) => b[1] - a[1]).map(([categoryId]) => categoryId);
-    const categoryIds = [...new Set([...active.slice(0, isCurrent ? 3 : 5), "food", "transport", "shopping", "bills", "entertainment"])].slice(0, 5);
+    const categoryIds = [...new Set([...active.slice(0, isCurrent ? 3 : 5), "exp-dining", "exp-ride", "exp-online", "exp-utilities", "exp-subscriptions"])].slice(0, 5);
     return categoryIds.map((categoryId, index) => {
       const spent = spend.get(categoryId) ?? 0;
       let limitMinor: number;
@@ -267,7 +273,7 @@ export function createDemoData(now = jakartaDate()): AppData {
       currency: "IDR",
       accountId: "acc-bca",
       recurrence: "monthly",
-      categoryId: "bills",
+      categoryId: "exp-utilities",
       reminderDaysBefore: 3,
       anchorDay: 12,
     },
@@ -279,7 +285,7 @@ export function createDemoData(now = jakartaDate()): AppData {
       currency: "IDR",
       accountId: "acc-mandiri",
       recurrence: "monthly",
-      categoryId: "bills",
+      categoryId: "exp-utilities",
       reminderDaysBefore: 3,
       anchorDay: 18,
     },
@@ -291,7 +297,7 @@ export function createDemoData(now = jakartaDate()): AppData {
       currency: "IDR",
       accountId: "acc-bca",
       recurrence: "monthly",
-      categoryId: "bills",
+      categoryId: "exp-subscriptions",
       reminderDaysBefore: 1,
       anchorDay: 22,
     },
@@ -303,7 +309,7 @@ export function createDemoData(now = jakartaDate()): AppData {
       currency: "IDR",
       accountId: "acc-bca",
       recurrence: "monthly",
-      categoryId: "bills",
+      categoryId: "exp-health",
       reminderDaysBefore: 3,
       anchorDay: 5,
     },
@@ -315,7 +321,7 @@ export function createDemoData(now = jakartaDate()): AppData {
       currency: "IDR",
       accountId: "acc-mandiri",
       recurrence: "monthly",
-      categoryId: "bills",
+      categoryId: "exp-subscriptions",
       reminderDaysBefore: 2,
       anchorDay: 26,
     },

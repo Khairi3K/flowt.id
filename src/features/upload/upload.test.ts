@@ -35,7 +35,7 @@ describe("upload parsing", () => {
     await expect(parser.parse(new File(["bad"], "bad.exe"))).rejects.toThrow(/CSV/);
     const large = { name: "large.csv", size: 10_000_001 } as File;
     await expect(parser.parse(large)).rejects.toThrow(/10 MB/);
-    const duplicates = markImportDuplicates([{ id: "x", date: "2026-12-08", type: "expense", amountMinor: 100, merchant: "A", categoryId: "food", note: "", selected: true }], "acc-bca", [{ date: "2026-12-08", amountMinor: 100, accountId: "acc-bca" }]);
+    const duplicates = markImportDuplicates([{ id: "x", date: "2026-12-08", type: "expense", amountMinor: 100, merchant: "A", categoryId: "exp-dining", note: "", selected: true }], "acc-bca", [{ date: "2026-12-08", amountMinor: 100, accountId: "acc-bca" }]);
     expect(duplicates[0]).toMatchObject({ duplicate: true, selected: false });
   });
 });

@@ -67,7 +67,7 @@ test("pencarian, filter kategori/akun/jenis/tanggal dan refresh URL", async ({ p
   await page.setViewportSize({ width: 390, height: 844 });
   await loginDemo(page);
   const data = await readData(page);
-  const chosen = data.transactions.find((item) => item.type === "expense" && item.accountId === "acc-bca" && item.categoryId === "food")!;
+  const chosen = data.transactions.find((item) => item.type === "expense" && item.accountId === "acc-bca" && item.categoryId === "exp-dining")!;
   await page.goto("/transactions");
   await page.getByRole("textbox", { name: "Cari transaksi" }).fill(chosen.merchant || "Makanan");
   await page.getByRole("textbox", { name: "Cari transaksi" }).press("Enter");
@@ -77,13 +77,13 @@ test("pencarian, filter kategori/akun/jenis/tanggal dan refresh URL", async ({ p
   await save(page, "transaction-filters.png");
   await chooseSelectOption(page, "Jenis transaksi", "expense");
   await chooseSelectOption(page, "Akun", "acc-bca");
-  await chooseSelectOption(page, "Kategori", "food");
+  await chooseSelectOption(page, "Kategori", "exp-dining");
   await chooseDate(page, "Dari tanggal", chosen.date);
   await chooseDate(page, "Sampai tanggal", chosen.date);
   await page.getByRole("button", { name: "Terapkan filter" }).click();
   await expect(page).toHaveURL(/type=expense/);
   await expect(page).toHaveURL(/account=acc-bca/);
-  await expect(page).toHaveURL(/category=food/);
+  await expect(page).toHaveURL(/category=exp-dining/);
   await expect(page.getByRole("button", { name: /Pengeluaran/ })).toBeVisible();
   await page.reload();
   await expect(page.getByRole("button", { name: /Filter transaksi, 5 aktif/ })).toBeVisible();

@@ -69,4 +69,12 @@ describe("ManualTransactionForm", () => {
     await waitFor(() => expect(mocks.mutateData).toHaveBeenCalledOnce());
     expect(mocks.mutateData.mock.calls[0]?.[0](data).categories).toContainEqual(expect.objectContaining({ name: "Kelas musik", kind: "expense", colorGroup: "other" }));
   });
+
+  it("suggests the most recently used category for the same merchant", () => {
+    const previous = { ...data.transactions.find((item) => item.type === "expense")!, id: "merchant-history", merchant: "Warung Uji", categoryId: "exp-coffee", date: "2026-12-08" };
+    render(<ManualTransactionForm data={{ ...data, transactions: [...data.transactions, previous] }} today="2026-12-08" />);
+    fireEvent.change(screen.getByLabelText("Merchant"), { target: { value: "Warung Uji" } });
+    fireEvent.click(screen.getByRole("button", { name: "Pakai Kopi & jajan lagi untuk Warung Uji" }));
+    expect(document.querySelector<HTMLInputElement>('input[name="categoryId"]')?.value).toBe("exp-coffee");
+  });
 });

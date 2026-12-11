@@ -7,9 +7,9 @@ describe("legacy local budget migration", () => {
     const data = createDemoData("2026-12-08");
     data.budgets = [
       { id: "old-total", categoryId: null, month: "2026-12", limitMinor: 500_000, currency: "IDR" },
-      { id: "food-a", categoryId: "food", month: "2026-12", limitMinor: 300_000, currency: "IDR" },
-      { id: "food-b", categoryId: "food", month: "2026-12", limitMinor: 200_000, currency: "IDR" },
-      { id: "usd", categoryId: "transport", month: "2026-12", limitMinor: 1_000, currency: "USD" },
+      { id: "food-a", categoryId: "exp-dining", month: "2026-12", limitMinor: 300_000, currency: "IDR" },
+      { id: "food-b", categoryId: "exp-dining", month: "2026-12", limitMinor: 200_000, currency: "IDR" },
+      { id: "usd", categoryId: "exp-ride", month: "2026-12", limitMinor: 1_000, currency: "USD" },
     ];
     const migrated = migrateLegacyBudgetData(data);
     expect(migrated.profile).toBe(data.profile);
@@ -17,8 +17,8 @@ describe("legacy local budget migration", () => {
     expect(migrated.transactions).toBe(data.transactions);
     expect(migrated.budgets).toEqual([
       { id: "old-total", categoryId: null, month: "2026-12", limitMinor: 659_000, currency: "IDR" },
-      { id: "food-a", categoryId: "food", month: "2026-12", limitMinor: 500_000, currency: "IDR" },
-      { id: "usd", categoryId: "transport", month: "2026-12", limitMinor: 159_000, currency: "IDR" },
+      { id: "food-a", categoryId: "exp-dining", month: "2026-12", limitMinor: 500_000, currency: "IDR" },
+      { id: "usd", categoryId: "exp-ride", month: "2026-12", limitMinor: 159_000, currency: "IDR" },
     ]);
   });
 
@@ -26,7 +26,7 @@ describe("legacy local budget migration", () => {
     const data = createDemoData();
     data.budgets = [
       { id: "total", categoryId: null, month: "2026-12", limitMinor: 2_000_000, currency: "IDR" },
-      { id: "food", categoryId: "food", month: "2026-12", limitMinor: 500_000, currency: "IDR" },
+      { id: "exp-dining", categoryId: "exp-dining", month: "2026-12", limitMinor: 500_000, currency: "IDR" },
     ];
     expect(migrateLegacyBudgetData(data).budgets.find((budget) => budget.categoryId === null)?.limitMinor).toBe(2_000_000);
   });

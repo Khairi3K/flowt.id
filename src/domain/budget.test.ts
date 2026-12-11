@@ -15,11 +15,11 @@ import type { Budget, Transaction } from "./types";
 const base = createDemoData("2026-12-08");
 const emptyData = { ...base, budgets: [], transactions: [] };
 const total: Budget = { id: "total", categoryId: null, month: "2026-12", limitMinor: 1_000_000, currency: "IDR" };
-const allocation: Budget = { id: "food", categoryId: "food", month: "2026-12", limitMinor: 300_000, currency: "IDR" };
+const allocation: Budget = { id: "exp-dining", categoryId: "exp-dining", month: "2026-12", limitMinor: 300_000, currency: "IDR" };
 function expense(overrides: Partial<Transaction> = {}): Transaction {
   return {
     id: "tx", accountId: "acc-bca", type: "expense", amountMinor: 50_000, currency: "IDR",
-    date: "2026-12-08", createdAt: "2026-12-08T12:00:00+07:00", merchant: "Warung", categoryId: "food", note: "", ...overrides,
+    date: "2026-12-08", createdAt: "2026-12-08T12:00:00+07:00", merchant: "Warung", categoryId: "exp-dining", note: "", ...overrides,
   };
 }
 
@@ -38,7 +38,7 @@ describe("budget domain", () => {
       budgets: [total, allocation],
       transactions: [
         expense({ amountMinor: 120_000 }),
-        expense({ id: "other-category", categoryId: "shopping", amountMinor: 80_000 }),
+        expense({ id: "other-category", categoryId: "exp-online", amountMinor: 80_000 }),
         expense({ id: "no-category", categoryId: null, amountMinor: 50_000 }),
         expense({ id: "income", type: "income", amountMinor: 900_000 }),
         expense({ id: "transfer", type: "transfer", amountMinor: 800_000 }),
@@ -47,7 +47,7 @@ describe("budget domain", () => {
     };
     const summary = getMonthBudget({ ...data, month: "2026-12", baseCurrency: "IDR", today: "2026-12-08" });
     expect(summary.spentMinor).toBe(250_000);
-    expect(summary.allocations[0]).toMatchObject({ categoryId: "food", limitMinor: 300_000, spentMinor: 120_000 });
+    expect(summary.allocations[0]).toMatchObject({ categoryId: "exp-dining", limitMinor: 300_000, spentMinor: 120_000 });
     expect(summary.uncategorized).toMatchObject({ limitMinor: 700_000, spentMinor: 130_000 });
     expect(summary.allocations.reduce((sum, item) => sum + item.limitMinor, summary.uncategorized!.limitMinor)).toBe(summary.totalLimitMinor);
     expect(summary.allocations.reduce((sum, item) => sum + item.spentMinor, summary.uncategorized!.spentMinor)).toBe(summary.spentMinor);
@@ -55,7 +55,7 @@ describe("budget domain", () => {
 
   it("converts foreign account spending to the base currency with integer rounding", () => {
     const summary = getMonthBudget({
-      month: "2026-12", budgets: [total], transactions: [expense({ amountMinor: 1_250, currency: "USD", categoryId: "entertainment" })],
+      month: "2026-12", budgets: [total], transactions: [expense({ amountMinor: 1_250, currency: "USD", categoryId: "exp-entertainment" })],
       categories: base.categories, rates: base.rates, baseCurrency: "IDR", today: "2026-12-08",
     });
     expect(summary.spentMinor).toBe(198_750);
@@ -93,7 +93,7 @@ describe("budget domain", () => {
     const previous = [{ ...total, month: "2026-11" }, { ...allocation, month: "2026-11" }];
     const copied = copyBudgetFromMonth(previous, "2026-11", "2026-12");
     expect(copied.filter((budget) => budget.month === "2026-12").map(({ categoryId, limitMinor }) => ({ categoryId, limitMinor }))).toEqual([
-      { categoryId: null, limitMinor: 1_000_000 }, { categoryId: "food", limitMinor: 300_000 },
+      { categoryId: null, limitMinor: 1_000_000 }, { categoryId: "exp-dining", limitMinor: 300_000 },
     ]);
     expect(copyBudgetFromMonth(previous, "2026-10", "2026-12")).toEqual(previous);
   });
@@ -103,14 +103,14 @@ describe("budget domain", () => {
       expense({ date: "2026-09-10", amountMinor: 20_000 }),
       expense({ id: "oct", date: "2026-10-10", amountMinor: 30_000 }),
       expense({ id: "nov", date: "2026-11-10", amountMinor: 40_000 }),
-      expense({ id: "tiny", categoryId: "transport", date: "2026-10-10", amountMinor: 10_000 }),
+      expense({ id: "tiny", categoryId: "exp-ride", date: "2026-10-10", amountMinor: 10_000 }),
       expense({ id: "current", date: "2026-12-01", amountMinor: 1_000_000 }),
       expense({ id: "income", type: "income", date: "2026-10-10", amountMinor: 1_000_000 }),
       expense({ id: "transfer", type: "transfer", date: "2026-10-10", amountMinor: 1_000_000 }),
     ];
     expect(suggestBudget({ transactions: tx, today: "2026-12-08", months: 3 })).toEqual({
       totalMinor: 40_000,
-      allocations: [{ categoryId: "food", limitMinor: 30_000 }],
+      allocations: [{ categoryId: "exp-dining", limitMinor: 30_000 }],
     });
     expect(suggestBudget({ transactions: [], today: "2026-12-08" })).toEqual({ totalMinor: 0, allocations: [] });
   });
@@ -119,17 +119,17 @@ describe("budget domain", () => {
     const start = { ...emptyData, budgets: [total, allocation], transactions: [expense({ amountMinor: 230_000 })] };
     const after = { ...start, transactions: [...start.transactions, expense({ id: "new", amountMinor: 20_001 })] };
     expect(detectThresholdCrossing(start, after)).toEqual([
-      { month: "2026-12", budgetId: "food", categoryId: "food", threshold: 80, spentMinor: 250_001, limitMinor: 300_000 },
+      { month: "2026-12", budgetId: "exp-dining", categoryId: "exp-dining", threshold: 80, spentMinor: 250_001, limitMinor: 300_000 },
     ]);
     const over = { ...start, transactions: [...start.transactions, expense({ id: "over", amountMinor: 70_001 })] };
-    expect(detectThresholdCrossing(start, over).map((item) => [item.budgetId, item.threshold])).toEqual([["food", 80], ["food", 100]]);
+    expect(detectThresholdCrossing(start, over).map((item) => [item.budgetId, item.threshold])).toEqual([["exp-dining", 80], ["exp-dining", 100]]);
     const edited = { ...start, transactions: [expense({ amountMinor: 250_001 })] };
     expect(detectThresholdCrossing(start, edited).map((item) => item.threshold)).toEqual([80]);
   });
 
   it("deletes only category allocations and leaves their history available for uncategorized spending", () => {
     const source = { ...emptyData, budgets: [total, allocation], transactions: [expense({ amountMinor: 120_000 })] };
-    const next = deleteBudgetData(source, "food");
+    const next = deleteBudgetData(source, "exp-dining");
     const summary = getMonthBudget({ month: "2026-12", budgets: next.budgets, transactions: next.transactions, categories: next.categories, rates: next.rates, baseCurrency: "IDR" });
     expect(summary.uncategorized).toMatchObject({ limitMinor: 1_000_000, spentMinor: 120_000 });
     expect(() => deleteBudgetData(source, "total")).toThrow();

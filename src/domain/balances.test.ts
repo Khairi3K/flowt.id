@@ -69,7 +69,7 @@ describe("account balances", () => {
     const expense: Transaction = {
       id: "expense", accountId: "a", type: "expense", amountMinor: 1_250_000,
       currency: "IDR", date: "2026-12-08", createdAt: "2026-12-08T00:00:00Z",
-      merchant: "Tagihan", categoryId: "bills", note: "",
+      merchant: "Tagihan", categoryId: "exp-utilities", note: "",
     };
     expect(accountBalance(accounts[0]!, [expense])).toBe(-250_000);
   });

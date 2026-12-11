@@ -4,6 +4,8 @@ Aplikasi manajemen keuangan pribadi untuk mencatat saldo, pemasukan, pengeluaran
 
 > **Status:** Fase 15 selesai; integrasi Gemini tersedia di mode API, dengan provider mock untuk demo/test. Fase 16 berikutnya. Status dan batas verifikasi live ada di [`docs/progress.md`](docs/progress.md).
 
+Pilihan bahasa Indonesia/Inggris tersedia di Pengaturan. Lokalisasi Inggris masih bertahap dan belum mencakup seluruh layar; UX-4 lanjutan tercatat sebagai pekerjaan yang belum selesai di `docs/progress.md`.
+
 ---
 
 ## Fitur
@@ -39,7 +41,7 @@ Yang sengaja **tidak** dibuat: sinkronisasi otomatis ke bank (saldo diisi user s
 |---|---|
 | Framework | Next.js (App Router) + React + TypeScript strict |
 | Styling | Tailwind CSS v4, token di CSS variables |
-| Komponen | shadcn/ui (Radix), lucide-react, IBM Plex Sans + IBM Plex Mono |
+| Komponen | shadcn/ui (Radix), lucide-react, Plus Jakarta Sans |
 | Data | TanStack Query + repository (lokal di fase frontend, API di fase backend) |
 | State UI | Zustand |
 | Form | react-hook-form + zod |

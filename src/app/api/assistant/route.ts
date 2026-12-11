@@ -60,7 +60,7 @@ export async function POST(request: Request) {
           }
           const ai = geminiClient();
           const history: Array<Record<string, unknown>> = messages.map((message) => ({ type: message.role === "user" ? "user_input" : "model_output", ...(message.role === "user" ? { content: message.content } : { content: [{ type: "text", text: message.content }] }) }));
-          const contextText = assistantContext(context.today, data.accounts.map(({ id, name, type, currency }) => ({ id, name, type, currency })), data.categories.map(({ id, name }) => ({ id, name })));
+          const contextText = assistantContext(context.today, data.accounts.map(({ id, name, type, currency }) => ({ id, name, type, currency })), data.categories.map(({ id, name }) => ({ id, name })), input.locale);
           let rounds = 0;
           let hasOutput = false;
           while (rounds++ < 5 && !abortController.signal.aborted) {

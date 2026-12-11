@@ -1,5 +1,5 @@
 import { format, getDaysInMonth, parseISO } from "date-fns";
-import { id } from "date-fns/locale";
+import { enUS, id } from "date-fns/locale";
 
 const jakartaParts = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Asia/Jakarta",
@@ -16,8 +16,9 @@ export function jakartaDate(date: Date = new Date()): string {
 export function monthKey(date: Date): string {
   return format(date, "yyyy-MM");
 }
-export function formatLocalDate(date: string, pattern = "d MMMM yyyy"): string {
-  return format(parseISO(`${date}T12:00:00`), pattern, { locale: id });
+export function formatLocalDate(date: string, pattern = "d MMMM yyyy", locale?: "id" | "en"): string {
+  const activeLocale = locale ?? (typeof document !== "undefined" && document.documentElement.lang === "en" ? "en" : "id");
+  return format(parseISO(`${date}T12:00:00`), pattern, { locale: activeLocale === "en" ? enUS : id });
 }
 export function daysInMonth(month: string): number {
   const [year, monthNumber] = month.split("-").map(Number);

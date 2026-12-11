@@ -51,7 +51,7 @@ export function createManualTransactions(
       toAccountId: to.id,
     };
     if (value.feeAmountMinor === 0) return [transfer];
-    const feeCategory = data.categories.find((category) => category.id === "other-expense");
+    const feeCategory = data.categories.find((category) => category.id === "exp-other");
     if (!feeCategory) throw new Error("Kategori pengeluaran belum tersedia.");
     return [
       transfer,

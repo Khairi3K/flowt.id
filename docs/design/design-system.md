@@ -58,6 +58,8 @@ Warna, jarak, radius, dan bayangan halaman tidak ditulis sebagai nilai arbitrer.
 
 Bahasa UI utama Bahasa Indonesia dengan kapitalisasi kalimat. Istilah yang dipakai konsisten: akun, transaksi, pengeluaran, pemasukan, budget, tagihan, target. Nada singkat dan santai-sopan; hindari klaim promosi.
 
+Semua teks antarmuka baru harus memakai kamus i18n `id` dan `en`; kategori bawaan harus memakai ID stabil dengan nama terjemahan terpisah. Pengaturan bahasa `id`/`en` tersedia, tetapi migrasi teks lintas route masih berlangsung di UX-4.
+
 `src/components/ui/` memuat kontrol dasar tanpa logika bisnis. `src/components/patterns/` memuat Money, AmountInput, PageHeader, baris daftar, grafik ringkas, pilihan periode, dan empty state. `/dev/components` memperlihatkan varian komponen, ritme jarak, tinggi baris, serta umpan balik gerak.
 
 ## Audit visual

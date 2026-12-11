@@ -43,7 +43,7 @@ export class MockAssistantClient implements AssistantClient {
       const amountMinor = parseAmountPhrase(text);
       if (!amountMinor) response = t("assistantAskBudget");
       else {
-        const category = context.data.categories.find((item) => item.kind === "expense" && item.name.toLowerCase().includes((s.match(/budget\s+([\p{L}-]+)/u)?.[1] ?? "").replace(/makan.*/, "makanan")));
+        const category = guessCategory(text, context.data.categories, "expense");
         part = executeAssistantTool("create_budget_draft", { month: context.today.slice(0, 7), amountMinor, categoryId: category?.id ?? null }, context) as import("./types").AssistantPart;
         response = t("assistantBudgetReady");
       }

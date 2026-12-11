@@ -105,6 +105,6 @@ export class LocalDocumentParser implements DocumentParser {
   }
 }
 export function transactionDraftToForm(draft: TransactionDraft, accountId: string): import("@/domain/schemas").ManualTransactionForm {
-  const common = { amountMinor: draft.amountMinor, accountId, categoryId: draft.categoryId ?? "other-expense", merchant: draft.merchant, date: draft.date, note: draft.note };
+  const common = { amountMinor: draft.amountMinor, accountId, categoryId: draft.categoryId ?? "exp-other", merchant: draft.merchant, date: draft.date, note: draft.note };
   return draft.type === "income" ? { ...common, type: "income" } : { ...common, type: "expense" };
 }

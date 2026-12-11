@@ -27,10 +27,10 @@ const recurrenceLabels: Record<BillRecurrence, string> = { once: t("billOnce"), 
 export function BillsDashboard() {
   const query = useRepositoryData(); const mutate = useMutateAppData(); const today = jakartaDate();
   const [open, setOpen] = useState(false); const [editing, setEditing] = useState<Bill | null>(null);
-  const form = useForm<BillFormValues>({ resolver: zodResolver(billFormSchema), defaultValues: { name: "", amountMinor: 0, currency: "IDR", dueDate: today, recurrence: "monthly", categoryId: "bills", accountId: "", reminderDaysBefore: 3 } });
+  const form = useForm<BillFormValues>({ resolver: zodResolver(billFormSchema), defaultValues: { name: "", amountMinor: 0, currency: "IDR", dueDate: today, recurrence: "monthly", categoryId: "exp-utilities", accountId: "", reminderDaysBefore: 3 } });
   const data = query.data;
   const groups = useMemo(() => data ? billsByStatus(data, today) : null, [data, today]);
-  function create() { setEditing(null); form.reset({ name: "", amountMinor: 0, currency: data?.accounts[0]?.currency ?? "IDR", dueDate: today, recurrence: "monthly", categoryId: data?.categories.find((c) => c.id === "bills")?.id ?? data?.categories.find((c) => c.kind === "expense")?.id ?? "", accountId: data?.accounts[0]?.id ?? "", reminderDaysBefore: 3 }); setOpen(true); }
+  function create() { setEditing(null); form.reset({ name: "", amountMinor: 0, currency: data?.accounts[0]?.currency ?? "IDR", dueDate: today, recurrence: "monthly", categoryId: data?.categories.find((c) => c.id === "exp-utilities")?.id ?? data?.categories.find((c) => c.kind === "expense")?.id ?? "", accountId: data?.accounts[0]?.id ?? "", reminderDaysBefore: 3 }); setOpen(true); }
   function edit(bill: Bill) { setEditing(bill); form.reset({ name: bill.name, amountMinor: bill.amountMinor, currency: bill.currency, dueDate: bill.dueDate, recurrence: bill.recurrence, categoryId: bill.categoryId, accountId: bill.accountId, reminderDaysBefore: bill.reminderDaysBefore }); setOpen(true); }
   async function save(values: BillFormValues) {
     const account = data?.accounts.find((item) => item.id === values.accountId); if (!account) return;

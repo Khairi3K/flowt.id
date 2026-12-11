@@ -2,7 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./tests/e2e",
-  testMatch: ["smoke.spec.ts", "components.spec.ts", "auth.spec.ts", "home.spec.ts", "transactions-accounts.spec.ts", "transactions.spec.ts", "expenses.spec.ts", "budget.spec.ts", "phase-10.spec.ts", "phase-11.spec.ts", "phase-12-followup.spec.ts", "phase-13.spec.ts", "ux3.spec.ts", "ux4.spec.ts", "ux5.spec.ts"],
+  testMatch: ["smoke.spec.ts", "components.spec.ts", "auth.spec.ts", "home.spec.ts", "transactions-accounts.spec.ts", "transactions.spec.ts", "expenses.spec.ts", "budget.spec.ts", "phase-10.spec.ts", "phase-11.spec.ts", "phase-12-followup.spec.ts", "phase-13.spec.ts", "ux3.spec.ts", "ux4.spec.ts", "ux5.spec.ts", "locale.spec.ts", "ux4-category.spec.ts", "ux4-assistant.spec.ts", "ux4-transactions.spec.ts", "ux4-data-consistency.spec.ts"],
   fullyParallel: true,
   workers: 1,
   reporter: "list",

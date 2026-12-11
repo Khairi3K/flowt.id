@@ -245,3 +245,14 @@
 - Beberapa repo sumber Vercel/OpenReview tidak menyediakan file LICENSE pada checkout; lisensi MIT dinyatakan di metadata atau README dan dicatat di `docs/skills.md`.
 - Pratinjau state Home hanya tersedia saat development; galeri production tetap not-found dengan status HTTP 200 akibat streaming App Router.
 - `npx anti-yapping doctor --target .` memverifikasi file dan hash, tetapi tetap gagal pada pemeriksaan nama karena CLI 0.2.18 mewajibkan `hahahah-terse`; skill project memakai nama folder dan frontmatter `anti-yapping` sesuai prompt.
+
+
+## Sisipan UX-4 (lanjutan) ? masih berlangsung (2026-12-11)
+
+- Menambah katalog kategori bawaan 32 pengeluaran/10 pemasukan, ID stabil, ikon/kelompok, migrasi LocalRepository/API dan picker bersama; commit kategori `cbd9093`.
+- Preferensi bahasa `id`/`en` tersimpan dengan cookie dan `<html lang>`; nama kategori, format tanggal di browser, parsing cepat dan prompt Flowt AI mengikuti locale. Cakupan terjemahan layar masih parsial.
+- Memperbaiki beberapa temuan kategori, akun, chat, navigasi, Home, transaksi, ikon dan banner; tes E2E terpilih ada di `tests/e2e/ux4-*.spec.ts`.
+- Inventaris 35 route, ledger temuan, register slop, checklist dan generator coverage tersedia di `docs/design/ux4/`. Generator saat ini mendeteksi 500 sel screenshot wajib masih kosong dan 30 pasangan bahasa yang menunjuk berkas sama; rubric masih belum dinilai.
+- Lima screenshot owner yang disyaratkan tidak ada di folder feedback. Screenshot terpilih tidak menggantikan matriks sebelum/sesudah penuh.
+- Verifikasi iterasi: typecheck/lint lulus; unit 195/195; E2E 88 lulus/1 baseline dilewati; build 44 halaman; `design:check` bersih; sweep nama brand di `src/` dan `public/` tidak menemukan kecocokan.
+- **Status: belum selesai.** Variasi visual belum diuji, i18n Inggris belum penuh, locale `xx`/audit string belum ada, dan audit layout/Axe/review visual lintas route masih tertunda. Jangan mulai fase produk berikutnya atas dasar catatan ini.

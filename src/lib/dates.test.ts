@@ -9,5 +9,6 @@ describe("Jakarta date helpers", () => {
 
   it("formats dates without shifting their calendar day", () => {
     expect(formatLocalDate("2026-12-31", "d MMMM yyyy")).toBe("31 Desember 2026");
+    expect(formatLocalDate("2026-12-31", "d MMMM yyyy", "en")).toBe("31 December 2026");
   });
 });
