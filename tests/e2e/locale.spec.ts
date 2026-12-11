@@ -14,6 +14,14 @@ test("language preference updates immediately and survives reload", async ({ pag
   await expect(page.getByRole("navigation", { name: "Main navigation" })).toContainText("Activity");
   await page.goto("/budget");
   await expect(page.getByText(/(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}/)).toBeVisible();
+  await page.goto("/help");
+  await expect(page.getByRole("heading", { name: "Help center" })).toBeVisible();
+  await page.getByRole("button", { name: "What can Flowt AI do?" }).click();
+  await expect(page.getByText(/Flowt AI can summarize your data/)).toBeVisible();
+  await page.goto("/recap");
+  await expect(page.getByRole("heading", { name: "Weekly recap" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Previous week" })).toBeVisible();
+  await expect(page.getByText(/Top category: Electricity & water/)).toBeVisible();
   await page.goto("/settings");
   await expect.poll(() => page.evaluate(() => document.cookie)).toContain("flowt-locale=en");
   await page.reload();

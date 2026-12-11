@@ -8,5 +8,3 @@ export function translate(locale: "id" | "en", key: keyof typeof id, values?: Re
   const formatted = message.replace(/\{(\w+)\}/g, (_, name: string) => String(values?.[name] ?? `{${name}}`));
   return activeLocale === "xx" ? pseudoLocalize(formatted) : formatted;
 }
-
-\n

@@ -18,5 +18,3 @@ export function categoryName(id: string, fallback: string, locale: "id" | "en" =
 }
 
 export const defaultCategoryNames = { id: idNames, en: enNames } as const;
-
-\n

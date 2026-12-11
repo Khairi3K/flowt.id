@@ -16,7 +16,7 @@
 | `replica-brand` | Dibaca | Tidak ada aset atau nama produk pembanding ditambahkan. | Sweep final setelah UX-4 belum dilakukan. |
 | `replica-test` | Dibaca | Menambah e2e kategori, bahasa, assistant, navigasi, konsistensi akun. | Crawl seluruh alur belum dilakukan. |
 | `webapp-testing` | Dibaca | Mengambil screenshot bukti dan memakai Playwright untuk alur inti. | Matriks screenshot lengkap belum diambil. |
-| `humanizer` | Dibaca | Merapikan beberapa label di layar transaksi/chat/home. | Copy en/id dan artikel bantuan/legal belum diaudit penuh. |
+| `humanizer` | Dibaca | Merapikan beberapa label transaksi/chat/home dan menulis ulang 10 artikel Bantuan id/en agar ringkas dan sesuai konteks. | Copy semua route dan konten legal belum diaudit penuh. |
 | `systematic-debugging` | Dibaca penuh | Menelusuri kategori dari seed/repository dan jumlah akun dari sumber repository yang sama. | ? |
 | `gemini-api-dev` | Dibaca | Locale dikirim dari klien dan digunakan pada prompt server. | Uji live provider tidak termasuk UX-4. |
 | `verification-before-completion` | Dibaca | Memisahkan hasil verifikasi aktual dari matriks yang belum lengkap. | Verifikasi final seluruh suite masih harus dilakukan. |

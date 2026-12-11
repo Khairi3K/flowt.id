@@ -16,7 +16,7 @@ Berikutnya: lengkapi pseudo-locale dan terjemahan Inggris, lalu nilai rubrik per
 
 ## Belum selesai
 - [ ] Arah v4 belum membandingkan dua varian pada Home, Transaksi dan Tambah.
-- [ ] UI Inggris menyeluruh, pemindaian string dan dokumentasi Help/legal bilingual belum selesai. Pseudo-locale `xx` hanya mengubah string kamus dan nama kategori; literal di komponen belum otomatis diperluas.
+- [ ] UI Inggris menyeluruh dan pemindaian string belum selesai. Help memiliki 10 artikel bilingual; konten legal English masih belum tersedia. Pseudo-locale `xx` hanya mengubah string kamus, nama kategori, dan artikel bantuan; literal lain belum otomatis diperluas.
 - [x] Screenshot sebelum/sesudah 35 route ? 360/390/768/1280 ? id/en tersedia; 560 sel, 0 hilang, 0 pasangan berbagi file.
 - [x] State pengguna baru untuk Home, Transaksi, Pengeluaran, Budget, Akun dalam id/en, direkam oleh E2E.
 - [ ] Rubrik per route dan uji 5 detik belum dinilai; jangan menganggap entri `Belum dinilai` lulus. Baseline auth untuk empat route perlu direkam ulang setelah onboarding selesai.
@@ -28,6 +28,7 @@ Berikutnya: lengkapi pseudo-locale dan terjemahan Inggris, lalu nilai rubrik per
 - [x] typecheck, lint, unit 197/197, build 44 route, audit layout/Axe 380 pasangan, dan E2E selain gate rubrik (89 lulus/1 baseline di-skip sebelum lokalisasi lanjutan; test terpilih terbaru 22/22).
 - [ ] Gate `coverage.spec.ts` masih gagal pada 35 route tanpa skor; rubrik belum dinilai. E2E penuh selain gate: 89 lulus/1 tes baseline lama dilewati.
 - [x] Navigasi utama desktop/mobile dan nama bulan Budget mengikuti locale yang sedang aktif tanpa reload; tes locale memeriksa nav dan format bulan Inggris.
+- [x] Help center 10 artikel dan Rekap Mingguan tampil dalam locale aktif; E2E memeriksa pencarian artikel, plural transaksi dan nama kategori.
 - [ ] Screenshot baseline auth (`/login`, `/masuk`, `/daftar`, `/lupa-password`) perlu direkam ulang dari commit awal dengan state onboarding selesai.
 
 Daftar status per temuan ada di `docs/design/ux4/findings.md`; register visual ada di `docs/design/ux4/slop-register.md`. UX-4 tidak dinyatakan selesai sampai seluruh butir di atas ditutup dengan bukti.
