@@ -189,6 +189,23 @@ export function createDemoData(now = jakartaDate()): AppData {
     { currency: "MYR" as const, idrPerUnit: 3_550, asOfDate: now },
   ];
   const transactions = buildTransactions(now);
+  const yesterday = new Date(`${now}T12:00:00.000Z`);
+  yesterday.setUTCDate(yesterday.getUTCDate() - 1);
+  const yesterdayDate = yesterday.toISOString().slice(0, 10);
+  if (!transactions.some((transaction) => transaction.date === yesterdayDate)) {
+    transactions.push({
+      id: `demo-recent-${yesterdayDate}`,
+      accountId: accounts[2]!.id,
+      type: "expense",
+      amountMinor: 28_000,
+      currency: accounts[2]!.currency,
+      date: yesterdayDate,
+      createdAt: `${yesterdayDate}T17:00:00.000+07:00`,
+      merchant: "Kopi Kenangan",
+      categoryId: "food",
+      note: "Kopi sore",
+    });
+  }
   transactions.push({
     id: `demo-uncategorized-${currentMonth}`,
     accountId: "acc-cash",

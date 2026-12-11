@@ -16,6 +16,7 @@
 # Environment
 .env*
 !.env.example
+/.data/
 
 # Deployment
 .vercel
