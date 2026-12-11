@@ -211,9 +211,24 @@
 - Memperbaiki asumsi test transfer admin yang bergantung pada urutan transaksi; kini test mencari biaya melalui `relatedTransactionId`.
 - Belum diuji pada perangkat fisik untuk safe-area notch, keyboard OS, dan picker native. Data tetap lokal tiruan; sinkronisasi/backend berada pada Fase 14.
 
+## Fase 14 — selesai (2026-12-11)
+
+- ADR [`0002-backend`](adr/0002-backend.md) menetapkan Route Handlers Next.js, PostgreSQL, Drizzle ORM, Better Auth, dan PGlite untuk dev/test karena daemon Docker tidak tersedia. Versi: Better Auth 1.7.30, Drizzle ORM 0.45.4, drizzle-kit 0.31.11, PGlite 0.6.3, postgres.js 3.4.11; stack Next.js 16.5.1.
+- Menambahkan 17 tabel beserta migrasi Drizzle, foreign key, index, check constraint, skrip migrate/reset, konfigurasi env Zod, dan `.env.example`. Saldo dihitung dari transaksi; nominal tetap integer.
+- Auth email/kata sandi memakai Better Auth dengan cookie sesi httpOnly, cek sesi di proxy dan setiap endpoint privat, rate limit dasar, validasi Zod, batas ukuran body, error terstruktur, dan header keamanan. Reset/verifikasi email masih mock karena provider email belum disiapkan.
+- Menambahkan API profil, data, demo, impor local, settings, plan, assistant quota, percakapan, dan Shared View. Mutasi data finansial memakai transaksi DB dan revision check; batas paket dicek di server. Plan Premium masih simulasi tanpa pembayaran.
+- `ApiRepository` dipilih lewat `NEXT_PUBLIC_REPOSITORY_MODE`; `LocalRepository` tetap tersedia. Impor local satu kali tervalidasi dan menolak duplikasi; hook mempertahankan kontrak yang sama. Suite kontrak menjalankan kalkulasi yang sama di kedua adapter dan membandingkan hasil finansial.
+- Shared View menggunakan token acak yang hanya ditampilkan saat dibuat; server menyimpan hash, menerapkan masa aktif 30 hari, pencabutan, pembatasan laju, `noindex`, dan penyaringan data sebelum respons publik. Uji keamanan Shared View lulus.
+- Service worker melewati `/api/*` dan halaman privat. Build produksi membuat 41 halaman dan mencakup route API sebagai dinamis. `pnpm audit` bersih setelah override `esbuild` rentan ke 0.25.12.
+- Verifikasi final: typecheck, lint, unit 168/168, integration 6/6, kontrak repository 5/5, E2E lengkap 83 lulus/1 baseline lama dilewati, API E2E 1/1, E2E produksi 2/2, build, `pnpm audit`, migrasi, `db:generate` tanpa perubahan, serta sweep brand: lulus.
+- Audit secret: `.env.local` terabaikan Git dan nilai key persis tidak ditemukan di repo, client bundle, atau riwayat. Pemindaian prefix luas memiliki satu kecocokan tak terkait pada dataset skill UI.
+- Docker/PostgreSQL layanan belum dijalankan di mesin ini; dev dan integration memakai PGlite. Rate limiter masih in-memory per proses; email, entitlement Premium, dan pembayaran masih mock. Gemini tidak dipanggil pada fase ini.
+
 ## Utang teknis
 
-- Akun registrasi pada mock kehilangan kredensial verifikasi setelah reload atau logout karena password/digest tidak dipersist; gunakan login demo sampai autentikasi backend Fase 14.
+- Mode local masih memakai autentikasi tiruan dan tidak mempersist kredensial pendaftaran; mode API memakai sesi Better Auth. Pengiriman email verifikasi/reset perlu provider sebelum produksi.
+- Rate limiter saat ini per proses, sehingga perlu penyimpanan bersama untuk deployment multi-instance. Paket Premium belum terhubung ke pembayaran dan hanya simulasi.
+- Produksi membutuhkan PostgreSQL terkelola; PGlite hanya fallback lokal/dev/test. Perlu backup, monitoring, dan uji migrasi di lingkungan deploy pada Fase 16.
 - Galeri production dirender sebagai halaman not-found tetapi Next App Router mengirim status HTTP 200 untuk response streaming.
 - Restart Codex agar skill project-local dan MCP REA dimuat ulang.
 - Beberapa repo sumber Vercel/OpenReview tidak menyediakan file LICENSE pada checkout; lisensi MIT dinyatakan di metadata atau README dan dicatat di `docs/skills.md`.
