@@ -44,6 +44,7 @@ export function apiError(error: unknown) {
   return json({ error: { code: "INTERNAL_ERROR" } }, 500);
 }
 
+// shortcut: limiter is process-local; switch to shared storage before running multiple instances.
 const windows = new Map<string, { count: number; resetAt: number }>();
 export function rateLimit(key: string, max: number, windowMs: number) {
   const now = Date.now();
