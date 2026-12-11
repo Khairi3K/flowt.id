@@ -21,7 +21,12 @@ export function useSharedLinks() {
 export function useSaveSharedLinks() {
   const repository = useRepository();
   const client = useQueryClient();
-  return useMutation({ mutationFn: (links: SharedLink[]) => repository.saveSharedLinks(links), onSuccess: async (_, links) => { client.setQueryData(["shared-links"], links); await client.invalidateQueries({ queryKey: ["shared-links"] }); } });
+  return useMutation({ mutationFn: (links: SharedLink[]) => repository.saveSharedLinks(links), onSuccess: (saved) => { client.setQueryData(["shared-links"], saved); } });
+}
+
+export function useSharedView(token: string) {
+  const repository = useRepository();
+  return useQuery({ queryKey: ["shared-view", token], queryFn: () => repository.getSharedView(token), retry: false, staleTime: 0 });
 }
 
 export function useUserSettings() {
@@ -35,6 +40,29 @@ export function useSaveUserSettings() {
   return useMutation({
     mutationFn: (settings: UserSettings) => repository.saveSettings(settings),
     onSuccess: (_, settings) => { client.setQueryData(["user-settings"], settings); },
+  });
+}
+
+export function useSavePlan() {
+  const repository = useRepository();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (plan: "free" | "premium") => repository.savePlan(plan),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.data() }),
+  });
+}
+
+export function useImportLocalData() {
+  const repository = useRepository();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () => repository.importLocalData(),
+    onSuccess: async (result) => {
+      if (result.links) queryClient.setQueryData(["shared-links"], result.links);
+      await queryClient.invalidateQueries({ queryKey: queryKeys.all });
+      await queryClient.invalidateQueries({ queryKey: ["user-settings"] });
+      await queryClient.invalidateQueries({ queryKey: ["conversations"] });
+    },
   });
 }
 

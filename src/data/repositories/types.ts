@@ -7,8 +7,11 @@ import type { UserSettings } from "@/domain/user-settings";
 import type { SharedLink } from "@/domain/shared-view";
 
 export interface Repository {
+  importLocalData(): Promise<{ imported: boolean; links?: SharedLink[] }>;
+  savePlan(plan: "free" | "premium"): Promise<void>;
   getSharedLinks(): Promise<SharedLink[]>;
-  saveSharedLinks(links: SharedLink[]): Promise<void>;
+  saveSharedLinks(links: SharedLink[]): Promise<SharedLink[]>;
+  getSharedView(token: string): Promise<AppData | null>;
   getSettings(): Promise<UserSettings>;
   saveSettings(settings: UserSettings): Promise<void>;
   getData(): Promise<AppData>;

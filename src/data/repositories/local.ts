@@ -9,7 +9,8 @@ import { migrateLegacyBudgetData } from "./migrations";
 import type { ConversationRecord } from "@/features/assistant/types";
 import { demoConversations } from "@/data/seed/demo-conversations";
 import { defaultUserSettings, userSettingsSchema, type UserSettings } from "@/domain/user-settings";
-import type { SharedLink } from "@/domain/shared-view";
+import { filterSharedData, type SharedLink } from "@/domain/shared-view";
+import type { LocalImportPayload } from "@/domain/local-import-schema";
 
 const STORAGE_KEY = "flowt:data:v2";
 const LEGACY_STORAGE_KEY = "flowt:data:v1";
@@ -35,6 +36,22 @@ export class LocalRepository implements Repository {
       ? null
       : window.localStorage,
   ) {}
+  async exportForAccountImport(): Promise<LocalImportPayload | null> {
+    const hasLocalData = [STORAGE_KEY, LEGACY_STORAGE_KEY, CONVERSATIONS_KEY, SETTINGS_KEY, SHARED_KEY].some((key) => this.storage?.getItem(key) !== null && this.storage?.getItem(key) !== undefined);
+    if (!hasLocalData) return null;
+    const sharedLinks = await this.getSharedLinks();
+    return {
+      data: await this.getData(),
+      settings: await this.getSettings(),
+      conversations: await this.listConversations(),
+      sharedLinks: sharedLinks.map(({ id, accountIds, includeSummary, revoked, createdAt }) => ({ id, accountIds, includeSummary, revoked, createdAt })),
+    };
+  }
+  async importLocalData() { return { imported: false }; }
+  async savePlan(plan: "free" | "premium") {
+    const data = await this.getData();
+    await this.saveData({ ...data, profile: { ...data.profile, plan } });
+  }
   async getSettings(): Promise<UserSettings> {
     const raw = this.storage?.getItem(SETTINGS_KEY);
     if (!raw) return defaultUserSettings;
@@ -43,8 +60,19 @@ export class LocalRepository implements Repository {
   async getSharedLinks(): Promise<SharedLink[]> {
     try { return JSON.parse(this.storage?.getItem(SHARED_KEY) ?? "[]") as SharedLink[]; } catch { return []; }
   }
-  async saveSharedLinks(links: SharedLink[]): Promise<void> {
-    this.storage?.setItem(SHARED_KEY, JSON.stringify(links));
+  async saveSharedLinks(links: SharedLink[]): Promise<SharedLink[]> {
+    const current = await this.getSharedLinks();
+    const saved = links.map((link) => {
+      const previous = current.find((item) => item.id === link.id);
+      const token = link.token ?? previous?.token ?? (!link.revoked ? crypto.randomUUID() : undefined);
+      return { ...link, ...(token ? { token } : {}) };
+    });
+    this.storage?.setItem(SHARED_KEY, JSON.stringify(saved));
+    return saved;
+  }
+  async getSharedView(token: string): Promise<AppData | null> {
+    const link = (await this.getSharedLinks()).find((item) => item.token === token);
+    return link ? filterSharedData(await this.getData(), link) : null;
   }
   async saveSettings(settings: UserSettings): Promise<void> {
     this.storage?.setItem(SETTINGS_KEY, JSON.stringify(userSettingsSchema.parse(settings)));
