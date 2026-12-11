@@ -16,6 +16,8 @@ import {
   useRepositoryData,
   useUserSettings,
   useSaveUserSettings,
+  useSavePlan,
+  useImportLocalData,
 } from "@/data/repositories/hooks";
 import { translate } from "@/i18n/use-t";
 
@@ -34,6 +36,8 @@ export default function SettingsPage() {
   const loadDemo = useLoadDemoData();
   const clearData = useClearRepositoryData();
   const mutateData = useMutateAppData();
+  const savePlan = useSavePlan();
+  const importLocal = useImportLocalData();
   const { data: appData } = useRepositoryData();
   const settingsQuery = useUserSettings();
   const saveSettings = useSaveUserSettings();
@@ -51,8 +55,16 @@ export default function SettingsPage() {
     await clearData.mutateAsync();
     setDataMessage(translate("id", "demoDataCleared"));
   }
+  async function importBrowserData() {
+    try {
+      const result = await importLocal.mutateAsync();
+      setDataMessage(result.imported ? "Data browser berhasil diimpor ke akun ini." : "Tidak ada data lokal untuk diimpor.");
+    } catch {
+      setDataMessage("Impor tidak dilakukan. Data mungkin sudah pernah diimpor; periksa data akun dan coba lagi.");
+    }
+  }
   async function setFreePlan() {
-    await mutateData.mutateAsync((current) => ({ ...current, profile: { ...current.profile, plan: "free" } }));
+    await savePlan.mutateAsync("free");
   }
   return (
     <div className="flowt-page flowt-page--wide">
@@ -70,7 +82,7 @@ export default function SettingsPage() {
       </Card>
       <Card className="flex flex-wrap items-center justify-between gap-3">
         <div><h2 className="text-title font-title">Paket</h2><p className="text-body-sm text-muted">{appData?.profile.plan === "premium" ? "Premium aktif" : "Gratis"}</p></div>
-        {appData?.profile.plan === "premium" && <Button variant="outline" loading={mutateData.isPending} onClick={() => void setFreePlan()}>Gunakan paket Gratis</Button>}
+        {appData?.profile.plan === "premium" && <Button variant="outline" loading={savePlan.isPending} onClick={() => void setFreePlan()}>Gunakan paket Gratis</Button>}
       </Card>
       {settingsQuery.data && <Card className="grid gap-3"><h2 className="text-title font-title">Preferensi dan pengingat</h2><p className="text-body-sm text-muted">Bahasa aktif: Indonesia</p><fieldset className="grid gap-2"><legend className="text-body-sm font-title">Mata uang default</legend><div className="flex flex-wrap gap-2">{(["IDR", "USD", "SGD", "MYR"] as const).map((currency) => <Button key={currency} type="button" variant={settingsQuery.data.defaultCurrency === currency ? "primary" : "outline"} aria-pressed={settingsQuery.data.defaultCurrency === currency} onClick={() => void saveSettings.mutateAsync({ ...settingsQuery.data!, defaultCurrency: currency })}>{currency}</Button>)}</div></fieldset><label className="flex min-h-11 items-center justify-between gap-3 text-body-sm">Pengingat tagihan<input type="checkbox" checked={settingsQuery.data.billReminders} onChange={(event) => void saveSettings.mutateAsync({ ...settingsQuery.data!, billReminders: event.target.checked })} /></label><label className="flex min-h-11 items-center justify-between gap-3 text-body-sm">Pengingat rekap mingguan<input type="checkbox" checked={settingsQuery.data.weeklyRecapReminder} onChange={(event) => void saveSettings.mutateAsync({ ...settingsQuery.data!, weeklyRecapReminder: event.target.checked })} /></label><nav className="flex flex-wrap gap-4 text-body-sm text-primary">{settingsLinks.map(({ href, label: text }) => <Link key={href} className="inline-flex min-h-11 items-center" href={href}>{text}</Link>)}</nav></Card>}
       <Card className="grid gap-3">
@@ -96,6 +108,19 @@ export default function SettingsPage() {
         </div>
         {dataMessage && <p role="status" className="text-body-sm text-success">{dataMessage}</p>}
       </Card>
+      {process.env.NEXT_PUBLIC_REPOSITORY_MODE === "api" && <Card className="grid gap-3">
+        <div className="grid gap-1">
+          <h2 className="text-title font-title text-ink">Impor data browser</h2>
+          <p className="text-body-sm text-muted">Salin akun, transaksi, budget, tagihan, target, preferensi, percakapan, dan tautan berbagi lokal ke akun. Data lokal tetap tersedia di browser sebagai cadangan.</p>
+        </div>
+        <AlertDialog
+          title="Impor data dari browser?"
+          description="Data lokal akan digabungkan dengan data akun. Impor hanya bisa dilakukan satu kali untuk akun ini."
+          confirmLabel="Impor data"
+          onConfirm={() => void importBrowserData()}
+          trigger={<Button variant="outline" loading={importLocal.isPending}>Impor data lokal</Button>}
+        />
+      </Card>}
     </div>
   );
 }

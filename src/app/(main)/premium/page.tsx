@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { AlertDialog } from "@/components/ui/alert-dialog";
 import { FlowPattern } from "@/components/illustrations/flow-pattern";
 import { MenuIllustration } from "@/components/illustrations/menu-illustration";
-import { useMutateAppData, useRepositoryData } from "@/data/repositories/hooks";
+import { useSavePlan, useRepositoryData } from "@/data/repositories/hooks";
 import { PLAN_LIMITS, type PlanFeature } from "@/domain/plan";
 
 const featureLabels: Record<PlanFeature, string> = {
@@ -24,10 +24,10 @@ const value = (limit: number | null) => limit === null ? "Tanpa batas" : limit =
 
 export default function Page() {
   const query = useRepositoryData();
-  const mutate = useMutateAppData();
+  const mutate = useSavePlan();
   const premium = query.data?.profile.plan === "premium";
   const [annual, setAnnual] = useState(false);
-  const setPlan = (plan: "free" | "premium") => mutate.mutateAsync((data) => ({ ...data, profile: { ...data.profile, plan } }));
+  const setPlan = (plan: "free" | "premium") => mutate.mutateAsync(plan);
   return <main className="flowt-page flowt-page--wide grid gap-5" data-billing-mode="mock">
     <header className="premium-hero relative overflow-hidden rounded-panel p-6 text-on-primary"><FlowPattern className="pointer-events-none absolute inset-0 size-full"/><div className="relative grid max-w-2xl gap-3"><MenuIllustration name="premium" className="size-14"/><p className="text-caption font-title">Paket Flowt</p><h1 className="text-h1 font-h1">Lebih banyak ruang untuk mengelola uang</h1><p className="text-body-sm text-on-primary/85">Pilih kapasitas yang sesuai dengan caramu memakai Flowt.</p></div></header>
     <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-h2 font-h2">Bandingkan paket</h2><div className="flex gap-2" role="group" aria-label="Periode paket"><Button variant={annual ? "outline" : "primary"} aria-pressed={!annual} onClick={() => setAnnual(false)}>Bulanan</Button><Button variant={annual ? "primary" : "outline"} aria-pressed={annual} onClick={() => setAnnual(true)}>Tahunan</Button></div></div>
