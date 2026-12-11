@@ -39,6 +39,7 @@ export interface Category {
   name: string;
   kind: "income" | "expense";
   icon: string;
+  colorGroup?: "food" | "transport" | "homeBills" | "shopping" | "healthEducation" | "lifestyle" | "familySocial" | "finance" | "other" | "income";
 }
 export interface Transaction {
   id: string;

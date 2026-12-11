@@ -57,6 +57,13 @@
       "when": 1796957195905,
       "tag": "0007_fair_paper_doll",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796977509439,
+      "tag": "0008_hot_timeslip",
+      "breakpoints": true
     }
   ]
 }

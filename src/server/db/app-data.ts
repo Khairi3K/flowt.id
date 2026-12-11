@@ -3,6 +3,7 @@ import { and, eq, inArray, ne, sql, type InferInsertModel } from "drizzle-orm";
 import type { PgTable } from "drizzle-orm/pg-core";
 import { createHash } from "node:crypto";
 import { createDemoData } from "@/data/seed/demo";
+import { categories as defaultCategories } from "@/data/seed/categories";
 import { demoConversations } from "@/data/seed/demo-conversations";
 import { parseAppData } from "@/domain/app-data-schema";
 import { namespaceAppData } from "@/domain/namespace-app-data";
@@ -10,7 +11,7 @@ import { planLimit } from "@/domain/plan";
 import type { AppData } from "@/domain/types";
 import { db } from "./client";
 import {
-  accounts, aiDrafts, aiUploadQuota, assistantQuota, bills, budgets, categories, conversations, exchangeRates, importBatches,
+  accounts, aiDrafts, aiUploadQuota, assistantQuota, bills, budgets, categories, conversations, exchangeRates, importBatches, user,
   goalContributions, goals, sharedViews, transactions, userProfiles,
 } from "./schema";
 
@@ -27,11 +28,26 @@ export async function ensureProfile(userId: string, name: string) {
 function blankData(userId: string, name: string): AppData {
   const seed = createDemoData();
   const prefix = `seed_${createHash("sha256").update(userId).digest("hex").slice(0, 16)}_`;
-  return { profile: { id: userId, name, onboardedAt: null, plan: "free" }, accounts: [], categories: seed.categories.map((category) => ({ ...category, id: `${prefix}${category.id}` })), transactions: [], budgets: [], bills: [], goals: [], goalContributions: [], rates: seed.rates };
+  return { profile: { id: userId, name, onboardedAt: null, plan: "free" }, accounts: [], categories: defaultCategories.map((category) => ({ ...category, id: `${prefix}${category.id}` })), transactions: [], budgets: [], bills: [], goals: [], goalContributions: [], rates: seed.rates };
+}
+
+async function ensureUserDefaultCategories(userId: string) {
+  const prefix = `seed_${createHash("sha256").update(userId).digest("hex").slice(0, 16)}_`;
+  const existing = await db.select({ id: categories.id }).from(categories).where(eq(categories.userId, userId));
+  const ids = new Set(existing.map(({ id }) => id));
+  const missing = defaultCategories.filter(({ id }) => !ids.has(`${prefix}${id}`));
+  if (missing.length) await db.insert(categories).values(missing.map((category) => ({ ...category, id: `${prefix}${category.id}`, userId }))).onConflictDoNothing();
+}
+
+export async function migrateDefaultCategories() {
+  const users = await db.select({ id: user.id }).from(user);
+  for (const account of users) await ensureUserDefaultCategories(account.id);
+  return users.length;
 }
 
 export async function readAppData(userId: string, name: string): Promise<{ data: AppData; revision: number }> {
   await ensureProfile(userId, name);
+  await ensureUserDefaultCategories(userId);
   const [profile, accountRows, categoryRows, billRows, goalRows, budgetRows, transactionRows, contributionRows, rateRows] = await Promise.all([
     db.select().from(userProfiles).where(eq(userProfiles.userId, userId)).then((rows) => rows[0]),
     db.select().from(accounts).where(eq(accounts.userId, userId)),

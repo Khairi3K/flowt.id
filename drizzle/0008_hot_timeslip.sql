@@ -1,0 +1,1 @@
+ALTER TABLE "categories" ADD COLUMN "color_group" text DEFAULT 'other' NOT NULL;

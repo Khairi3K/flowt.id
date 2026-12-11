@@ -3,7 +3,7 @@ import { accountSchema, budgetSchema, currencySchema, transactionSchema } from "
 import type { AppData } from "./types";
 
 const categorySchema = z.object({
-  id: z.string().min(1), name: z.string().min(1).max(60), kind: z.enum(["income", "expense"]), icon: z.string().max(80),
+  id: z.string().min(1), name: z.string().min(1).max(60), kind: z.enum(["income", "expense"]), icon: z.string().max(80), colorGroup: z.enum(["food", "transport", "homeBills", "shopping", "healthEducation", "lifestyle", "familySocial", "finance", "other", "income"]).optional(),
 });
 const billSchema = z.object({
   id: z.string().min(1), name: z.string().min(1).max(80), dueDate: z.iso.date(),

@@ -14,9 +14,21 @@ describe("local repository", () => {
       data.transactions.length,
     );
     await repository.clearAll();
-    expect((await repository.getData()).accounts).toHaveLength(0);
+    const empty = await repository.getData();
+    expect(empty.accounts).toHaveLength(0);
+    expect(empty.categories).toHaveLength(42);
     expect(localStorage.getItem("flowt:data:v1")).toBeNull();
     expect(localStorage.getItem("flowt:conversations:v1")).toBeNull();
+  });
+  it("repairs missing defaults for an existing local account without replacing custom categories", async () => {
+    const data = createDemoData();
+    const custom = { id: "custom-1", name: "Kebutuhan rumah", kind: "expense" as const, icon: "house" };
+    data.categories = [custom, data.categories.find((category) => category.id === "exp-dining")!];
+    localStorage.setItem("flowt:data:v2", JSON.stringify(data));
+    const migrated = await new LocalRepository(localStorage).getData();
+    expect(migrated.categories).toHaveLength(43);
+    expect(migrated.categories.find((category) => category.id === custom.id)).toEqual(custom);
+    expect(migrated.categories.some((category) => category.id === "exp-groceries")).toBe(true);
   });
   it("stores conversation CRUD and resets the local message quota by Jakarta date", async () => {
     const repository = new LocalRepository(localStorage);
@@ -35,7 +47,7 @@ describe("local repository", () => {
     const data = createDemoData();
     data.budgets = [
       { id: "legacy-total", categoryId: null, month: "2026-12", limitMinor: 500_000, currency: "IDR" },
-      { id: "legacy-food", categoryId: "food", month: "2026-12", limitMinor: 200_000, currency: "IDR" },
+      { id: "legacy-food", categoryId: "exp-dining", month: "2026-12", limitMinor: 200_000, currency: "IDR" },
     ];
     localStorage.setItem("flowt:data:v1", JSON.stringify(data));
     const repository = new LocalRepository(localStorage);
@@ -57,7 +69,7 @@ describe("local repository", () => {
     };
     localStorage.setItem("flowt:data:v2", JSON.stringify(legacy));
     const migrated = await new LocalRepository(localStorage).getData();
-    expect(migrated.bills[0]).toMatchObject({ id: bill.id, recurrence: "once", categoryId: "bills", reminderDaysBefore: 3 });
+    expect(migrated.bills[0]).toMatchObject({ id: bill.id, recurrence: "once", categoryId: "exp-utilities", reminderDaysBefore: 3 });
     expect(migrated.transactions.find((item) => item.id === "old-bill-payment")?.billDueDate).toBe(bill.dueDate);
     expect(migrated.goals[0]?.targetAmountMinor).toBe(10_000);
     expect(migrated.goalContributions).toContainEqual(expect.objectContaining({ goalId: "old-goal", amountMinor: 4_000, note: "Saldo awal" }));

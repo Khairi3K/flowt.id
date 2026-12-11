@@ -8,7 +8,7 @@ import { useForm, Controller, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { AppData, Transaction, TransactionType } from "@/domain/types";
 import { manualTransactionSchema, type ManualTransactionForm } from "@/domain/schemas";
-import { useSaveManualTransaction, useUpdateTransaction } from "@/data/repositories/hooks";
+import { useMutateAppData, useSaveManualTransaction, useUpdateTransaction } from "@/data/repositories/hooks";
 import { queryKeys } from "@/data/repositories/query-keys";
 import { formatLocalDate } from "@/lib/dates";
 import { AmountInput } from "@/components/patterns/amount-input";
@@ -22,6 +22,8 @@ import { translate } from "@/i18n/use-t";
 import { formatMoney } from "@/lib/money";
 import { isBillPaidForDueDate } from "@/domain/bills";
 import { useManualDraftStore } from "@/features/transactions/manual-draft-store";
+import { categoryGroup } from "@/data/seed/categories";
+import { categoryName } from "@/i18n/category-names";
 
 const t = (key: Parameters<typeof translate>[1], values?: Record<string, string | number>) => translate("id", key, values);
 
@@ -37,6 +39,7 @@ export function ManualTransactionForm({ data, today, transaction, relatedFee, on
   const searchParams = useSearchParams();
   const saveTransaction = useSaveManualTransaction();
   const updateTransaction = useUpdateTransaction();
+  const mutateData = useMutateAppData();
   const assistantDraft = useManualDraftStore((state) => state.draft);
   const assistantServerDraftId = useManualDraftStore((state) => state.serverDraftId);
   const [assistantDraftApplied, setAssistantDraftApplied] = useState(false);
@@ -64,6 +67,12 @@ export function ManualTransactionForm({ data, today, transaction, relatedFee, on
     }
   }, [assistantDraft, assistantServerDraftId, form, transaction]);
   const type = useWatch({ control: form.control, name: "type" });
+  const recentCategories = [...new Set(data.transactions.filter((item) => item.type === type && item.categoryId).toSorted((a, b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt)).map((item) => item.categoryId!))].slice(0, 6);
+  async function createCategory(name: string, icon: string, colorGroup: "food" | "transport" | "homeBills" | "shopping" | "healthEducation" | "lifestyle" | "familySocial" | "finance" | "other" | "income") {
+    const id = crypto.randomUUID();
+    await mutateData.mutateAsync((current) => ({ ...current, categories: [...current.categories, { id, name, kind: type === "income" ? "income" : "expense", icon, colorGroup: type === "income" ? "income" : colorGroup }] }));
+    return id;
+  }
   const fromAccountId = useWatch({ control: form.control, name: "fromAccountId" });
   const toAccountId = useWatch({ control: form.control, name: "toAccountId" });
   const selectedAccountId = useWatch({ control: form.control, name: "accountId" });
@@ -209,9 +218,9 @@ export function ManualTransactionForm({ data, today, transaction, relatedFee, on
               <option value="">Pilih akun</option>
               {data.accounts.map((item) => <option key={item.id} value={item.id}>{item.name} ({item.currency})</option>)}
             </SelectField>
-            <SelectField label="Kategori" error={errors.categoryId?.message} {...form.register("categoryId")} value={selectedCategoryId}>
+            <SelectField label="Kategori" error={errors.categoryId?.message} recentValues={recentCategories} onCreateOption={createCategory} {...form.register("categoryId")} value={selectedCategoryId}>
               <option value="">Pilih kategori</option>
-              {categoriesFor(type).map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
+              {categoriesFor(type).map((category) => <option key={category.id} value={category.id} data-icon={category.icon} data-kind={category.kind} data-group={categoryGroup(category.id) ?? "other"}>{categoryName(category.id, category.name)}</option>)}
             </SelectField>
             <Input
               label={type === "income" ? "Sumber pemasukan" : "Merchant"}
@@ -227,7 +236,7 @@ export function ManualTransactionForm({ data, today, transaction, relatedFee, on
                   if (bill) {
                     form.setValue("accountId", bill.accountId, { shouldValidate: true });
                     form.setValue("amountMinor", bill.amountMinor, { shouldValidate: true });
-                    form.setValue("categoryId", data.categories.find((item) => item.id === "bills")?.id ?? "", { shouldValidate: true });
+                    form.setValue("categoryId", data.categories.find((item) => item.id === "exp-utilities")?.id ?? "", { shouldValidate: true });
                     form.setValue("merchant", bill.name, { shouldValidate: true });
                   }
                 },

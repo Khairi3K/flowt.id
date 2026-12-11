@@ -98,6 +98,7 @@ export const categories = pgTable("categories", {
   name: text("name").notNull(),
   kind: text("kind").notNull(),
   icon: text("icon").notNull(),
+  colorGroup: text("color_group").notNull().default("other"),
 }, (table) => [
   index("categories_user_id_idx").on(table.userId),
   uniqueIndex("categories_user_id_id_idx").on(table.userId, table.id),

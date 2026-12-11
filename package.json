@@ -16,6 +16,7 @@
     "test:e2e:production": "playwright test --config playwright.production.config.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx scripts/db-migrate.ts",
+    "db:migrate:categories": "tsx scripts/migrate-default-categories.ts",
     "db:reset": "tsx scripts/db-reset.ts",
     "test:integration": "vitest run --config vitest.integration.config.mts",
     "test:ai-live": "tsx scripts/test-ai-live.ts",

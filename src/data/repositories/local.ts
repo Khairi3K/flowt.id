@@ -11,6 +11,7 @@ import { demoConversations } from "@/data/seed/demo-conversations";
 import { defaultUserSettings, userSettingsSchema, type UserSettings } from "@/domain/user-settings";
 import { filterSharedData, type SharedLink } from "@/domain/shared-view";
 import type { LocalImportPayload } from "@/domain/local-import-schema";
+import { ensureDefaultCategories } from "@/data/seed/categories";
 
 const STORAGE_KEY = "flowt:data:v2";
 const LEGACY_STORAGE_KEY = "flowt:data:v1";
@@ -93,14 +94,14 @@ export class LocalRepository implements Repository {
         const bills = (parsed.bills ?? []).map((item) => {
           const { paid, ...bill } = item;
           void paid;
-          return { ...bill, recurrence: bill.recurrence ?? "once", categoryId: bill.categoryId ?? "bills", reminderDaysBefore: Number(bill.reminderDaysBefore ?? 3), anchorDay: Number(bill.anchorDay ?? String(bill.dueDate).slice(8, 10)) };
+          return { ...bill, recurrence: bill.recurrence ?? "once", categoryId: bill.categoryId ?? "exp-utilities", reminderDaysBefore: Number(bill.reminderDaysBefore ?? 3), anchorDay: Number(bill.anchorDay ?? String(bill.dueDate).slice(8, 10)) };
         }) as unknown as AppData["bills"];
         const transactions = parsed.transactions.map((transaction) => {
           const bill = parsed.bills?.find((item) => item.id === transaction.billId);
           return bill?.paid && transaction.billId && !transaction.billDueDate ? { ...transaction, billDueDate: String(bill.dueDate) } : transaction;
         });
         const rates = parsed.rates.map((rate) => ({ ...rate, asOfDate: rate.asOfDate ?? "2026-12-09" }));
-        const result = { ...migrated, transactions, rates, bills, goals, goalContributions };
+        const result = { ...migrated, categories: ensureDefaultCategories(migrated.categories), transactions, rates, bills, goals, goalContributions };
         if (JSON.stringify(result) !== raw) await this.saveData(result);
         return result;
       } catch {
@@ -111,7 +112,7 @@ export class LocalRepository implements Repository {
     if (!legacy) return emptyData();
     try {
       const legacyData = JSON.parse(legacy) as AppData;
-      const migrated = migrateLegacyBudgetData(legacyData);
+      const migrated = migrateLegacyBudgetData({ ...legacyData, categories: ensureDefaultCategories(legacyData.categories ?? []) });
       await this.saveData(migrated);
       return this.getData();
     } catch {
@@ -119,7 +120,7 @@ export class LocalRepository implements Repository {
     }
   }
   async saveData(data: AppData): Promise<void> {
-    this.storage?.setItem(STORAGE_KEY, JSON.stringify(data));
+    this.storage?.setItem(STORAGE_KEY, JSON.stringify({ ...data, categories: ensureDefaultCategories(data.categories) }));
   }
   async loadDemo(): Promise<AppData> {
     const data = createDemoData();
