@@ -2,6 +2,7 @@ import type { Account, Category } from "./types";
 
 export function parseAmountPhrase(text: string): number | null {
   const value = text.toLowerCase().replace(/rp\.?\s*/g, "").trim();
+  if (/\bsetengah\s+juta\b/i.test(value)) return 500_000;
   const compound = value.match(/(\d+(?:[.,]\d+)?)\s*jt\s*(\d+(?:[.,]\d+)?)?\s*(?:rb)?/i);
   if (compound) return safeAmount(Number(compound[1]!.replace(",", ".")) * 1_000_000 + Number(compound[2]?.replace(",", ".") ?? 0) * (compound[2] ? 1_000 : 1));
   const match = value.match(/(?:^|\s)(\d[\d.,]*)(?:\s*)(rb|ribu|k|jt|juta)?\b/i);
@@ -19,7 +20,7 @@ function isoDate(date: Date) { return date.getFullYear() + "-" + pad(date.getMon
 export function parseDatePhrase(text: string, today: string): string | null {
   const base = new Date(today + "T12:00:00"); if (Number.isNaN(base.getTime())) return null;
   const s = text.toLowerCase(); let result: Date | null = null;
-  if (/\bhari ini\b/.test(s)) result = base;
+  if (/\b(hari ini|tadi(?: pagi| siang| sore| malam)?|\d+ menit lalu|setengah jam lalu)\b/.test(s)) result = base;
   else if (/\bkemarin\b/.test(s)) { result = new Date(base); result.setDate(result.getDate() - 1); }
   else if (/\blusa\b/.test(s)) { result = new Date(base); result.setDate(result.getDate() + 2); }
   else { const ago = s.match(/(\d+)\s*hari lalu/); if (ago) { result = new Date(base); result.setDate(result.getDate() - Number(ago[1])); } }
@@ -47,7 +48,7 @@ export function guessCategory(text: string, categories: readonly Category[], kin
   const s = text.toLowerCase();
   const keywords: Record<string, string[]> = { food: ["kopi", "makan", "gofood", "grabfood", "resto", "restoran", "warung", "nasi"], transport: ["bensin", "pertamina", "grab", "gojek", "parkir", "tol", "transport"], bills: ["listrik", "pln", "indihome", "internet", "bpjs", "netflix", "tagihan", "pulsa"], shopping: ["shopee", "tokopedia", "belanja", "marketplace"], salary: ["gaji", "gajian", "salary"], "other-income": ["freelance", "bonus", "pemasukan"] };
   const hit = Object.entries(keywords).find(([, words]) => words.some((word) => new RegExp("\\b" + word + "\\b", "i").test(s)));
-  return hit ? categories.find((category) => category.id === hit[0] && category.kind === kind) ?? null : null;
+  return hit ? categories.find((category) => (category.id === hit[0] || category.id.endsWith(`_${hit[0]}`)) && category.kind === kind) ?? null : null;
 }
 export function parseQuickEntry(text: string, context: { accounts: readonly Account[]; categories: readonly Category[]; today: string }) {
   const amountMinor = parseAmountPhrase(text); const account = matchAccount(text, context.accounts);

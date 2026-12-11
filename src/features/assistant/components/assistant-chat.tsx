@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, Fragment, type FormEvent, type KeyboardEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, ArrowUp, Camera, ChartNoAxesCombined, Copy, Ellipsis, FileUp, Image as ImageIcon, Plus, Square, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -15,6 +16,7 @@ import { ListGroup } from "@/components/patterns/list-group";
 import { TransactionRow } from "@/features/transactions/components/transaction-row";
 import { useDeleteTransaction, useMutateAppData, useRepositoryData, useSaveBudget, useSaveManualTransaction } from "@/data/repositories/hooks";
 import { useAssistantQuota, useConsumeAssistantQuota, useConversations, useRemoveConversation, useRenameConversation, useSaveConversation, assistantQuotaLimit } from "../hooks";
+import { queryKeys } from "@/data/repositories/query-keys";
 import { useAssistantClient } from "../provider";
 import type { Account, Category, Transaction } from "@/domain/types";
 import type { AssistantMessage, AssistantPart, ConversationRecord } from "../types";
@@ -49,8 +51,10 @@ function CardPart({ part, accounts, categories, onSave, onEdit, onCancel, onUndo
     return <Card className="grid gap-3">
       {part.kind === "transaction" && categories.find((item) => item.id === String(p.categoryId ?? "")) && <CategoryIcon category={categories.find((item) => item.id === String(p.categoryId ?? ""))!} size="sm" />}
       <h3 className="text-title font-title text-ink">{saved ? t("assistantSaved") : part.kind === "budget" ? t("assistantBudgetDraft") : part.kind === "bill" ? t("reportBills") : t("assistantTransactionDraft")}</h3>
-      {part.kind === "transaction" ? <dl className="grid grid-cols-2 gap-x-3 gap-y-2 text-body-sm"><dt>{t("assistantAmount")}</dt><dd className="font-title tabular-nums">{formatMoney(Number(p.amountMinor ?? 0))}</dd><dt>{t("assistantAccount")}</dt><dd>{accounts.find((account) => account.id === String(p.accountId ?? ""))?.name ?? t("accountDeleted")}</dd><dt>{t("assistantCategory")}</dt><dd>{categories.find((category) => category.id === String(p.categoryId ?? ""))?.name ?? t("budgetUncategorized")}</dd><dt>{t("assistantDate")}</dt><dd>{p.date ? formatLocalDate(String(p.date), "d MMM yyyy") : "—"}</dd>{p.merchant !== undefined && <><dt>{t("assistantDescription")}</dt><dd>{String(p.merchant)}</dd></>}</dl> : part.kind === "bill" ? <p>{String(p.name ?? "")} · {p.dueDate ? formatLocalDate(String(p.dueDate), "d MMM yyyy") : "—"} · {formatMoney(Number(p.amountMinor ?? 0))}</p> : <p>{categories.find((category) => category.id === String(p.categoryId))?.name ?? t("assistantTotalBudget")} · {formatMoney(Number(p.amountMinor ?? 0))}</p>}
-      {saved && part.kind === "bill" ? <p role="status">{t("assistantSaved")}</p> : saved && p.savedId ? <div className="flex items-center justify-between gap-2"><Link href={"/transactions/" + String(p.savedId)} className="min-h-11 text-primary underline">{t("assistantViewSaved")}</Link><Button variant="outline" size="sm" onClick={onUndo}>{t("assistantUndo")}</Button></div> : saved ? <Button variant="outline" onClick={onUndo}>{t("assistantUndo")}</Button> : <div className="grid grid-cols-3 gap-2"><Button size="sm" onClick={onSave}>{t("assistantSave")}</Button><Button size="sm" variant="outline" onClick={onEdit}>{t("assistantEdit")}</Button><Button size="sm" variant="ghost" onClick={onCancel}>{t("assistantCancel")}</Button></div>}
+      {part.kind === "transaction" ? <dl className="grid grid-cols-2 gap-x-3 gap-y-2 text-body-sm"><dt>{t("assistantAmount")}</dt><dd className="font-title tabular-nums">{formatMoney(Number(p.amountMinor ?? 0))}</dd><dt>{t("assistantAccount")}</dt><dd>{p.type === "transfer" ? `${accounts.find((account) => account.id === String(p.accountId ?? p.fromAccountId ?? ""))?.name ?? t("accountDeleted")} → ${accounts.find((account) => account.id === String(p.toAccountId ?? ""))?.name ?? t("accountDeleted")}` : accounts.find((account) => account.id === String(p.accountId ?? ""))?.name ?? t("accountDeleted")}</dd><dt>{t("assistantCategory")}</dt><dd>{categories.find((category) => category.id === String(p.categoryId ?? ""))?.name ?? t("budgetUncategorized")}</dd><dt>{t("assistantDate")}</dt><dd>{p.date ? formatLocalDate(String(p.date), "d MMM yyyy") : "—"}</dd>{p.merchant !== undefined && <><dt>{t("assistantDescription")}</dt><dd>{String(p.merchant)}</dd></>}</dl> : part.kind === "bill" ? <p>{String(p.name ?? "")} · {p.dueDate ? formatLocalDate(String(p.dueDate), "d MMM yyyy") : "—"} · {formatMoney(Number(p.amountMinor ?? 0))}</p> : part.kind === "goal_contribution" ? <p>Setoran {formatMoney(Number(p.amountMinor ?? 0))} · {p.date ? formatLocalDate(String(p.date), "d MMM yyyy") : "—"}</p> : <p>{categories.find((category) => category.id === String(p.categoryId))?.name ?? t("assistantTotalBudget")} · {formatMoney(Number(p.amountMinor ?? 0))}</p>}
+      {p.amountWarning === true && <p className="text-body-sm text-warning-ink">Cek nominalnya sebelum menyimpan.</p>}
+      {p.dateWarning === true && <p className="text-body-sm text-warning-ink">Tanggalnya perlu diperiksa.</p>}
+      {saved && part.kind === "bill" ? <p role="status">{t("assistantSaved")}</p> : saved && p.savedId ? <div className="flex items-center justify-between gap-2"><Link href={"/transactions/" + String(p.savedId)} className="min-h-11 text-primary underline">{t("assistantViewSaved")}</Link><Button variant="outline" size="sm" onClick={onUndo}>{t("assistantUndo")}</Button></div> : saved ? <p role="status">{t("assistantSaved")}</p> : <div className="grid grid-cols-3 gap-2"><Button size="sm" onClick={onSave}>{t("assistantSave")}</Button><Button size="sm" variant="outline" onClick={onEdit}>{t("assistantEdit")}</Button><Button size="sm" variant="ghost" onClick={onCancel}>{t("assistantCancel")}</Button></div>}
     </Card>;
   }
   if (part.type !== "data") return null;
@@ -74,10 +78,12 @@ function CardPart({ part, accounts, categories, onSave, onEdit, onCancel, onUndo
 }
 export function AssistantChat({ embedded = false }: { embedded?: boolean }) {
   const router = useRouter(), search = useSearchParams(), client = useAssistantClient();
+  const queryClient = useQueryClient();
   const dataQuery = useRepositoryData(), conversations = useConversations(), saveConversation = useSaveConversation(), removeConversation = useRemoveConversation(), renameConversation = useRenameConversation();
   const saveTransaction = useSaveManualTransaction(), saveBudget = useSaveBudget(), deleteTransaction = useDeleteTransaction(), mutateData = useMutateAppData();
   const [today, setToday] = useState(() => jakartaDate());
-  const quota = useAssistantQuota(today), consumeQuota = useConsumeAssistantQuota(today);
+  const quota = useAssistantQuota(today);
+  const consumeQuota = useConsumeAssistantQuota(today);
   const [messages, setMessages] = useState<AssistantMessage[]>([]);
   const [conversationId, setConversationId] = useState(uuid);
   const [input, setInput] = useState("");
@@ -122,9 +128,9 @@ export function AssistantChat({ embedded = false }: { embedded?: boolean }) {
   const send = useCallback(async (raw: string) => {
     const text = raw.trim();
     if (!text || busy || (remaining <= 0 && !premium) || !dataQuery.data) return;
-    if (!premium && activeModel.id === "flowt-4-5") {
-      const quotaCount = await consumeQuota.mutateAsync();
-      if (quotaCount === null) return;
+    if (process.env.NEXT_PUBLIC_REPOSITORY_MODE !== "api") {
+      const count = await consumeQuota.mutateAsync();
+      if (count === null) return;
     }
     const now = new Date().toISOString();
     const user: AssistantMessage = { id: uuid(), role: "user", content: text, parts: [{ type: "text", text }], status: "done", createdAt: now };
@@ -138,13 +144,13 @@ export function AssistantChat({ embedded = false }: { embedded?: boolean }) {
         if (event.type === "text-delta") { answer += event.text; setMessages((current) => current.map((m) => m.id === assistant.id ? { ...m, content: answer, parts: [{ type: "text", text: answer }] } : m)); }
         else if (event.type === "card") { setMessages((current) => current.map((m) => m.id === assistant.id ? { ...m, parts: [...m.parts, event.part] } : m)); }
         else if (event.type === "error") { setMessages((current) => current.map((m) => m.id === assistant.id ? { ...m, status: "error", content: event.message, parts: [{ type: "text" as const, text: event.message }] } : m)); }
-        else if (event.type === "done") { setAnnouncement(t("assistantReplyDone")); }
+        else if (event.type === "done") { setAnnouncement(t("assistantReplyDone")); void queryClient.invalidateQueries({ queryKey: ["assistant-quota", today] }); void queryClient.invalidateQueries({ queryKey: queryKeys.data() }); }
       }
       setMessages((current) => { const next = current.map((m) => m.id === assistant.id ? { ...m, status: abort.signal.aborted ? "done" as const : m.status === "error" ? "error" as const : "done" as const } : m); persist(next, conversationId); return next; });
     } catch {
-      setMessages((current) => { const next = current.map((m) => m.id === assistant.id ? { ...m, status: "error" as const, content: t("assistantError"), parts: [{ type: "text" as const, text: t("assistantError") }] } : m); persist(next, conversationId); return next; });
+      setMessages((current) => { const next = current.map((m) => m.id === assistant.id ? abort.signal.aborted ? { ...m, status: "done" as const } : { ...m, status: "error" as const, content: t("assistantError"), parts: [{ type: "text" as const, text: t("assistantError") }] } : m); persist(next, conversationId); return next; });
     } finally { setBusy(false); controller.current = null; inputRef.current?.focus(); }
-  }, [busy, remaining, premium, activeModel.id, dataQuery.data, consumeQuota, messages, client, conversationId, today, persist]);
+  }, [busy, remaining, premium, activeModel.id, dataQuery.data, messages, client, conversationId, today, persist, queryClient, consumeQuota]);
   useEffect(() => { if (!listRef.current || !atBottom.current) return; listRef.current.scrollTop = listRef.current.scrollHeight; setShowLatest(false); }, [messages]);
   useEffect(() => {
     const prompt = search.get("prompt");
@@ -157,6 +163,14 @@ export function AssistantChat({ embedded = false }: { embedded?: boolean }) {
   function selectModel(id: FlowtModelId) { setSelectedModelId(id); setDefaultModelId(id); if (activeConversation) { const notice: AssistantMessage = { id: uuid(), role: "assistant", content: t("assistantModelSwitched", { model: resolveFlowtModel(id).label }), parts: [], status: "done", createdAt: new Date().toISOString() }; setMessages((current) => { const messages = [...current, notice]; void saveConversation.mutateAsync({ ...activeConversation, modelId: id, messages, updatedAt: notice.createdAt }); return messages; }); } }
   async function saveDraft(messageId: string, partIndex: number, part: AssistantPart) {
     if (part.type !== "draft") return;
+    if (part.payload.serverDraftId) {
+      const response = await fetch(`/api/assistant/drafts/${encodeURIComponent(String(part.payload.serverDraftId))}/confirm`, { method: "POST" });
+      if (!response.ok) { toast.error("Draf tidak dapat disimpan. Muat ulang data lalu coba lagi."); return; }
+      const result = await response.json() as { resultId: string };
+      updatePart(messageId, partIndex, { ...part, status: "saved", payload: { ...part.payload, ...(part.kind === "transaction" ? { savedId: result.resultId } : {}) } });
+      await queryClient.invalidateQueries({ queryKey: queryKeys.data() });
+      return;
+    }
     if (part.kind === "transaction") {
       const p = part.payload; const type = String(p.type);
       if (!p.amountMinor || !p.accountId || (type !== "transfer" && !p.categoryId)) return;
@@ -180,11 +194,14 @@ export function AssistantChat({ embedded = false }: { embedded?: boolean }) {
   function updatePart(messageId: string, index: number, part: AssistantPart) {
     setMessages((current) => { const next = current.map((m) => m.id === messageId ? { ...m, parts: m.parts.map((p, i) => i === index ? part : p) } : m); persist(next, conversationId); return next; });
   }
+  async function rejectDraft(part: AssistantPart) {
+    if (part.type === "draft" && part.payload.serverDraftId) await fetch(`/api/assistant/drafts/${encodeURIComponent(String(part.payload.serverDraftId))}/reject`, { method: "POST" });
+  }
   function editDraft(part: AssistantPart) {
     if (part.type !== "draft" || part.kind !== "transaction") return;
     const p = part.payload, type = String(p.type);
-    const form = type === "transfer" ? { type: "transfer" as const, amountMinor: Number(p.amountMinor ?? 0), fromAccountId: String(p.accountId ?? ""), toAccountId: String(p.toAccountId ?? ""), feeAmountMinor: 0, date: String(p.date ?? today), note: String(p.note ?? "") } : { type: type as "income" | "expense", amountMinor: Number(p.amountMinor ?? 0), accountId: String(p.accountId ?? ""), categoryId: String(p.categoryId ?? ""), merchant: String(p.merchant ?? ""), date: String(p.date ?? today), note: String(p.note ?? "") };
-    useManualDraftStore.getState().setDraft(form); router.push("/add?tab=manual");
+    const form = type === "transfer" ? { type: "transfer" as const, amountMinor: Number(p.amountMinor ?? 0), fromAccountId: String(p.accountId ?? ""), toAccountId: String(p.toAccountId ?? ""), feeAmountMinor: Number(p.feeAmountMinor ?? 0), date: String(p.date ?? today), note: String(p.note ?? "") } : { type: type as "income" | "expense", amountMinor: Number(p.amountMinor ?? 0), accountId: String(p.accountId ?? ""), categoryId: String(p.categoryId ?? ""), merchant: String(p.merchant ?? ""), date: String(p.date ?? today), note: String(p.note ?? "") };
+    useManualDraftStore.getState().setDraft(form, typeof p.serverDraftId === "string" ? p.serverDraftId : undefined); router.push("/add?tab=manual");
   }
   useEffect(() => { const element = inputRef.current; if (!element) return; element.style.height = "auto"; element.style.height = `${Math.min(element.scrollHeight, 120)}px`; }, [input]);
   const pageClass = embedded ? "assistant-page--embedded flex w-full flex-col" : "assistant-page--full assistant-page--desktop w-full bg-canvas";
@@ -197,7 +214,7 @@ export function AssistantChat({ embedded = false }: { embedded?: boolean }) {
       <div ref={menuRef} className="relative"><button ref={menuTriggerRef} type="button" aria-label={t("assistantMenu")} aria-expanded={menuOpen} aria-haspopup="menu" onClick={() => setMenuOpen((open) => !open)} className="grid size-11 place-items-center rounded-control hover:bg-white/10"><Ellipsis aria-hidden="true" /></button>{menuOpen && <div role="menu" className="absolute right-0 z-20 grid w-48 gap-1 rounded-control border border-line bg-surface p-2 text-ink shadow-popover"><button role="menuitem" className="min-h-11 text-left" onClick={newChat}>{t("assistantNewChat")}</button><button role="menuitem" className="min-h-11 text-left" onClick={() => { setHistoryOpen(true); setMenuOpen(false); }}>{t("assistantHistory")}</button><button role="menuitem" className="min-h-11 text-left" onClick={() => { if (activeConversation) void removeConversation.mutateAsync(activeConversation.id); newChat(); }}>{t("assistantDeleteChat")}</button></div>}</div>
     </header>
     <div ref={listRef} role="log" tabIndex={0} aria-label={t("assistantConversation")} onScroll={(event) => { const el = event.currentTarget; atBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < 48; setShowLatest(!atBottom.current); }} className="relative min-h-0 flex-1 overflow-y-auto px-4 py-4">
-      {!messages.length ? <div className="mx-auto grid min-h-full w-full max-w-xl content-center gap-4 py-4"><div className="grid gap-1"><h2 className="text-h2 font-h2 text-ink">{t("assistantHello").replace("{name}", assistantName)}</h2><p className="text-body-sm text-muted">{t("assistantSubtitle")}</p></div></div> : <ol className="mx-auto grid max-w-3xl gap-4">{messages.map((message, index) => { const localDate = jakartaDate(new Date(message.createdAt)); const previousDate = messages[index - 1] ? jakartaDate(new Date(messages[index - 1]!.createdAt)) : null; const showAvatar = message.role === "assistant" && messages[index - 1]?.role !== "assistant"; return <Fragment key={message.id}>{(index === 0 || previousDate !== localDate) && <li className="chat-date-separator text-caption text-muted"><span role="separator">{localDate === today ? "Hari ini" : formatLocalDate(localDate, "d MMM yyyy")}</span></li>}<li className={message.role === "user" ? "ml-auto chat-user-message rounded-panel bg-primary px-4 py-3 text-on-primary" : "grid chat-assistant-message chat-message-grid gap-2"}>{message.role === "assistant" && <span aria-hidden="true" className={showAvatar ? "grid size-9 place-items-center rounded-full bg-surface-tint text-primary" : "size-9"}>{showAvatar && <FlowtMark className="size-5" />}</span>}<div className={message.role === "assistant" ? "grid gap-2" : ""}>{message.role === "assistant" && message.content && <TextContent text={message.content} />}{message.role === "user" && <p className="whitespace-pre-wrap">{message.content}</p>}{message.parts.filter((p) => p.type !== "text").map((part, i) => <CardPart key={i} part={part} accounts={dataQuery.data?.accounts ?? []} categories={dataQuery.data?.categories ?? []} onSave={() => void saveDraft(message.id, i + (message.content ? 1 : 0), part)} onEdit={() => editDraft(part)} onCancel={() => updatePart(message.id, i + (message.content ? 1 : 0), { type: "text", text: "" })} onUndo={() => { if (part.type === "draft" && part.payload.savedId) void deleteTransaction.mutateAsync(String(part.payload.savedId)); }} />)}{message.status === "streaming" && <span role="status" aria-label={t("assistantTyping")} className="typing-dots"><i/><i/><i/></span>}{message.status === "error" && <Button size="sm" variant="outline" onClick={() => void send(messages.filter((m) => m.role === "user").at(-1)?.content ?? "")}>{t("assistantRetry")}</Button>}{message.role === "assistant" && <button className="min-h-11 w-fit text-caption text-muted" aria-label={t("assistantCopy")} onClick={() => void navigator.clipboard.writeText(message.content)}><Copy size={14} /></button>}</div></li></Fragment>; })}</ol>}
+      {!messages.length ? <div className="mx-auto grid min-h-full w-full max-w-xl content-center gap-4 py-4"><div className="grid gap-1"><h2 className="text-h2 font-h2 text-ink">{t("assistantHello").replace("{name}", assistantName)}</h2><p className="text-body-sm text-muted">{t("assistantSubtitle")}</p></div></div> : <ol className="mx-auto grid max-w-3xl gap-4">{messages.map((message, index) => { const localDate = jakartaDate(new Date(message.createdAt)); const previousDate = messages[index - 1] ? jakartaDate(new Date(messages[index - 1]!.createdAt)) : null; const showAvatar = message.role === "assistant" && messages[index - 1]?.role !== "assistant"; return <Fragment key={message.id}>{(index === 0 || previousDate !== localDate) && <li className="chat-date-separator text-caption text-muted"><span role="separator">{localDate === today ? "Hari ini" : formatLocalDate(localDate, "d MMM yyyy")}</span></li>}<li className={message.role === "user" ? "ml-auto chat-user-message rounded-panel bg-primary px-4 py-3 text-on-primary" : "grid chat-assistant-message chat-message-grid gap-2"}>{message.role === "assistant" && <span aria-hidden="true" className={showAvatar ? "grid size-9 place-items-center rounded-full bg-surface-tint text-primary" : "size-9"}>{showAvatar && <FlowtMark className="size-5" />}</span>}<div className={message.role === "assistant" ? "grid gap-2" : ""}>{message.role === "assistant" && message.content && <TextContent text={message.content} />}{message.role === "user" && <p className="whitespace-pre-wrap">{message.content}</p>}{message.parts.filter((p) => p.type !== "text").map((part, i) => <CardPart key={i} part={part} accounts={dataQuery.data?.accounts ?? []} categories={dataQuery.data?.categories ?? []} onSave={() => void saveDraft(message.id, i + (message.content ? 1 : 0), part)} onEdit={() => editDraft(part)} onCancel={() => { void rejectDraft(part); updatePart(message.id, i + (message.content ? 1 : 0), { type: "text", text: "" }); }} onUndo={() => { if (part.type === "draft" && part.payload.savedId) void deleteTransaction.mutateAsync(String(part.payload.savedId)); }} />)}{message.status === "streaming" && <span role="status" aria-label={t("assistantTyping")} className="typing-dots"><i/><i/><i/></span>}{message.status === "error" && <Button size="sm" variant="outline" onClick={() => void send(messages.filter((m) => m.role === "user").at(-1)?.content ?? "")}>{t("assistantRetry")}</Button>}{message.role === "assistant" && <button className="min-h-11 w-fit text-caption text-muted" aria-label={t("assistantCopy")} onClick={() => void navigator.clipboard.writeText(message.content)}><Copy size={14} /></button>}</div></li></Fragment>; })}</ol>}
       {showLatest && <button type="button" onClick={() => { if (listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight; atBottom.current = true; setShowLatest(false); }} className="sticky bottom-1 mx-auto grid min-h-11 place-items-center rounded-pill border border-line bg-surface px-4 text-body-sm text-primary shadow-card focus-visible:outline-2 focus-visible:outline-focus">Ke pesan terbaru</button>}
     </div>
     {!embedded && dataQuery.data && <aside className="assistant-context-panel" aria-label="Ringkasan akun"><h2 className="text-title font-title">Ringkasan</h2><p className="text-caption text-muted">Saldo per rekening</p><ul className="grid gap-2">{dataQuery.data.accounts.slice(0, 4).map((account) => <li key={account.id} className="flex min-h-12 items-center justify-between gap-2 border-b border-line py-2 text-body-sm"><span className="min-w-0 truncate">{account.name}</span><Money amountMinor={accountBalance(account, dataQuery.data!.transactions)} currency={account.currency} size="body-sm" /></li>)}</ul><Link href="/accounts" className="inline-flex min-h-11 items-center text-body-sm font-title text-primary">Lihat semua akun →</Link><Link href="/reports" className="assistant-context-panel__link"><ChartNoAxesCombined size={18}/> Buka laporan</Link></aside>}

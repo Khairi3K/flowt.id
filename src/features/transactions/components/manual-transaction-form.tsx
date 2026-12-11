@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 import { useForm, Controller, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { AppData, Transaction, TransactionType } from "@/domain/types";
 import { manualTransactionSchema, type ManualTransactionForm } from "@/domain/schemas";
 import { useSaveManualTransaction, useUpdateTransaction } from "@/data/repositories/hooks";
+import { queryKeys } from "@/data/repositories/query-keys";
 import { formatLocalDate } from "@/lib/dates";
 import { AmountInput } from "@/components/patterns/amount-input";
 import { Button } from "@/components/ui/button";
@@ -31,11 +33,14 @@ const types: { value: TransactionType; label: string }[] = [
 
 export function ManualTransactionForm({ data, today, transaction, relatedFee, onSaved, onCancel, embedded = false }: { data: AppData; today: string; transaction?: Transaction; relatedFee?: Transaction; onSaved?: () => void; onCancel?: () => void; embedded?: boolean }) {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const searchParams = useSearchParams();
   const saveTransaction = useSaveManualTransaction();
   const updateTransaction = useUpdateTransaction();
   const assistantDraft = useManualDraftStore((state) => state.draft);
+  const assistantServerDraftId = useManualDraftStore((state) => state.serverDraftId);
   const [assistantDraftApplied, setAssistantDraftApplied] = useState(false);
+  const [serverDraftId, setServerDraftId] = useState<string | null>(null);
   const categoriesFor = (type: "expense" | "income") => data.categories.filter((category) => category.kind === type);
   const defaultCategory = categoriesFor("expense")[0]?.id ?? "";
   const prefilledBill = !transaction ? data.bills.find((bill) => bill.id === searchParams.get("billId")) : undefined;
@@ -54,10 +59,10 @@ export function ManualTransactionForm({ data, today, transaction, relatedFee, on
   useEffect(() => {
     if (!transaction && assistantDraft) {
       form.reset(assistantDraft);
-      queueMicrotask(() => setAssistantDraftApplied(true));
+      queueMicrotask(() => { setAssistantDraftApplied(true); setServerDraftId(assistantServerDraftId); });
       useManualDraftStore.getState().clear();
     }
-  }, [assistantDraft, form, transaction]);
+  }, [assistantDraft, assistantServerDraftId, form, transaction]);
   const type = useWatch({ control: form.control, name: "type" });
   const fromAccountId = useWatch({ control: form.control, name: "fromAccountId" });
   const toAccountId = useWatch({ control: form.control, name: "toAccountId" });
@@ -97,7 +102,15 @@ export function ManualTransactionForm({ data, today, transaction, relatedFee, on
   async function onSubmit(values: ManualTransactionForm) {
     try {
       let thresholdNotice: { message: string; month: string } | null = null;
-      const result = transaction
+      let result: Awaited<ReturnType<typeof saveTransaction.mutateAsync>> | undefined;
+      if (serverDraftId && process.env.NEXT_PUBLIC_REPOSITORY_MODE === "api") {
+        const path = `/api/assistant/drafts/${encodeURIComponent(serverDraftId)}`;
+        const edited = await fetch(path, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(values) });
+        if (!edited.ok) throw new Error("Perubahan draf tidak dapat disimpan. Muat ulang lalu coba lagi.");
+        const confirmed = await fetch(`${path}/confirm`, { method: "POST" });
+        if (!confirmed.ok) throw new Error("Draf tidak dapat dikonfirmasi. Muat ulang lalu coba lagi.");
+        await queryClient.invalidateQueries({ queryKey: queryKeys.data() });
+      } else result = transaction
         ? await updateTransaction.mutateAsync({ id: transaction.id, input: values })
       : await saveTransaction.mutateAsync(assistantDraftApplied ? { input: values, source: "assistant" } : values);
       const crossing = result?.thresholdCrossings?.toSorted((a, b) => b.threshold - a.threshold)[0];

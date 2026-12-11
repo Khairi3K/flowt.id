@@ -3,7 +3,6 @@
 import type { AppData } from "@/domain/types";
 import { pageTransactions } from "@/domain/transaction-list";
 import { deleteTransactionData, restoreTransactionData, updateTransactionData, type DeletedTransactionSnapshot } from "@/domain/transaction-mutations";
-import { appendManualTransactions, createManualTransactions } from "@/domain/manual-transactions";
 import { userSettingsSchema, type UserSettings } from "@/domain/user-settings";
 import type { SharedLink } from "@/domain/shared-view";
 import type { ConversationRecord } from "@/features/assistant/types";
@@ -108,13 +107,9 @@ export class ApiRepository implements Repository {
   }
 
   async importTransactions(inputs: ManualTransactionForm[], batchId: string) {
-    const data = await this.getData();
-    const transactions = inputs.flatMap((input) => createManualTransactions(input, data, {
-      transactionId: crypto.randomUUID(), feeTransactionId: crypto.randomUUID(), createdAt: new Date().toISOString(),
-    }, "upload").map((item) => ({ ...item, importBatchId: batchId })));
-    const next = appendManualTransactions(data, transactions);
-    await this.saveData(next);
-    return next;
+    const result = await request<DataResponse>("/api/imports", { method: "POST", body: JSON.stringify({ batchId, inputs }) });
+    this.revision = result.revision;
+    return result.data;
   }
 
   async getSettings() { return userSettingsSchema.parse(await request<unknown>("/api/settings", { cache: "no-store" })); }

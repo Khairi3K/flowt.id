@@ -1,10 +1,12 @@
 import type { Transaction, UserProfile } from "./types";
 
-export type PlanFeature = "assistantMessages" | "monthlyImports" | "sharedMembers" | "recapWeeks" | "dataExport" | "advancedModels" | "accounts" | "budgets" | "targets";
+export type PlanFeature = "assistantMessages" | "aiUploads" | "aiUploadsDaily" | "monthlyImports" | "sharedMembers" | "recapWeeks" | "dataExport" | "advancedModels" | "accounts" | "budgets" | "targets";
 export type PlanTier = NonNullable<UserProfile["plan"]>;
 
 export const PLAN_LIMITS: Record<PlanFeature, Record<PlanTier, number | null>> = {
   assistantMessages: { free: 10, premium: null },
+  aiUploads: { free: 3, premium: 30 },
+  aiUploadsDaily: { free: 3, premium: 10 },
   monthlyImports: { free: 3, premium: null },
   sharedMembers: { free: 1, premium: 5 },
   recapWeeks: { free: 4, premium: 52 },

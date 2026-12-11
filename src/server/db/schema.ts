@@ -224,6 +224,32 @@ export const assistantQuota = pgTable("assistant_quota", {
   count: integer("count").notNull().default(0),
 }, (table) => [uniqueIndex("assistant_quota_user_date_idx").on(table.userId, table.date), check("assistant_quota_count_nonnegative", sql`${table.count} >= 0`)]);
 
+export const aiUploadQuota = pgTable("ai_upload_quota", {
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  month: text("month").notNull(),
+  count: integer("count").notNull().default(0),
+  dailyDate: date("daily_date", { mode: "string" }),
+  dailyCount: integer("daily_count").notNull().default(0),
+}, (table) => [uniqueIndex("ai_upload_quota_user_month_idx").on(table.userId, table.month), check("ai_upload_quota_count_nonnegative", sql`${table.count} >= 0`), check("ai_upload_quota_daily_count_nonnegative", sql`${table.dailyCount} >= 0`)]);
+
+export const aiDrafts = pgTable("ai_drafts", {
+  id: id(),
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  kind: text("kind").notNull(),
+  payload: jsonb("payload").notNull(),
+  status: text("status").notNull().default("pending"),
+  expiresAt: instant("expires_at").notNull(),
+  createdAt: instant("created_at").notNull().defaultNow(),
+  processedAt: instant("processed_at"),
+  resultId: text("result_id"),
+}, (table) => [index("ai_drafts_user_status_idx").on(table.userId, table.status), index("ai_drafts_expiry_idx").on(table.expiresAt), check("ai_drafts_kind_check", sql`${table.kind} in ('transaction','transfer','budget','goal_contribution')`), check("ai_drafts_status_check", sql`${table.status} in ('pending','confirmed','rejected','expired')`)]);
+
+export const importBatches = pgTable("import_batches", {
+  id: text("id").notNull(),
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  createdAt: instant("created_at").notNull().defaultNow(),
+}, (table) => [uniqueIndex("import_batches_user_id_id_idx").on(table.userId, table.id)]);
+
 export const sharedViews = pgTable("shared_views", {
   id: id(),
   userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
@@ -238,5 +264,5 @@ export const sharedViews = pgTable("shared_views", {
 export const schema = {
   user, session, account, verification, userProfiles, accounts, categories, bills, goals,
   budgets, transactions, goalContributions, exchangeRates, userSettings, conversations,
-  assistantQuota, sharedViews,
+  assistantQuota, aiUploadQuota, aiDrafts, importBatches, sharedViews,
 };

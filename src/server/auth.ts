@@ -24,7 +24,7 @@ export const auth = betterAuth({
       if (process.env.NODE_ENV === "development") console.info("Permintaan verifikasi email diterima; adapter email belum dikonfigurasi.");
     },
   },
-  rateLimit: { enabled: true, window: 60, max: 10 },
+  rateLimit: { enabled: true, window: 60, max: 30 },
 });
 
 export async function getCurrentSession() {

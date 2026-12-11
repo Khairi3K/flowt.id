@@ -11,6 +11,8 @@ import { PLAN_LIMITS, type PlanFeature } from "@/domain/plan";
 
 const featureLabels: Record<PlanFeature, string> = {
   assistantMessages: "Pesan Flowt AI per hari",
+  aiUploads: "Pemrosesan struk dan e-statement per bulan",
+  aiUploadsDaily: "Pemrosesan struk dan e-statement per hari",
   monthlyImports: "Impor dokumen per bulan",
   sharedMembers: "Anggota Tampilan Bersama",
   recapWeeks: "Arsip Rekap mingguan",

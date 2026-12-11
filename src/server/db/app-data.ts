@@ -10,7 +10,7 @@ import { planLimit } from "@/domain/plan";
 import type { AppData } from "@/domain/types";
 import { db } from "./client";
 import {
-  accounts, assistantQuota, bills, budgets, categories, conversations, exchangeRates,
+  accounts, aiDrafts, aiUploadQuota, assistantQuota, bills, budgets, categories, conversations, exchangeRates, importBatches,
   goalContributions, goals, sharedViews, transactions, userProfiles,
 } from "./schema";
 
@@ -144,6 +144,9 @@ export async function replaceAppDataInTransaction(tx: DatabaseTransaction, userI
   await insertChunks(tx, transactions, parsed.transactions.map((row) => ({ ...row, createdAt: new Date(row.createdAt), userId })));
   await insertChunks(tx, exchangeRates, parsed.rates.map((row) => ({ id: `${userId}:${row.currency}`, ...row, userId })));
   if (clearRelated) {
+    await tx.delete(aiDrafts).where(eq(aiDrafts.userId, userId));
+    await tx.delete(aiUploadQuota).where(eq(aiUploadQuota.userId, userId));
+    await tx.delete(importBatches).where(eq(importBatches.userId, userId));
     await tx.delete(conversations).where(eq(conversations.userId, userId));
     await tx.delete(assistantQuota).where(eq(assistantQuota.userId, userId));
     await tx.delete(sharedViews).where(eq(sharedViews.userId, userId));

@@ -5,10 +5,17 @@ import { canUsePlanFeature, getImportUsage, planLimit } from "./plan";
 describe("plan limits", () => {
   it("centralizes free and premium limits while keeping export unlimited", () => {
     expect(planLimit("free", "assistantMessages")).toBe(10);
+    expect(planLimit("free", "aiUploads")).toBe(3);
+    expect(planLimit("premium", "aiUploads")).toBe(30);
+    expect(planLimit("free", "aiUploadsDaily")).toBe(3);
+    expect(planLimit("premium", "aiUploadsDaily")).toBe(10);
     expect(planLimit("premium", "sharedMembers")).toBe(5);
     expect(planLimit("free", "dataExport")).toBeNull();
     expect(canUsePlanFeature("free", "assistantMessages", 9)).toBe(true);
     expect(canUsePlanFeature("free", "assistantMessages", 10)).toBe(false);
+    expect(canUsePlanFeature("free", "aiUploadsDaily", 2)).toBe(true);
+    expect(canUsePlanFeature("free", "aiUploadsDaily", 3)).toBe(false);
+    expect(canUsePlanFeature("premium", "aiUploadsDaily", 3)).toBe(true);
     expect(canUsePlanFeature("free", "accounts", 10)).toBe(false);
     expect(canUsePlanFeature("free", "targets", 3)).toBe(false);
     expect(canUsePlanFeature("premium", "targets", 3)).toBe(true);
