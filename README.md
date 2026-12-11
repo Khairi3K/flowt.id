@@ -2,7 +2,7 @@
 
 Aplikasi manajemen keuangan pribadi untuk mencatat saldo, pemasukan, pengeluaran, budget, tagihan, dan target tabungan dari semua rekening bank, e-wallet, dan dompet tunai dalam satu tempat. Dilengkapi asisten AI (Flowt AI) untuk mencatat transaksi lewat chat dan konsultasi keuangan.
 
-> **Status:** Fase 11 selesai; pass visual UX-1, UX-2, dan UX-3 selesai. Fase 12 berikutnya. Progres detail ada di [`docs/progress.md`](docs/progress.md).
+> **Status:** Fase 15 selesai; integrasi Gemini tersedia di mode API, dengan provider mock untuk demo/test. Fase 16 berikutnya. Status dan batas verifikasi live ada di [`docs/progress.md`](docs/progress.md).
 
 ---
 
@@ -46,7 +46,7 @@ Yang sengaja **tidak** dibuat: sinkronisasi otomatis ke bank (saldo diisi user s
 | Grafik | Recharts |
 | AI | Gemini API via `@google/genai`, hanya dipanggil dari server |
 | Test | Vitest, Testing Library, Playwright |
-| Backend (rencana) | Next.js Route Handlers + PostgreSQL + Drizzle ORM + Better Auth |
+| Backend | Next.js Route Handlers + PostgreSQL + Drizzle ORM + Better Auth |
 
 Alasan setiap pilihan dicatat di [`docs/adr/`](docs/adr/).
 
@@ -58,7 +58,9 @@ Berlaku setelah Fase 2 selesai.
 
 ```bash
 pnpm install
-cp .env.example .env.local   # isi GEMINI_API_KEY bila sudah sampai Fase 15
+cp .env.example .env.local   # provider mock tetap berjalan tanpa key Gemini
+docker compose up -d db
+pnpm db:migrate
 pnpm dev                     # buka http://localhost:3000
 ```
 
@@ -72,7 +74,7 @@ pnpm test        # unit test
 pnpm test:e2e    # E2E + screenshot
 ```
 
-Fase frontend tidak butuh database atau API key. Semua data memakai data demo yang tersimpan di browser; bisa direset dari Pengaturan.
+Mode API memakai Better Auth dan database PostgreSQL. Untuk frontend lokal tanpa backend, set `NEXT_PUBLIC_REPOSITORY_MODE=local`; mode itu memakai data browser dan parser demo untuk file.
 
 ---
 
@@ -81,12 +83,17 @@ Fase frontend tidak butuh database atau API key. Semua data memakai data demo ya
 | Variabel | Dipakai di | Keterangan |
 |---|---|---|
 | `GEMINI_API_KEY` | server | Key Gemini API. Jangan pernah diberi prefix `NEXT_PUBLIC_`. |
-| `GEMINI_MODEL_FLOWT_4_5` | server | ID model Gemini untuk tier Flowt 4.5; isi saat integrasi Fase 15. |
-| `GEMINI_MODEL_FLOWT_5_0` | server | ID model Gemini untuk tier Flowt 5.0; isi saat integrasi Fase 15. |
-| `GEMINI_MODEL_FLOWT_5_1` | server | ID model Gemini untuk tier Flowt 5.1; isi saat integrasi Fase 15. |
+| `GEMINI_MODEL` | server | ID model chat dari ADR `0003-gemini-integration.md`. |
+| `GEMINI_MODEL_EXTRACT` | server | Model pembacaan dokumen; kosong memakai `GEMINI_MODEL`. |
+| `ASSISTANT_PROVIDER` | server | `mock` untuk demo/offline CI; `gemini` untuk integrasi real. Mode Gemini memerlukan key dan model. |
+| `GEMINI_MODEL_FLOWT_4_5` | server | ID model tier Flowt 4.5; pemetaan produk per tier tetap perlu dikonfigurasi. |
+| `GEMINI_MODEL_FLOWT_5_0` | server | ID model tier Flowt 5.0; pemetaan produk per tier tetap perlu dikonfigurasi. |
+| `GEMINI_MODEL_FLOWT_5_1` | server | ID model tier Flowt 5.1; pemetaan produk per tier tetap perlu dikonfigurasi. |
 | `NEXT_PUBLIC_APP_URL` | klien | URL aplikasi, mis. `http://localhost:3000`. |
 
-Plan, kuota, dan hak akses model wajib divalidasi di server pada Fase 14/15. Registry klien hanya mengatur pengalaman pemilih dan bukan sumber otorisasi.
+Plan dan kuota divalidasi di server. Registry klien hanya mengatur pengalaman pemilih dan bukan sumber otorisasi.
+
+Tes Gemini live hanya dijalankan dengan sengaja: `RUN_LIVE_AI=1 pnpm test:ai-live`. Skrip membuat permintaan nyata dan dapat memakai kuota API.
 
 ---
 

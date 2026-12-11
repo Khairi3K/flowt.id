@@ -224,6 +224,17 @@
 - Audit secret: `.env.local` terabaikan Git dan nilai key persis tidak ditemukan di repo, client bundle, atau riwayat. Pemindaian prefix luas memiliki satu kecocokan tak terkait pada dataset skill UI.
 - Docker/PostgreSQL layanan belum dijalankan di mesin ini; dev dan integration memakai PGlite. Rate limiter masih in-memory per proses; email, entitlement Premium, dan pembayaran masih mock. Gemini tidak dipanggil pada fase ini.
 
+## Fase 15 — selesai (2026-12-11)
+
+- ADR [`0003-gemini-integration`](adr/0003-gemini-integration.md) menetapkan SDK `@google/genai` 3.9.0, model `gemini-4-hydrogen`, Interactions API untuk SSE/function calling, dan structured output untuk receipt/statement. SDK hanya diimpor modul server-only; mode default tetap mock bila key tidak dipakai.
+- `/api/assistant` memvalidasi sesi, request/riwayat, kuota harian dan burst, lalu stream SSE. Konteks model hanya berisi tanggal Jakarta, akun, dan kategori; tool baca memakai data domain server-side. Proposal disimpan ke `ai_drafts`, tidak menulis sebelum POST `/confirm`; PATCH edit, POST `/reject`, isolasi pemilik, expiry, dan konfirmasi idempoten tersedia.
+- Parser nominal deterministik mendukung format Indonesia, nominal dibenturkan dengan hasil model, dan tanggal relatif diberi tanda peringatan bila meragukan/masa depan. Kategori hasil parser tetap mengikuti ID kategori yang telah dinamespace oleh backend.
+- `/api/assistant/upload` memeriksa sesi, magic bytes, ukuran, jumlah halaman dan PDF terenkripsi sebelum pengiriman inline. Struk/statement memakai schema Zod; rekening hanya menyimpan empat digit terakhir. Rekonsiliasi gagal tidak memilih baris otomatis. Import statement mewajibkan akun; batch disimpan atomik melalui `/api/imports` dan tabel `import_batches` membuat retry idempoten.
+- Kuota chat gratis 10/hari; ekstraksi dokumen 3/bulan dan 3/hari untuk Gratis, 30/bulan dan 10/hari untuk Premium. Burst limit berlaku per user. PWA tidak meng-cache `/api/assistant*`. Fixture sintetis dan skrip pembuat ada di `tests/fixtures/ai/` dan `scripts/generate-ai-fixtures.mjs`.
+- Verifikasi final: `pnpm typecheck`, `pnpm lint`, `pnpm test` (186/186), `pnpm test:integration` (9/9), `pnpm test:e2e:api` (3/3), `pnpm test:e2e` (83 lulus, 1 baseline lama dilewati), `pnpm build`, `pnpm audit` (tanpa kerentanan), `pnpm design:check`, migrasi dan brand sweep: lulus. Build exit 0 dan menghasilkan 44 halaman.
+- Tes live Gemini dijalankan dengan skrip opt-in; berakhir gagal di permintaan chat dengan HTTP 503 meski retry satu kali. Karena itu ekstraksi gambar/PDF live dan evaluasi akurasi kalimat belum terverifikasi; konfigurasi lokal tetap memakai provider mock. Tidak ada file/perintah yang menampilkan key.
+- Utang untuk tahap lanjutan: konfirmasi ketersediaan/quota model di provider, evaluator akurasi live, PostgreSQL produksi, email, penyimpanan rate limit multi-instance, dan audit keamanan akhir.
+
 ## Utang teknis
 
 - Mode local masih memakai autentikasi tiruan dan tidak mempersist kredensial pendaftaran; mode API memakai sesi Better Auth. Pengiriman email verifikasi/reset perlu provider sebelum produksi.
