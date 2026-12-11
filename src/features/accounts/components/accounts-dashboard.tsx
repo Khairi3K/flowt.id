@@ -9,24 +9,27 @@ import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { translate } from "@/i18n/use-t";
+
+const t = (key: Parameters<typeof translate>[1]) => translate("id", key);
 
 export function AccountsDashboard() {
   const query = useRepositoryData();
   if (query.isPending) {
-    return <div className="flowt-page flowt-page--wide" role="status" aria-label="Memuat akun"><Skeleton className="h-12 w-48" /><Skeleton className="h-28 w-full" /><Skeleton className="h-28 w-full" /></div>;
+    return <div className="flowt-page flowt-page--wide" role="status" aria-label={t("accountsLoading")}><Skeleton className="h-12 w-48" /><Skeleton className="h-28 w-full" /><Skeleton className="h-28 w-full" /></div>;
   }
   if (query.isError || !query.data) {
-    return <section role="alert" className="mx-auto grid  max-w-md place-items-center p-4"><Card className="grid justify-items-center gap-3 text-center"><h1 className="text-h2 font-h2 text-ink">Akun belum bisa dimuat</h1><Button onClick={() => void query.refetch()}>Coba lagi</Button></Card></section>;
+    return <section role="alert" className="mx-auto grid max-w-md place-items-center p-4"><Card className="grid justify-items-center gap-3 text-center"><h1 className="text-h2 font-h2 text-ink">{t("accountsLoadError")}</h1><Button onClick={() => void query.refetch()}>{t("commonRetry")}</Button></Card></section>;
   }
   const { accounts, transactions } = query.data;
   return (
     <main className="flowt-page flowt-page--wide">
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2"><Button asChild variant="ghost" size="sm" className="shrink-0 px-2"><Link href="/home" aria-label="Kembali ke Home"><ArrowLeft aria-hidden="true" /></Link></Button><h1 className="text-h1 font-h1 text-ink">Akun</h1></div>
-        <Button asChild leftIcon={<Plus aria-hidden="true" />}><Link href="/accounts/new">Tambah akun</Link></Button>
+        <div className="flex min-w-0 items-center gap-2"><Button asChild variant="ghost" size="sm" className="shrink-0 px-2"><Link href="/home" aria-label={t("transactionBackHome")}><ArrowLeft aria-hidden="true" /></Link></Button><h1 className="text-h1 font-h1 text-ink">{t("accountsTitle")}</h1></div>
+        <Button asChild leftIcon={<Plus aria-hidden="true" />}><Link href="/accounts/new">{t("accountAdd")}</Link></Button>
       </header>
       {accounts.length === 0 ? (
-        <Card className="grid justify-items-center gap-3 py-10 text-center"><h2 className="text-h2 font-h2 text-ink">Belum ada akun</h2><p className="text-body-sm text-muted">Tambahkan akun untuk mulai mencatat dan menghitung saldo.</p><Button asChild><Link href="/accounts/new">Tambah akun</Link></Button></Card>
+        <Card className="grid justify-items-center gap-3 py-10 text-center"><h2 className="text-h2 font-h2 text-ink">{t("accountEmptyTitle")}</h2><p className="text-body-sm text-muted">{t("accountEmptyDescription")}</p><Button asChild><Link href="/accounts/new">{t("accountAdd")}</Link></Button></Card>
       ) : (
         <ul className="grid gap-3 sm:grid-cols-2">
           {accounts.map((account) => (
@@ -44,6 +47,6 @@ export function AccountsDashboard() {
 }
 
 export function accountType(type: string) {
-  const labels: Record<string, string> = { bank: "Bank", ewallet: "E-wallet", cash: "Tunai", investment: "Investasi", credit: "Kartu kredit", other: "Lainnya" };
-  return labels[type] ?? "Lainnya";
+  const keys: Record<string, Parameters<typeof translate>[1]> = { bank: "accountTypeBank", ewallet: "accountTypeWallet", cash: "accountTypeCash", investment: "accountTypeInvestment", credit: "accountTypeCredit", other: "accountTypeOther" };
+  return translate("id", keys[type] ?? "accountTypeOther");
 }

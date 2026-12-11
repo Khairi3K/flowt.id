@@ -101,6 +101,12 @@ test("menambah alokasi, menawarkan kenaikan total, lalu menghapus alokasi ke tan
   const uncategorized = page.getByRole("link", { name: /Budget tanpa kategori/ });
   await expect(uncategorized).toContainText("Rp80.000");
   await expect(uncategorized).toContainText("Rp1.000.000");
+  const financialRows = uncategorized.locator("span.grid > span");
+  const spentValue = await financialRows.nth(1).boundingBox();
+  const limitValue = await financialRows.nth(3).boundingBox();
+  expect(spentValue).not.toBeNull();
+  expect(limitValue).not.toBeNull();
+  expect(Math.abs(spentValue!.x - limitValue!.x)).toBeLessThan(1);
   await noSeriousA11y(page);
 });
 

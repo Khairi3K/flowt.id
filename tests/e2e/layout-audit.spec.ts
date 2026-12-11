@@ -110,7 +110,7 @@ async function auditRoute(page: Page, target: string, viewport: (typeof viewport
       add(counts.fontSize, style.fontSize);
       add(counts.radius, style.borderRadius);
       add(counts.shadow, style.boxShadow);
-      const autoCentered = node.classList.contains("mx-auto");
+      const autoCentered = node.classList.contains("mx-auto") || node.classList.contains("bottom-nav__list") || node.classList.contains("add-experience");
       for (const value of [style.paddingTop, style.paddingRight, style.paddingBottom, style.paddingLeft, style.marginTop, ...(autoCentered ? [] : [style.marginRight, style.marginLeft]), style.marginBottom, style.rowGap, style.columnGap]) add(counts.spacing, value);
     }
     const fontScale = new Set(["12px", "14px", "16px", "20px", "24px", "28px", "32px", "36px"]);
@@ -122,7 +122,7 @@ async function auditRoute(page: Page, target: string, viewport: (typeof viewport
     const spacingSamples = visible.flatMap((node) => {
       if (isScreenReaderOnly(node) || node.closest("svg")) return [];
       const style = getComputedStyle(node);
-      const autoCentered = node.classList.contains("mx-auto");
+      const autoCentered = node.classList.contains("mx-auto") || node.classList.contains("bottom-nav__list") || node.classList.contains("add-experience");
       const details = ["paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "marginTop", "marginBottom", "rowGap", "columnGap"] as const;
       const horizontalMargins = autoCentered ? [] : ["marginRight", "marginLeft"] as const;
       return [...details, ...horizontalMargins].flatMap((property) => {
@@ -219,6 +219,10 @@ test("audit seluruh route, layout, dan axe pada viewport utama", async ({ browse
 
   const publicContext: BrowserContext = await browser.newContext({ viewport: viewports[1] });
   const publicPage = await publicContext.newPage();
+  await publicPage.addInitScript(() => {
+    const authRoute = ["/login", "/masuk", "/daftar", "/lupa-password"].includes(window.location.pathname);
+    localStorage.setItem("flowt:onboarding:v1", String(authRoute));
+  });
   await publicPage.addInitScript(() => {
     (window as Window & { __flowtCLS?: number }).__flowtCLS = 0;
     new PerformanceObserver((list) => {

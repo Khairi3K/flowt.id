@@ -445,7 +445,7 @@ body:has(.assistant-page--embedded) .side-nav,
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.bottom-nav__expense-short { display: none; }
+.bottom-nav__expense-short, .bottom-nav__transactions-short { display: none; }
 .bottom-nav__active {
   color: white;
   font-weight: 600;
@@ -544,8 +544,8 @@ body:has(.assistant-page--embedded) .side-nav,
   .bottom-nav__add:active { transform: none; }
 }
 @media (max-width: 399px) {
-  .bottom-nav__expense-long { display: none; }
-  .bottom-nav__expense-short { display: inline; }
+  .bottom-nav__expense-long, .bottom-nav__transactions-long { display: none; }
+  .bottom-nav__expense-short, .bottom-nav__transactions-short { display: inline; }
 }
 @media (min-width: 1024px) {
   .app-shell-content {

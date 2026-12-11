@@ -1,9 +1,10 @@
 "use client";
 import { addMonths, format, parseISO } from "date-fns";
-import { id } from "date-fns/locale";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { jakartaDate } from "@/lib/dates";
 import { IconButton } from "@/components/ui/icon-button";
+import { translate } from "@/i18n/use-t";
+import { formatLocalDate } from "@/lib/dates";
 interface MonthSwitcherProps {
   month: string;
   onMonthChange: (month: string) => void;
@@ -17,8 +18,8 @@ export function MonthSwitcher({
   onMonthChange,
   currentMonth = jakartaDate().slice(0, 7),
   compact = false,
-  previousLabel = "Bulan sebelumnya",
-  nextLabel = "Bulan berikutnya",
+  previousLabel = translate("id", "monthPrevious"),
+  nextLabel = translate("id", "monthNext"),
 }: MonthSwitcherProps) {
   const date = parseISO(`${month}-01`);
   const nextMonth = format(addMonths(date, 1), "yyyy-MM");
@@ -32,7 +33,7 @@ export function MonthSwitcher({
         <ChevronLeft className="size-icon-md" aria-hidden="true" />
       </IconButton>
       <p aria-live="polite" className={`min-w-0 text-center font-title text-ink ${compact ? "text-body-sm sm:text-title" : "text-title"}`}>
-        {format(date, "MMMM yyyy", { locale: id })}
+        {formatLocalDate(`${month}-01`, "MMMM yyyy")}
       </p>
       <IconButton
         label={nextLabel}

@@ -27,10 +27,10 @@ import { categoryName } from "@/i18n/category-names";
 
 const t = (key: Parameters<typeof translate>[1], values?: Record<string, string | number>) => translate("id", key, values);
 
-const types: { value: TransactionType; label: string }[] = [
-  { value: "expense", label: "Pengeluaran" },
-  { value: "income", label: "Pemasukan" },
-  { value: "transfer", label: "Transfer" },
+const types: { value: TransactionType; labelKey: Parameters<typeof translate>[1] }[] = [
+  { value: "expense", labelKey: "transactionExpense" },
+  { value: "income", labelKey: "transactionIncome" },
+  { value: "transfer", labelKey: "transactionTransfer" },
 ];
 
 export function ManualTransactionForm({ data, today, transaction, relatedFee, onSaved, onCancel, embedded = false }: { data: AppData; today: string; transaction?: Transaction; relatedFee?: Transaction; onSaved?: () => void; onCancel?: () => void; embedded?: boolean }) {
@@ -165,14 +165,14 @@ export function ManualTransactionForm({ data, today, transaction, relatedFee, on
     <div className={embedded ? "w-full" : "min-h-dvh w-full bg-canvas"}>
       {!embedded && <header className="bg-primary text-on-primary px-4 pb-8 pt-3 sm:mx-auto sm:max-w-2xl sm:rounded-b-card sm:px-6">
         <div className="flex items-center justify-between gap-3">
-          <Link href="/home" className="inline-flex min-h-11 items-center rounded-row px-3 font-title text-on-primary focus-visible:outline-on-primary focus-visible:outline-2">Kembali</Link>
-          <h1 className="text-title font-title">{transaction ? "Ubah transaksi" : "Tambah transaksi"}</h1>
+          <Link href="/home" className="inline-flex min-h-11 items-center rounded-row px-3 font-title text-on-primary focus-visible:outline-on-primary focus-visible:outline-2">{t("transactionBackHome")}</Link>
+          <h1 className="text-title font-title">{transaction ? t("transactionEditTitle") : t("transactionAddTitle")}</h1>
           <span aria-hidden="true" className="size-11" />
         </div>
       </header>}
       <form id={embedded ? "manual-transaction-form" : undefined} onSubmit={form.handleSubmit(onSubmit)} noValidate className={embedded ? "manual-transaction-form manual-transaction-form--sticky grid gap-4" : "relative mx-auto -mt-4 grid w-full max-w-2xl gap-5 rounded-t-panel bg-surface px-4 pb-8 pt-5 shadow-card sm:rounded-panel sm:p-6"}>
-        {!transaction && <div role="group" aria-label="Jenis transaksi" className="grid grid-cols-3 gap-2 rounded-control bg-canvas p-1">
-          {types.map(({ value, label }) => (
+        {!transaction && <div role="group" aria-label={t("addTransactionTabs")} className="grid grid-cols-3 gap-2 rounded-control bg-canvas p-1">
+          {types.map(({ value, labelKey }) => (
             <button
               key={value}
               type="button"
@@ -180,61 +180,61 @@ export function ManualTransactionForm({ data, today, transaction, relatedFee, on
               onClick={() => changeType(value)}
               className={`min-h-control-md rounded-control px-2 text-body-sm font-title focus-visible:outline-focus focus-visible:outline-2 ${type === value ? "bg-primary text-on-primary" : "text-muted hover:bg-surface"}`}
             >
-              {label}
+              {t(labelKey)}
             </button>
           ))}
         </div>}
-        {transaction && <p className="text-body-sm text-muted">Jenis transaksi tidak dapat diubah setelah dibuat.</p>}
+        {transaction && <p className="text-body-sm text-muted">{t("transactionImmutableType")}</p>}
 
         <Controller
           control={form.control}
           name="amountMinor"
           render={({ field }) => (
             <div>
-              <AmountInput label="Nominal transaksi" currency={currency} valueMinor={field.value} onValueChange={field.onChange} disabled={Boolean(selectedBillId)} error={errors.amountMinor?.message} />
+              <AmountInput label={t("transactionAmount")} currency={currency} valueMinor={field.value} onValueChange={field.onChange} disabled={Boolean(selectedBillId)} error={errors.amountMinor?.message} />
             </div>
           )}
         />
 
         {type === "transfer" ? (
           <div className="grid gap-4 sm:grid-cols-2">
-            <SelectField label="Akun asal" error={errors.fromAccountId?.message} {...form.register("fromAccountId")} value={fromAccountId}>
-              <option value="">Pilih akun asal</option>
+            <SelectField label={t("transactionFromAccount")} error={errors.fromAccountId?.message} {...form.register("fromAccountId")} value={fromAccountId}>
+              <option value="">{t("transactionChooseFromAccount")}</option>
               {data.accounts.map((item) => <option key={item.id} value={item.id}>{item.name} ({item.currency})</option>)}
             </SelectField>
-            <SelectField label="Akun tujuan" error={errors.toAccountId?.message} {...form.register("toAccountId")} value={toAccountId}>
-              <option value="">Pilih akun tujuan</option>
+            <SelectField label={t("transactionToAccount")} error={errors.toAccountId?.message} {...form.register("toAccountId")} value={toAccountId}>
+              <option value="">{t("transactionChooseToAccount")}</option>
               {data.accounts.map((item) => <option key={item.id} value={item.id}>{item.name} ({item.currency})</option>)}
             </SelectField>
             {errors.toAccountId?.message && <p role="alert" className="text-body-sm text-danger sm:col-span-2">{errors.toAccountId.message}</p>}
-            {currencyMismatch && <p role="alert" className="text-body-sm text-danger sm:col-span-2">Transfer antar mata uang berbeda belum didukung.</p>}
+            {currencyMismatch && <p role="alert" className="text-body-sm text-danger sm:col-span-2">{t("transactionCurrencyTransferUnavailable")}</p>}
           </div>
         ) : (
           <div className="grid gap-4 sm:grid-cols-2">
-            <SelectField label="Akun" error={errors.accountId?.message} {...form.register("accountId", {
+            <SelectField label={t("transactionAccount")} error={errors.accountId?.message} {...form.register("accountId", {
               onChange: (event) => {
                 const selected = data.accounts.find((item) => item.id === event.target.value);
                 const bill = selectedBillId ? data.bills.find((item) => item.id === selectedBillId) : undefined;
                 if (bill && bill.accountId !== selected?.id) form.setValue("billId", "", { shouldValidate: true });
               },
             })} value={selectedAccountId}>
-              <option value="">Pilih akun</option>
+              <option value="">{t("transactionChooseAccount")}</option>
               {data.accounts.map((item) => <option key={item.id} value={item.id}>{item.name} ({item.currency})</option>)}
             </SelectField>
-            <SelectField label="Kategori" error={errors.categoryId?.message} recentValues={recentCategories} onCreateOption={createCategory} {...form.register("categoryId")} value={selectedCategoryId}>
-              <option value="">Pilih kategori</option>
+            <SelectField label={t("transactionCategory")} error={errors.categoryId?.message} recentValues={recentCategories} onCreateOption={createCategory} {...form.register("categoryId")} value={selectedCategoryId}>
+              <option value="">{t("transactionChooseCategory")}</option>
               {categoriesFor(type).map((category) => <option key={category.id} value={category.id} data-icon={category.icon} data-kind={category.kind} data-group={categoryGroup(category.id) ?? "other"}>{categoryName(category.id, category.name)}</option>)}
             </SelectField>
             <Input
-              label={type === "income" ? "Sumber pemasukan" : "Merchant"}
-              placeholder={type === "income" ? "Contoh: Freelance" : "Contoh: Indomaret"}
+              label={type === "income" ? t("transactionIncomeSource") : t("transactionMerchant")}
+              placeholder={type === "income" ? t("transactionExampleFreelance") : t("transactionExampleMerchant")}
               autoComplete="off"
               error={errors.merchant?.message}
               {...form.register("merchant")}
             />
             {suggestedCategory && suggestedCategory.id !== selectedCategoryId && <button type="button" onClick={() => form.setValue("categoryId", suggestedCategory.id, { shouldDirty: true, shouldValidate: true })} className="-mt-3 min-h-11 w-fit text-left text-body-sm font-title text-primary underline-offset-2 hover:underline">{t("categorySuggestionUse", { category: categoryName(suggestedCategory.id, suggestedCategory.name), merchant: merchantValue.trim() })}</button>}
             {type === "expense" && availableBills.length > 0 && (
-              <SelectField label="Bayar tagihan (opsional)" {...form.register("billId", {
+              <SelectField label={t("transactionBillOptional")} {...form.register("billId", {
                 onChange: (event) => {
                   const bill = data.bills.find((item) => item.id === event.target.value);
                   if (bill) {
@@ -245,7 +245,7 @@ export function ManualTransactionForm({ data, today, transaction, relatedFee, on
                   }
                 },
               })} value={selectedBillId}>
-                <option value="">Tidak ada</option>
+                <option value="">{t("transactionNoBill")}</option>
                 {availableBills.map((bill) => <option key={bill.id} value={bill.id}>{bill.name} · {formatLocalDate(bill.dueDate, "d MMM")} · {bill.currency}</option>)}
               </SelectField>
             )}
@@ -258,25 +258,25 @@ export function ManualTransactionForm({ data, today, transaction, relatedFee, on
             name="feeAmountMinor"
             render={({ field }) => (
               <div>
-                <AmountInput label="Biaya admin (opsional)" currency={currency} valueMinor={field.value} onValueChange={field.onChange} error={errors.feeAmountMinor?.message} />
+              <AmountInput label={t("transactionAdminFeeOptional")} currency={currency} valueMinor={field.value} onValueChange={field.onChange} error={errors.feeAmountMinor?.message} />
               </div>
             )}
           />
         )}
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <DateField label="Tanggal" error={form.formState.errors.date?.message} {...form.register("date")} value={selectedDate} />
-          <Textarea label="Catatan (opsional)" placeholder="Tambahkan catatan" rows={2} error={form.formState.errors.note?.message} {...form.register("note")} />
+          <DateField label={t("transactionDate")} error={form.formState.errors.date?.message} {...form.register("date")} value={selectedDate} />
+          <Textarea label={t("transactionNoteOptional")} placeholder={t("transactionAddNote")} rows={2} error={form.formState.errors.note?.message} {...form.register("note")} />
         </div>
         {error && <p role="alert" className="text-body-sm text-danger">{error}</p>}
         <div className={embedded ? "transaction-sticky-actions" : "grid grid-cols-2 gap-3"}>
-          <Button type="button" variant="outline" onClick={() => onCancel ? onCancel() : router.back()}>Batal</Button>
-          <Button type="submit" form={embedded ? "manual-transaction-form" : undefined} loading={saveTransaction.isPending || updateTransaction.isPending} disabled={!form.formState.isValid || currencyMismatch}>{transaction ? "Simpan perubahan" : "Simpan transaksi"}</Button>
+          <Button type="button" variant="outline" onClick={() => onCancel ? onCancel() : router.back()}>{t("commonCancel")}</Button>
+          <Button type="submit" form={embedded ? "manual-transaction-form" : undefined} loading={saveTransaction.isPending || updateTransaction.isPending} disabled={!form.formState.isValid || currencyMismatch}>{transaction ? t("transactionSaveChanges") : t("transactionSave")}</Button>
         </div>
-        {type !== "transfer" && !account && <p className="text-caption text-danger">Pilih akun untuk melihat mata uangnya.</p>}
+        {type !== "transfer" && !account && <p className="text-caption text-danger">{t("transactionChooseAccountCurrency")}</p>}
         {type === "transfer" && fromAccountId && toAccountId && <p className="sr-only">Akun transfer harus memakai mata uang yang sama.</p>}
       </form>
-      {account && <p className="text-caption text-muted text-center">Nominal dicatat dalam {currency}. Hari ini: {formatLocalDate(today, "d MMMM yyyy")}.</p>}
+      {account && <p className="text-caption text-muted text-center">{t("transactionAmountDateHelp", { currency, date: formatLocalDate(today, "d MMMM yyyy") })}</p>}
     </div>
   );
 }

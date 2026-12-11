@@ -49,8 +49,16 @@ for (const route of routes) {
 }
 
 const rubricText = existsSync(rubricPath) ? readFileSync(rubricPath, "utf8") : "";
-const missingRubric = routes.filter(({ route }) => !rubricText.includes(`| ${route} |`)).map(({ route }) => route);
-const complete = missingCells === 0 && duplicateLocaleCells === 0 && missingRubric.length === 0;
+const rubricRows = new Map(rubricText.split(/\r?\n/).filter((line) => line.startsWith("| /")).map((line) => {
+  const cells = line.split("|").slice(1, -1).map((cell) => cell.trim());
+  return [cells[0], cells.slice(1, 11)];
+}));
+const missingRubric = routes.filter(({ route }) => !rubricRows.has(route)).map(({ route }) => route);
+const unscoredRubric = routes.filter(({ route }) => {
+  const scores = rubricRows.get(route);
+  return !scores || scores.length !== 10 || scores.some((score) => !/^[0-5]$/.test(score));
+}).map(({ route }) => route);
+const complete = missingCells === 0 && duplicateLocaleCells === 0 && missingRubric.length === 0 && unscoredRubric.length === 0;
 const result = {
   generatedAt: new Date().toISOString(),
   requiredViewports,
@@ -60,9 +68,10 @@ const result = {
   missingScreenshotCells: missingCells,
   duplicateLocaleCells,
   missingRubricRoutes: missingRubric,
+  unscoredRubricRoutes: unscoredRubric,
   complete,
   routes,
 };
 writeFileSync(coveragePath, `${JSON.stringify(result, null, 2)}\n`);
-console.log(`UX-4 coverage: ${routes.length} routes, ${result.expectedScreenshotCells - missingCells} screenshot cells present, ${missingCells} missing, ${duplicateLocaleCells} reused across locales, ${missingRubric.length} rubric routes missing; ${complete ? "complete" : "incomplete"}.`);
+console.log(`UX-4 coverage: ${routes.length} routes, ${result.expectedScreenshotCells - missingCells} screenshot cells present, ${missingCells} missing, ${duplicateLocaleCells} reused across locales, ${missingRubric.length} rubric routes absent, ${unscoredRubric.length} unscored; ${complete ? "complete" : "incomplete"}.`);
 if (process.env.UX4_REQUIRE_FULL_COVERAGE === "1" && !complete) process.exitCode = 1;

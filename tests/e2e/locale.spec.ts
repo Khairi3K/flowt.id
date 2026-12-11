@@ -10,6 +10,11 @@ test("language preference updates immediately and survives reload", async ({ pag
   await page.getByRole("button", { name: "English" }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.getByRole("heading", { name: "Preferences and reminders" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Transactions" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Main navigation" })).toContainText("Activity");
+  await page.goto("/budget");
+  await expect(page.getByText(/(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}/)).toBeVisible();
+  await page.goto("/settings");
   await expect.poll(() => page.evaluate(() => document.cookie)).toContain("flowt-locale=en");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");

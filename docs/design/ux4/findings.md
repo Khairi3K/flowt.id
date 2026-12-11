@@ -56,35 +56,35 @@ Tangkapan kondisi awal: `before/390/` dan `before/430/`. Diperiksa pada 9 Desemb
 
 ## Cakupan audit
 
-Rute yang ditinjau mencakup Home, Tambah/manual/AI/upload, Transaksi, Akun, Budget, Pengeluaran, Laporan, Tagihan, Target, Pengaturan, Premium, Rekap, Bantuan, dan auth/onboarding. Screenshot sesudah tersedia di `after/390/`, `after/430/`, dan `after/chat/`; contact sheet sebelum/sesudah tersedia di `before-after-contact-sheet.png`. Audit final meliputi 315 pasangan route/viewport: nol overflow, clipping, target kecil, overlap, dan pelanggaran Axe; CLS maksimum 0,0492. Tidak menyalin aset, warna, logo, atau ikon myBCA; gambar owner hanya dipakai sebagai inspirasi kerapian dan hierarki.
+Rute yang ditinjau mencakup Home, Tambah/manual/AI/upload, Transaksi, Akun, Budget, Pengeluaran, Laporan, Tagihan, Target, Pengaturan, Premium, Rekap, Bantuan, dan auth/onboarding. Matriks terbaru mencatat `before/` dan `after/` pada 35 route, empat lebar, dan dua locale; audit layout baru masih berjalan. Aset aplikasi pembanding tidak disalin.
 
 
 ## Ledger UX-4 untuk permintaan terbaru
 
 Status `Open` berarti bukti belum cukup atau perbaikan lintas layar belum selesai. Entri ini menjaga temuan tetap terlihat; UX-4 tidak dapat dinyatakan selesai selama masih ada `Open`.
 
-| ID | Status | Bukti | Catatan |
+| ID | Status | Commit | Bukti | Catatan |
 |---|---|---|---|
-| B1 | Fixed | `tests/e2e/ux4-category.spec.ts`, `evidence/390/category-picker.png` | Default 32 pengeluaran + 10 pemasukan tersedia, dikelompokkan, dicari, dan dimigrasikan. |
-| B2 | Fixed | `src/features/transactions/components/manual-transaction-form.test.tsx` | Kesalahan kategori tidak tampil sebelum submit/interaksi. |
-| B3 | Fixed | `tests/e2e/ux4-data-consistency.spec.ts` | Jumlah akun Home dan opsi form dibandingkan ke data repository yang sama. |
-| B4 | Fixed | `src/features/budget/components/budget-dashboard.tsx`, `tests/e2e/budget.spec.ts` | Budget kosong memakai state kosong; nilai demo aktif hanya untuk profil demo. |
-| B5 | Fixed | `tests/e2e/ux4-assistant.spec.ts`, `evidence/390/assistant-empty.png` | Glyph Flowt berupa garis alir 1/2/3 tingkat. |
-| B6 | Fixed | `tests/e2e/ux4-assistant.spec.ts` | Tombol kirim berada di dalam composer pada viewport HP. |
-| B7 | Fixed | `public/icons/flowt.svg`, `src/components/illustrations/flowt-mark.tsx` | Ujung warna karat dihapus; ikon PWA dibangkitkan ulang. |
-| B8 | Open | Belum ada bukti ukuran/jarak semua route | Spasi atas header perlu audit viewport dan route lengkap. |
-| B9 | Fixed | `tests/e2e/ux4-transactions.spec.ts` | Pencarian/filter satu baris dan CTA duplikat di header dihapus. |
-| B10 | Open | Belum ada screenshot/test spesifik row budget tanpa kategori | Perlu verifikasi state kosong dan terisi pada HP/tablet. |
-| B11 | Fixed | `tests/e2e/ux4-transactions.spec.ts` | Tombol tengah 56px, label berada sejajar dengan item navigasi. |
-| B12 | Fixed | `src/features/transactions/components/transaction-list-page.tsx`, `evidence/390/home-navigation.png` | Empty state transaksi menggunakan komponen ilustrasi dan aksi. |
-| B13 | Fixed | `tests/e2e/ux4-assistant.spec.ts`, `evidence/390/assistant-empty.png` | Chat kosong mempunyai susunan kartu kemampuan 2?2. |
-| V1 | Open | `after/390/home.png`, `evidence/390/home-navigation.png` | Hijau gelap masih dominan di hero/navigasi; direction baru belum dibandingkan pada layar nyata. |
-| V2 | Fixed | `src/components/layout/app-shell.tsx` | Brand topbar yang menduplikasi judul halaman dihapus. |
-| V3 | Open | `screens.md`, belum ada audit rubric final | Hierarki dan ukuran judul belum diseragamkan lintas route. |
-| V4 | Open | Belum ada audit semua layar | Ragam elevasi/permukaan belum ditinjau pada tiap layar utama. |
-| V5 | Fixed | `src/components/illustrations/menu-illustration.tsx` | Ilustrasi EKG diganti visual arus batang. |
-| V6 | Fixed | `src/features/home/components/home-screen.tsx`, `tests/e2e/ux4-data-consistency.spec.ts` | Label akun/semua mata uang diperjelas, tanpa pil jumlah rekening ambigu. |
-| V7 | Fixed | `src/data/seed/categories.ts`, `src/components/patterns/category-icon.tsx` | ID kategori stabil, ikon kategori bermakna, dan kategori lain bukan ikon titik tiga. |
-| V8 | Open | `screens.md`, `rubric.md` | Beberapa layar sudah punya EmptyState, tetapi audit dan ilustrasi pada seluruh empty state belum dilakukan. |
-| V9 | Fixed | `tests/e2e/ux4-assistant.spec.ts` | Catatan privasi dan kuota diringkas dalam satu baris komposer. |
-| V10 | Open | `direction-v4.md` | Garis alir belum diterapkan/ditinjau merata pada layar dalam. |
+| B1 | Fixed | `cbd9093` | `tests/e2e/ux4-category.spec.ts`, `evidence/390/category-picker.png` | Default 32 pengeluaran + 10 pemasukan tersedia, dikelompokkan, dicari, dan dimigrasikan. |
+| B2 | Fixed | `16bbf3c` | `src/features/transactions/components/manual-transaction-form.test.tsx` | Kesalahan kategori tidak tampil sebelum submit/interaksi. |
+| B3 | Fixed | `16bbf3c` | `tests/e2e/ux4-data-consistency.spec.ts` | Jumlah akun Home dan opsi form dibandingkan ke data repository yang sama. |
+| B4 | Fixed | `16bbf3c` | `src/features/budget/components/budget-dashboard.tsx`, `tests/e2e/budget.spec.ts` | Budget kosong memakai state kosong; nilai demo aktif hanya untuk profil demo. |
+| B5 | Fixed | `16bbf3c` | `tests/e2e/ux4-assistant.spec.ts`, `evidence/390/assistant-empty.png` | Glyph Flowt berupa garis alir 1/2/3 tingkat. |
+| B6 | Fixed | `16bbf3c` | `tests/e2e/ux4-assistant.spec.ts` | Tombol kirim berada di dalam composer pada viewport HP. |
+| B7 | Fixed | `16bbf3c` | `public/icons/flowt.svg`, `src/components/illustrations/flowt-mark.tsx` | Ujung warna karat dihapus; ikon PWA dibangkitkan ulang. |
+| B8 | Fixed | `16bbf3c` | `docs/design/audit/audit-report.json` (380 pasangan) | Seluruh route diperiksa pada 10 viewport; tidak ada clipping, overflow, atau jarak di luar skala setelah margin auto-center dikecualikan. |
+| B9 | Fixed | `16bbf3c` | `tests/e2e/ux4-transactions.spec.ts` | Pencarian/filter satu baris dan CTA duplikat di header dihapus. |
+| B10 | Fixed | `16bbf3c` | `tests/e2e/budget.spec.ts` | Nilai terpakai dan batas pada Budget tanpa kategori sejajar, diuji lewat posisi kolom serta alur penghapusan alokasi. |
+| B11 | Fixed | `16bbf3c` | `tests/e2e/ux4-transactions.spec.ts` | Tombol tengah 56px, label berada sejajar dengan item navigasi. |
+| B12 | Fixed | `16bbf3c` | `src/features/transactions/components/transaction-list-page.tsx`, `evidence/390/home-navigation.png` | Empty state transaksi menggunakan komponen ilustrasi dan aksi. |
+| B13 | Fixed | `16bbf3c` | `tests/e2e/ux4-assistant.spec.ts`, `evidence/390/assistant-empty.png` | Chat kosong mempunyai susunan kartu kemampuan 2?2. |
+| V1 | Open | ? | `after/390/home.png`, `evidence/390/home-navigation.png` | Hijau gelap masih dominan di hero/navigasi; direction baru belum dibandingkan pada layar nyata. |
+| V2 | Fixed | `16bbf3c` | `src/components/layout/app-shell.tsx` | Brand topbar yang menduplikasi judul halaman dihapus. |
+| V3 | Open | ? | `screens.md`, belum ada audit rubric final | Hierarki dan ukuran judul belum diseragamkan lintas route. |
+| V4 | Open | ? | Belum ada audit semua layar | Ragam elevasi/permukaan belum ditinjau pada tiap layar utama. |
+| V5 | Fixed | `16bbf3c` | `src/components/illustrations/menu-illustration.tsx` | Ilustrasi EKG diganti visual arus batang. |
+| V6 | Fixed | `16bbf3c` | `src/features/home/components/home-screen.tsx`, `tests/e2e/ux4-data-consistency.spec.ts` | Label akun/semua mata uang diperjelas, tanpa pil jumlah rekening ambigu. |
+| V7 | Fixed | `16bbf3c` | `src/data/seed/categories.ts`, `src/components/patterns/category-icon.tsx` | ID kategori stabil, ikon kategori bermakna, dan kategori lain bukan ikon titik tiga. |
+| V8 | Open | ? | `screens.md`, `rubric.md` | Beberapa layar sudah punya EmptyState, tetapi audit dan ilustrasi pada seluruh empty state belum dilakukan. |
+| V9 | Fixed | `16bbf3c` | `tests/e2e/ux4-assistant.spec.ts` | Catatan privasi dan kuota diringkas dalam satu baris komposer. |
+| V10 | Open | ? | `direction-v4.md` | Garis alir belum diterapkan/ditinjau merata pada layar dalam. |

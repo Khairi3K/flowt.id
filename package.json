@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "design:check": "node scripts/check-design-tokens.mjs",
     "ux4:coverage": "node scripts/generate-ux4-coverage.mjs",
+    "ux4:capture": "node scripts/capture-ux4-matrix.mjs",
     "format": "prettier --write .",
     "test": "vitest run",
     "test:e2e": "playwright test",

@@ -1,11 +1,11 @@
 import { BarChart3, House, Plus, ReceiptText, WalletCards, type LucideIcon } from "lucide-react";
 
-export const mainNavItems: readonly { href: string; label: string; shortLabel?: string; Icon: LucideIcon; add?: boolean }[] = [
-  { href: "/home", label: "Home", Icon: House },
-  { href: "/expenses", label: "Pengeluaran", shortLabel: "Biaya", Icon: BarChart3 },
-  { href: "/add", label: "Tambah", Icon: Plus, add: true },
-  { href: "/budget", label: "Budget", Icon: WalletCards },
-  { href: "/transactions", label: "Transaksi", Icon: ReceiptText },
+export const mainNavItems: readonly { href: string; label: "home" | "expenses" | "add" | "budget" | "transactions"; Icon: LucideIcon; add?: boolean }[] = [
+  { href: "/home", label: "home", Icon: House },
+  { href: "/expenses", label: "expenses", Icon: BarChart3 },
+  { href: "/add", label: "add", Icon: Plus, add: true },
+  { href: "/budget", label: "budget", Icon: WalletCards },
+  { href: "/transactions", label: "transactions", Icon: ReceiptText },
 ];
 
 export function isMainNavActive(pathname: string, href: string) {

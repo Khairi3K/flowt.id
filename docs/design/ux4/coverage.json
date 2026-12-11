@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T08:57:10.069Z",
+  "generatedAt": "2026-12-11T11:34:01.820Z",
   "requiredViewports": [
     360,
     390,
@@ -12,9 +12,46 @@
   ],
   "routeCount": 35,
   "expectedScreenshotCells": 560,
-  "missingScreenshotCells": 500,
-  "duplicateLocaleCells": 30,
+  "missingScreenshotCells": 0,
+  "duplicateLocaleCells": 0,
   "missingRubricRoutes": [],
+  "unscoredRubricRoutes": [
+    "/",
+    "/accounts",
+    "/accounts/:id",
+    "/accounts/new",
+    "/add",
+    "/add/review",
+    "/assistant",
+    "/bills",
+    "/bills/:billId",
+    "/budget",
+    "/budget/:budgetId",
+    "/daftar",
+    "/dev/components",
+    "/dev/directions",
+    "/dev/expenses-preview",
+    "/dev/home-preview",
+    "/dev/transactions-preview",
+    "/expenses",
+    "/help",
+    "/home",
+    "/login",
+    "/lupa-password",
+    "/masuk",
+    "/onboarding",
+    "/premium",
+    "/recap",
+    "/reports",
+    "/settings",
+    "/settings/about",
+    "/shared",
+    "/shared/view/:token",
+    "/targets",
+    "/transactions",
+    "/transactions/:id",
+    "/welcome"
+  ],
   "complete": false,
   "routes": [
     {
@@ -23,46 +60,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/root.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/root.en.png"
+            ]
           },
           "390": {
             "id": [
-              "docs/design/ux4/before/390/home.png"
+              "docs/design/ux4/before/390/root.id.png"
             ],
             "en": [
-              "docs/design/ux4/before/390/home.png"
+              "docs/design/ux4/before/390/root.en.png"
             ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/root.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/root.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/root.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/root.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/root.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/root.en.png"
+            ]
           },
           "390": {
             "id": [
-              "docs/design/ux4/after/390/home.png"
+              "docs/design/ux4/after/390/root.id.png"
             ],
             "en": [
-              "docs/design/ux4/after/390/home.png"
+              "docs/design/ux4/after/390/root.en.png"
             ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/root.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/root.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/root.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/root.en.png"
+            ]
           }
         }
       }
@@ -73,46 +134,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/accounts.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/accounts.en.png"
+            ]
           },
           "390": {
             "id": [
-              "docs/design/ux4/before/390/accounts.png"
+              "docs/design/ux4/before/390/accounts.id.png"
             ],
             "en": [
-              "docs/design/ux4/before/390/accounts.png"
+              "docs/design/ux4/before/390/accounts.en.png"
             ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/accounts.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/accounts.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/accounts.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/accounts.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/accounts.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/accounts.en.png"
+            ]
           },
           "390": {
             "id": [
-              "docs/design/ux4/after/390/accounts.png"
+              "docs/design/ux4/after/390/accounts.id.png"
             ],
             "en": [
-              "docs/design/ux4/after/390/accounts.png"
+              "docs/design/ux4/after/390/accounts.en.png"
             ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/accounts.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/accounts.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/accounts.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/accounts.en.png"
+            ]
           }
         }
       }
@@ -123,38 +208,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/accounts__id.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/accounts__id.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/390/accounts__id.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/accounts__id.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/accounts__id.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/accounts__id.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/accounts__id.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/accounts__id.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/accounts__id.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/accounts__id.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/390/accounts__id.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/accounts__id.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/accounts__id.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/accounts__id.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/accounts__id.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/accounts__id.en.png"
+            ]
           }
         }
       }
@@ -165,38 +282,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/accounts__new.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/accounts__new.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/390/accounts__new.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/accounts__new.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/accounts__new.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/accounts__new.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/accounts__new.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/accounts__new.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/accounts__new.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/accounts__new.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/390/accounts__new.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/accounts__new.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/accounts__new.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/accounts__new.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/accounts__new.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/accounts__new.en.png"
+            ]
           }
         }
       }
@@ -207,46 +356,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/add.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/add.en.png"
+            ]
           },
           "390": {
             "id": [
-              "docs/design/ux4/before/390/add.png"
+              "docs/design/ux4/before/390/add.id.png"
             ],
             "en": [
-              "docs/design/ux4/before/390/add.png"
+              "docs/design/ux4/before/390/add.en.png"
             ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/add.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/add.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/add.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/add.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/add.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/add.en.png"
+            ]
           },
           "390": {
             "id": [
-              "docs/design/ux4/after/390/add.png"
+              "docs/design/ux4/after/390/add.id.png"
             ],
             "en": [
-              "docs/design/ux4/after/390/add.png"
+              "docs/design/ux4/after/390/add.en.png"
             ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/add.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/add.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/add.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/add.en.png"
+            ]
           }
         }
       }
@@ -257,38 +430,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/add__review.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/add__review.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/390/add__review.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/add__review.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/add__review.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/add__review.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/add__review.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/add__review.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/add__review.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/add__review.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/390/add__review.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/add__review.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/add__review.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/add__review.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/add__review.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/add__review.en.png"
+            ]
           }
         }
       }
@@ -299,46 +504,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/assistant.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/assistant.en.png"
+            ]
           },
           "390": {
             "id": [
-              "docs/design/ux4/before/390/assistant.png"
+              "docs/design/ux4/before/390/assistant.id.png"
             ],
             "en": [
-              "docs/design/ux4/before/390/assistant.png"
+              "docs/design/ux4/before/390/assistant.en.png"
             ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/assistant.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/assistant.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/assistant.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/assistant.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/assistant.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/assistant.en.png"
+            ]
           },
           "390": {
             "id": [
-              "docs/design/ux4/after/390/assistant.png"
+              "docs/design/ux4/after/390/assistant.id.png"
             ],
             "en": [
-              "docs/design/ux4/after/390/assistant.png"
+              "docs/design/ux4/after/390/assistant.en.png"
             ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/assistant.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/assistant.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/assistant.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/assistant.en.png"
+            ]
           }
         }
       }
@@ -349,46 +578,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/bills.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/bills.en.png"
+            ]
           },
           "390": {
             "id": [
-              "docs/design/ux4/before/390/bills.png"
+              "docs/design/ux4/before/390/bills.id.png"
             ],
             "en": [
-              "docs/design/ux4/before/390/bills.png"
+              "docs/design/ux4/before/390/bills.en.png"
             ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/bills.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/bills.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/bills.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/bills.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/bills.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/bills.en.png"
+            ]
           },
           "390": {
             "id": [
-              "docs/design/ux4/after/390/bills.png"
+              "docs/design/ux4/after/390/bills.id.png"
             ],
             "en": [
-              "docs/design/ux4/after/390/bills.png"
+              "docs/design/ux4/after/390/bills.en.png"
             ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/bills.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/bills.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/bills.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/bills.en.png"
+            ]
           }
         }
       }
@@ -399,38 +652,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/bills__billId.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/bills__billId.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/390/bills__billId.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/bills__billId.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/bills__billId.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/bills__billId.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/bills__billId.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/bills__billId.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/bills__billId.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/bills__billId.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/390/bills__billId.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/bills__billId.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/bills__billId.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/bills__billId.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/bills__billId.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/bills__billId.en.png"
+            ]
           }
         }
       }
@@ -441,46 +726,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/budget.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/budget.en.png"
+            ]
           },
           "390": {
             "id": [
-              "docs/design/ux4/before/390/budget.png"
+              "docs/design/ux4/before/390/budget.id.png"
             ],
             "en": [
-              "docs/design/ux4/before/390/budget.png"
+              "docs/design/ux4/before/390/budget.en.png"
             ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/budget.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/budget.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/budget.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/budget.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/budget.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/budget.en.png"
+            ]
           },
           "390": {
             "id": [
-              "docs/design/ux4/after/390/budget.png"
+              "docs/design/ux4/after/390/budget.id.png"
             ],
             "en": [
-              "docs/design/ux4/after/390/budget.png"
+              "docs/design/ux4/after/390/budget.en.png"
             ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/budget.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/budget.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/budget.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/budget.en.png"
+            ]
           }
         }
       }
@@ -491,38 +800,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/budget__budgetId.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/budget__budgetId.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/390/budget__budgetId.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/budget__budgetId.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/budget__budgetId.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/budget__budgetId.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/budget__budgetId.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/budget__budgetId.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/budget__budgetId.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/budget__budgetId.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/390/budget__budgetId.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/budget__budgetId.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/budget__budgetId.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/budget__budgetId.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/budget__budgetId.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/budget__budgetId.en.png"
+            ]
           }
         }
       }
@@ -533,38 +874,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/daftar.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/daftar.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/390/daftar.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/daftar.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/daftar.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/daftar.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/daftar.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/daftar.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/daftar.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/daftar.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/390/daftar.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/daftar.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/daftar.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/daftar.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/daftar.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/daftar.en.png"
+            ]
           }
         }
       }
@@ -575,38 +948,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/dev__components.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/dev__components.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/390/dev__components.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/dev__components.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/dev__components.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/dev__components.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/dev__components.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/dev__components.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/dev__components.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/dev__components.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/390/dev__components.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/dev__components.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/dev__components.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/dev__components.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/dev__components.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/dev__components.en.png"
+            ]
           }
         }
       }
@@ -617,38 +1022,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/dev__directions.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/dev__directions.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/390/dev__directions.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/dev__directions.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/dev__directions.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/dev__directions.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/dev__directions.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/dev__directions.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/dev__directions.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/dev__directions.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/390/dev__directions.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/dev__directions.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/dev__directions.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/dev__directions.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/dev__directions.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/dev__directions.en.png"
+            ]
           }
         }
       }
@@ -659,38 +1096,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/dev__expenses-preview.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/dev__expenses-preview.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/390/dev__expenses-preview.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/dev__expenses-preview.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/dev__expenses-preview.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/dev__expenses-preview.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/dev__expenses-preview.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/dev__expenses-preview.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/dev__expenses-preview.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/dev__expenses-preview.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/390/dev__expenses-preview.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/dev__expenses-preview.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/dev__expenses-preview.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/dev__expenses-preview.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/dev__expenses-preview.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/dev__expenses-preview.en.png"
+            ]
           }
         }
       }
@@ -701,38 +1170,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/dev__home-preview.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/dev__home-preview.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/390/dev__home-preview.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/dev__home-preview.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/dev__home-preview.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/dev__home-preview.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/dev__home-preview.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/dev__home-preview.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/dev__home-preview.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/dev__home-preview.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/390/dev__home-preview.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/dev__home-preview.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/dev__home-preview.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/dev__home-preview.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/dev__home-preview.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/dev__home-preview.en.png"
+            ]
           }
         }
       }
@@ -743,38 +1244,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/dev__transactions-preview.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/dev__transactions-preview.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/390/dev__transactions-preview.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/dev__transactions-preview.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/dev__transactions-preview.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/dev__transactions-preview.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/dev__transactions-preview.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/dev__transactions-preview.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/dev__transactions-preview.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/dev__transactions-preview.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/390/dev__transactions-preview.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/dev__transactions-preview.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/dev__transactions-preview.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/dev__transactions-preview.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/dev__transactions-preview.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/dev__transactions-preview.en.png"
+            ]
           }
         }
       }
@@ -785,46 +1318,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/expenses.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/expenses.en.png"
+            ]
           },
           "390": {
             "id": [
-              "docs/design/ux4/before/390/expenses.png"
+              "docs/design/ux4/before/390/expenses.id.png"
             ],
             "en": [
-              "docs/design/ux4/before/390/expenses.png"
+              "docs/design/ux4/before/390/expenses.en.png"
             ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/expenses.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/expenses.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/expenses.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/expenses.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/expenses.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/expenses.en.png"
+            ]
           },
           "390": {
             "id": [
-              "docs/design/ux4/after/390/expenses.png"
+              "docs/design/ux4/after/390/expenses.id.png"
             ],
             "en": [
-              "docs/design/ux4/after/390/expenses.png"
+              "docs/design/ux4/after/390/expenses.en.png"
             ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/expenses.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/expenses.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/expenses.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/expenses.en.png"
+            ]
           }
         }
       }
@@ -835,46 +1392,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/help.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/help.en.png"
+            ]
           },
           "390": {
             "id": [
-              "docs/design/ux4/before/390/help.png"
+              "docs/design/ux4/before/390/help.id.png"
             ],
             "en": [
-              "docs/design/ux4/before/390/help.png"
+              "docs/design/ux4/before/390/help.en.png"
             ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/help.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/help.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/help.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/help.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/help.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/help.en.png"
+            ]
           },
           "390": {
             "id": [
-              "docs/design/ux4/after/390/help.png"
+              "docs/design/ux4/after/390/help.id.png"
             ],
             "en": [
-              "docs/design/ux4/after/390/help.png"
+              "docs/design/ux4/after/390/help.en.png"
             ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/help.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/help.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/help.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/help.en.png"
+            ]
           }
         }
       }
@@ -885,46 +1466,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/home.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/home.en.png"
+            ]
           },
           "390": {
             "id": [
-              "docs/design/ux4/before/390/home.png"
+              "docs/design/ux4/before/390/home.id.png"
             ],
             "en": [
-              "docs/design/ux4/before/390/home.png"
+              "docs/design/ux4/before/390/home.en.png"
             ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/home.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/home.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/home.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/home.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/home.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/home.en.png"
+            ]
           },
           "390": {
             "id": [
-              "docs/design/ux4/after/390/home.png"
+              "docs/design/ux4/after/390/home.id.png"
             ],
             "en": [
-              "docs/design/ux4/after/390/home.png"
+              "docs/design/ux4/after/390/home.en.png"
             ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/home.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/home.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/home.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/home.en.png"
+            ]
           }
         }
       }
@@ -935,38 +1540,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/login.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/login.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/390/login.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/login.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/login.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/login.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/login.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/login.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/login.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/login.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/390/login.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/login.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/login.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/login.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/login.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/login.en.png"
+            ]
           }
         }
       }
@@ -977,38 +1614,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/lupa-password.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/lupa-password.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/390/lupa-password.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/lupa-password.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/lupa-password.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/lupa-password.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/lupa-password.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/lupa-password.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/lupa-password.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/lupa-password.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/390/lupa-password.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/lupa-password.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/lupa-password.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/lupa-password.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/lupa-password.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/lupa-password.en.png"
+            ]
           }
         }
       }
@@ -1019,38 +1688,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/masuk.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/masuk.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/390/masuk.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/masuk.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/masuk.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/masuk.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/masuk.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/masuk.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/masuk.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/masuk.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/390/masuk.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/masuk.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/masuk.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/masuk.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/masuk.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/masuk.en.png"
+            ]
           }
         }
       }
@@ -1061,38 +1762,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/onboarding.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/onboarding.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/390/onboarding.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/onboarding.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/onboarding.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/onboarding.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/onboarding.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/onboarding.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/onboarding.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/onboarding.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/390/onboarding.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/onboarding.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/onboarding.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/onboarding.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/onboarding.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/onboarding.en.png"
+            ]
           }
         }
       }
@@ -1103,46 +1836,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/premium.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/premium.en.png"
+            ]
           },
           "390": {
             "id": [
-              "docs/design/ux4/before/390/premium.png"
+              "docs/design/ux4/before/390/premium.id.png"
             ],
             "en": [
-              "docs/design/ux4/before/390/premium.png"
+              "docs/design/ux4/before/390/premium.en.png"
             ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/premium.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/premium.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/premium.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/premium.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/premium.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/premium.en.png"
+            ]
           },
           "390": {
             "id": [
-              "docs/design/ux4/after/390/premium.png"
+              "docs/design/ux4/after/390/premium.id.png"
             ],
             "en": [
-              "docs/design/ux4/after/390/premium.png"
+              "docs/design/ux4/after/390/premium.en.png"
             ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/premium.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/premium.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/premium.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/premium.en.png"
+            ]
           }
         }
       }
@@ -1153,46 +1910,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/recap.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/recap.en.png"
+            ]
           },
           "390": {
             "id": [
-              "docs/design/ux4/before/390/recap.png"
+              "docs/design/ux4/before/390/recap.id.png"
             ],
             "en": [
-              "docs/design/ux4/before/390/recap.png"
+              "docs/design/ux4/before/390/recap.en.png"
             ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/recap.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/recap.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/recap.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/recap.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/recap.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/recap.en.png"
+            ]
           },
           "390": {
             "id": [
-              "docs/design/ux4/after/390/recap.png"
+              "docs/design/ux4/after/390/recap.id.png"
             ],
             "en": [
-              "docs/design/ux4/after/390/recap.png"
+              "docs/design/ux4/after/390/recap.en.png"
             ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/recap.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/recap.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/recap.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/recap.en.png"
+            ]
           }
         }
       }
@@ -1203,46 +1984,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/reports.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/reports.en.png"
+            ]
           },
           "390": {
             "id": [
-              "docs/design/ux4/before/390/reports.png"
+              "docs/design/ux4/before/390/reports.id.png"
             ],
             "en": [
-              "docs/design/ux4/before/390/reports.png"
+              "docs/design/ux4/before/390/reports.en.png"
             ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/reports.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/reports.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/reports.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/reports.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/reports.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/reports.en.png"
+            ]
           },
           "390": {
             "id": [
-              "docs/design/ux4/after/390/reports.png"
+              "docs/design/ux4/after/390/reports.id.png"
             ],
             "en": [
-              "docs/design/ux4/after/390/reports.png"
+              "docs/design/ux4/after/390/reports.en.png"
             ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/reports.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/reports.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/reports.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/reports.en.png"
+            ]
           }
         }
       }
@@ -1253,46 +2058,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/settings.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/settings.en.png"
+            ]
           },
           "390": {
             "id": [
-              "docs/design/ux4/before/390/settings.png"
+              "docs/design/ux4/before/390/settings.id.png"
             ],
             "en": [
-              "docs/design/ux4/before/390/settings.png"
+              "docs/design/ux4/before/390/settings.en.png"
             ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/settings.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/settings.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/settings.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/settings.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/settings.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/settings.en.png"
+            ]
           },
           "390": {
             "id": [
-              "docs/design/ux4/after/390/settings.png"
+              "docs/design/ux4/after/390/settings.id.png"
             ],
             "en": [
-              "docs/design/ux4/after/390/settings.png"
+              "docs/design/ux4/after/390/settings.en.png"
             ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/settings.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/settings.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/settings.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/settings.en.png"
+            ]
           }
         }
       }
@@ -1303,38 +2132,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/settings__about.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/settings__about.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/390/settings__about.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/settings__about.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/settings__about.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/settings__about.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/settings__about.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/settings__about.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/settings__about.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/settings__about.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/390/settings__about.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/settings__about.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/settings__about.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/settings__about.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/settings__about.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/settings__about.en.png"
+            ]
           }
         }
       }
@@ -1345,38 +2206,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/shared.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/shared.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/390/shared.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/shared.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/shared.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/shared.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/shared.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/shared.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/shared.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/shared.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/390/shared.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/shared.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/shared.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/shared.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/shared.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/shared.en.png"
+            ]
           }
         }
       }
@@ -1387,38 +2280,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/shared__view__token.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/shared__view__token.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/390/shared__view__token.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/shared__view__token.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/shared__view__token.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/shared__view__token.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/shared__view__token.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/shared__view__token.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/shared__view__token.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/shared__view__token.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/390/shared__view__token.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/shared__view__token.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/shared__view__token.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/shared__view__token.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/shared__view__token.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/shared__view__token.en.png"
+            ]
           }
         }
       }
@@ -1429,46 +2354,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/targets.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/targets.en.png"
+            ]
           },
           "390": {
             "id": [
-              "docs/design/ux4/before/390/targets.png"
+              "docs/design/ux4/before/390/targets.id.png"
             ],
             "en": [
-              "docs/design/ux4/before/390/targets.png"
+              "docs/design/ux4/before/390/targets.en.png"
             ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/targets.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/targets.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/targets.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/targets.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/targets.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/targets.en.png"
+            ]
           },
           "390": {
             "id": [
-              "docs/design/ux4/after/390/targets.png"
+              "docs/design/ux4/after/390/targets.id.png"
             ],
             "en": [
-              "docs/design/ux4/after/390/targets.png"
+              "docs/design/ux4/after/390/targets.en.png"
             ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/targets.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/targets.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/targets.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/targets.en.png"
+            ]
           }
         }
       }
@@ -1479,46 +2428,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/transactions.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/transactions.en.png"
+            ]
           },
           "390": {
             "id": [
-              "docs/design/ux4/before/390/transactions.png"
+              "docs/design/ux4/before/390/transactions.id.png"
             ],
             "en": [
-              "docs/design/ux4/before/390/transactions.png"
+              "docs/design/ux4/before/390/transactions.en.png"
             ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/transactions.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/transactions.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/transactions.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/transactions.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/transactions.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/transactions.en.png"
+            ]
           },
           "390": {
             "id": [
-              "docs/design/ux4/after/390/transactions.png"
+              "docs/design/ux4/after/390/transactions.id.png"
             ],
             "en": [
-              "docs/design/ux4/after/390/transactions.png"
+              "docs/design/ux4/after/390/transactions.en.png"
             ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/transactions.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/transactions.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/transactions.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/transactions.en.png"
+            ]
           }
         }
       }
@@ -1529,38 +2502,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/transactions__id.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/transactions__id.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/390/transactions__id.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/transactions__id.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/transactions__id.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/transactions__id.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/transactions__id.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/transactions__id.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/transactions__id.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/transactions__id.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/390/transactions__id.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/transactions__id.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/transactions__id.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/transactions__id.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/transactions__id.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/transactions__id.en.png"
+            ]
           }
         }
       }
@@ -1571,38 +2576,70 @@
       "screenshots": {
         "before": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/360/welcome.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/360/welcome.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/390/welcome.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/390/welcome.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/768/welcome.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/768/welcome.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/before/1280/welcome.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/before/1280/welcome.en.png"
+            ]
           }
         },
         "after": {
           "360": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/360/welcome.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/360/welcome.en.png"
+            ]
           },
           "390": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/390/welcome.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/390/welcome.en.png"
+            ]
           },
           "768": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/768/welcome.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/768/welcome.en.png"
+            ]
           },
           "1280": {
-            "id": [],
-            "en": []
+            "id": [
+              "docs/design/ux4/after/1280/welcome.id.png"
+            ],
+            "en": [
+              "docs/design/ux4/after/1280/welcome.en.png"
+            ]
           }
         }
       }

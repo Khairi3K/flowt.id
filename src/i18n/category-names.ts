@@ -1,3 +1,5 @@
+import { isPseudoLocale, pseudoLocalize } from "./pseudo";
+
 const idNames: Record<string, string> = {
   "exp-dining": "Makan di luar", "exp-groceries": "Belanja makanan", "exp-coffee": "Kopi & jajan", "exp-transit": "Transportasi umum", "exp-ride": "Ojek & taksi online", "exp-fuel": "BBM", "exp-toll-parking": "Tol & parkir", "exp-vehicle": "Servis kendaraan", "exp-utilities": "Listrik & air", "exp-internet": "Internet & TV", "exp-phone": "Pulsa & paket data", "exp-rent": "Sewa & KPR", "exp-home": "Perawatan rumah", "exp-online": "Belanja online", "exp-clothing": "Pakaian & aksesori", "exp-electronics": "Elektronik & gadget", "exp-personal": "Perawatan diri", "exp-health": "Kesehatan", "exp-fitness": "Olahraga", "exp-education": "Pendidikan", "exp-subscriptions": "Langganan digital", "exp-entertainment": "Hiburan & hobi", "exp-travel": "Liburan & perjalanan", "exp-family": "Anak & keluarga", "exp-pets": "Hewan peliharaan", "exp-gifts": "Hadiah & traktiran", "exp-giving": "Donasi, zakat & persembahan", "exp-loans": "Cicilan & utang", "exp-insurance": "Asuransi", "exp-tax": "Pajak", "exp-fees": "Biaya admin & bank", "exp-other": "Lainnya",
   "inc-salary": "Gaji", "inc-bonus": "Bonus & THR", "inc-freelance": "Freelance & proyek", "inc-business": "Usaha", "inc-investment": "Hasil investasi", "inc-interest": "Bunga & dividen", "inc-gifts": "Hadiah & angpao", "inc-sales": "Penjualan barang", "inc-refund": "Pengembalian dana & cashback", "inc-other": "Lainnya",
@@ -9,7 +11,12 @@ const enNames: Record<string, string> = {
 
 export function categoryName(id: string, fallback: string, locale: "id" | "en" = typeof document !== "undefined" && document.documentElement.lang === "en" ? "en" : "id"): string {
   const key = Object.keys(idNames).find((candidate) => id === candidate || id.endsWith(`_${candidate}`));
+  if (isPseudoLocale()) {
+    return pseudoLocalize(key ? enNames[key] ?? fallback : fallback);
+  }
   return key ? (locale === "en" ? enNames[key] : idNames[key]) ?? fallback : fallback;
 }
 
 export const defaultCategoryNames = { id: idNames, en: enNames } as const;
+
+\n

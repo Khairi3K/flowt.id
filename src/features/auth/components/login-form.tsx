@@ -61,7 +61,7 @@ export function LoginForm() {
           endAccessory={<IconButton label={showPassword ? t("authHidePassword") : t("authShowPassword")} className="border-0" onClick={() => setShowPassword((visible) => !visible)}>{showPassword ? <EyeOff className="size-icon-md" aria-hidden="true" /> : <Eye className="size-icon-md" aria-hidden="true" />}</IconButton>}
         />
         <div className="flex min-h-control-sm items-center justify-end">
-          <Link href="/lupa-password" className="text-body-sm font-title text-primary focus-visible:outline-focus rounded-row underline-offset-4 hover:underline focus-visible:outline-2">{t("authForgotLink")}</Link>
+          <Link href="/lupa-password" className="text-body-sm font-title text-primary focus-visible:outline-focus inline-flex min-h-control-sm items-center rounded-row underline-offset-4 hover:underline focus-visible:outline-2">{t("authForgotLink")}</Link>
         </div>
         {form.formState.errors.root?.server?.message && <p role="alert" aria-live="polite" className="text-body-sm text-danger">{form.formState.errors.root.server.message}</p>}
         <Button type="submit" size="lg" loading={login.isPending} fullWidth>{t("authLoginAction")}</Button>

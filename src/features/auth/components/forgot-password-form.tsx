@@ -30,7 +30,7 @@ export function ForgotPasswordForm() {
           {form.formState.errors.root?.server?.message && <p role="alert" aria-live="polite" className="text-body-sm text-danger">{form.formState.errors.root.server.message}</p>}
           <Button type="submit" size="lg" loading={reset.isPending} fullWidth>{t("authSendLink")}</Button>
         </form>
-        <Link href="/masuk" className="text-body-sm font-title text-primary text-center hover:underline">{t("authBackToLogin")}</Link>
+        <Link href="/masuk" className="text-body-sm font-title text-primary inline-flex min-h-control-sm items-center justify-center text-center hover:underline">{t("authBackToLogin")}</Link>
       </section>
     </main>
   );
