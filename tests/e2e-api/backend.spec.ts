@@ -6,8 +6,9 @@ type DataEnvelope = { data: AppData; revision: number };
 
 async function register(request: APIRequestContext, email: string, name: string) {
   const password = "flowt-test-secret-123";
-  const response = await request.post("/api/auth/sign-up/email", { data: { name, email, password, confirmPassword: password } });
-  expect(response.ok()).toBeTruthy();
+  const testIp = `192.0.2.${1 + Number.parseInt(randomUUID().slice(0, 2), 16) % 254}`;
+  const response = await request.post("/api/auth/sign-up/email", { data: { name, email, password, confirmPassword: password }, headers: { "x-forwarded-for": testIp } });
+  expect(response.ok(), `Signup failed (${response.status()}): ${await response.text()}`).toBeTruthy();
   return password;
 }
 
@@ -174,6 +175,63 @@ test("API auth, persistence, finance mutations, plans, and user isolation", asyn
   await fresh.request.post("/api/auth/sign-out", { data: {}, headers: { Origin: "http://127.0.0.1:3002" } });
   expect((await fresh.request.get("/api/data")).status()).toBe(401);
   await fresh.close();
+});
+
+test("assistant proposal is stored as a draft and confirmed idempotently", async ({ page }) => {
+  const suffix = `${Date.now()}-${randomUUID().slice(0, 8)}`;
+  await register(page.request, `ai-${suffix}@example.test`, "Uji AI");
+  const demo = await page.request.post("/api/demo", { data: { revision: 0 } });
+  expect(demo.ok()).toBeTruthy();
+  const before = await readData(page.request), response = await page.request.post("/api/assistant", { data: { conversationId: randomUUID(), messages: [{ role: "user", content: "beli kopi 25rb pakai gopay" }], modelId: "flowt-4-5" } });
+  expect(response.ok()).toBeTruthy();
+  const body = await response.text(), card = body.split("\n").filter((line) => line.startsWith("data: ")).map((line) => JSON.parse(line.slice(6)) as { type: string; part?: { payload: Record<string, unknown> } }).find((event) => event.type === "card");
+  const draftId = card?.part?.payload.serverDraftId;
+  expect(typeof draftId).toBe("string");
+  expect((await readData(page.request)).data.transactions).toHaveLength(before.data.transactions.length);
+  const other = await page.context().browser()?.newContext({ baseURL: "http://127.0.0.1:3002" });
+  if (!other) throw new Error("Browser context tidak tersedia.");
+  await register(other.request, `other-${suffix}@example.test`, "User Lain");
+  expect((await other.request.post(`/api/assistant/drafts/${draftId}/confirm`, { data: {} })).status()).toBe(404);
+  await other.close();
+  const payload = card?.part?.payload ?? {};
+  const edit = { type: "expense", amountMinor: 30_000, accountId: String(payload.accountId), categoryId: String(payload.categoryId), date: String(payload.date), merchant: "Kopi edit", note: "Draf diperbarui" };
+  expect((await page.request.patch(`/api/assistant/drafts/${draftId}`, { data: { ...edit, accountId: "akun-milik-user-lain" } })).status()).toBe(400);
+  expect((await page.request.patch(`/api/assistant/drafts/${draftId}`, { data: edit })).ok()).toBeTruthy();
+  const first = await page.request.post(`/api/assistant/drafts/${draftId}/confirm`, { data: {} });
+  const second = await page.request.post(`/api/assistant/drafts/${draftId}/confirm`, { data: {} });
+  expect(first.ok()).toBeTruthy(); expect(second.ok()).toBeTruthy();
+  const firstResult = await first.json() as { resultId: string };
+  const secondResult = await second.json() as { resultId: string };
+  expect(secondResult.resultId).toBe(firstResult.resultId);
+  const after = await readData(page.request);
+  expect(after.data.transactions).toHaveLength(before.data.transactions.length + 1);
+  expect(after.data.transactions.find((row) => row.id === firstResult.resultId)).toMatchObject({ amountMinor: 30_000, merchant: "Kopi edit", type: "expense" });
+  const proposalAgain = await page.request.post("/api/assistant", { data: { conversationId: randomUUID(), messages: [{ role: "user", content: "beli nasi 20rb pakai gopay" }], modelId: "flowt-4-5" } });
+  const rejectedBody = await proposalAgain.text(), rejectedCard = rejectedBody.split("\n").filter((line) => line.startsWith("data: ")).map((line) => JSON.parse(line.slice(6)) as { type: string; part?: { payload: Record<string, unknown> } }).find((event) => event.type === "card");
+  const rejectedDraftId = String(rejectedCard?.part?.payload.serverDraftId ?? "");
+  expect(rejectedDraftId).not.toBe("");
+  expect((await page.request.post(`/api/assistant/drafts/${rejectedDraftId}/reject`, { data: {} })).ok()).toBeTruthy();
+  expect((await readData(page.request)).data.transactions).toHaveLength(after.data.transactions.length);
+});
+
+test("assistant upload rejects fake and encrypted PDFs before provider use", async ({ page }) => {
+  const suffix = `${Date.now()}-${randomUUID().slice(0, 8)}`;
+  await register(page.request, `upload-${suffix}@example.test`, "Uji Upload");
+  const fake = await page.request.post("/api/assistant/upload", { multipart: { file: { name: "fake.pdf", mimeType: "application/pdf", buffer: Buffer.from("ini bukan PDF") } } });
+  expect(fake.status()).toBe(415);
+  const encrypted = await page.request.post("/api/assistant/upload", { multipart: { file: { name: "locked.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF-1.7\n1 0 obj << /Encrypt 2 0 R >> endobj\n%%EOF") } } });
+  expect(encrypted.status()).toBe(422);
+  const demo = await page.request.post("/api/demo", { data: { revision: 0 } });
+  expect(demo.ok()).toBeTruthy();
+  const state = await readData(page.request), account = state.data.accounts[0], category = state.data.categories.find((item) => item.kind === "expense");
+  if (!account || !category) throw new Error("Data demo tidak punya akun/kategori untuk menguji impor.");
+  const batchId = randomUUID(), input = { type: "expense", amountMinor: 35_000, accountId: account.id, categoryId: category.id, merchant: "Uji statement", date: "2026-12-10", note: "Impor uji" };
+  const firstImport = await page.request.post("/api/imports", { data: { batchId, inputs: [input] } });
+  const retryImport = await page.request.post("/api/imports", { data: { batchId, inputs: [input] } });
+  expect(firstImport.ok()).toBeTruthy(); expect(retryImport.ok()).toBeTruthy();
+  const firstSaved = await firstImport.json() as DataEnvelope, saved = await retryImport.json() as DataEnvelope;
+  expect(saved.revision).toBe(firstSaved.revision);
+  expect(saved.data.transactions.filter((row) => row.importBatchId === batchId)).toHaveLength(1);
 });
 
 async function recipientSafeGet(browser: Browser, token: string) {

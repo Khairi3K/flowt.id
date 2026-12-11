@@ -1,12 +1,15 @@
 "use client";
 import { useRef, useState, type ClipboardEvent, type DragEvent } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { Camera, FileSpreadsheet, Image as ImageIcon, Upload } from "lucide-react";
 import { ActionCard } from "@/components/patterns/action-card";
 import { PromoBanner } from "@/components/patterns/promo-banner";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { SelectField } from "@/components/ui/select-field";
+import { Input } from "@/components/ui/input";
+import { DateField } from "@/components/ui/date-field";
 import { useRepositoryData } from "@/data/repositories/hooks";
 import { jakartaDate } from "@/lib/dates";
 import { translate } from "@/i18n/use-t";
@@ -19,20 +22,40 @@ export function UploadScreen() {
   const [file, setFile] = useState<File | null>(null);
   const [result, setResult] = useState<ParseResult | null>(null), [fileName, setFileName] = useState(""), [error, setError] = useState(""), [busy, setBusy] = useState(false);
   const [mapping, setMapping] = useState<ColumnMapping>({});
+  const [receipt, setReceipt] = useState<{ merchant: string; date: string; amountMinor: string; currency: string; confidence: number } | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string>();
   const setDraft = useImportDraftStore((s) => s.set);
   const parser = useRef(new LocalDocumentParser());
   const today = useState(() => jakartaDate())[0];
   async function parseFile(file?: File, chosen?: ColumnMapping) {
     if (!file) return;
     setFile(file);
-    setError(""); setFileName(file.name);
-    if (file.size > MAX_UPLOAD_BYTES) { setError(t("uploadTooLarge")); return; }
+    setError(""); setFileName(file.name); setReceipt(null);
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    setPreviewUrl(file.type.startsWith("image/") ? URL.createObjectURL(file) : undefined);
+    if (file.size > (/\.pdf$/i.test(file.name) ? 15 * 1024 * 1024 : /\.(?:jpe?g|png|webp)$/i.test(file.name) ? 8 * 1024 * 1024 : MAX_UPLOAD_BYTES)) { setError(t("uploadTooLarge")); return; }
     setBusy(true);
     try {
       if (!query.data) throw new Error(t("assistantError"));
+      if (process.env.NEXT_PUBLIC_REPOSITORY_MODE === "api" && /\.(?:pdf|jpe?g|png|webp)$/i.test(file.name)) {
+        const form = new FormData(); form.set("file", file);
+        const response = await fetch("/api/assistant/upload", { method: "POST", body: form });
+        const payload = await response.json() as { kind?: string; fileName?: string; receipt?: { merchant: string | null; date: string | null; totalMinor: number | null; currency: string; confidence: number }; drafts?: Array<{ id: string; date: string; type: "income" | "expense"; amountMinor: number; merchant: string; categoryId: string | null; note: string; selected: boolean }>; reconciliation?: { reconciled: boolean }; statement?: { bankName: string; accountLast4: string | null }; error?: { code?: string } };
+        if (!response.ok) throw new Error(payload.error?.code === "PDF_ENCRYPTED" ? "PDF terkunci atau berpassword. Buka kunci file lalu coba lagi." : payload.error?.code === "UPLOAD_TOO_LARGE" ? t("uploadTooLarge") : payload.error?.code === "AI_UPLOAD_LIMIT" || payload.error?.code === "AI_UPLOAD_PLAN_LIMIT" ? "Kuota unggah Flowt AI tercapai. Lanjutkan dengan input manual atau lihat pilihan Premium." : payload.error?.code === "AI_INVALID_OUTPUT" || payload.error?.code === "AI_EMPTY_RESPONSE" ? "Flowt AI belum bisa membaca file ini. Kamu tetap bisa mencatat transaksi secara manual." : t("uploadUnsupported"));
+        if (payload.kind === "receipt" && payload.receipt) {
+          setReceipt({ merchant: payload.receipt.merchant ?? "", date: payload.receipt.date ?? "", amountMinor: payload.receipt.totalMinor?.toString() ?? "", currency: payload.receipt.currency, confidence: payload.receipt.confidence });
+          setFileName(payload.fileName ?? file.name);
+          return;
+        }
+        if (payload.kind === "statement" && payload.drafts) {
+          setDraft({ fileName: payload.fileName ?? file.name, isDemo: false, drafts: payload.drafts, requiresAccountSelection: true, warnings: [payload.reconciliation?.reconciled ? "Rekonsiliasi saldo sesuai." : "Saldo awal + kredit − debit tidak sama dengan saldo akhir. Baris tidak dipilih otomatis."], ...(previewUrl ? { previewUrl } : {}) });
+          router.push("/add/review");
+          return;
+        }
+      }
       const parsed = await parser.current.parse(file, { mapping: chosen, accounts: query.data.accounts, categories: query.data.categories, today, existing: query.data.transactions.map((tx) => ({ date: tx.date, amountMinor: tx.amountMinor, accountId: tx.accountId })) });
       if (parsed.needsMapping) { setResult(parsed); return; }
-      setDraft({ fileName: file.name, isDemo: parsed.isDemo, drafts: parsed.drafts });
+      setDraft({ fileName: file.name, isDemo: parsed.isDemo, drafts: parsed.drafts, warnings: [] });
       if (!parsed.drafts.length) throw new Error(parsed.warnings[0] ?? t("uploadNoRows"));
       router.push("/add/review");
     } catch (e) { setError(e instanceof Error ? e.message : t("uploadUnsupported")); }
@@ -55,6 +78,7 @@ export function UploadScreen() {
       <div className="grid justify-items-center gap-2"><span className="grid size-11 place-items-center rounded-full bg-surface-tint text-primary"><Upload aria-hidden="true" /></span><p className="text-title font-title text-ink">{t("uploadPasteTitle")}</p><p className="text-caption text-muted">{fileName}</p></div>
     </div>
     <p className="text-caption text-muted">{t("uploadPrivacy")}</p>
+    {receipt && <Card className="grid gap-3"><h2 className="text-title font-title">Periksa hasil baca struk</h2><p className="text-caption text-muted">Keyakinan model: {Math.round(receipt.confidence * 100)}%. Mata uang: {receipt.currency}. Pastikan tanggal dan nominal terisi dengan benar.</p>{previewUrl && <Image src={previewUrl} alt="Pratinjau struk" width={640} height={480} unoptimized className="max-h-56 w-auto rounded-control object-contain" />}<Input label={t("assistantDescription")} value={receipt.merchant} onChange={(e) => setReceipt({ ...receipt, merchant: e.target.value })} /><DateField label={t("assistantDate")} value={receipt.date} onChange={(e) => setReceipt({ ...receipt, date: e.target.value })} /><Input label={t("assistantAmount")} type="number" min="1" value={receipt.amountMinor} onChange={(e) => setReceipt({ ...receipt, amountMinor: e.target.value })} /><Button disabled={!receipt.date || !Number(receipt.amountMinor) || receipt.currency === "OTHER"} onClick={() => { if (!query.data || !receipt) return; const draft = { id: crypto.randomUUID(), date: receipt.date, type: "expense" as const, amountMinor: Number(receipt.amountMinor), merchant: receipt.merchant, categoryId: null, note: "Dibaca dari struk", selected: true }; setDraft({ fileName, isDemo: false, drafts: [draft], warnings: [receipt.confidence < 0.7 ? "Hasil baca kurang yakin. Periksa detail sebelum impor." : "Periksa transaksi sebelum menyimpan."], ...(previewUrl ? { previewUrl } : {}) }); router.push("/add/review"); }}>Tinjau transaksi</Button></Card>}
     {busy && <p role="status" className="text-body-sm text-muted">{t("uploadParsing")}</p>}
     {error && <p role="alert" className="text-body-sm text-danger">{error}</p>}
     {result?.needsMapping && <Card className="grid gap-4"><h2 className="text-title font-title">{t("uploadMapping")}</h2><div className="grid gap-3 sm:grid-cols-2"><SelectField label={t("uploadMapDate")} value={mapping.date ?? ""} onChange={(e) => setMapping({ ...mapping, date: e.target.value })}><option value="">Pilih kolom</option>{columns.map((c) => <option key={c}>{c}</option>)}</SelectField><SelectField label={t("uploadMapDescription")} value={mapping.description ?? ""} onChange={(e) => setMapping({ ...mapping, description: e.target.value })}><option value="">Pilih kolom</option>{columns.map((c) => <option key={c}>{c}</option>)}</SelectField><SelectField label={t("uploadMapAmount")} value={mapping.amount ?? ""} onChange={(e) => setMapping({ ...mapping, amount: e.target.value, debit: undefined, credit: undefined })}><option value="">Gunakan debit/kredit</option>{columns.map((c) => <option key={c}>{c}</option>)}</SelectField><SelectField label={t("uploadMapDebit")} value={mapping.debit ?? ""} onChange={(e) => setMapping({ ...mapping, debit: e.target.value, amount: undefined })}><option value="">Opsional</option>{columns.map((c) => <option key={c}>{c}</option>)}</SelectField><SelectField label={t("uploadMapCredit")} value={mapping.credit ?? ""} onChange={(e) => setMapping({ ...mapping, credit: e.target.value, amount: undefined })}><option value="">Opsional</option>{columns.map((c) => <option key={c}>{c}</option>)}</SelectField></div><h3 className="font-title">{t("uploadPreview")}</h3>{result.rows?.map((row, i) => <p key={i} className="truncate text-caption text-muted">{Object.values(row).join(" · ")}</p>)}<Button disabled={!mappingReady || busy || !file} onClick={() => void parseFile(file ?? undefined, mapping)}>{t("uploadReview")}</Button></Card>}
