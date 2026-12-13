@@ -22,6 +22,7 @@ vi.mock("next/navigation", () => ({
 }));
 
 vi.mock("@/data/repositories/business-hooks", () => ({
+  useBusinessDataset: () => ({ data: { activeWorkspaceId: null, workspaces: [] } }),
   useSetActiveBusiness: () => ({ mutate: vi.fn() }),
 }));
 

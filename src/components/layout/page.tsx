@@ -9,7 +9,7 @@ export function Page({
   width?: "wide" | "focus";
   className?: string;
 }) {
-  return <main className={`flowt-page flowt-page--${width} ${className}`}>{children}</main>;
+  return <main className={`flowt-page flowt-page--${width} w-full min-w-0 ${className}`}>{children}</main>;
 }
 
 export function Section({

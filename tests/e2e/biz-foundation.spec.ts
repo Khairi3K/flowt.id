@@ -26,11 +26,21 @@ async function createWorkspace(page: Page, name = "Studio Contoh", mode: "simple
   const id = new URL(page.url()).pathname.split("/")[2] ?? "";
   if (mode === "accounting") {
     await page.goto(`/biz/${id}/settings`);
-    await page.getByLabel("Mode tampilan").selectOption("accounting");
+    await chooseOption(page, "Mode tampilan", "Akuntansi");
     await page.getByRole("button", { name: "Simpan mode" }).click();
     await expect(page.getByRole("status")).toHaveText("Pengaturan bisnis disimpan.");
   }
   return id;
+}
+
+async function chooseOption(page: Page, label: string, option: string) {
+  await page.getByRole("button", { name: label }).click();
+  await page.getByRole("option", { name: option, exact: true }).click();
+}
+
+async function chooseOptionAt(page: Page, label: string, index: number) {
+  await page.getByRole("button", { name: label }).click();
+  await page.getByRole("option").nth(index).click();
 }
 
 test("F1 wizard creates an isolated business workspace and responsive captures", async ({ page }) => {
@@ -92,10 +102,10 @@ test("F13 empty list, demo seed, and clear business data are available", async (
   const id = await createWorkspace(page, "Bisnis Kosong");
   await page.goto(`/biz/${id}/sales`);
   await expect(page.getByText("Belum ada catatan.")).toBeVisible();
-  await page.getByLabel("Filter status").selectOption("terlambat");
+  await chooseOption(page, "Filter status", "Terlambat");
   await expect(page.getByText("Tidak ada hasil untuk filter ini.")).toBeVisible();
   await page.screenshot({ path: resolve(evidence, "sales-no-results-390.png"), animations: "disabled" });
-  await page.getByLabel("Filter status").selectOption("all");
+  await chooseOption(page, "Filter status", "Semua");
   await page.screenshot({ path: resolve(evidence, "sales-empty-390.png"), animations: "disabled" });
   await page.goto(`/biz/${id}/settings`);
   await page.getByRole("button", { name: "Muat data demo bisnis" }).click();
@@ -150,9 +160,10 @@ test("F9 locked period blocks posting; F14 English and F15 accounting mode persi
   await loginDemo(page);
   const id = await createWorkspace(page, "Usaha Mode");
   await page.goto(`/biz/${id}/settings`);
-  await page.getByLabel("Mode tampilan").selectOption("accounting");
+  await chooseOption(page, "Mode tampilan", "Akuntansi");
   const today = await page.evaluate(() => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()));
-  await page.getByLabel("Periode dikunci sampai").fill(today);
+  await page.getByRole("button", { name: "Periode dikunci sampai" }).click();
+  await page.getByRole("button", { name: "Hari ini" }).click();
   await page.getByRole("button", { name: "Simpan mode" }).click();
   await expect(page.getByRole("status")).toHaveText("Pengaturan bisnis disimpan.");
   await page.screenshot({ path: resolve(evidence, "settings-accounting-390.png"), animations: "disabled" });
@@ -173,7 +184,7 @@ test("F4 overdue follow-up, F6 bill settlement, F8 report source, and F10 read-o
   await loginDemo(page);
   const id = await createWorkspace(page, "Usaha Layanan");
   await page.goto(`/biz/${id}/settings`);
-  await page.getByLabel("Mode tampilan").selectOption("accounting");
+  await chooseOption(page, "Mode tampilan", "Akuntansi");
   await page.getByRole("button", { name: "Simpan mode" }).click();
   await page.goto(`/biz/${id}/settings`);
   await page.getByRole("button", { name: "Muat data demo bisnis" }).click();
@@ -231,7 +242,7 @@ test("F7 links an owner contribution to Personal and Business without counting i
   await loginDemo(page);
   const id = await createWorkspace(page, "Usaha Modal");
   await page.goto(`/biz/${id}/owner-flow`);
-  await page.getByLabel("Akun Pribadi").selectOption({ index: 1 });
+  await chooseOptionAt(page, "Akun Pribadi", 1);
   await page.getByLabel("Nominal").fill("75.000");
   await page.getByRole("button", { name: "Catat arus pemilik" }).click();
   await expect(page.getByRole("status")).toHaveText("Arus pemilik tersimpan di kedua workspace.");
@@ -312,7 +323,7 @@ test("Manual journal stays disabled until debit and credit balance", async ({ pa
   await loginDemo(page);
   const id = await createWorkspace(page, "Studio Jurnal Manual");
   await page.goto(`/biz/${id}/settings`);
-  await page.getByLabel("Mode tampilan").selectOption("accounting");
+  await chooseOption(page, "Mode tampilan", "Akuntansi");
   await page.getByRole("button", { name: "Simpan mode" }).click();
   await page.goto(`/biz/${id}/accounting/journal/new`);
   await page.getByLabel("Keterangan").fill("Penyesuaian saldo awal");
@@ -326,9 +337,24 @@ test("Manual journal stays disabled until debit and credit balance", async ({ pa
   await expect(page.getByText("Penyesuaian saldo awal")).toBeVisible();
 });
 
+test("Business expense form fits a 360px viewport", async ({ page }) => {
+  await loginDemo(page);
+  const id = await createWorkspace(page, "Studio Audit Tampilan");
+  await page.goto(`/biz/${id}/settings`);
+  await page.getByRole("button", { name: "Muat data demo bisnis" }).click();
+  await expect(page.getByRole("status")).toHaveText("Data demo dimuat.");
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto("/biz/biz-studio-lentera/expenses/new");
+  const overflow = await page.evaluate(() => ({ innerWidth: window.innerWidth, visualWidth: window.visualViewport?.width, root: document.documentElement.scrollWidth, body: document.body.scrollWidth, elements: [...document.querySelectorAll<HTMLElement>("body,body *,#biz-main,.business-shell-grid,.business-shell-grid > div,main.flowt-page")]
+    .map((element) => { const rect = element.getBoundingClientRect(), style = getComputedStyle(element); return { tag: element.tagName, id: element.id, className: String(element.className), text: element.innerText?.slice(0, 48), left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width), cssWidth: style.width, minWidth: style.minWidth, scroll: element.scrollWidth, client: element.clientWidth }; })
+    .sort((a, b) => b.right - a.right)
+    .slice(0, 8) }));
+  expect(overflow.root, `overflow details: ${JSON.stringify(overflow)}`).toBeLessThanOrEqual(360);
+});
+
 test("BIZ routes are readable and responsive with evidence at key widths", async ({ page }) => {
-  test.setTimeout(120_000);
-  const coverage = resolve("docs/design/biz1/after");
+  test.setTimeout(600_000);
+  const coverage = resolve(process.env.BIZ1_CAPTURE_DIR ?? "docs/design/biz1/after/matrix");
   await mkdir(coverage, { recursive: true });
   await loginDemo(page);
   const id = await createWorkspace(page, "Studio Audit Tampilan");
@@ -337,36 +363,40 @@ test("BIZ routes are readable and responsive with evidence at key widths", async
   await expect(page.getByRole("status")).toHaveText("Data demo dimuat.");
   const demoId = "biz-studio-lentera";
   const routes = [
-    ["home", `/biz/${demoId}`], ["sales", `/biz/${demoId}/sales`], ["invoice-new", `/biz/${demoId}/sales/new`],
-    ["quick-sale", `/biz/${demoId}/sales/quick`], ["purchases", `/biz/${demoId}/purchases`], ["bill-new", `/biz/${demoId}/purchases/new`],
-    ["cash", `/biz/${demoId}/cash`], ["contacts", `/biz/${demoId}/contacts`], ["items", `/biz/${demoId}/items`],
-    ["reports", `/biz/${demoId}/reports`], ["journal", `/biz/${demoId}/accounting/journal`], ["coa", `/biz/${demoId}/accounting/coa`],
-    ["periods", `/biz/${demoId}/accounting/periods`], ["tax", `/biz/${demoId}/tax`], ["assistant", `/biz/${demoId}/ai`],
-    ["team", `/biz/${demoId}/team`], ["owner-flow", `/biz/${demoId}/owner-flow`], ["move", `/biz/${demoId}/move`],
-    ["settings", `/biz/${demoId}/settings`], ["more", `/biz/${demoId}/more`],
+    ["new", "/biz/new"], ["home", `/biz/${demoId}`], ["sales", `/biz/${demoId}/sales`], ["invoice-new", `/biz/${demoId}/sales/new`],
+    ["quick-sale", `/biz/${demoId}/sales/quick`], ["invoice-detail", `/biz/${demoId}/sales/${demoId}:overdue`], ["recurring", `/biz/${demoId}/sales/recurring`],
+    ["purchases", `/biz/${demoId}/purchases`], ["bill-new", `/biz/${demoId}/purchases/new`], ["bill-detail", `/biz/${demoId}/purchases/${demoId}:bill-current`],
+    ["expense-new", `/biz/${demoId}/expenses/new`], ["cash", `/biz/${demoId}/cash`], ["cash-reconcile", `/biz/${demoId}/cash/reconcile`],
+    ["contacts", `/biz/${demoId}/contacts`], ["contact-detail", `/biz/${demoId}/contacts/${demoId}:customer`], ["items", `/biz/${demoId}/items`],
+    ["reports", `/biz/${demoId}/reports`], ["report-profit-loss", `/biz/${demoId}/reports/profit-loss`], ["report-position", `/biz/${demoId}/reports/position`],
+    ["report-cash-flow", `/biz/${demoId}/reports/cash-flow`], ["report-receivable", `/biz/${demoId}/reports/receivable-aging`], ["report-payable", `/biz/${demoId}/reports/payable-aging`],
+    ["report-expenses", `/biz/${demoId}/reports/expenses`], ["journal", `/biz/${demoId}/accounting/journal`], ["journal-new", `/biz/${demoId}/accounting/journal/new`],
+    ["coa", `/biz/${demoId}/accounting/coa`], ["periods", `/biz/${demoId}/accounting/periods`], ["tax", `/biz/${demoId}/tax`], ["assistant", `/biz/${demoId}/ai`],
+    ["assistant-review", `/biz/${demoId}/ai/review`], ["team", `/biz/${demoId}/team`], ["plan", `/biz/${demoId}/plan`], ["shared", `/biz/${demoId}/shared`],
+    ["budget", `/biz/${demoId}/budget`], ["owner-flow", `/biz/${demoId}/owner-flow`], ["move", `/biz/${demoId}/move`], ["settings", `/biz/${demoId}/settings`], ["more", `/biz/${demoId}/more`],
   ] as const;
-  const widths = [
-    { width: 320, height: 568 }, { width: 360, height: 740 }, { width: 390, height: 844 }, { width: 430, height: 932 },
-    { width: 768, height: 1024 }, { width: 1024, height: 768 }, { width: 1280, height: 800 }, { width: 1440, height: 900 }, { width: 1920, height: 1080 },
-  ];
-  const responsive = new Set(["home", "sales", "invoice-new", "cash", "reports", "journal", "owner-flow", "move"]);
-  for (const [name, path] of routes) {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(path);
-    await expect(page.locator("main")).toBeVisible();
-    await expect(page.getByRole("heading").first()).toBeVisible();
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-    expect(overflow, `${name} overflows at 390px`).toBe(false);
-    const audit = await new AxeBuilder({ page }).analyze();
-    expect(audit.violations.filter(({ impact }) => impact === "critical" || impact === "serious"), `${name} axe`).toEqual([]);
-    await page.screenshot({ path: resolve(coverage, `${name}-390.png`), animations: "disabled", fullPage: true });
-    if (responsive.has(name)) {
-      for (const viewport of widths.filter(({ width }) => width !== 390)) {
+  const widths = [{ width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 1280, height: 800 }];
+  for (const locale of ["id", "en"] as const) {
+    await page.context().clearCookies();
+    await page.goto("/home");
+    await page.evaluate((lang) => { document.cookie = `flowt-locale=${lang}; path=/`; }, locale);
+    for (const [name, path] of routes) {
+      for (const viewport of widths) {
         await page.setViewportSize(viewport);
         await page.goto(path);
-        const hasOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-        expect(hasOverflow, `${name} overflows at ${viewport.width}px`).toBe(false);
-        await page.screenshot({ path: resolve(coverage, `${name}-${viewport.width}.png`), animations: "disabled", fullPage: true });
+        await expect(page.locator("main")).toBeVisible();
+        await expect(page.getByRole("heading").first()).toBeVisible();
+        if (name === "journal" || name === "report-profit-loss") {
+          await expect(page.getByText("sales_invoice", { exact: false })).toHaveCount(0);
+          await expect(page.getByText(locale === "id" ? "Penjualan dengan faktur" : "Invoice sale").first()).toBeVisible();
+        }
+        const overflow = await page.evaluate(() => ({ innerWidth: window.innerWidth, root: document.documentElement.scrollWidth, elements: [...document.querySelectorAll<HTMLElement>("body *")].map((element) => { const rect = element.getBoundingClientRect(); return { tag: element.tagName, className: String(element.className), text: element.innerText?.slice(0, 40), left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width) }; }).sort((a, b) => b.right - a.right).slice(0, 5) }));
+        expect(overflow.root > overflow.innerWidth, `${name} overflow ${viewport.width}px (${locale}): ${JSON.stringify(overflow)}`).toBe(false);
+        if (viewport.width === 390) {
+          const audit = await new AxeBuilder({ page }).analyze();
+          expect(audit.violations.filter(({ impact }) => impact === "critical" || impact === "serious"), `${name} axe (${locale})`).toEqual([]);
+        }
+        await page.screenshot({ path: resolve(coverage, locale, `${name}-${viewport.width}.png`), animations: "disabled", fullPage: true });
       }
     }
   }

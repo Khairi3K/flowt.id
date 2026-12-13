@@ -99,6 +99,7 @@ Bahasa Indonesia (`id`) adalah default SSR. `LocaleHydrator` membaca cookie `flo
 - `/dev/home-preview` hanya untuk memeriksa state loading/error/empty Home selama development.
 - `/dev/transactions-preview` hanya untuk memeriksa state loading/error/empty daftar transaksi selama development.
 - `/dev/expenses-preview` hanya untuk memeriksa state loading/error/empty pengeluaran selama development.
+- Shell Bisnis memakai `BrandSwitch` sebagai satu-satunya pemilih konteks Pribadi/Bisnis; nama workspace tetap terlihat di header. `BottomNav` menerima tujuan Bisnis dengan pola dan lima slot yang sama seperti Pribadi. UI memakai komponen bersama `Page`, `Section`, `Money`, `MoneyInput`, `SelectField`, dan `DateField`. Label sumber jurnal dilokalkan pada tampilan saja, tanpa mengubah data domain atau ekspor.
 - `/biz/new` membuat workspace bisnis; `/biz/[bizId]/*` membaca repository local bisnis terpisah. `src/data/repositories/business.ts` memakai key `flowt:biz:v1`; tidak berbagi saldo, transaksi, atau API dengan Pribadi kecuali alur owner-flow dan pindah transaksi yang dikonfirmasi.
 - Jurnal dan laporan bisnis berada di `src/domain/business/`; setiap jurnal disimpan sebagai baris debit/kredit integer seimbang dan mutasi finansial menggunakan adapter bisnis terpisah. Integrasi bersama Pribadi berada di `src/data/repositories/business-hooks.ts`.
 

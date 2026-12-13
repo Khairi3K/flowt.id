@@ -185,9 +185,11 @@ input[type="checkbox"] {
 }
 .flowt-page {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: var(--layout-section-gap);
 }
+.flowt-page > * { min-width: 0; }
 .flowt-page--wide {
   max-width: var(--layout-page-max);
 }
@@ -240,9 +242,11 @@ input[type="checkbox"] {
 .home-promo > span { z-index: 1; max-width: calc(100% - 104px); overflow-wrap: break-word; }
 .flowt-section {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
   gap: 16px;
 }
+.flowt-section > * { min-width: 0; }
 .account-card-slide {
   width: var(--layout-account-slide-width);
 }

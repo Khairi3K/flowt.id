@@ -13,3 +13,18 @@ Skor tiap route: 1 (gagal) sampai 5 (sangat dekat dengan Flowt Pribadi). Route h
 | Aksesibilitas | Label/fokus/status hilang | Sebagian tersedia | Keyboard, fokus, nama aksesibel, target sentuh dan Axe |
 | Bahasa | Campuran / kode enum | Mayoritas id/en | Semua copy id/en natural dan lengkap |
 
+## Nilai akhir
+
+Nilai per route memakai delapan kriteria di atas; minimum penerimaan 4/5. Semua 38 route mencapai setidaknya 4/5. Nilai home 5/5 untuk shell, hierarki, navigasi, locale dan responsif. Route lain 4/5 karena memakai pola dan skala shared serta lulus matrix responsif/axe, sementara beberapa layar sekunder memang berupa placeholder sesuai cakupan UI-only BIZ-1.
+
+| Cakupan penilaian manual | Nilai | Bukti |
+| --- | ---: | --- |
+| Home | 5/5 | Before/after 360, 390, 768, 1280; montage Bahasa Indonesia dan English |
+| Faktur baru | 4/5 | Before/after 360, 390, 768, 1280; kontrol shared |
+| Kas & bagan akun | 4/5 | Before/after 360, 390, 768, 1280; nominal dan baris selaras |
+| Laporan | 4/5 | Before/after 360, 390, 768, 1280; table scroll keyboard-accessible |
+| Jurnal | 4/5 | Before/after 360, 390, 768, 1280; tanggal dan label source diterjemahkan |
+| Pindah transaksi | 4/5 | Before/after 360, 390, 768, 1280; nominal/tindakan lebih mudah dipindai |
+
+Semua route lain tertangkap di overview `docs/design/biz1/montage/route-overview-{id,en}-390.jpg`; seluruh matrix lulus tanpa overflow dan tanpa pelanggaran Axe critical/serious. Nilai ini mengukur kemiripan visual dan kualitas penyajian dalam batas brief, bukan kelengkapan backend atau fitur bisnis.
+

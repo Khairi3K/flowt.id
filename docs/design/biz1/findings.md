@@ -33,3 +33,19 @@
 | VZ10 | Area sekunder tanpa pengelompokan yang jelas | Terbukti |
 | VZ11 | Detail report/form belum dievaluasi per route | Belum dikonfirmasi capture langsung |
 
+## Hasil setelah perbaikan
+
+| ID | Hasil verifikasi | Status |
+| --- | --- | --- |
+| VZ1, VZ4 | Wordmark Flowt menjadi satu pemilih konteks dengan dua pilihan dan state aktif; tombol Escape mengembalikan fokus | Selesai |
+| VZ2, VZ8 | 38 route tidak overflow pada 360/390/768/1280; shell menyediakan nav bersama dan padding konten | Selesai |
+| VZ3 | Home memakai hero hijau statis, ringkasan, tindakan dan aktivitas dengan label manusia | Selesai |
+| VZ5 | Nav bawah lima tujuan bersama, tombol Tambah terpusat; Axe dan overflow lulus di matrix | Selesai |
+| VZ6, VZ8 | List jurnal melokalkan tanggal dan sumber; area tabel report bisa diakses keyboard | Selesai |
+| VZ7 | Tidak ada native `<select>` atau `input[type=date]` di komponen bisnis; kontrol bersama dipakai | Selesai |
+| VZ9 | Chat memakai model picker bersama dan menampilkan respons mock sesuai batas fitur BIZ-1 | Selesai |
+| VZ10 | Akses cepat dikelompokkan menurut fungsi bisnis | Selesai |
+| VZ11 | Form dan detail diliput matrix; fokus visual manual dibandingkan pada enam route utama | Selesai |
+
+Capture final: 304 screenshot (38 route × 2 locale × 4 viewport), Axe critical/serious: 0, overflow: 0. Montage before/after untuk route yang punya baseline: `docs/design/biz1/montage/`.
+

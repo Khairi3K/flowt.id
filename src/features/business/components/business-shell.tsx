@@ -54,7 +54,7 @@ export function BusinessShell({ children }: { children: React.ReactNode }) {
 
   if (pathname === "/biz/new" || pathname.startsWith("/biz/new/")) return <>{children}</>;
 
-  const links = mainLinks.map(({ key, path, Icon }) => ({ key, href: path ? `${base}${path}` : base, Icon, label: t(locale, key), add: key === "add" }));
+  const links = mainLinks.map(({ key, path, Icon }) => ({ key, href: path ? `${base}${path}` : base, Icon, label: t(locale, key), add: key === "add", ariaLabel: key === "add" ? `${t(locale, "add")}: ${t(locale, "quickSale")}` : undefined }));
   const visibleMore = secondaryLinks.filter((key) => accountingVisible || !["journal", "chartOfAccounts", "periods"].includes(key));
   const logoutNow = () => void logout.mutateAsync().then(() => router.replace("/masuk"));
 
@@ -71,7 +71,7 @@ export function BusinessShell({ children }: { children: React.ReactNode }) {
       <header className="sticky top-0 z-10 flex min-h-control-lg items-center justify-between gap-3 border-b border-line bg-canvas px-4 py-2">
         <div className="flex min-w-0 items-center gap-3">
           <BrandSwitch mode="business" businessId={activeWorkspace?.id} />
-          <span className="max-w-[42vw] truncate text-body-sm font-title text-ink sm:max-w-64">{activeWorkspace?.name ?? t(locale, "brand")}</span>
+          <span className="max-w-32 truncate text-body-sm font-title text-ink sm:max-w-64">{activeWorkspace?.name ?? t(locale, "brand")}</span>
         </div>
         <nav aria-label={locale === "id" ? "Akun dan bantuan" : "Account and help"} className="flex shrink-0 items-center gap-1">
           <Link href="/help" aria-label={locale === "id" ? "Hubungi bantuan" : "Contact support"} className="grid size-11 place-items-center rounded-control text-ink hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus"><Headset size={20} aria-hidden="true" /></Link>

@@ -8,9 +8,10 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Page } from "@/components/layout/page";
+import { Money } from "@/components/patterns/money";
 import { useBusinessWorkspace, useSaveBusinessDataset } from "@/data/repositories/business-hooks";
 import { lockedPeriodGuard, postFromEvent } from "@/domain/business/accounting";
-import { parseMoneyInput, formatMoney } from "@/lib/money";
+import { parseMoneyInput } from "@/lib/money";
 import { useLocale } from "@/i18n/use-locale";
 import { translateBusiness as t } from "@/i18n/business";
 
@@ -66,8 +67,8 @@ export function BusinessQuickForm({ workspaceId, kind }: { workspaceId: string; 
     <h1 className="text-h1 font-h1">{title}</h1>
     <Card><form onSubmit={(event) => void submit(event)} className="grid gap-5">
       <Input label={t(locale, "amount")} inputMode="numeric" value={amount} onChange={(event) => setAmount(event.target.value)} placeholder={locale === "id" ? "Contoh: 125.000" : "Example: 125,000"} />
-      {amountMinor !== null && amountMinor > 0 && <p className="text-body-sm text-muted">{formatMoney(amountMinor)}</p>}
-      {kind === "expense" && <label className="grid gap-2 text-body-sm font-title">{locale === "id" ? "Nota (demo, nama berkas saja)" : "Receipt (demo, filename only)"}<input type="file" accept="image/*,application/pdf" onChange={(event) => setReceiptName(event.target.files?.[0]?.name ?? "")} className="min-h-control-md rounded-control border border-border-input bg-surface px-3 py-2 text-body-sm" /><span className="text-caption text-muted">{locale === "id" ? "Berkas tidak disimpan atau diunggah." : "The file is not stored or uploaded."}</span></label>}
+      {amountMinor !== null && amountMinor > 0 && <Money amountMinor={amountMinor} size="body-sm" className="text-muted" />}
+      {kind === "expense" && <label className="grid min-w-0 gap-2 text-body-sm font-title">{locale === "id" ? "Nota (demo, nama berkas saja)" : "Receipt (demo, filename only)"}<input type="file" accept="image/*,application/pdf" onChange={(event) => setReceiptName(event.target.files?.[0]?.name ?? "")} className="min-h-control-md w-full min-w-0 rounded-control border border-border-input bg-surface px-3 py-2 text-body-sm" /><span className="text-caption text-muted">{locale === "id" ? "Berkas tidak disimpan atau diunggah." : "The file is not stored or uploaded."}</span></label>}
       {error && <p role="alert" className="text-body-sm text-danger">{error}</p>}
       <Button type="submit" loading={save.isPending}>{t(locale, "save")}</Button>
     </form></Card>
@@ -109,7 +110,7 @@ export function BusinessInvoiceForm({ workspaceId }: { workspaceId: string }) {
     <Card><form onSubmit={(event) => void submit(event)} className="grid gap-5">
       <Input label={t(locale, "contact")} value={contact} onChange={(event) => setContact(event.target.value)} maxLength={120} autoComplete="organization" />
       <Input label={t(locale, "amount")} inputMode="numeric" value={amount} onChange={(event) => setAmount(event.target.value)} placeholder={locale === "id" ? "Contoh: 850.000" : "Example: 850,000"} />
-      {amountMinor !== null && amountMinor > 0 && <p className="text-body-sm text-muted">{locale === "id" ? "Total faktur" : "Invoice total"}: {formatMoney(amountMinor)} · {t(locale, "estimate")}</p>}
+      {amountMinor !== null && amountMinor > 0 && <p className="text-body-sm text-muted">{locale === "id" ? "Total faktur" : "Invoice total"}: <Money amountMinor={amountMinor} size="body-sm" /> · {t(locale, "estimate")}</p>}
       {error && <p role="alert" className="text-body-sm text-danger">{error}</p>}
       <Button type="submit" loading={save.isPending}>{t(locale, "save")}</Button>
     </form></Card>
@@ -144,5 +145,5 @@ export function BusinessBillForm({ workspaceId }: { workspaceId: string }) {
       setError(locale === "id" ? "Tagihan belum tersimpan. Coba lagi." : "Could not save this bill. Try again.");
     }
   }
-  return <Page width="focus" className="grid gap-5"><Link href={`/biz/${workspaceId}/purchases`} className="inline-flex min-h-control-md items-center gap-2 text-body-sm text-primary"><ArrowLeft className="size-icon-sm" aria-hidden="true" />{t(locale, "purchases")}</Link><h1 className="text-h1 font-h1">{t(locale, "expenseNew")}</h1><Card><form className="grid gap-5" onSubmit={(event) => void submit(event)}><Input label={t(locale, "contact")} value={vendor} onChange={(event) => setVendor(event.target.value)} maxLength={120} autoComplete="organization" /><Input label={t(locale, "amount")} inputMode="numeric" value={amount} onChange={(event) => setAmount(event.target.value)} />{amountMinor && amountMinor > 0 ? <p className="text-body-sm text-muted">{formatMoney(amountMinor)} · {t(locale, "payable")}</p> : null}{error && <p role="alert" className="text-body-sm text-danger">{error}</p>}<Button type="submit" loading={save.isPending}>{t(locale, "save")}</Button></form></Card></Page>;
+  return <Page width="focus" className="grid gap-5"><Link href={`/biz/${workspaceId}/purchases`} className="inline-flex min-h-control-md items-center gap-2 text-body-sm text-primary"><ArrowLeft className="size-icon-sm" aria-hidden="true" />{t(locale, "purchases")}</Link><h1 className="text-h1 font-h1">{t(locale, "expenseNew")}</h1><Card><form className="grid gap-5" onSubmit={(event) => void submit(event)}><Input label={t(locale, "contact")} value={vendor} onChange={(event) => setVendor(event.target.value)} maxLength={120} autoComplete="organization" /><Input label={t(locale, "amount")} inputMode="numeric" value={amount} onChange={(event) => setAmount(event.target.value)} />{amountMinor && amountMinor > 0 ? <p className="text-body-sm text-muted"><Money amountMinor={amountMinor} size="body-sm" /> · {t(locale, "payable")}</p> : null}{error && <p role="alert" className="text-body-sm text-danger">{error}</p>}<Button type="submit" loading={save.isPending}>{t(locale, "save")}</Button></form></Card></Page>;
 }
