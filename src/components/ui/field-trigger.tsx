@@ -1,4 +1,5 @@
-import { ChevronDown } from "lucide-react";
+
+import { localizedText } from "@/i18n/inline";import { ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";
 interface FieldTriggerProps {
   label: string;
@@ -11,7 +12,7 @@ interface FieldTriggerProps {
 export function FieldTrigger({
   label,
   value,
-  placeholder = "Pilih",
+  placeholder = localizedText("Pilih"),
   icon,
   onClick,
   className = "",

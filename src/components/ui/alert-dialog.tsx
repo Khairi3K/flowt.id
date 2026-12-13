@@ -1,4 +1,5 @@
 "use client";
+import { localizedText } from "@/i18n/inline";
 import * as AlertDialogPrimitive from "@radix-ui/react-alert-dialog";
 import type { ReactNode } from "react";
 import { Button } from "./button";
@@ -13,7 +14,7 @@ export function AlertDialog({
   title,
   description,
   trigger,
-  confirmLabel = "Hapus",
+  confirmLabel = localizedText("Hapus"),
   onConfirm,
 }: AlertDialogProps) {
   return (
@@ -32,7 +33,7 @@ export function AlertDialog({
           </AlertDialogPrimitive.Description>
           <div className="mt-6 flex flex-wrap justify-end gap-2">
             <AlertDialogPrimitive.Cancel asChild>
-              <Button variant="outline">Batal</Button>
+              <Button variant="outline">{localizedText("Batal" )}</Button>
             </AlertDialogPrimitive.Cancel>
             <AlertDialogPrimitive.Action asChild>
               <Button variant="danger" onClick={onConfirm}>

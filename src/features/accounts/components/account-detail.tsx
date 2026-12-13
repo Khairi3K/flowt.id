@@ -1,4 +1,5 @@
 "use client";
+import { localizedText } from "@/i18n/inline";
 
 import Link from "next/link";
 import { useState } from "react";
@@ -26,11 +27,11 @@ export function AccountDetail({ accountId, institutions }: { accountId: string; 
   const query = useRepositoryData();
   const removeAccount = useDeleteAccount();
   const [editing, setEditing] = useState(false);
-  if (query.isPending) return <div role="status" aria-label="Memuat detail akun" className="mx-auto grid max-w-2xl gap-4 p-4"><Skeleton className="h-12 w-48" /><Skeleton className="h-36 w-full" /><Skeleton className="h-24 w-full" /></div>;
-  if (query.isError || !query.data) return <section role="alert" className="mx-auto grid  max-w-md place-items-center p-4"><Card className="grid justify-items-center gap-3"><h1 className="text-h2 font-h2 text-ink">Akun belum bisa dimuat</h1><Button onClick={() => void query.refetch()}>Coba lagi</Button></Card></section>;
+  if (query.isPending) return <div role="status" aria-label={localizedText("Memuat detail akun")} className="mx-auto grid max-w-2xl gap-4 p-4"><Skeleton className="h-12 w-48" /><Skeleton className="h-36 w-full" /><Skeleton className="h-24 w-full" /></div>;
+  if (query.isError || !query.data) return <section role="alert" className="mx-auto grid  max-w-md place-items-center p-4"><Card className="grid justify-items-center gap-3"><h1 className="text-h2 font-h2 text-ink">{localizedText("Akun belum bisa dimuat" )}</h1><Button onClick={() => void query.refetch()}>{localizedText("Coba lagi" )}</Button></Card></section>;
   const data = query.data;
   const account = data.accounts.find((item) => item.id === accountId);
-  if (!account) return <section className="mx-auto grid  max-w-md place-items-center p-4"><Card className="grid justify-items-center gap-3 text-center"><h1 className="text-h2 font-h2 text-ink">Akun tidak ditemukan</h1><Button asChild variant="outline"><Link href="/accounts">Kembali ke akun</Link></Button></Card></section>;
+  if (!account) return <section className="mx-auto grid  max-w-md place-items-center p-4"><Card className="grid justify-items-center gap-3 text-center"><h1 className="text-h2 font-h2 text-ink">{localizedText("Akun tidak ditemukan" )}</h1><Button asChild variant="outline"><Link href="/accounts">{localizedText("Kembali ke akun" )}</Link></Button></Card></section>;
   const accountIdToDelete = account.id;
   const history = transactionsForAccount(account.id, data.transactions);
   const summary = summarizeAccount(account, data.transactions);
@@ -42,31 +43,31 @@ export function AccountDetail({ accountId, institutions }: { accountId: string; 
   async function deleteAccount() {
     try {
       await removeAccount.mutateAsync(accountIdToDelete);
-      toast.success("Akun berhasil dihapus.");
+      toast.success(localizedText("Akun berhasil dihapus."));
       router.replace("/accounts");
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Akun belum bisa dihapus.");
+      toast.error(error instanceof Error ? error.message : localizedText("Akun belum bisa dihapus."));
     }
   }
 
   return (
     <main className="flowt-page flowt-page--wide">
       <header className="grid min-w-0 gap-3 sm:flex sm:items-center sm:justify-between">
-        <div className="flex min-w-0 items-center gap-2"><Button asChild variant="ghost" className="px-2"><Link href="/accounts" aria-label="Kembali ke akun"><ArrowLeft aria-hidden="true" /></Link></Button><h1 className="text-h1 font-h1 text-ink truncate">{account.name}</h1></div>
-        <div className="flex shrink-0 gap-2"><Button variant="outline" leftIcon={<Pencil aria-hidden="true" />} onClick={() => setEditing(true)}>Ubah</Button><AlertDialog title="Hapus akun?" description={blockReason ?? "Akun ini akan dihapus dari data lokal."} confirmLabel="Hapus akun" trigger={<Button variant="danger" leftIcon={<Trash2 aria-hidden="true" />} disabled={Boolean(blockReason)}>Hapus</Button>} onConfirm={() => void deleteAccount()} /></div>
+        <div className="flex min-w-0 items-center gap-2"><Button asChild variant="ghost" className="px-2"><Link href="/accounts" aria-label={localizedText("Kembali ke akun")}><ArrowLeft aria-hidden="true" /></Link></Button><h1 className="text-h1 font-h1 text-ink truncate">{account.name}</h1></div>
+        <div className="flex shrink-0 gap-2"><Button variant="outline" leftIcon={<Pencil aria-hidden="true" />} onClick={() => setEditing(true)}>{localizedText("Ubah" )}</Button><AlertDialog title={localizedText("Hapus akun?")} description={blockReason ?? localizedText("Akun ini akan dihapus dari data lokal.")} confirmLabel={localizedText("Hapus akun")} trigger={<Button variant="danger" leftIcon={<Trash2 aria-hidden="true" />} disabled={Boolean(blockReason)}>{localizedText("Hapus" )}</Button>} onConfirm={() => void deleteAccount()} /></div>
       </header>
       {blockReason && <p className="text-caption text-muted">{blockReason}</p>}
-      <section role="region" aria-label="Saldo akun" className="bg-primary text-on-primary grid gap-4 rounded-card p-4 sm:grid-cols-2 sm:items-center sm:p-6">
+      <section role="region" aria-label={localizedText("Saldo akun")} className="bg-primary text-on-primary grid gap-4 rounded-card p-4 sm:grid-cols-2 sm:items-center sm:p-6">
         <InstitutionLogo institutionId={account.institutionId} name={account.name} monogram={account.institutionId === "other" ? account.name.slice(0, 2) : account.institutionId.slice(0, 2)} alt="" size="lg" />
-        <div><p className="text-body-sm">{accountType(account.type)} · {account.currency}</p><p className="text-caption mt-2">Saldo saat ini</p><Money amountMinor={accountBalance(account, data.transactions)} currency={account.currency} size="display" tone="inverse" /></div>
+        <div><p className="text-body-sm">{accountType(account.type)} · {account.currency}</p><p className="text-caption mt-2">{localizedText("Saldo saat ini" )}</p><Money amountMinor={accountBalance(account, data.transactions)} currency={account.currency} size="display" tone="inverse" /></div>
       </section>
-      <section aria-label="Ringkasan akun" className="grid grid-cols-2 gap-3">
-        <SummaryCard label="Pemasukan" amountMinor={summary.incomeMinor} type="income" currency={account.currency} />
-        <SummaryCard label="Pengeluaran" amountMinor={summary.expenseMinor} type="expense" currency={account.currency} />
+      <section aria-label={localizedText("Ringkasan akun")} className="grid grid-cols-2 gap-3">
+        <SummaryCard label={localizedText("Pemasukan")} amountMinor={summary.incomeMinor} type="income" currency={account.currency} />
+        <SummaryCard label={localizedText("Pengeluaran")} amountMinor={summary.expenseMinor} type="expense" currency={account.currency} />
       </section>
-      <TransactionSection title="Riwayat transaksi" transactions={history} account={account} empty="Belum ada transaksi pada akun ini." />
-      <TransactionSection title="Pengeluaran akun ini" transactions={expenses} account={account} empty="Belum ada pengeluaran pada akun ini." />
-      <ResponsiveDialog open={editing} onOpenChange={setEditing} title="Ubah akun" description="Perbarui nama dan informasi akun.">
+      <TransactionSection title={localizedText("Riwayat transaksi")} transactions={history} account={account} empty={localizedText("Belum ada transaksi pada akun ini.")} />
+      <TransactionSection title={localizedText("Pengeluaran akun ini")} transactions={expenses} account={account} empty={localizedText("Belum ada pengeluaran pada akun ini.")} />
+      <ResponsiveDialog open={editing} onOpenChange={setEditing} title={localizedText("Ubah akun")} description={localizedText("Perbarui nama dan informasi akun.")}>
         <AccountForm institutions={institutions} initial={account} currencyLocked={hasTransactions || hasBills} onSaved={() => setEditing(false)} />
       </ResponsiveDialog>
     </main>
@@ -88,7 +89,7 @@ function TransactionSection({ title, transactions, account, empty }: { title: st
             const isIncoming = transaction.type === "transfer" && transaction.toAccountId === account.id;
             const isExpense = transaction.type === "expense" || (transaction.type === "transfer" && !isIncoming);
             const sign = isIncoming || transaction.type === "income" ? "+" : isExpense ? "−" : "";
-            const title = transaction.type === "transfer" ? (isIncoming ? "Transfer masuk" : "Transfer keluar") : transaction.merchant || (transaction.type === "income" ? "Pemasukan" : "Pengeluaran");
+            const title = transaction.type === "transfer" ? (isIncoming ? localizedText("Transfer masuk") : localizedText("Transfer keluar")) : transaction.merchant || (transaction.type === "income" ? localizedText("Pemasukan") : localizedText("Pengeluaran"));
             return <Link key={transaction.id} href={`/transactions/${transaction.id}`} className="border-line flex min-h-16 min-w-0 items-center gap-3 border-b py-3 last:border-0 focus-visible:outline-focus focus-visible:outline-2">
               <Avatar variant="monogram" fallback={transaction.type === "transfer" ? "TR" : transaction.merchant.slice(0, 2)} alt="" aria-hidden="true" />
               <span className="min-w-0 flex-1"><span className="text-body-sm font-title text-ink block truncate">{title}</span><span className="text-caption text-muted block truncate">{formatLocalDate(transaction.date, "d MMM yyyy")} · {transaction.note || transaction.categoryId || account.name}</span></span>

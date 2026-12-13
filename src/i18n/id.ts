@@ -349,6 +349,8 @@ export const id = {
   assistantPremium: "Lihat Flowt Premium",
   assistantConversation: "Percakapan dengan Flowt AI",
   assistantHello: "Hai, {name}",
+  assistantHelloReply: "Halo! Mau mencatat transaksi atau melihat ringkasan keuangan?",
+  assistantIdentityReply: "Aku Flowt AI, asisten keuangan di flowt.",
   assistantSubtitle: "Bantu catat transaksi, cek pengeluaran, atau rencanakan tabungan.",
   assistantSuggestions: "Saran pertanyaan",
   assistantCapabilityTransaction: "Catat transaksi",

@@ -1,4 +1,5 @@
 "use client";
+import { localizedText } from "@/i18n/inline";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -61,8 +62,7 @@ export function SideNav() {
         className="rounded-control bg-canvas text-body-sm flex min-h-11 items-center gap-2 px-3"
       >
         <Zap size={18} aria-hidden="true" />
-        Flowt Plus
-      </Link>
+        {localizedText("Flowt Plus\n      " )}</Link>
     </aside>
   );
 }

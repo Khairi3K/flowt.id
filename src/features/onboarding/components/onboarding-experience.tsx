@@ -1,4 +1,5 @@
 "use client";
+import { localizedText } from "@/i18n/inline";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -48,13 +49,13 @@ export function OnboardingExperience() {
             </div>
           </div>
 
-          <ol aria-label="Langkah pengenalan" className="flex min-h-control-sm items-center justify-center gap-2">
-            {slides.map((slide, index) => <li key={slide.title} aria-current={step === index ? "step" : undefined}><span aria-hidden="true" className={`block h-2 rounded-pill transition-[width,background-color] duration-fast ${step === index ? "bg-primary w-10" : "bg-line w-2.5"}`} /><span className="sr-only">Langkah {index + 1}{step === index ? ", aktif" : ""}</span></li>)}
+          <ol aria-label={localizedText("Langkah pengenalan")} className="flex min-h-control-sm items-center justify-center gap-2">
+            {slides.map((slide, index) => <li key={slide.title} aria-current={step === index ? "step" : undefined}><span aria-hidden="true" className={`block h-2 rounded-pill transition-[width,background-color] duration-fast ${step === index ? "bg-primary w-10" : "bg-line w-2.5"}`} /><span className="sr-only">{localizedText("Langkah " )}{index + 1}{step === index ? ", aktif" : ""}</span></li>)}
           </ol>
         </div>
 
         <footer className="grid gap-3 pt-2">
-          {complete.error && <p role="alert" className="text-body-sm text-danger text-center">Tidak bisa menyimpan langkah ini. Coba lagi.</p>}
+          {complete.error && <p role="alert" className="text-body-sm text-danger text-center">{localizedText("Tidak bisa menyimpan langkah ini. Coba lagi." )}</p>}
           {isLastStep ? (
             <div className="grid gap-3 sm:grid-cols-2">
               <Button size="lg" loading={complete.isPending && nextPath === "/daftar"} disabled={complete.isPending} onClick={() => finish("/daftar")}>{t("onboardingRegister")}</Button>

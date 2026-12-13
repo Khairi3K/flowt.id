@@ -1,4 +1,5 @@
 "use client";
+import { localizedText } from "@/i18n/inline";
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -27,7 +28,7 @@ function serialize(filters: TransactionFilters) {
 
 function SearchForm({ value, onSearch, onClear }: { value: string; onSearch: (value: string) => void; onClear: () => void }) {
   const [search, setSearch] = useState(value);
-  return <form onSubmit={(event) => { event.preventDefault(); onSearch(search.trim()); }} className="flex min-w-0 flex-1 items-end gap-2"><Input label="Cari transaksi" labelVisibility="hidden" placeholder="Cari merchant, catatan, kategori" value={search} onChange={(event) => setSearch(event.target.value)} startIcon={<Search size={18} />} autoComplete="off" maxLength={100} name="q" />{value && <IconButton label="Hapus pencarian" onClick={() => { setSearch(""); onClear(); }}><X size={18} aria-hidden="true" /></IconButton>}</form>;
+  return <form onSubmit={(event) => { event.preventDefault(); onSearch(search.trim()); }} className="flex min-w-0 flex-1 items-end gap-2"><Input label={localizedText("Cari transaksi")} labelVisibility="hidden" placeholder={localizedText("Cari merchant, catatan, kategori")} value={search} onChange={(event) => setSearch(event.target.value)} startIcon={<Search size={18} />} autoComplete="off" maxLength={100} name="q" />{value && <IconButton label={localizedText("Hapus pencarian")} onClick={() => { setSearch(""); onClear(); }}><X size={18} aria-hidden="true" /></IconButton>}</form>;
 }
 
 export function TransactionListPage() {
@@ -53,25 +54,25 @@ export function TransactionListPage() {
   }
   return (
     <main className="flowt-page flowt-page--wide">
-      <header className="flex items-center gap-3"><h1 className="text-title font-title text-ink">Transaksi</h1></header>
-      <section className="grid min-w-0 gap-3" aria-label="Cari dan filter transaksi">
+      <header className="flex items-center gap-3"><h1 className="text-title font-title text-ink">{localizedText("Transaksi" )}</h1></header>
+      <section className="grid min-w-0 gap-3" aria-label={localizedText("Cari dan filter transaksi")}>
         <div className="flex min-w-0 items-center gap-2"><SearchForm key={rawQuery} value={rawQuery} onSearch={(q) => applyFilters({ ...filters, q: q || undefined })} onClear={() => applyFilters({ ...filters, q: undefined })} />{data && <TransactionFiltersBar filters={filters} accounts={data.accounts} categories={data.categories} onApply={applyFilters} onReset={() => applyFilters({})} />}</div>
         {data && <TransactionTypeChips filters={filters} onApply={applyFilters} />}
       </section>
-      {pages.isError || dataQuery.isError ? <Card role="alert" className="grid justify-items-center gap-3 text-center"><h2 className="text-title font-title text-ink">Transaksi belum bisa dimuat</h2><p className="text-body-sm text-muted">Coba muat ulang daftar transaksi.</p><Button onClick={() => { void pages.refetch(); void dataQuery.refetch(); }}>Coba lagi</Button></Card> : null}
-      {(pages.isPending || dataQuery.isPending) && <div role="status" aria-label="Memuat transaksi" className="grid gap-3">{[0, 1, 2, 3].map((item) => <Card key={item} className="flex items-center gap-3"><Skeleton className="size-11 rounded-full" /><div className="grid flex-1 gap-2"><Skeleton className="h-4 w-40" /><Skeleton className="h-3 w-24" /></div><Skeleton className="h-4 w-24" /></Card>)}</div>}
+      {pages.isError || dataQuery.isError ? <Card role="alert" className="grid justify-items-center gap-3 text-center"><h2 className="text-title font-title text-ink">{localizedText("Transaksi belum bisa dimuat" )}</h2><p className="text-body-sm text-muted">{localizedText("Coba muat ulang daftar transaksi." )}</p><Button onClick={() => { void pages.refetch(); void dataQuery.refetch(); }}>{localizedText("Coba lagi" )}</Button></Card> : null}
+      {(pages.isPending || dataQuery.isPending) && <div role="status" aria-label={localizedText("Memuat transaksi")} className="grid gap-3">{[0, 1, 2, 3].map((item) => <Card key={item} className="flex items-center gap-3"><Skeleton className="size-11 rounded-full" /><div className="grid flex-1 gap-2"><Skeleton className="h-4 w-40" /><Skeleton className="h-3 w-24" /></div><Skeleton className="h-4 w-24" /></Card>)}</div>}
       {data && !pages.isPending && !pages.isError && !dataQuery.isError && count === 0 && (
-        <Card className="grid justify-items-center gap-2"><EmptyState title={data.transactions.length === 0 ? "Belum ada transaksi" : "Tidak ada hasil"} description={data.transactions.length === 0 ? "Transaksi yang kamu catat akan muncul di sini." : "Coba ubah pencarian atau filter."} actionLabel={data.transactions.length === 0 ? "Tambah transaksi" : "Reset pencarian & filter"} href={data.transactions.length === 0 ? "/add" : undefined} onAction={data.transactions.length === 0 ? undefined : () => applyFilters({})} />{data.transactions.length === 0 && <Button asChild variant="outline"><Link href="/add?tab=upload">Impor transaksi</Link></Button>}</Card>
+        <Card className="grid justify-items-center gap-2"><EmptyState title={data.transactions.length === 0 ? localizedText("Belum ada transaksi") : localizedText("Tidak ada hasil")} description={data.transactions.length === 0 ? localizedText("Transaksi yang kamu catat akan muncul di sini.") : localizedText("Coba ubah pencarian atau filter.")} actionLabel={data.transactions.length === 0 ? localizedText("Tambah transaksi") : localizedText("Reset pencarian & filter")} href={data.transactions.length === 0 ? "/add" : undefined} onAction={data.transactions.length === 0 ? undefined : () => applyFilters({})} />{data.transactions.length === 0 && <Button asChild variant="outline"><Link href="/add?tab=upload">{localizedText("Impor transaksi" )}</Link></Button>}</Card>
       )}
-      {groups.length > 0 && data && <section aria-label="Daftar transaksi" className="grid gap-5">
+      {groups.length > 0 && data && <section aria-label={localizedText("Daftar transaksi")} className="grid gap-5">
         {groups.map((group) => {
           const net = totals.get(group.date) ?? 0;
-          return <section key={group.date} aria-labelledby={`day-${group.date}`} className="grid min-w-0 gap-1"><header className="flex min-w-0 items-baseline justify-between gap-3 px-3"><h2 id={`day-${group.date}`} className="text-body-sm font-title min-w-0 truncate text-ink">{group.label}</h2>{net !== 0 && <p className={`shrink-0 text-caption tabular-nums ${net > 0 ? "text-income" : "text-expense"}`}>Bersih {net > 0 ? "+" : "−"}{formatMoney(Math.abs(net))}</p>}</header><ListGroup label={group.label} className="w-full min-w-0">{group.transactions.map((transaction) => <TransactionRow key={transaction.id} transaction={transaction} accounts={data.accounts} categories={data.categories} />)}</ListGroup></section>;
+          return <section key={group.date} aria-labelledby={`day-${group.date}`} className="grid min-w-0 gap-1"><header className="flex min-w-0 items-baseline justify-between gap-3 px-3"><h2 id={`day-${group.date}`} className="text-body-sm font-title min-w-0 truncate text-ink">{group.label}</h2>{net !== 0 && <p className={`shrink-0 text-caption tabular-nums ${net > 0 ? "text-income" : "text-expense"}`}>{localizedText("Bersih " )}{net > 0 ? "+" : "−"}{formatMoney(Math.abs(net))}</p>}</header><ListGroup label={group.label} className="w-full min-w-0">{group.transactions.map((transaction) => <TransactionRow key={transaction.id} transaction={transaction} accounts={data.accounts} categories={data.categories} />)}</ListGroup></section>;
         })}
       </section>}
-      {pages.hasNextPage && <Button variant="outline" fullWidth onClick={() => void pages.fetchNextPage()} loading={pages.isFetchingNextPage}>Muat transaksi berikutnya</Button>}
-      {!pages.isPending && !pages.isError && count > 0 && !pages.hasNextPage && <p className="text-caption text-muted text-center">Semua {count} transaksi sudah ditampilkan</p>}
-      {pages.isFetchingNextPage && <p className="text-caption text-muted text-center" role="status">Memuat transaksi berikutnya…</p>}
+      {pages.hasNextPage && <Button variant="outline" fullWidth onClick={() => void pages.fetchNextPage()} loading={pages.isFetchingNextPage}>{localizedText("Muat transaksi berikutnya" )}</Button>}
+      {!pages.isPending && !pages.isError && count > 0 && !pages.hasNextPage && <p className="text-caption text-muted text-center">{localizedText("Semua " )}{count} {localizedText("transaksi sudah ditampilkan" )}</p>}
+      {pages.isFetchingNextPage && <p className="text-caption text-muted text-center" role="status">{localizedText("Memuat transaksi berikutnya…" )}</p>}
     </main>
   );
 }

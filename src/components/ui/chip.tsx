@@ -1,4 +1,5 @@
-import Link from "next/link";
+
+import { localizedText } from "@/i18n/inline";import Link from "next/link";
 import type { ReactNode } from "react";
 import { Plus } from "lucide-react";
 import { Avatar } from "./avatar";
@@ -58,7 +59,7 @@ export function Chip(props: ChipProps) {
         <Plus className="size-icon-sm text-primary" aria-hidden="true" />
       )}
       <span className="truncate">
-        {children ?? (props.variant === "add-account" ? "Tambah akun" : null)}
+        {children ?? (props.variant === "add-account" ? localizedText("Tambah akun") : null)}
       </span>
     </>
   );

@@ -1,4 +1,5 @@
-interface SkeletonProps {
+
+import { localizedText } from "@/i18n/inline";interface SkeletonProps {
   variant?: "row" | "card" | "circle";
   className?: string;
   label?: string;
@@ -11,7 +12,7 @@ const variants = {
 export function Skeleton({
   variant = "row",
   className = "",
-  label = "Memuat",
+  label = localizedText("Memuat"),
 }: SkeletonProps) {
   return (
     <div

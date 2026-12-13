@@ -1,4 +1,6 @@
 "use client";
+import { localizedText } from "@/i18n/inline";
+import { categoryName } from "@/i18n/category-names";
 
 import Link from "next/link";
 import { useState } from "react";
@@ -69,16 +71,16 @@ export function BalanceSummary({ data, today }: { data: AppData; today: string }
     <section aria-label={t("homeTotalBalance")} className="home-account-summary overflow-hidden rounded-panel bg-surface shadow-card">
       <div className="home-account-summary__band relative grid gap-2 overflow-hidden p-5 text-on-primary">
         <div className="relative flex min-w-0 items-center justify-between gap-3"><button type="button" aria-label={`Tampilkan akun, ${selected?.name ?? t(data.accounts.length ? "homeAllAccounts" : "homeNoAccounts")}`} aria-expanded={accountsOpen} aria-haspopup="dialog" onClick={() => setAccountsOpen(true)} className="inline-flex min-h-11 max-w-account-trigger items-center gap-2 rounded-pill border border-on-primary-soft px-3 text-body-sm font-title"><Logo tone="light" className="size-6 shrink-0" alt=""/><span className="truncate">{selected?.name ?? t(data.accounts.length ? "homeAllAccounts" : "homeNoAccounts")}</span><ChevronDown size={16} aria-hidden="true" /></button><span className="text-caption text-on-primary/85">{selected ? `${selected.currency} · ${formatLocalDate(`${month}-01`, "MMMM")}` : t("homeAllCurrencyMonth", { month: formatLocalDate(`${month}-01`, "MMMM") })}</span></div>
-        <div className="relative flex flex-wrap items-center gap-2"><span className="text-body-sm font-title">Saldo aktif</span>{hasForeignAccount && <span className="text-caption text-on-primary/85">{t("homeExchangeRate").replace("{date}", formatLocalDate(today))}</span>}</div>
+        <div className="relative flex flex-wrap items-center gap-2"><span className="text-body-sm font-title">{localizedText("Saldo aktif" )}</span>{hasForeignAccount && <span className="text-caption text-on-primary/85">{t("homeExchangeRate").replace("{date}", formatLocalDate(today))}</span>}</div>
       </div>
       <div className="grid gap-4 p-5">
         <div className="flex min-w-0 items-center gap-2"><Money amountMinor={currentBalance} currency={selected?.currency ?? "IDR"} size="display" className="min-w-0 truncate text-ink" /><IconButton label={hidden ? t("homeShowBalance") : t("homeHideBalance")} onClick={toggleHidden} className="border-transparent bg-transparent text-primary hover:bg-surface-muted">{hidden ? <EyeOff aria-hidden="true"/> : <Eye aria-hidden="true"/>}</IconButton></div>
-        <div className="grid grid-cols-2 gap-x-3 gap-y-1 border-t border-line pt-3"><span data-testid="home-income-label" className="text-caption text-muted">Pemasukan bulan ini</span><span className="text-caption text-muted">Pengeluaran bulan ini</span><div data-testid="home-income-value" className="min-w-0"><Money amountMinor={monthSummary.incomeMinor} currency="IDR" tone="income" showSign size="body-sm" className="flex truncate" /></div><div data-testid="home-expense-value" className="min-w-0"><Money amountMinor={-monthSummary.expenseMinor} currency="IDR" size="body-sm" className="flex truncate" /></div></div>
-        <Link href={selected ? `/transactions?account=${encodeURIComponent(selected.id)}` : "/transactions"} className="flex min-h-11 items-center justify-between border-t border-line pt-3 text-body-sm font-title text-primary">Mutasi rekening <span aria-hidden="true">→</span></Link>
+        <div className="grid grid-cols-2 gap-x-3 gap-y-1 border-t border-line pt-3"><span data-testid="home-income-label" className="text-caption text-muted">{localizedText("Pemasukan bulan ini" )}</span><span className="text-caption text-muted">{localizedText("Pengeluaran bulan ini" )}</span><div data-testid="home-income-value" className="min-w-0"><Money amountMinor={monthSummary.incomeMinor} currency="IDR" tone="income" showSign size="body-sm" className="flex truncate" /></div><div data-testid="home-expense-value" className="min-w-0"><Money amountMinor={-monthSummary.expenseMinor} currency="IDR" size="body-sm" className="flex truncate" /></div></div>
+        <Link href={selected ? `/transactions?account=${encodeURIComponent(selected.id)}` : "/transactions"} className="flex min-h-11 items-center justify-between border-t border-line pt-3 text-body-sm font-title text-primary">{localizedText("Mutasi rekening " )}<span aria-hidden="true">→</span></Link>
       </div>
-      <ResponsiveDialog open={accountsOpen} onOpenChange={setAccountsOpen} title="Pilih rekening" description="Lihat saldo per rekening atau gabungkan semua rekening.">
-        <div role="listbox" aria-label="Rekening" className="grid gap-1">
-          <button role="option" aria-selected={!selected} onClick={() => { setSelectedId(null); setAccountsOpen(false); }} className="flex min-h-14 items-center justify-between rounded-control px-3 text-left hover:bg-surface-muted"><span>Semua rekening</span>{!selected && <Check size={18} aria-hidden="true"/>}</button>
+      <ResponsiveDialog open={accountsOpen} onOpenChange={setAccountsOpen} title={localizedText("Pilih rekening")} description={localizedText("Lihat saldo per rekening atau gabungkan semua rekening.")}>
+        <div role="listbox" aria-label={localizedText("Rekening")} className="grid gap-1">
+          <button role="option" aria-selected={!selected} onClick={() => { setSelectedId(null); setAccountsOpen(false); }} className="flex min-h-14 items-center justify-between rounded-control px-3 text-left hover:bg-surface-muted"><span>{localizedText("Semua rekening" )}</span>{!selected && <Check size={18} aria-hidden="true"/>}</button>
           {data.accounts.map((account) => <button key={account.id} role="option" aria-selected={selected?.id === account.id} onClick={() => { setSelectedId(account.id); setAccountsOpen(false); }} className="flex min-h-14 items-center justify-between gap-3 rounded-control px-3 text-left hover:bg-surface-muted"><span className="min-w-0"><span className="block truncate font-title">{account.name}</span><span className="text-caption text-muted">{accountTypeLabel(account.type)} / {account.currency}</span></span><span className="flex items-center gap-2"><Money amountMinor={accountBalance(account, data.transactions)} currency={account.currency} size="body-sm"/>{selected?.id === account.id && <Check size={18} aria-hidden="true"/>}</span></button>)}
         </div>
       </ResponsiveDialog>
@@ -168,7 +170,7 @@ export function AccountList({
             </Link>
           </li>
         ))}
-        <li className="account-card-slide shrink-0 snap-start lg:w-auto"><Link href="/accounts/new" className="grid min-h-24 place-items-center gap-1 rounded-card border border-dashed border-border-input bg-surface p-4 text-body-sm font-title text-primary hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus"><Plus size={22} aria-hidden="true"/><span>Akun baru</span></Link></li>
+        <li className="account-card-slide shrink-0 snap-start lg:w-auto"><Link href="/accounts/new" className="grid min-h-24 place-items-center gap-1 rounded-card border border-dashed border-border-input bg-surface p-4 text-body-sm font-title text-primary hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus"><Plus size={22} aria-hidden="true"/><span>{localizedText("Akun baru" )}</span></Link></li>
       </ul>
     </section>
   );
@@ -178,10 +180,10 @@ function accountTypeLabel(type: Account["type"]): string {
   const labels: Record<Account["type"], string> = {
     bank: "Bank",
     ewallet: "E-wallet",
-    cash: "Tunai",
-    investment: "Investasi",
-    credit: "Kartu kredit",
-    other: "Lainnya",
+    cash: localizedText("Tunai"),
+    investment: localizedText("Investasi"),
+    credit: localizedText("Kartu kredit"),
+    other: localizedText("Lainnya"),
   };
   return labels[type];
 }
@@ -210,7 +212,7 @@ export function HomeShortcuts() {
   ];
   return (
     <nav aria-label={t("homeShortcuts")} className="grid gap-2">
-      <h2 className="text-h2 font-h2 text-ink">Akses cepat</h2>
+      <h2 className="text-h2 font-h2 text-ink">{localizedText("Akses cepat" )}</h2>
       <ul className="grid grid-cols-4 gap-2">
         {shortcuts.map(({ href, label, illustration }) => (
           <li key={href}>
@@ -234,9 +236,9 @@ function PromoCarousel({ data, today }: { data: AppData; today: string }) {
   const upcoming = data.bills.filter((bill) => bill.dueDate >= today && bill.dueDate <= `${month}-28`).length;
   const spent = summarizeMonth(data.transactions, month, data.rates).expenseMinor;
   const title = late ? `${late} tagihan melewati jatuh tempo` : upcoming ? `${upcoming} tagihan perlu disiapkan` : "Lihat pola pengeluaranmu";
-  const description = late ? "Periksa jadwal dan tandai pembayaran yang sudah selesai." : spent ? `Pengeluaran bulan ini ${formatMoney(spent)}. Tinjau kategori yang paling banyak dipakai.` : "Mulai catat transaksi untuk melihat ringkasan bulanan.";
+  const description = late ? "Periksa jadwal dan tandai pembayaran yang sudah selesai." : spent ? `Pengeluaran bulan ini ${formatMoney(spent)}. Tinjau kategori yang paling banyak dipakai.` : localizedText("Mulai catat transaksi untuk melihat ringkasan bulanan.");
   const href = late ? "/bills" : spent ? "/expenses" : "/assistant";
-  return <Link href={href} className="home-promo relative flex min-h-32 items-end overflow-hidden rounded-panel p-4 text-on-primary shadow-card"><FlowPattern className="home-promo__pattern"/><MenuIllustration name={late ? "bill" : "cashflow"} className="home-promo__illustration"/><span className="relative grid max-w-3/4 gap-1"><strong className="text-title">{title}</strong><span className="text-caption text-on-primary/85">{description}</span><span className="mt-1 inline-flex min-h-11 w-fit items-center rounded-pill bg-accent px-4 text-body-sm font-title text-on-accent">{late ? "Kelola tagihan" : "Lihat ringkasan"} <span className="ml-2" aria-hidden="true">→</span></span></span></Link>;
+  return <Link href={href} className="home-promo relative flex min-h-32 items-end overflow-hidden rounded-panel p-4 text-on-primary shadow-card"><FlowPattern className="home-promo__pattern"/><MenuIllustration name={late ? "bill" : "cashflow"} className="home-promo__illustration"/><span className="relative grid max-w-3/4 gap-1"><strong className="text-title">{title}</strong><span className="text-caption text-on-primary/85">{description}</span><span className="mt-1 inline-flex min-h-11 w-fit items-center rounded-pill bg-accent px-4 text-body-sm font-title text-on-accent">{late ? localizedText("Kelola tagihan") : localizedText("Lihat ringkasan")} <span className="ml-2" aria-hidden="true">→</span></span></span></Link>;
 }
 
 export function RecentTransactions({ data }: { data: AppData }) {
@@ -294,8 +296,8 @@ function TransactionRow({
   );
   const fromAccount = data.accounts.find((item) => item.id === transaction.fromAccountId);
   const toAccount = data.accounts.find((item) => item.id === transaction.toAccountId);
-  const title = transaction.type === "transfer" ? "Transfer" : transaction.merchant || transaction.note || "Transaksi";
-  const subtitle = [formatLocalDate(transaction.date, "d MMM yyyy"), account?.name, category?.name].filter(Boolean).join(" · ");
+  const title = transaction.type === "transfer" ? "Transfer" : transaction.merchant || transaction.note || localizedText("Transaksi");
+  const subtitle = [formatLocalDate(transaction.date, "d MMM yyyy"), account?.name, category ? categoryName(category.id, category.name) : undefined].filter(Boolean).join(" · ");
   const tone = transaction.type === "income" ? "income" : transaction.type === "expense" ? "expense" : "normal";
   const signedAmount = transaction.type === "expense" ? -Math.abs(transaction.amountMinor) : Math.abs(transaction.amountMinor);
 
@@ -307,7 +309,7 @@ function TransactionRow({
       {leading}
       <span className="min-w-0 flex-1">
         <span className="text-body-sm font-title text-ink block truncate">{title}</span>
-        {transaction.type === "transfer" ? <span className="text-caption text-muted block"><span className="block truncate">Dari {fromAccount?.name ?? "Akun asal"}</span><span className="block truncate">Ke {toAccount?.name ?? "Akun tujuan"}</span></span> : <span className="text-caption text-muted block truncate">{subtitle}</span>}
+        {transaction.type === "transfer" ? <span className="text-caption text-muted block"><span className="block truncate">{localizedText("Dari " )}{fromAccount?.name ?? localizedText("Akun asal")}</span><span className="block truncate">Ke {toAccount?.name ?? localizedText("Akun tujuan")}</span></span> : <span className="text-caption text-muted block truncate">{subtitle}</span>}
       </span>
       <span className="flex min-w-0 max-w-40 items-baseline gap-1">
         <Money amountMinor={signedAmount} currency={transaction.currency} size="body" tone={transaction.type === "income" ? tone : "normal"} showSign={transaction.type === "income"} className="block truncate" />
@@ -382,8 +384,8 @@ export function HomeScreen({
     return (
       <section className="flowt-page flowt-page--wide min-h-dvh place-items-center">
         <Card role="alert" className="grid max-w-md justify-items-center gap-3 p-6 text-center">
-          <h1 className="text-h2 font-h2 text-ink">Ringkasan belum bisa dimuat</h1>
-          <p className="text-body-sm text-muted">Periksa penyimpanan browser, lalu coba lagi.</p>
+          <h1 className="text-h2 font-h2 text-ink">{localizedText("Ringkasan belum bisa dimuat" )}</h1>
+          <p className="text-body-sm text-muted">{localizedText("Periksa penyimpanan browser, lalu coba lagi." )}</p>
           <Button onClick={onRetry}>{t("homeRetry")}</Button>
         </Card>
       </section>
@@ -404,13 +406,13 @@ export function HomeScreen({
         <FlowPattern className="home-brand-hero__pattern" />
         <div className="home-brand-hero__top">
           <Link href="/home" aria-label="Flowt" className="inline-flex min-h-11 items-center"><Logo variant="horizontal" tone="light" className="h-8 w-[94px]" alt="" /></Link>
-          <nav aria-label="Akun dan bantuan" className="flex gap-1">
-            <Link href="/help" title="Hubungi bantuan" aria-label="Hubungi bantuan" className="grid size-11 place-items-center rounded-control text-on-primary hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary"><Headset size={20} aria-hidden="true" /></Link>
-            <Link href="/settings" title="Pengaturan" aria-label="Pengaturan" className="grid size-11 place-items-center rounded-control text-on-primary hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary"><Settings size={20} aria-hidden="true" /></Link>
-            <button type="button" title="Keluar" aria-label="Keluar dari akun" onClick={() => setLogoutOpen(true)} className="grid size-11 place-items-center rounded-control text-on-primary hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary"><LogOut size={20} aria-hidden="true" /></button>
+          <nav aria-label={localizedText("Akun dan bantuan")} className="flex gap-1">
+            <Link href="/help" title={localizedText("Hubungi bantuan")} aria-label={localizedText("Hubungi bantuan")} className="grid size-11 place-items-center rounded-control text-on-primary hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary"><Headset size={20} aria-hidden="true" /></Link>
+            <Link href="/settings" title={localizedText("Pengaturan")} aria-label={localizedText("Pengaturan")} className="grid size-11 place-items-center rounded-control text-on-primary hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary"><Settings size={20} aria-hidden="true" /></Link>
+            <button type="button" title={localizedText("Keluar")} aria-label={localizedText("Keluar dari akun")} onClick={() => setLogoutOpen(true)} className="grid size-11 place-items-center rounded-control text-on-primary hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary"><LogOut size={20} aria-hidden="true" /></button>
           </nav>
         </div>
-        <h1 className="home-brand-hero__greeting">Halo, <strong>{firstName(displayUser, "Dita")}</strong></h1>
+        <h1 className="home-brand-hero__greeting">{localizedText("Halo, " )}<strong>{firstName(displayUser, "Dita")}</strong></h1>
       </section>
       <div className="home-overlap-card"><BalanceSummary data={displayUser} today={today} /></div>
       <div className="flowt-home-content">
@@ -423,8 +425,8 @@ export function HomeScreen({
           <RecentTransactions data={data} />
         )}
       </div>
-      <ResponsiveDialog open={logoutOpen} onOpenChange={setLogoutOpen} title="Keluar dari flowt?" description="Sesi di perangkat ini akan ditutup. Data demo tetap tersimpan.">
-        <div className="grid grid-cols-2 gap-2"><Button variant="outline" onClick={() => setLogoutOpen(false)}>Batal</Button><Button onClick={() => { setLogoutOpen(false); onLogout?.(); }}>Keluar</Button></div>
+      <ResponsiveDialog open={logoutOpen} onOpenChange={setLogoutOpen} title={localizedText("Keluar dari flowt?")} description={localizedText("Sesi di perangkat ini akan ditutup. Data demo tetap tersimpan.")}>
+        <div className="grid grid-cols-2 gap-2"><Button variant="outline" onClick={() => setLogoutOpen(false)}>{localizedText("Batal" )}</Button><Button onClick={() => { setLogoutOpen(false); onLogout?.(); }}>{localizedText("Keluar" )}</Button></div>
       </ResponsiveDialog>
     </main>
   );

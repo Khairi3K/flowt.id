@@ -1,7 +1,8 @@
 "use client";
+import { localizedText } from "@/i18n/inline";
 
 export function OnboardingIllustration({ step }: { step: number }) {
-  const labels = ["Catat transaksi", "Saldo tiap akun", "Rencana budget", "Percakapan dengan Flowt AI"];
+  const labels = [localizedText("Catat transaksi"), localizedText("Saldo tiap akun"), localizedText("Rencana budget"), localizedText("Percakapan dengan Flowt AI")];
   return (
     <svg viewBox="0 0 320 224" role="img" aria-label={labels[step - 1]} className="mx-auto h-auto max-h-56 w-full max-w-sm">
       <circle cx="160" cy="112" r="96" fill="var(--color-surface-tint)" />

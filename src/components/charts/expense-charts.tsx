@@ -1,4 +1,5 @@
 "use client";
+import { currentLocale, localizedText } from "@/i18n/inline";
 
 import {
   Bar,
@@ -29,7 +30,7 @@ const sliceColors = [
 ];
 
 function compact(value: number, currency: Currency) {
-  return new Intl.NumberFormat("id-ID", {
+  return new Intl.NumberFormat(currentLocale() === "en" ? "en-US" : "id-ID", {
     notation: "compact",
     maximumFractionDigits: 1,
   }).format(value / 10 ** (currency === "IDR" ? 0 : 2));
@@ -43,7 +44,7 @@ export function ExpenseTrendChart({
   currency: Currency;
 }) {
   return (
-    <div className="h-52 min-w-0" role="img" aria-label="Grafik tren pengeluaran per bulan">
+    <div className="h-52 min-w-0" role="img" aria-label={localizedText("Grafik tren pengeluaran per bulan")}>
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: 4 }}>
           <CartesianGrid vertical={false} stroke="var(--color-line)" />
@@ -63,7 +64,7 @@ export function ExpenseTrendChart({
             tickCount={4}
           />
           <Tooltip
-            formatter={(value) => [formatMoney(Number(value), currency), "Pengeluaran"]}
+            formatter={(value) => [formatMoney(Number(value), currency), localizedText("Pengeluaran")]}
             labelFormatter={(_, payload) => { const month = String(payload[0]?.payload?.month ?? ""); return /^\d{4}-\d{2}$/.test(month) ? formatLocalDate(`${month}-01`, "MMMM yyyy") : month; }}
             contentStyle={{
               borderColor: "var(--color-line)",
@@ -91,7 +92,7 @@ export function ExpenseDonutChart({
   onSelect?: (item: ExpenseBreakdown) => void;
 }) {
   return (
-    <div className="relative h-64 min-w-0" role="img" aria-label="Diagram donat rincian pengeluaran">
+    <div className="relative h-64 min-w-0" role="img" aria-label={localizedText("Diagram donat rincian pengeluaran")}>
       {data.length > 0 ? (
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
@@ -130,10 +131,10 @@ export function ExpenseDonutChart({
           </PieChart>
         </ResponsiveContainer>
       ) : (
-        <div className="grid h-full place-items-center text-caption text-muted">Belum ada rincian</div>
+        <div className="grid h-full place-items-center text-caption text-muted">{localizedText("Belum ada rincian" )}</div>
       )}
       <div className="pointer-events-none absolute inset-0 grid place-content-center text-center">
-        <span className="text-caption text-muted">Total pengeluaran</span>
+        <span className="text-caption text-muted">{localizedText("Total pengeluaran" )}</span>
         <span className="text-title font-title tabular-nums text-ink">{centerLabel}</span>
       </div>
     </div>

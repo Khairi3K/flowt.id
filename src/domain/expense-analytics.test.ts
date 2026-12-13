@@ -73,6 +73,7 @@ describe("expense analytics domain", () => {
     expect(trend).toHaveLength(6);
     expect(trend.map((item) => item.month)).toEqual(["2023-09", "2023-10", "2023-11", "2023-12", "2024-01", "2024-02"]);
     expect(trend.at(-1)?.amountMinor).toBe(50_000);
+    expect(expenseTrend(withTransactions([sample]), "2024-02", undefined, "en").at(-1)?.label).toBe("Feb");
   });
 
   it("reports empty periods and a new increase when the previous period is zero", () => {

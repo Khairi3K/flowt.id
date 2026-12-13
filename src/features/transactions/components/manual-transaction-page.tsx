@@ -1,4 +1,5 @@
 "use client";
+import { localizedText } from "@/i18n/inline";
 
 import Link from "next/link";
 import { useState } from "react";
@@ -13,10 +14,10 @@ export function ManualTransactionPage({ embedded = false }: { embedded?: boolean
   const query = useRepositoryData();
   const [today] = useState(() => jakartaDate());
   if (query.isPending) {
-    return <section role="status" aria-label="Memuat formulir transaksi" className="mx-auto grid w-full max-w-2xl gap-4 p-4"><Skeleton className="h-12 w-48" /><Skeleton className="h-64 w-full" /><Skeleton className="h-56 w-full" /></section>;
+    return <section role="status" aria-label={localizedText("Memuat formulir transaksi")} className="mx-auto grid w-full max-w-2xl gap-4 p-4"><Skeleton className="h-12 w-48" /><Skeleton className="h-64 w-full" /><Skeleton className="h-56 w-full" /></section>;
   }
   if (query.isError || !query.data) {
-    return <section role="alert" className="mx-auto grid  max-w-md place-items-center p-4"><Card className="grid justify-items-center gap-3 text-center"><h1 className="text-h2 font-h2 text-ink">Data transaksi belum bisa dimuat</h1><Button onClick={() => void query.refetch()}>Coba lagi</Button><Button asChild variant="outline"><Link href="/home">Kembali</Link></Button></Card></section>;
+    return <section role="alert" className="mx-auto grid  max-w-md place-items-center p-4"><Card className="grid justify-items-center gap-3 text-center"><h1 className="text-h2 font-h2 text-ink">{localizedText("Data transaksi belum bisa dimuat" )}</h1><Button onClick={() => void query.refetch()}>{localizedText("Coba lagi" )}</Button><Button asChild variant="outline"><Link href="/home">{localizedText("Kembali" )}</Link></Button></Card></section>;
   }
   return <ManualTransactionForm data={query.data} today={today} embedded={embedded} />;
 }

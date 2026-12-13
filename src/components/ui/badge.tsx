@@ -1,4 +1,5 @@
-import { Crown } from "lucide-react";
+
+import { localizedText } from "@/i18n/inline";import { Crown } from "lucide-react";
 import type { ReactNode } from "react";
 interface BadgeProps {
   variant?: "new" | "premium" | "status";
@@ -26,7 +27,7 @@ export function Badge({
       )}
       {children ??
         (variant === "new"
-          ? "Baru"
+          ? localizedText("Baru")
           : variant === "premium"
             ? "Premium"
             : "Status")}

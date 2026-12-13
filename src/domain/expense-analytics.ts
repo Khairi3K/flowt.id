@@ -1,5 +1,5 @@
 import { format, getDaysInMonth } from "date-fns";
-import { id } from "date-fns/locale";
+import { enUS, id } from "date-fns/locale";
 import { convertToIdr } from "@/lib/money";
 import type { AppData, Currency, ExchangeRate, Transaction } from "./types";
 
@@ -158,7 +158,7 @@ export function expenseReport(data: AppData, month: string, accountId?: string):
   return { period, currency, totalMinor, categories, accounts, merchants };
 }
 
-export function expenseTrend(data: AppData, month: string, accountId?: string): ExpenseTrendPoint[] {
+export function expenseTrend(data: AppData, month: string, accountId?: string, locale: "id" | "en" = "id"): ExpenseTrendPoint[] {
   const current = monthRange(month);
   const currency = resolveCurrency(data, accountId);
   return Array.from({ length: 6 }, (_, index) => moveExpenseMonth(current.month, index - 5)).map((bucketMonth) => {
@@ -169,7 +169,7 @@ export function expenseTrend(data: AppData, month: string, accountId?: string): 
     );
     return {
       month: bucketMonth,
-      label: format(new Date(bucketMonth + "-01T12:00:00"), "MMM", { locale: id }),
+      label: format(new Date(bucketMonth + "-01T12:00:00"), "MMM", { locale: locale === "en" ? enUS : id }),
       amountMinor,
     };
   });

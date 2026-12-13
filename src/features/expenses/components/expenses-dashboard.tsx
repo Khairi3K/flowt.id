@@ -1,4 +1,6 @@
 "use client";
+import { currentLocale, localizedText } from "@/i18n/inline";
+import { categoryName } from "@/i18n/category-names";
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -33,6 +35,10 @@ const ExpenseDonutChart = dynamic(
 
 type ExpenseTab = "category" | "account" | "merchant";
 
+function breakdownLabel(item: ExpenseBreakdown, tab: ExpenseTab) {
+  return tab === "category" ? categoryName(item.id, item.label) : localizedText(item.label);
+}
+
 const tabKeys: ExpenseTab[] = ["category", "account", "merchant"];
 const colors = [
   "bg-primary",
@@ -55,7 +61,7 @@ function validMonth(value: string | null, fallback: string) {
 }
 
 function chartTitle(tab: ExpenseTab) {
-  return tab === "category" ? "Kategori pengeluaran" : tab === "account" ? "Pengeluaran per akun" : "Pengeluaran per merchant";
+  return tab === "category" ? localizedText("Kategori pengeluaran") : tab === "account" ? localizedText("Pengeluaran per akun") : localizedText("Pengeluaran per merchant");
 }
 
 function filterUrl(
@@ -93,7 +99,7 @@ function ExpenseBreakdownList({
   accountId?: string;
   currency: Currency;
 }) {
-  if (items.length === 0) return <p className="py-4 text-center text-body-sm text-muted">Belum ada rincian untuk periode ini.</p>;
+  if (items.length === 0) return <p className="py-4 text-center text-body-sm text-muted">{localizedText("Belum ada rincian untuk periode ini." )}</p>;
   return (
     <ul className="divide-line divide-y">
       {items.map((item, index) => (
@@ -103,7 +109,7 @@ function ExpenseBreakdownList({
             className="focus-visible:ring-focus hover:bg-canvas flex min-h-14 items-center gap-3 rounded-control px-2 focus-visible:ring-2"
           >
             <span aria-hidden="true" className={"size-3 shrink-0 rounded-full " + colors[index % colors.length]} />
-            <span className="min-w-0 flex-1 truncate text-body-sm text-ink">{item.label}</span>
+            <span className="min-w-0 flex-1 truncate text-body-sm text-ink">{breakdownLabel(item, tab)}</span>
             <span className="shrink-0 text-right text-caption tabular-nums text-muted">{item.percentage}%</span>
             <span className="w-28 shrink-0 text-right text-body-sm tabular-nums text-ink">{formatMoney(item.amountMinor, currency)}</span>
           </Link>
@@ -134,7 +140,7 @@ export function ExpensesDashboard() {
   }
 
   const report = query.data ? expenseReport(query.data, month, accountId) : null;
-  const trend = query.data ? expenseTrend(query.data, month, accountId) : [];
+  const trend = query.data ? expenseTrend(query.data, month, accountId, currentLocale()) : [];
   const donutItems = report
     ? groupSmallDonutItems(tab === "category" ? report.categories : tab === "account" ? report.accounts : report.merchants)
     : [];
@@ -147,18 +153,18 @@ export function ExpensesDashboard() {
   return (
     <main className="flowt-page flowt-page--wide lg:grid-cols-2">
       <header className="grid gap-3 sm:grid-cols-2 sm:items-end lg:col-span-2">
-        <h1 className="sr-only">Pengeluaran</h1>
-        <section aria-label="Periode pengeluaran" className="w-full min-w-0 max-w-sm">
+        <h1 className="sr-only">{localizedText("Pengeluaran" )}</h1>
+        <section aria-label={localizedText("Periode pengeluaran")} className="w-full min-w-0 max-w-sm">
           <MonthSwitcher compact month={month} currentMonth={today.slice(0, 7)} onMonthChange={(nextMonth) => updateUrl("month", nextMonth)} />
         </section>
         <SelectField
-          label="Akun pengeluaran"
+          label={localizedText("Akun pengeluaran")}
           labelClassName="sr-only sm:not-sr-only"
           className="text-body-sm sm:text-body"
           value={accountId ?? ""}
           onChange={(event) => updateUrl("account", event.currentTarget.value || undefined)}
         >
-          <option value="">Semua akun</option>
+          <option value="">{localizedText("Semua akun" )}</option>
           {query.data?.accounts.map((account) => (
             <option key={account.id} value={account.id}>{account.name}</option>
           ))}
@@ -166,7 +172,7 @@ export function ExpensesDashboard() {
       </header>
 
       {query.isPending && (
-        <section role="status" aria-label="Memuat pengeluaran" className="grid gap-4 lg:col-span-2">
+        <section role="status" aria-label={localizedText("Memuat pengeluaran")} className="grid gap-4 lg:col-span-2">
           <Skeleton className="h-28 w-full rounded-card" />
           <Skeleton className="h-60 w-full rounded-card" />
           <Skeleton className="h-80 w-full rounded-card" />
@@ -175,40 +181,40 @@ export function ExpensesDashboard() {
 
       {query.isError && (
         <Card role="alert" className="grid justify-items-center gap-3 text-center lg:col-span-2">
-          <h2 className="text-title font-title text-ink">Pengeluaran belum bisa dimuat</h2>
-          <p className="text-body-sm text-muted">Coba muat ulang ringkasan pengeluaran.</p>
-          <Button onClick={() => void query.refetch()}>Coba lagi</Button>
+          <h2 className="text-title font-title text-ink">{localizedText("Pengeluaran belum bisa dimuat" )}</h2>
+          <p className="text-body-sm text-muted">{localizedText("Coba muat ulang ringkasan pengeluaran." )}</p>
+          <Button onClick={() => void query.refetch()}>{localizedText("Coba lagi" )}</Button>
         </Card>
       )}
 
       {report && !query.isPending && !query.isError && noExpenses && (
         <Card className="grid justify-items-center gap-2 py-10 text-center lg:col-span-2">
-          <h2 className="text-title font-title text-ink">Belum ada pengeluaran</h2>
-          <p className="text-body-sm text-muted">Pengeluaran pada periode ini akan muncul di sini.</p>
-          <Button asChild><Link href="/add">Tambah pengeluaran</Link></Button>
+          <h2 className="text-title font-title text-ink">{localizedText("Belum ada pengeluaran" )}</h2>
+          <p className="text-body-sm text-muted">{localizedText("Pengeluaran pada periode ini akan muncul di sini." )}</p>
+          <Button asChild><Link href="/add">{localizedText("Tambah pengeluaran" )}</Link></Button>
         </Card>
       )}
 
       {report && !query.isPending && !query.isError && !noExpenses && (
         <>
-          <Card role="region" aria-label="Total pengeluaran" className="grid gap-3 bg-surface-muted p-4 sm:p-6">
+          <Card role="region" aria-label={localizedText("Total pengeluaran")} className="grid gap-3 bg-surface-muted p-4 sm:p-6">
             <div>
-              <p className="text-body-sm text-muted">Total pengeluaran</p>
+              <p className="text-body-sm text-muted">{localizedText("Total pengeluaran" )}</p>
               <p className="text-display font-display tabular-nums text-ink">{formatMoney(report.totalMinor, report.currency)}</p>
-              {showRate && <p className="mt-1 text-caption text-muted">Kurs per {formatLocalDate(today)}</p>}
+              {showRate && <p className="mt-1 text-caption text-muted">{localizedText("Kurs per " )}{formatLocalDate(today)}</p>}
             </div>
             <ExpenseTrendChart data={trend} currency={report.currency} />
             <p className="sr-only">
-              Tren enam bulan. {trend.map((item) => item.label + " " + formatMoney(item.amountMinor, report.currency)).join("; ")}.
+              {localizedText("Tren enam bulan. " )}{trend.map((item) => item.label + " " + formatMoney(item.amountMinor, report.currency)).join("; ")}.
             </p>
           </Card>
 
           <section aria-labelledby="expense-details-title" className="grid gap-3">
-            <h2 id="expense-details-title" className="sr-only">Rincian pengeluaran</h2>
+            <h2 id="expense-details-title" className="sr-only">{localizedText("Rincian pengeluaran" )}</h2>
             <Tabs value={tab} onValueChange={(value) => updateUrl("tab", value)}>
               <TabsList className="w-full">
-                <TabsTrigger value="category">Kategori</TabsTrigger>
-                <TabsTrigger value="account">Akun</TabsTrigger>
+                <TabsTrigger value="category">{localizedText("Kategori" )}</TabsTrigger>
+                <TabsTrigger value="account">{localizedText("Akun" )}</TabsTrigger>
                 <TabsTrigger value="merchant">Merchant</TabsTrigger>
               </TabsList>
               <TabsContent value={tab}>
@@ -216,7 +222,7 @@ export function ExpensesDashboard() {
                   <div className="min-w-0">
                     <h3 className="text-title font-title text-ink">{chartTitle(tab)}</h3>
                     <p className="sr-only">
-                      Total pengeluaran {formatMoney(report.totalMinor, report.currency)}. Terbesar: {topItem?.label ?? "belum ada"} {topItem ? formatMoney(topItem.amountMinor, report.currency) : ""}.
+              {localizedText("Total pengeluaran " )}{formatMoney(report.totalMinor, report.currency)}{localizedText(". Terbesar: " )}{topItem ? breakdownLabel(topItem, tab) : localizedText("belum ada")} {topItem ? formatMoney(topItem.amountMinor, report.currency) : ""}.
                     </p>
                     <ExpenseDonutChart
                       data={donutItems}
@@ -227,7 +233,7 @@ export function ExpensesDashboard() {
                   </div>
                   <div className="min-w-0">
                     <p className="mb-2 text-body-sm text-muted">
-                      {topItem ? "Terbesar: " + topItem.label + " · " + formatMoney(topItem.amountMinor, report.currency) : "Belum ada rincian"}
+                      {topItem ? localizedText("Terbesar:") + " " + breakdownLabel(topItem, tab) + " · " + formatMoney(topItem.amountMinor, report.currency) : localizedText("Belum ada rincian")}
                     </p>
                     <ExpenseBreakdownList items={donutItems} tab={tab} month={month} accountId={accountId} currency={report.currency} />
                   </div>

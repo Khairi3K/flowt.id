@@ -1,4 +1,5 @@
 "use client";
+import { localizedText } from "@/i18n/inline";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -26,7 +27,7 @@ export function ReportsDashboard() {
   function update(name: string, value: string) { updateMany([[name, value]]); }
   function updateMany(entries: [string, string][]) { const next = new URLSearchParams(params.toString()); for (const [name, value] of entries) { if (value) next.set(name, value); else next.delete(name); } router.replace(`/reports?${next.toString()}`, { scroll: false }); }
   if (query.isPending) return <main className="mx-auto grid max-w-5xl gap-4 p-4"><Skeleton className="h-14" /><Skeleton className="h-48" /></main>;
-  if (!data || !report) return <main className="mx-auto max-w-5xl p-4"><p role="alert">Laporan belum bisa dimuat.</p></main>;
+  if (!data || !report) return <main className="mx-auto max-w-5xl p-4"><p role="alert">{localizedText("Laporan belum bisa dimuat." )}</p></main>;
   const periodKey = params.get("start") && params.get("end") ? "custom" : "month";
   return <main className="flowt-page flowt-page--wide">
     <header className="grid gap-1"><p className="text-body-sm text-muted">{t("reportSummary")}</p><h1 className="text-h1 font-h1 text-ink">{t("reportTitle")}</h1></header>

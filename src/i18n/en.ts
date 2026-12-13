@@ -350,6 +350,8 @@ export const en: Record<keyof typeof id, string> = {
   assistantPremium: "Explore Flowt Premium",
   assistantConversation: "Conversation with Flowt AI",
   assistantHello: "Hi, {name}",
+  assistantHelloReply: "Hello! Would you like to add a transaction or review your financial summary?",
+  assistantIdentityReply: "I'm Flowt AI, your financial assistant on flowt.",
   assistantSubtitle: "Log transactions, check spending, or plan your savings.",
   assistantSuggestions: "Suggested questions",
   assistantCapabilityTransaction: "Add a transaction",

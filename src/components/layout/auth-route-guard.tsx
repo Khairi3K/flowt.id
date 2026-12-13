@@ -1,4 +1,5 @@
 "use client";
+import { localizedText } from "@/i18n/inline";
 
 import { useEffect, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
@@ -20,7 +21,7 @@ export function AuthRouteGuard({ children }: { children: ReactNode }) {
   }, [destination, router]);
 
   if (session.isPending || onboarding.isPending || destination) {
-    return <main aria-busy="true" aria-live="polite" className="text-body-sm text-muted grid min-h-dvh place-items-center">Menyiapkan Flowt…</main>;
+    return <main aria-busy="true" aria-live="polite" className="text-body-sm text-muted grid min-h-dvh place-items-center">{localizedText("Menyiapkan Flowt…" )}</main>;
   }
   return children;
 }

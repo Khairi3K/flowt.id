@@ -1,4 +1,5 @@
 "use client";
+import { localizedText } from "@/i18n/inline";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -28,7 +29,7 @@ export function HomeDashboard() {
       onRetry={() => void query.refetch()}
       onLoadDemo={() => loadDemo.mutate()}
       isLoadingDemo={loadDemo.isPending}
-      onLogout={() => { void logout.mutateAsync().then(() => { toast.success("Kamu sudah keluar."); router.replace("/masuk"); }); }}
+      onLogout={() => { void logout.mutateAsync().then(() => { toast.success(localizedText("Kamu sudah keluar.")); router.replace("/masuk"); }); }}
     />
   );
 }

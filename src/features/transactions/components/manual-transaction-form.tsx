@@ -1,4 +1,5 @@
 "use client";
+import { localizedText } from "@/i18n/inline";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -118,9 +119,9 @@ export function ManualTransactionForm({ data, today, transaction, relatedFee, on
       if (serverDraftId && process.env.NEXT_PUBLIC_REPOSITORY_MODE === "api") {
         const path = `/api/assistant/drafts/${encodeURIComponent(serverDraftId)}`;
         const edited = await fetch(path, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(values) });
-        if (!edited.ok) throw new Error("Perubahan draf tidak dapat disimpan. Muat ulang lalu coba lagi.");
+        if (!edited.ok) throw new Error(localizedText("Perubahan draf tidak dapat disimpan. Muat ulang lalu coba lagi."));
         const confirmed = await fetch(`${path}/confirm`, { method: "POST" });
-        if (!confirmed.ok) throw new Error("Draf tidak dapat dikonfirmasi. Muat ulang lalu coba lagi.");
+        if (!confirmed.ok) throw new Error(localizedText("Draf tidak dapat dikonfirmasi. Muat ulang lalu coba lagi."));
         await queryClient.invalidateQueries({ queryKey: queryKeys.data() });
       } else result = transaction
         ? await updateTransaction.mutateAsync({ id: transaction.id, input: values })
@@ -135,7 +136,7 @@ export function ManualTransactionForm({ data, today, transaction, relatedFee, on
           : formatMoney(Math.max(0, crossing.limitMinor - crossing.spentMinor));
         thresholdNotice = { month: crossing.month, message: t("budgetThresholdToast", { name: budgetName, threshold: crossing.threshold, amount }) };
       }
-      if (!thresholdNotice) toast.success(transaction ? "Perubahan transaksi disimpan." : "Transaksi berhasil disimpan.");
+      if (!thresholdNotice) toast.success(transaction ? localizedText("Perubahan transaksi disimpan.") : localizedText("Transaksi berhasil disimpan."));
       if (onSaved) onSaved();
       else {
         if (thresholdNotice) sessionStorage.setItem("flowt:budget-warning", JSON.stringify(thresholdNotice));
@@ -144,7 +145,7 @@ export function ManualTransactionForm({ data, today, transaction, relatedFee, on
     } catch (submitError) {
       form.setError("root.server", {
         type: "server",
-        message: submitError instanceof Error ? submitError.message : "Transaksi belum bisa disimpan.",
+        message: submitError instanceof Error ? submitError.message : localizedText("Transaksi belum bisa disimpan."),
       });
     }
   }
@@ -153,9 +154,9 @@ export function ManualTransactionForm({ data, today, transaction, relatedFee, on
     return (
       <section className="grid min-h-dvh place-items-center p-4">
         <div className="grid max-w-sm justify-items-center gap-3 rounded-card bg-surface p-6 text-center shadow-card">
-          <h1 className="text-h2 font-h2 text-ink">Tambah akun dulu</h1>
-          <p className="text-body-sm text-muted">Transaksi perlu akun untuk menghitung saldo.</p>
-          <Button asChild><Link href="/accounts/new?returnTo=%2Fadd">Tambah akun</Link></Button>
+          <h1 className="text-h2 font-h2 text-ink">{localizedText("Tambah akun dulu" )}</h1>
+          <p className="text-body-sm text-muted">{localizedText("Transaksi perlu akun untuk menghitung saldo." )}</p>
+          <Button asChild><Link href="/accounts/new?returnTo=%2Fadd">{localizedText("Tambah akun" )}</Link></Button>
         </div>
       </section>
     );
@@ -274,7 +275,7 @@ export function ManualTransactionForm({ data, today, transaction, relatedFee, on
           <Button type="submit" form={embedded ? "manual-transaction-form" : undefined} loading={saveTransaction.isPending || updateTransaction.isPending} disabled={!form.formState.isValid || currencyMismatch}>{transaction ? t("transactionSaveChanges") : t("transactionSave")}</Button>
         </div>
         {type !== "transfer" && !account && <p className="text-caption text-danger">{t("transactionChooseAccountCurrency")}</p>}
-        {type === "transfer" && fromAccountId && toAccountId && <p className="sr-only">Akun transfer harus memakai mata uang yang sama.</p>}
+        {type === "transfer" && fromAccountId && toAccountId && <p className="sr-only">{localizedText("Akun transfer harus memakai mata uang yang sama." )}</p>}
       </form>
       {account && <p className="text-caption text-muted text-center">{t("transactionAmountDateHelp", { currency, date: formatLocalDate(today, "d MMMM yyyy") })}</p>}
     </div>

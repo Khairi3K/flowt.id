@@ -1,4 +1,5 @@
-import { Send } from "lucide-react";
+
+import { localizedText } from "@/i18n/inline";import { Send } from "lucide-react";
 import { useId, useRef, type Ref, type TextareaHTMLAttributes } from "react";
 interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   label: string;
@@ -14,7 +15,7 @@ export function Textarea({
   helperText,
   error,
   onSend,
-  sendLabel = "Kirim pesan",
+  sendLabel = localizedText("Kirim pesan"),
   hideLabel = false,
   ref,
   id,
