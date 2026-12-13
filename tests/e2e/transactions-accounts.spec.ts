@@ -42,7 +42,8 @@ function money(amountMinor: number, currency = "IDR") {
   const exponent = currency === "IDR" ? 0 : 2;
   return new Intl.NumberFormat("id-ID", { style: "currency", currency, maximumFractionDigits: exponent, minimumFractionDigits: 0 })
     .format(amountMinor / 10 ** exponent)
-    .replace(/\s/g, "");
+    .replace(/\s/g, "")
+    .replace(/^-/, "−");
 }
 
 async function expectAccountBalance(page: Page, accountId: string) {

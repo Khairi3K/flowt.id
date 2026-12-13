@@ -73,8 +73,11 @@ test("streaming dapat dihentikan, error tiruan bisa dicoba ulang, HTML mentah te
   await page.getByRole("button", { name: "Hentikan balasan" }).click();
   await send(page, "__error__"); await expect(page.getByRole("button", { name: "Coba lagi" })).toBeVisible(); await page.getByRole("button", { name: "Coba lagi" }).click();
   await expect(page.getByText("Aku bisa bantu mencatat transaksi", { exact: false })).toBeVisible();
-  await send(page, "<script>alert(1)</script><img onerror=alert(1)>"); await expect(page.getByText("<script>alert(1)</script><img onerror=alert(1)>", { exact: true })).toBeVisible();
-  await expect(page.locator('[role="log"] script, [role="log"] img')).toHaveCount(0);
+  const unsafeMarkup = "<script>alert(1)</script><img onerror=alert(1)>";
+  await send(page, unsafeMarkup);
+  const userMessage = page.locator(".chat-user-message").last();
+  await expect(userMessage).toHaveText(unsafeMarkup);
+  await expect(userMessage.locator("script, img")).toHaveCount(0);
 });
 
 test("kuota gratis berhenti di sepuluh pesan dan menawarkan halaman Premium", async ({ page }) => {

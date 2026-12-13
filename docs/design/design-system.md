@@ -58,7 +58,9 @@ Warna, jarak, radius, dan bayangan halaman tidak ditulis sebagai nilai arbitrer.
 
 Bahasa UI utama Bahasa Indonesia dengan kapitalisasi kalimat. Istilah yang dipakai konsisten: akun, transaksi, pengeluaran, pemasukan, budget, tagihan, target. Nada singkat dan santai-sopan; hindari klaim promosi.
 
-Semua teks antarmuka baru harus memakai kamus i18n `id` dan `en`; kategori bawaan harus memakai ID stabil dengan nama terjemahan terpisah. Pengaturan bahasa `id`/`en` tersedia, tetapi migrasi teks lintas route masih berlangsung di UX-4.
+Semua teks antarmuka harus memakai kamus i18n `id` dan `en`; teks inline yang dipertahankan dari komponen memakai `src/i18n/inline.ts`, dan kategori bawaan memakai ID stabil dengan nama terjemahan terpisah. Seluruh route produk utama mendukung kedua bahasa. `LocaleHydrator` membaca cookie `flowt-locale` sesudah hidrasi agar SSR tetap stabil, lalu memperbarui `<html lang>` dan merender ulang teks sesuai pilihan bahasa.
+
+Logo institusi memakai aset lokal hanya bila lisensi per ikon tercatat dan disetujui; aset yang belum tersedia tetap memakai monogram. Lihat manifest `src/lib/institution-logo-manifest.json` dan aturan proses di `AGENTS.md` §9.
 
 `src/components/ui/` memuat kontrol dasar tanpa logika bisnis. `src/components/patterns/` memuat Money, AmountInput, PageHeader, baris daftar, grafik ringkas, pilihan periode, dan empty state. `/dev/components` memperlihatkan varian komponen, ritme jarak, tinggi baris, serta umpan balik gerak.
 

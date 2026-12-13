@@ -61,7 +61,7 @@ src/
     expenses/             tren dan breakdown pengeluaran per kategori/akun/merchant
     budget/                total bulanan, alokasi kategori, saran, dan detail pengeluaran
     onboarding/           alur perkenalan produk
-  i18n/                  pesan id/en, nama kategori lokal, dan helper terjemahan
+  i18n/                  pesan id/en, terjemahan inline, hydrator locale, dan nama kategori
   lib/                   format uang, tanggal, random
   providers/             provider React Query dan repository
   stores/                state UI Zustand
@@ -87,7 +87,8 @@ docs/design/
 - `/` dan `AuthRouteGuard` memilih `/onboarding`, `/masuk`, atau `/home` berdasar status onboarding dan sesi.
 - `/onboarding`, `/masuk`, `/daftar`, `/lupa-password` adalah route publik tanpa shell navigasi utama; `/welcome` dan `/login` mengarah ke route Bahasa Indonesia.
 
-Bahasa Indonesia (`id`) adalah default. Preferensi `id`/`en` disimpan melalui repository, dibaca dari cookie `flowt-locale` saat layout server merender `<html lang>`, lalu dipakai client tanpa reload. Nama kategori bawaan menggunakan ID stabil yang dipetakan ke kamus `src/i18n/category-names.ts`. Implementasi terjemahan seluruh layar dan pseudo-locale pengujian belum selesai.
+Bahasa Indonesia (`id`) adalah default SSR. `LocaleHydrator` membaca cookie `flowt-locale` setelah hidrasi, mengatur `<html lang>`, lalu merender ulang subtree UI saat locale berubah; ini menghindari ketidakcocokan hidrasi. Preferensi tetap disimpan melalui repository dan cookie. Pesan kamus berada di `src/i18n/id.ts`/`en.ts`, string inline di `src/i18n/inline.ts`, dan nama kategori bawaan memakai ID stabil pada `src/i18n/category-names.ts`.
+- Ikon institusi adalah aset statis lokal di `public/institutions/`, terdaftar per lisensi pada `src/lib/institution-logo-manifest.json`, dan ditampilkan melalui resolver/komponen bersama. Aset tanpa lisensi tervalidasi memakai fallback monogram. `scripts/download-institution-logos.ts` mengambil hanya entri CC0 saat dijalankan manual; aplikasi tidak meminta aset logo dari jaringan saat runtime.
 - Route privat diarahkan ke onboarding atau login ketika sesi belum tersedia. Pengaturan menyediakan logout demo.
 - `(main)` memakai bottom navigation pada layar kecil dan sidebar mulai 1024px.
 - `(focus)` untuk `/add`, `/assistant`, dan `/accounts/new`, tanpa navigasi utama.

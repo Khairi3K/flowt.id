@@ -247,14 +247,22 @@
 - `npx anti-yapping doctor --target .` memverifikasi file dan hash, tetapi tetap gagal pada pemeriksaan nama karena CLI 0.2.18 mewajibkan `hahahah-terse`; skill project memakai nama folder dan frontmatter `anti-yapping` sesuai prompt.
 
 
-## Sisipan UX-4 (lanjutan) ? masih berlangsung (2026-12-11)
+## Sisipan UX-4 (lanjutan) — masih berlangsung (2026-12-11)
 
 - Menambah katalog kategori bawaan 32 pengeluaran/10 pemasukan, ID stabil, ikon/kelompok, migrasi LocalRepository/API dan picker bersama; commit kategori `cbd9093`.
-- Preferensi bahasa `id`/`en` tersimpan di repository, cookie dan `<html lang>`; nama kategori, format tanggal, parsing cepat dan prompt Flowt AI mengikuti locale. Kamus diterapkan ke layar Akun, Tambah transaksi, Budget, Pengaturan dan Tampilan Bersama; cakupan route lain dan Help/legal masih parsial.
+- Preferensi bahasa `id`/`en` tersimpan di repository, cookie dan `<html lang>`; nama kategori, format tanggal, parsing cepat dan prompt Flowt AI mengikuti locale. Batch perbaikan melengkapi terjemahan 227 string inline dan cakupan route produk.
 - Memperbaiki beberapa temuan kategori, akun, chat, navigasi, Home, transaksi, ikon dan banner; tes E2E terpilih ada di `tests/e2e/ux4-*.spec.ts`.
-- Inventaris 35 route, ledger temuan, register slop, checklist dan generator coverage tersedia di `docs/design/ux4/`. Matriks sebelum/sesudah kini lengkap: 35 route ? 4 lebar ? 2 locale ? 2 fase = 560 sel, 0 hilang dan 0 duplikat. Rubrik belum dinilai untuk 35 route. Audit layout/Axe mencakup 380 pasangan route/viewport pada 10 ukuran: 0 overflow, elemen di luar layar, clipping, target kecil, fixed overlap, pelanggaran Axe, atau jarak spacing non-token; CLS maksimum 0,0518.
+- Inventaris 35 route, ledger temuan, register slop, checklist dan generator coverage tersedia di `docs/design/ux4/`. Matriks sebelum/sesudah lengkap: 35 route × 4 lebar × 2 locale × 2 fase = 560 sel, 0 hilang dan 0 duplikat. Rubrik visual 35 route sudah dinilai. Audit layout/Axe mencakup 380 pasangan route/viewport pada 10 ukuran: 0 overflow, elemen di luar layar, clipping, target kecil, fixed overlap, pelanggaran Axe, atau jarak spacing non-token; CLS maksimum 0,0518.
 - Screenshot awal kosong untuk Home, Transaksi, Pengeluaran, Budget, dan Akun direkam dalam id/en oleh E2E; contact sheet tersedia di `docs/design/ux4/first-run/`.
-- Verifikasi iterasi: typecheck dan lint lulus; unit 198/198; E2E lengkap selain gate rubrik sebelumnya 89 lulus/1 baseline lama dilewati; locale E2E terbaru 1/1. Coverage gate gagal sesuai harapan karena 35 route belum dinilai. Audit layout/Axe 380 pasangan tanpa temuan (0 overflow, Axe, target kecil, clipping, overlap, spacing off-scale), CLS maks 0,0518; matriks screenshot 560/560; build 44 halaman (exit 0, warning PGlite saat prerender); `design:check` bersih; sweep nama brand di `src/` dan `public/` tidak menemukan kecocokan.
-- **Status: belum selesai.** Varian visual A/B belum diuji; i18n Inggris masih parsial; pseudo-locale `xx` tersedia untuk string kamus dan kategori lewat `?lang=xx`; string literal belum dilokalkan otomatis; rubrik 35 route belum dinilai; review visual dan audit i18n lintas route masih tertunda. Jangan mulai fase produk berikutnya atas dasar catatan ini.
-- Lanjutan: label bottom-nav/sidebar/aksesibilitas dan bulan pada MonthSwitcher kini mengikuti locale langsung; `tests/e2e/locale.spec.ts` memastikan navigasi serta nama bulan English sebelum reload. E2E penuh selain gerbang rubrik: 89 lulus, 1 baseline lama dilewati. UX-4 tetap terbuka.
-- Lanjutan: Help center memiliki 10 artikel/topik dalam `id` dan `en`; Rekap Mingguan melokalkan label, plural dan tanggal serta memakai nama kategori locale. Tes locale memeriksa artikel, bulan, ringkasan, dan kategori. Screenshot Help/Rekap diperbarui. Legal bilingual, pemindaian seluruh string dan skor visual masih terbuka.
+- Status UX-4 tetap belum selesai karena varian visual A/B belum diuji. Pseudo-locale `xx` tersedia lewat `?lang=xx`.
+- Lanjutan: label bottom-nav/sidebar/aksesibilitas dan bulan pada MonthSwitcher mengikuti locale langsung; `tests/e2e/locale.spec.ts` memastikan navigasi serta nama bulan English sebelum reload. E2E penuh: 95 lulus, 1 baseline capture sengaja dilewati.
+- Lanjutan: Help center memiliki 10 artikel/topik dalam `id` dan `en`; Rekap Mingguan melokalkan label, plural dan tanggal serta memakai nama kategori locale. Legal bilingual masih perlu ditinjau.
+
+## Sisipan batch perbaikan (bukan fase) — selesai (2026-12-13)
+
+- Item 1–2: logo Flowt bersama menggantikan mark lama dan tombol tambah utama membuka alur Manual; screenshot serta Axe pada lebar 360/390/768 tersedia di `docs/design/screens/batch-5/`.
+- Item 3: reproduksi Playwright membuktikan `namamu siapa?` jatuh ke jawaban `assistantGeneralHelp`; matcher identitas kini memberi jawaban Flowt AI yang sesuai. Reproduksi dan screenshot ada di `docs/design/screens/batch-5/assistant/`.
+- Item 4: pipeline logo institusi memakai manifest per lisensi, komponen resolver, dan fallback monogram. Sandbox memblokir unduhan jaringan (WinError 10013), jadi 46 institusi tetap monogram; perintah unduh laptop tercatat di §9 `AGENTS.md`.
+- Item 5: 227 string inline diberi terjemahan Inggris; locale juga mencakup Flowt AI, tanggal, grafik, navigasi dan pilihan kategori. E2E menyisir 17 route pada 390px dan 7 route pada 360/768; Axe tanpa temuan serious/critical. Screenshot sebelum/sesudah tersedia di `docs/design/screens/batch-5/i18n/`.
+- Verifikasi item: typecheck dan lint lulus; unit 206/206; locale E2E 3/3; coverage 35 route/560 screenshot cells, 0 missing, 0 reused, 0 unscored; sweep brand bersih.
+- Gate final dua kali: typecheck, lint, unit 206/206, build exit 0 dengan 44 halaman (warning PGlite saat prerender), dan E2E 95 lulus, 1 baseline capture sengaja dilewati, 0 gagal. Build/E2E juga mencatat fallback font karena jaringan sandbox; UX-4 tetap terbuka khusus keputusan visual A/B.

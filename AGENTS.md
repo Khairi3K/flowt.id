@@ -155,7 +155,7 @@ Agent **diizinkan mengarang** data (nama, tanggal, saldo, merchant, kurs) supaya
 ## 9. Brand dan legal
 
 - Jangan menyalin nama, logo, maskot, ilustrasi, teks marketing, atau aset aplikasi pembanding. Ganti nama fitur: asisten AI → **Flowt AI**, shortcuts → **Flowt Shortcuts**. Maskot dan ilustrasi dibuat orisinal.
-- Logo bank/e-wallet: pakai monogram (inisial + warna netral) sampai ada aset resmi berlisensi. Nama institusi boleh ditulis sebagai teks.
+- Logo bank/e-wallet/institusi: gunakan hanya aset lokal dengan lisensi yang diverifikasi per ikon dan tercatat di `src/lib/institution-logo-manifest.json`; pipeline saat ini menerima CC0-1.0 dari Simple Icons. Aset disimpan di `public/institutions/` dan diproses lewat `scripts/download-institution-logos.ts`; tidak ada pengambilan saat runtime. Jika lisensi atau aset belum tersedia, gunakan monogram inisial berwarna netral dan nama institusi sebagai teks. Jalankan `pnpm exec tsx scripts/download-institution-logos.ts` saat koneksi internet tersedia.
 - **REA hanya untuk artefak flowt sendiri** (mis. audit bundle hasil build). Dilarang mendekompilasi, mengekstrak kode, API, atau aset aplikasi pembanding maupun aplikasi pihak ketiga.
 - Sebelum menutup fase, jalankan sweep brand dari skill `replica-brand` memakai nama dan aset aplikasi pembanding yang tercatat di dokumen proyek. Hasilnya harus bersih.
 - Atribusi lisensi skill (mis. unslop CC BY 4.0) dijaga di `README.md` bagian Kredit.
