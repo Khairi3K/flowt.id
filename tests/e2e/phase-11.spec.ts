@@ -174,3 +174,24 @@ test("komposer chat satu lapis, tombol kirim berikon, dan saran dapat digeser pa
     await expect(suggestions.getByRole("button", { name: "Atur budget bulan ini" })).toBeVisible();
   }
 });
+
+test("Flowt AI answers its name after a greeting in the same chat", async ({ page }) => {
+  const evidence = resolve("docs/design/screens/batch-5/assistant");
+  await mkdir(evidence, { recursive: true });
+  await setup(page);
+  await page.goto("/assistant?testNoDelay=1");
+  await send(page, "halo");
+  await expect(page.locator("li.chat-assistant-message").nth(0)).toContainText("Halo! Mau mencatat transaksi");
+  await send(page, "namamu siapa?");
+  await expect(page.locator("li.chat-assistant-message").nth(1)).toContainText("Aku Flowt AI, asisten keuangan di flowt.");
+
+  for (const { width, height } of [
+    { width: 390, height: 844 },
+    { width: 360, height: 740 },
+    { width: 768, height: 1024 },
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.screenshot({ path: resolve(evidence, `after-${width}.png`), animations: "disabled" });
+    await accessible(page);
+  }
+});

@@ -38,6 +38,12 @@ describe("assistant tools and mock", () => {
     expect((await run("ceritakan cuaca"))[0]).toMatchObject({ type: "text-delta" });
     expect((await run("__error__"))[0]).toMatchObject({ type: "error" });
   });
+  it.each(["halo", "namamu siapa?"]) ("answers identity correctly after %s", async (prompt) => {
+    const events = await run(prompt);
+    const response = events.filter((event) => event.type === "text-delta").map((event) => event.type === "text-delta" ? event.text : "").join("");
+    if (prompt === "namamu siapa?") expect(response).toContain("Aku Flowt AI");
+    else expect(response).toContain("Halo!");
+  });
   it("answers greetings naturally and mock model variants never prepend template labels", async () => {
     const hello = await run("halo");
     expect(hello.map((event) => event.type === "text-delta" ? event.text : "").join("")).toMatch(/^Halo!/);

@@ -1,0 +1,9 @@
+Playwright reproduction (mock client at HEAD)
+
+USER: halo
+FLOWT AI: Halo! Mau mencatat transaksi atau melihat ringkasan keuangan?
+
+USER: namamu siapa?
+FLOWT AI: Aku bisa bantu mencatat transaksi, melihat pengeluaran, mengecek budget, atau membuat simulasi tabungan.
+
+Cause: the greeting branch was the only identity-like branch; 'namamu siapa?' matched neither it nor any topic branch and fell through to assistantGeneralHelp.

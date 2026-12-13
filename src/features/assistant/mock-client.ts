@@ -17,7 +17,9 @@ export class MockAssistantClient implements AssistantClient {
     if (/^__error__$/i.test(text) && !this.forcedError) { this.forcedError = true; yield { type: "error", message: t("assistantError") }; return; }
     if (/^__quota__$/i.test(text)) return;
     const s = text.toLowerCase(); let response = ""; let part: import("./types").AssistantPart | null = null;
-    if (/^(halo|hai|hello|hi|pagi|siang|sore|malam)(\b|[!?.\s])/i.test(s)) {
+    if (/\b(siapa kamu|namamu siapa|nama kamu siapa|who are you|what is your name)\b/i.test(s)) {
+      response = /\b(who are you|what is your name)\b/i.test(s) ? "I'm Flowt AI, your financial assistant on flowt." : "Aku Flowt AI, asisten keuangan di flowt.";
+    } else if (/^(halo|hai|hello|hi|pagi|siang|sore|malam)(\b|[!?.\s])/i.test(s)) {
       response = "Halo! Mau mencatat transaksi atau melihat ringkasan keuangan?";
     } else if (/\b(beli|catat|bayar|gaji|gajian|terima)\b/.test(s)) {
       const parsed = parseQuickEntry(text, { accounts: context.data.accounts, categories: context.data.categories, today: context.today });
