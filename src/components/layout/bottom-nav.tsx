@@ -21,7 +21,7 @@ export function BottomNav() {
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
-                aria-label={add ? translate(locale, "transactionAddTitle") : label}
+                aria-label={add ? translate(locale, "transactionAddTitle") : undefined}
                 className={`bottom-nav__link ${add ? "bottom-nav__add" : ""} ${active ? "bottom-nav__active" : ""}`}
               >
                 {add ? <span className="bottom-nav__add-glyph" aria-hidden="true">+</span> : <Icon size={20} aria-hidden="true" />}

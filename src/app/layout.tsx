@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description: "Kelola akun dan transaksi keuangan harian dengan Flowt.",
   manifest: "/manifest.webmanifest",
   applicationName: "Flowt",
-  icons: { apple: "/apple-touch-icon.png" },
+  icons: { icon: "/favicon.ico", apple: "/apple-touch-icon.png" },
 };
 export const viewport: Viewport = {
   themeColor: "#064e39",

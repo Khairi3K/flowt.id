@@ -31,7 +31,7 @@ import { formatMoney } from "@/lib/money";
 import { translate } from "@/i18n/use-t";
 import { useUiStore } from "@/stores/ui-store";
 import { FlowPattern } from "@/components/illustrations/flow-pattern";
-import { FlowtMark } from "@/components/illustrations/flowt-mark";
+import { Logo } from "@/components/layout/logo";
 import { MenuIllustration } from "@/components/illustrations/menu-illustration";
 import { ResponsiveDialog } from "@/components/ui/responsive-dialog";
 
@@ -67,7 +67,7 @@ export function BalanceSummary({ data, today }: { data: AppData; today: string }
   return (
     <section aria-label={t("homeTotalBalance")} className="home-account-summary overflow-hidden rounded-panel bg-surface shadow-card">
       <div className="home-account-summary__band relative grid gap-2 overflow-hidden p-5 text-on-primary">
-        <div className="relative flex min-w-0 items-center justify-between gap-3"><button type="button" aria-label={`Tampilkan akun, ${selected?.name ?? t(data.accounts.length ? "homeAllAccounts" : "homeNoAccounts")}`} aria-expanded={accountsOpen} aria-haspopup="dialog" onClick={() => setAccountsOpen(true)} className="inline-flex min-h-11 max-w-account-trigger items-center gap-2 rounded-pill border border-on-primary-soft px-3 text-body-sm font-title"><FlowtMark className="size-6 shrink-0"/><span className="truncate">{selected?.name ?? t(data.accounts.length ? "homeAllAccounts" : "homeNoAccounts")}</span><ChevronDown size={16} aria-hidden="true" /></button><span className="text-caption text-on-primary/85">{selected ? `${selected.currency} · ${formatLocalDate(`${month}-01`, "MMMM")}` : t("homeAllCurrencyMonth", { month: formatLocalDate(`${month}-01`, "MMMM") })}</span></div>
+        <div className="relative flex min-w-0 items-center justify-between gap-3"><button type="button" aria-label={`Tampilkan akun, ${selected?.name ?? t(data.accounts.length ? "homeAllAccounts" : "homeNoAccounts")}`} aria-expanded={accountsOpen} aria-haspopup="dialog" onClick={() => setAccountsOpen(true)} className="inline-flex min-h-11 max-w-account-trigger items-center gap-2 rounded-pill border border-on-primary-soft px-3 text-body-sm font-title"><Logo tone="light" className="size-6 shrink-0" alt=""/><span className="truncate">{selected?.name ?? t(data.accounts.length ? "homeAllAccounts" : "homeNoAccounts")}</span><ChevronDown size={16} aria-hidden="true" /></button><span className="text-caption text-on-primary/85">{selected ? `${selected.currency} · ${formatLocalDate(`${month}-01`, "MMMM")}` : t("homeAllCurrencyMonth", { month: formatLocalDate(`${month}-01`, "MMMM") })}</span></div>
         <div className="relative flex flex-wrap items-center gap-2"><span className="text-body-sm font-title">Saldo aktif</span>{hasForeignAccount && <span className="text-caption text-on-primary/85">{t("homeExchangeRate").replace("{date}", formatLocalDate(today))}</span>}</div>
       </div>
       <div className="grid gap-4 p-5">
@@ -407,7 +407,7 @@ export function HomeScreen({
       <section className="home-brand-hero">
         <FlowPattern className="home-brand-hero__pattern" />
         <div className="home-brand-hero__top">
-          <Link href="/home" aria-label="Flowt" className="inline-flex min-h-11 items-center gap-1 text-on-primary"><FlowtMark className="size-8"/><span className="font-title text-title">flowt</span></Link>
+          <Link href="/home" aria-label="Flowt" className="inline-flex min-h-11 items-center"><Logo variant="horizontal" tone="light" className="h-8 w-[94px]" alt="" /></Link>
           <nav aria-label="Akun dan bantuan" className="flex gap-1">
             <Link href="/help" title="Hubungi bantuan" aria-label="Hubungi bantuan" className="grid size-11 place-items-center rounded-control text-on-primary hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary"><Headset size={20} aria-hidden="true" /></Link>
             <Link href="/settings" title="Pengaturan" aria-label="Pengaturan" className="grid size-11 place-items-center rounded-control text-on-primary hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary"><Settings size={20} aria-hidden="true" /></Link>
