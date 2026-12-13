@@ -284,6 +284,7 @@ export const en: Record<keyof typeof id, string> = {
   accountTypeInvestment: "Investment",
   accountTypeCredit: "Credit card",
   accountTypeOther: "Other",
+  accountInstitutionIdentity: "Institution logo or monogram",
   commonRetry: "Try again",
   settingsTitle: "Settings",
   settingsProfileDescription: "Your Flowt account profile.",

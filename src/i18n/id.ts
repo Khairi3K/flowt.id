@@ -283,6 +283,7 @@ export const id = {
   accountTypeInvestment: "Investasi",
   accountTypeCredit: "Kartu kredit",
   accountTypeOther: "Lainnya",
+  accountInstitutionIdentity: "Logo atau monogram institusi",
   commonRetry: "Coba lagi",
   settingsTitle: "Pengaturan",
   settingsProfileDescription: "Profil akun Flowt.",

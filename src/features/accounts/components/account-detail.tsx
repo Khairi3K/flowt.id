@@ -13,6 +13,7 @@ import { AccountForm } from "./account-form";
 import { accountType } from "./accounts-dashboard";
 import { Money } from "@/components/patterns/money";
 import { AlertDialog } from "@/components/ui/alert-dialog";
+import { InstitutionLogo } from "@/components/patterns/institution-logo";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -56,7 +57,7 @@ export function AccountDetail({ accountId, institutions }: { accountId: string; 
       </header>
       {blockReason && <p className="text-caption text-muted">{blockReason}</p>}
       <section role="region" aria-label="Saldo akun" className="bg-primary text-on-primary grid gap-4 rounded-card p-4 sm:grid-cols-2 sm:items-center sm:p-6">
-        <Avatar variant="monogram" fallback={account.institutionId === "other" ? account.name.slice(0, 2).toUpperCase() : account.institutionId.slice(0, 2).toUpperCase()} alt="" />
+        <InstitutionLogo institutionId={account.institutionId} name={account.name} monogram={account.institutionId === "other" ? account.name.slice(0, 2) : account.institutionId.slice(0, 2)} alt="" size="lg" />
         <div><p className="text-body-sm">{accountType(account.type)} · {account.currency}</p><p className="text-caption mt-2">Saldo saat ini</p><Money amountMinor={accountBalance(account, data.transactions)} currency={account.currency} size="display" tone="inverse" /></div>
       </section>
       <section aria-label="Ringkasan akun" className="grid grid-cols-2 gap-3">

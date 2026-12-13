@@ -5,7 +5,7 @@ import { ArrowLeft, Plus } from "lucide-react";
 import { useRepositoryData } from "@/data/repositories/hooks";
 import { accountBalance } from "@/domain/balances";
 import { Money } from "@/components/patterns/money";
-import { Avatar } from "@/components/ui/avatar";
+import { InstitutionLogo } from "@/components/patterns/institution-logo";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -35,7 +35,7 @@ export function AccountsDashboard() {
           {accounts.map((account) => (
             <li key={account.id}>
               <Link href={`/accounts/${account.id}`} className="border-line bg-surface hover:bg-canvas focus-visible:outline-focus flex min-h-24 items-center gap-4 rounded-card border p-4 focus-visible:outline-2">
-                <Avatar variant="monogram" fallback={account.institutionId === "other" ? account.name.slice(0, 2).toUpperCase() : account.institutionId.slice(0, 2).toUpperCase()} alt="" />
+                <InstitutionLogo institutionId={account.institutionId} name={account.name} monogram={account.institutionId === "other" ? account.name.slice(0, 2) : account.institutionId.slice(0, 2)} alt="" />
                 <span className="min-w-0 flex-1"><span className="text-title font-title text-ink block truncate">{account.name}</span><span className="text-caption text-muted block">{accountType(account.type)} · {account.currency}</span><Money amountMinor={accountBalance(account, transactions)} currency={account.currency} size="title" className="mt-1 block" /></span>
               </Link>
             </li>

@@ -21,6 +21,7 @@ import { Button } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
 import { EmptyTransactionsIllustration } from "@/components/illustrations/empty-transactions";
 import { Money } from "@/components/patterns/money";
+import { InstitutionLogo } from "@/components/patterns/institution-logo";
 import { CategoryIcon } from "@/components/patterns/category-icon";
 import { ListGroup } from "@/components/patterns/list-group";
 import { accountBalance, totalBalanceIdr } from "@/domain/balances";
@@ -149,12 +150,7 @@ export function AccountList({
               href={`/accounts/${account.id}`}
               className="border-line bg-surface flex min-h-24 items-center gap-3 rounded-card border p-4 hover:bg-canvas focus-visible:outline-2 focus-visible:outline-focus"
             >
-              <span
-                aria-hidden="true"
-                className="bg-surface-muted text-muted grid size-12 shrink-0 place-items-center rounded-control text-caption font-title"
-              >
-                {account.institutionId === "other" ? account.name.slice(0, 2).toUpperCase() : account.institutionId.slice(0, 2).toUpperCase()}
-              </span>
+              <InstitutionLogo institutionId={account.institutionId} name={account.name} monogram={account.institutionId === "other" ? account.name.slice(0, 2) : account.institutionId.slice(0, 2)} alt="" size="lg" shape="rounded" className="bg-surface-muted text-muted" />
               <span className="min-w-0 flex-1">
                 <span className="text-body-sm font-title text-ink block truncate">
                   {account.name}

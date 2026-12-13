@@ -14,6 +14,10 @@ import { toast } from "@/components/ui/toast";
 import Link from "next/link";
 import { useRepositoryData } from "@/data/repositories/hooks";
 import { canUsePlanFeature, planLimit } from "@/domain/plan";
+import { translate } from "@/i18n/use-t";
+import { InstitutionLogo } from "@/components/patterns/institution-logo";
+
+const t = (key: Parameters<typeof translate>[1]) => translate("id", key);
 
 const accountTypes = [
   ["bank", "Bank"],
@@ -74,7 +78,8 @@ export function AccountForm({
   const institutionId = useWatch({ control: form.control, name: "institutionId" });
   const name = useWatch({ control: form.control, name: "name" });
   const color = useWatch({ control: form.control, name: "color" });
-  const monogram = institutions.find((item) => item.id === institutionId)?.monogram
+  const institution = institutions.find((item) => item.id === institutionId);
+  const monogram = institution?.monogram
     || name.trim().slice(0, 2).toUpperCase()
     || "FL";
 
@@ -98,11 +103,11 @@ export function AccountForm({
     <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-5" noValidate>
       <div className="flex items-center gap-3 rounded-card bg-canvas p-4">
         <span aria-hidden="true" className={`grid size-12 place-items-center rounded-full ${colorClasses[color]} text-on-primary text-body-sm font-title`}>
-          {monogram || "FL"}
+          <InstitutionLogo institutionId={institutionId} name={institution?.name ?? name} monogram={monogram || "FL"} alt="" size="sm" />
         </span>
         <div className="min-w-0">
           <p className="text-body-sm font-title text-ink truncate">{name || "Nama akun"}</p>
-          <p className="text-caption text-muted">Monogram institusi</p>
+          <p className="text-caption text-muted">{t("accountInstitutionIdentity")}</p>
         </div>
       </div>
 

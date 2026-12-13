@@ -1,5 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
+import { mkdir } from "node:fs/promises";
+import { resolve } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
+import institutionLogoManifest from "../../src/lib/institution-logo-manifest.json";
 
 async function loginDemo(page: Page) {
   await page.goto("/");
@@ -7,6 +10,36 @@ async function loginDemo(page: Page) {
   await page.getByRole("button", { name: "Coba akun demo" }).click();
   await page.waitForURL(/\/home$/);
 }
+
+test("institution logo surfaces use local assets with monogram fallback at three widths", async ({ page }) => {
+  const evidence = resolve("docs/design/screens/batch-5/institution-logo");
+  await mkdir(evidence, { recursive: true });
+  await loginDemo(page);
+
+  for (const { width, height } of [
+    { width: 390, height: 844 },
+    { width: 360, height: 740 },
+    { width: 768, height: 1024 },
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/accounts");
+    if (institutionLogoManifest.bca?.src) await expect(page.locator(`img[src="${institutionLogoManifest.bca.src}"]`)).toBeVisible();
+    else await expect(page.getByText("BC", { exact: true }).first()).toBeVisible();
+    await expect(page.locator('img[src^="http"]')).toHaveCount(0);
+    await page.screenshot({ path: resolve(evidence, `after-${width}.png`), animations: "disabled" });
+    const audit = await new AxeBuilder({ page }).analyze();
+    expect(audit.violations.filter(({ impact }) => impact === "critical" || impact === "serious")).toEqual([]);
+
+    await page.goto("/accounts/new");
+    await page.getByLabel("Institusi").click();
+    await page.locator('[role="option"][data-value="bca"]').click();
+    if (institutionLogoManifest.bca?.src) await expect(page.locator(`img[src="${institutionLogoManifest.bca.src}"]`)).toBeVisible();
+    else await expect(page.getByText("BC", { exact: true }).first()).toBeVisible();
+    await page.screenshot({ path: resolve(evidence, `after-account-form-${width}.png`), animations: "disabled" });
+    const formAudit = await new AxeBuilder({ page }).analyze();
+    expect(formAudit.violations.filter(({ impact }) => impact === "critical" || impact === "serious")).toEqual([]);
+  }
+});
 
 test("Fase 13: navigasi utama punya tujuan yang sama di HP dan desktop", async ({ page }) => {
   await loginDemo(page);
