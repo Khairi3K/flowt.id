@@ -1,5 +1,6 @@
 import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const root = resolve("docs/design/ux5/after");
@@ -245,5 +246,34 @@ test("UX-5 continuation keeps shared flow lines edge-to-edge and the balance str
       await expectPatternFits(page, ".premium-hero", '.premium-hero > svg[viewBox="0 0 720 360"]');
       await page.locator(".premium-hero").screenshot({ path: resolve("docs/design/ux5/after-b", `premium-hero-${size.width}.png`) });
     }
+  }
+});
+
+test("batch 5 center add action opens the manual form at mobile and tablet widths", async ({ page }) => {
+  const evidence = resolve("docs/design/screens/batch-5/add-button");
+  await mkdir(evidence, { recursive: true });
+  await loginDemo(page);
+
+  for (const { width, height } of [
+    { width: 390, height: 844 },
+    { width: 360, height: 740 },
+    { width: 768, height: 1024 },
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/home");
+    const add = page.locator(".bottom-nav__add");
+    await expect(add).toHaveAttribute("href", "/add");
+    await expect(add).toHaveAccessibleName("Tambah transaksi");
+    const box = await add.boundingBox();
+    expect(box?.width).toBeGreaterThanOrEqual(44);
+    expect(box?.height).toBeGreaterThanOrEqual(44);
+    await page.screenshot({ path: resolve(evidence, `before-${width}.png`), animations: "disabled" });
+
+    await add.click();
+    await expect(page).toHaveURL(/\/add$/);
+    await expect(page.getByRole("tab", { name: "Manual" })).toHaveAttribute("aria-selected", "true");
+    await page.screenshot({ path: resolve(evidence, `after-${width}.png`), animations: "disabled" });
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(violations.filter(({ impact }) => impact === "critical" || impact === "serious")).toEqual([]);
   }
 });
