@@ -2,7 +2,7 @@ import { isPseudoLocale, pseudoLocalize } from "./pseudo";
 
 export const businessMessages = {
   id: {
-    brand: "Flowt Bisnis", personal: "Pribadi", myBusinesses: "Bisnis saya", addBusiness: "Tambah bisnis", workspaceSwitch: "Ganti ruang kerja",
+    brand: "Flowt Bisnis", personal: "Pribadi", switchPersonal: "Flowt", switchWorkspace: "Ganti ruang kerja", chooseWorkspace: "Pilih Flowt atau Flowt Bisnis.", myBusinesses: "Bisnis saya", addBusiness: "Tambah bisnis", workspaceSwitch: "Ganti ruang kerja",
     newBusiness: "Buat bisnis", wizardTitle: "Mulai ruang kerja bisnis", wizardIntro: "Pisahkan catatan usaha dari keuangan pribadi Anda.",
     stepOne: "Profil", stepTwo: "Bidang", stepThree: "Pajak", stepFour: "Mode", stepFive: "Ringkasan",
     businessName: "Nama usaha", entity: "Bentuk usaha", industry: "Bidang usaha", pkp: "Status PKP", unknown: "Belum tahu",
@@ -29,7 +29,7 @@ export const businessMessages = {
     lockedReason: "Periode ini terkunci. Buka periode atau pilih tanggal lain.", permissionReason: "Peran Anda tidak memiliki izin untuk tindakan ini.",
   },
   en: {
-    brand: "Flowt for Business", personal: "Personal", myBusinesses: "My businesses", addBusiness: "Add business", workspaceSwitch: "Switch workspace",
+    brand: "Flowt for Business", personal: "Personal", switchPersonal: "Flowt", switchWorkspace: "Switch workspace", chooseWorkspace: "Choose Flowt or Flowt for Business.", myBusinesses: "My businesses", addBusiness: "Add business", workspaceSwitch: "Switch workspace",
     newBusiness: "Create business", wizardTitle: "Start a business workspace", wizardIntro: "Keep business records separate from personal finances.",
     stepOne: "Profile", stepTwo: "Industry", stepThree: "Tax", stepFour: "Mode", stepFive: "Summary",
     businessName: "Business name", entity: "Business type", industry: "Industry", pkp: "VAT registration status", unknown: "Not sure yet",

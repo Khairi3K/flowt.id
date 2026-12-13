@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { SelectField } from "@/components/ui/select-field";
 import { useCreateBusiness } from "@/data/repositories/business-hooks";
 import { businessEntitySchema, businessIndustrySchema, businessProfileSchema, type BusinessProfile } from "@/domain/business/types";
 import { parseMoneyInput } from "@/lib/money";
@@ -87,11 +88,9 @@ export function BusinessWizard() {
       <Card className="grid gap-5" aria-live="polite">
         {step === 0 && <>
           <Input id="business-name" label={t(locale, "businessName")} value={profile.name} onChange={(event) => setProfile({ ...profile, name: event.target.value })} maxLength={100} autoComplete="organization" />
-          <label className="grid gap-2 text-body-sm font-title text-ink">{t(locale, "entity")}
-            <select className="min-h-control-md rounded-control border border-border-input bg-surface px-3 text-body text-ink focus-visible:outline-2 focus-visible:outline-focus" value={profile.entity} onChange={(event) => { const value = businessEntitySchema.parse(event.target.value); setProfile({ ...profile, entity: value }); }}>
-              {entities.map((value) => <option key={value} value={value}>{labelFor(locale, value)}</option>)}
-            </select>
-          </label>
+          <SelectField label={t(locale, "entity")} value={profile.entity} onChange={(event) => { const value = businessEntitySchema.parse(event.target.value); setProfile({ ...profile, entity: value }); }}>
+            {entities.map((value) => <option key={value} value={value}>{labelFor(locale, value)}</option>)}
+          </SelectField>
         </>}
         {step === 1 && <fieldset className="grid gap-3"><legend className="text-body-sm font-title text-ink">{t(locale, "industry")}</legend>{industries.map((value) => <label key={value} className="flex min-h-control-md items-center gap-3 rounded-row border border-line px-3"><input type="radio" name="industry" value={value} checked={profile.industry === value} onChange={() => setProfile({ ...profile, industry: businessIndustrySchema.parse(value) })} />{labelFor(locale, value)}</label>)}</fieldset>}
         {step === 2 && <fieldset className="grid gap-3"><legend className="text-body-sm font-title text-ink">{t(locale, "pkp")}</legend>{([true, false, "unknown"] as const).map((value) => <label key={String(value)} className="flex min-h-control-md items-center gap-3 rounded-row border border-line px-3"><input type="radio" name="pkp" checked={profile.isPkp === value} onChange={() => setProfile({ ...profile, isPkp: value })} />{value === true ? t(locale, "yes") : value === false ? t(locale, "no") : t(locale, "unknown")}</label>)}<p className="flex gap-2 text-body-sm text-muted"><CircleHelp className="mt-0.5 size-icon-sm shrink-0" aria-hidden="true" />{t(locale, "estimate")}</p></fieldset>}

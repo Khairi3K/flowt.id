@@ -5,11 +5,28 @@ import { ArrowRight, CircleAlert, Plus, ReceiptText } from "lucide-react";
 import { Page, Section } from "@/components/layout/page";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Money } from "@/components/patterns/money";
+import { FlowPattern } from "@/components/illustrations/flow-pattern";
 import { useBusinessWorkspace } from "@/data/repositories/business-hooks";
 import { buildIncomeStatement, deriveInvoiceStatus } from "@/domain/business/accounting";
-import { formatMoney } from "@/lib/money";
+import { formatLocalDate } from "@/lib/dates";
 import { useLocale } from "@/i18n/use-locale";
 import { translateBusiness as t } from "@/i18n/business";
+
+const sourceLabels: Record<string, { id: string; en: string }> = {
+  sales_invoice: { id: "Penjualan dengan faktur", en: "Invoice sale" },
+  invoice_payment: { id: "Pembayaran faktur", en: "Invoice payment" },
+  cash_sale: { id: "Penjualan tunai", en: "Cash sale" },
+  purchase_bill: { id: "Tagihan pembelian", en: "Purchase bill" },
+  bill_payment: { id: "Pembayaran tagihan", en: "Bill payment" },
+  cash_expense: { id: "Biaya usaha", en: "Business expense" },
+  owner_contribution: { id: "Setoran modal", en: "Owner contribution" },
+  owner_withdrawal: { id: "Prive", en: "Owner withdrawal" },
+  cash_transfer: { id: "Pindah dana", en: "Cash transfer" },
+  bank_fee: { id: "Biaya bank", en: "Bank fee" },
+  reversal: { id: "Jurnal pembalik", en: "Reversal journal" },
+  moved_personal_transaction: { id: "Transaksi dari Pribadi", en: "Moved from Personal" },
+};
 
 function jakartaToday(): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
@@ -45,22 +62,24 @@ export function BusinessHome({ workspaceId }: { workspaceId: string }) {
   ] as const;
 
   return <Page className="grid gap-6">
-    <header className="rounded-card bg-primary px-5 py-5 text-on-primary">
-      <p className="text-body-sm">{t(locale, "brand")} · {workspace.name}</p>
-      <h1 className="mt-2 text-h1 font-h1">{t(locale, "dashboard")}</h1>
-      <p className="mt-2 text-body-sm">{workspace.profile.mode === "simple" ? t(locale, "simpleMode") : t(locale, "accountingMode")}</p>
-      <div className="mt-4 flex flex-wrap gap-2">
+    <header className="relative isolate grid gap-3 overflow-hidden rounded-card bg-primary px-5 py-5 text-on-primary shadow-card sm:px-7 sm:py-6">
+      <FlowPattern className="pointer-events-none absolute inset-0 -z-10 size-full opacity-70" />
+      <p className="text-body-sm font-title">{t(locale, "brand")} · {workspace.name}</p>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div><h1 className="text-h1 font-h1">{t(locale, "dashboard")}</h1><p className="mt-2 text-body-sm text-on-primary/85">{workspace.profile.mode === "simple" ? t(locale, "simpleMode") : t(locale, "accountingMode")}</p></div>
+        <div className="flex flex-wrap gap-2">
         <Button asChild variant="outline" leftIcon={<Plus className="size-icon-sm" aria-hidden="true" />}><Link href={`/biz/${workspaceId}/sales/quick`}>{t(locale, "quickSale")}</Link></Button>
         <Button asChild variant="outline" leftIcon={<ReceiptText className="size-icon-sm" aria-hidden="true" />}><Link href={`/biz/${workspaceId}/sales/new`}>{t(locale, "salesNew")}</Link></Button>
+        </div>
       </div>
     </header>
 
     <section aria-label={locale === "id" ? "Ringkasan usaha" : "Business summary"} className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-      {metrics.map(([label, amount]) => <Card key={label} padding="sm"><p className="text-caption text-muted">{label}</p><p className="mt-2 break-words text-title font-title tabular-nums text-ink">{formatMoney(amount)}</p></Card>)}
+      {metrics.map(([label, amount]) => <Card key={label} padding="sm"><p className="text-caption text-muted">{label}</p><Money amountMinor={amount} size="title" className="mt-2 block break-words" /></Card>)}
     </section>
 
     <Section title={t(locale, "cashflow")} description={locale === "id" ? "Ringkasan dari catatan kas dan bank usaha." : "Summary from business cash and bank entries."}>
-      <Card><div className="flex items-center justify-between gap-4"><div><p className="text-body-sm text-muted">{locale === "id" ? "Saldo yang tercatat" : "Recorded balance"}</p><p className="mt-1 text-h2 font-h2 tabular-nums">{formatMoney(cashTotal)}</p></div><Link href={`/biz/${workspaceId}/cash`} className="grid size-control place-items-center rounded-control text-primary" aria-label={t(locale, "cashBank")}><ArrowRight className="size-icon-md" aria-hidden="true" /></Link></div></Card>
+      <Card><div className="flex items-center justify-between gap-4"><div><p className="text-body-sm text-muted">{locale === "id" ? "Saldo yang tercatat" : "Recorded balance"}</p><Money amountMinor={cashTotal} size="h2" className="mt-1 block" /></div><Link href={`/biz/${workspaceId}/cash`} className="grid size-control place-items-center rounded-control text-primary focus-visible:outline-2 focus-visible:outline-focus" aria-label={t(locale, "cashBank")}><ArrowRight className="size-icon-md" aria-hidden="true" /></Link></div></Card>
     </Section>
 
     {(overdueInvoices.length > 0 || overdueBills.length > 0 || setupNeeded) && <Section title={t(locale, "actionNeeded")}>
@@ -72,7 +91,7 @@ export function BusinessHome({ workspaceId }: { workspaceId: string }) {
     </Section>}
 
     <Section title={t(locale, "recent")}>
-      {journals.length === 0 ? <Card><p className="text-body text-muted">{t(locale, "setupHint")}</p></Card> : <Card padding="sm"><ul className="grid divide-y divide-line">{journals.toReversed().slice(0, 5).map((journal) => <li key={journal.id} className="flex min-h-control-lg items-center justify-between gap-3 py-3"><span className="min-w-0"><span className="block truncate font-title">{journal.memo}</span><span className="text-caption text-muted">{journal.date}</span></span><span className="shrink-0 text-body-sm tabular-nums">{formatMoney(journal.lines.reduce((sum, row) => sum + row.debitMinor, 0))}</span></li>)}</ul></Card>}
+      {journals.length === 0 ? <Card><p className="text-body text-muted">{t(locale, "setupHint")}</p></Card> : <Card padding="sm"><ul className="grid divide-y divide-line">{journals.toReversed().slice(0, 5).map((journal) => <li key={journal.id} className="flex min-h-control-lg items-center justify-between gap-3 py-3"><span className="min-w-0"><span className="block truncate font-title">{sourceLabels[journal.sourceEvent]?.[locale] ?? journal.memo}</span><span className="text-caption text-muted">{formatLocalDate(journal.date, "d MMM yyyy", locale)}</span></span><Money amountMinor={journal.lines.reduce((sum, row) => sum + row.debitMinor, 0)} size="body-sm" className="shrink-0" /></li>)}</ul></Card>}
     </Section>
   </Page>;
 }

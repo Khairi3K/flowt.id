@@ -3,7 +3,7 @@ import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 
-const evidence = resolve("docs/design/screens/biz/foundation");
+const evidence = resolve("docs/design/biz1/after/foundation");
 
 async function loginDemo(page: Page) {
   await page.goto("/");
@@ -53,7 +53,7 @@ test("F1 wizard creates an isolated business workspace and responsive captures",
   expect(audit.violations.filter(({ impact }) => impact === "critical" || impact === "serious")).toEqual([]);
   await page.getByRole("button", { name: "Buat ruang kerja" }).click();
   await expect(page).toHaveURL(/\/biz\/biz-/);
-  await expect(page.getByRole("button", { name: /Ganti ruang kerja: Studio Uji F1/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Ganti ruang kerja" })).toBeVisible();
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("flowt:biz:v1") ?? "{}"));
   expect(saved.workspaces).toHaveLength(1);
   expect(saved.workspaces[0].name).toBe("Studio Uji F1");
@@ -70,17 +70,21 @@ test("F1 wizard creates an isolated business workspace and responsive captures",
 test("F12 workspace switch persists and deep links resolve after reload", async ({ page }) => {
   await loginDemo(page);
   const id = await createWorkspace(page, "Bisnis Asal");
-  await page.goto(`/biz/${id}/settings`);
-  await page.getByRole("button", { name: "Muat data demo bisnis" }).click();
-  await expect(page.getByRole("status")).toHaveText("Data demo dimuat.");
   await page.goto(`/biz/${id}`);
-  await page.getByRole("button", { name: /Ganti ruang kerja:/ }).click();
-  await page.getByRole("button", { name: "Studio Lentera" }).click();
-  await expect(page).toHaveURL(/\/biz\/biz-studio-lentera$/);
-  await expect(page.getByText("Studio Lentera").first()).toBeVisible();
+  const trigger = page.getByRole("button", { name: "Ganti ruang kerja" });
+  await trigger.click();
+  await expect(page.getByRole("button", { name: "Flowt", exact: true })).toHaveAttribute("aria-pressed", "false");
+  await expect(page.getByRole("button", { name: "Flowt Bisnis", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await page.getByRole("button", { name: "Flowt", exact: true }).click();
+  await expect(page).toHaveURL(/\/home$/);
+  await page.getByRole("button", { name: "Ganti ruang kerja" }).click();
+  await page.getByRole("button", { name: "Flowt Bisnis", exact: true }).click();
+  await expect(page).toHaveURL(new RegExp(`/biz/${id}$`));
   await page.reload();
-  await expect(page).toHaveURL(/\/biz\/biz-studio-lentera$/);
-  await expect(page.getByText("Studio Lentera").first()).toBeVisible();
+  await expect(page).toHaveURL(new RegExp(`/biz/${id}$`));
 });
 
 test("F13 empty list, demo seed, and clear business data are available", async ({ page }) => {
@@ -162,7 +166,7 @@ test("F9 locked period blocks posting; F14 English and F15 accounting mode persi
   await page.evaluate(() => { document.cookie = "flowt-locale=en; path=/"; });
   await page.goto(`/biz/${id}`);
   await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();
-  await expect(page.getByRole("button", { name: /Switch workspace:/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Switch workspace" })).toBeVisible();
 });
 
 test("F4 overdue follow-up, F6 bill settlement, F8 report source, and F10 read-only invite work", async ({ page }) => {
@@ -324,7 +328,7 @@ test("Manual journal stays disabled until debit and credit balance", async ({ pa
 
 test("BIZ routes are readable and responsive with evidence at key widths", async ({ page }) => {
   test.setTimeout(120_000);
-  const coverage = resolve("docs/design/screens/biz/coverage");
+  const coverage = resolve("docs/design/biz1/after");
   await mkdir(coverage, { recursive: true });
   await loginDemo(page);
   const id = await createWorkspace(page, "Studio Audit Tampilan");
