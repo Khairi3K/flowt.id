@@ -104,7 +104,7 @@ export function groupTransactionsByDay(
       groups.set(transaction.date, group);
     }
     group.transactions.push(transaction);
-    if (transaction.type !== "transfer") {
+    if (transaction.type !== "transfer" && !transaction.ownerFlow && !transaction.movedToWorkspaceId) {
       const rate = rates.find((item) => item.currency === transaction.currency)?.idrPerUnit ?? 1;
       const amount = convertToIdr(transaction.amountMinor, transaction.currency, rate);
       group.netMinor += transaction.type === "income" ? amount : -amount;

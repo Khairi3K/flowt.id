@@ -23,7 +23,7 @@ export function summarizeAccount(
 ) {
   return transactions.reduce(
     (summary, transaction) => {
-      if (transaction.accountId !== account.id) return summary;
+      if (transaction.accountId !== account.id || transaction.ownerFlow || transaction.movedToWorkspaceId) return summary;
       if (transaction.type === "income") summary.incomeMinor += transaction.amountMinor;
       if (transaction.type === "expense") summary.expenseMinor += transaction.amountMinor;
       return summary;

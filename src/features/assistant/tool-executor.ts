@@ -11,7 +11,7 @@ export function executeAssistantTool(name: string, input: unknown, { data, today
   const args = tool.schema.parse(input) as Record<string, unknown>;
   if (name === "list_accounts") return { accounts: data.accounts.map((account) => ({ ...account, balanceMinor: accountBalance(account, data.transactions) })) };
   if (name === "query_transactions") {
-    const rows = data.transactions.filter((tx) => (!args.startDate || tx.date >= args.startDate) && (!args.endDate || tx.date <= args.endDate) && (!args.accountId || tx.accountId === args.accountId) && (!args.categoryId || tx.categoryId === args.categoryId) && (!args.type || tx.type === args.type) && (!args.query || (tx.merchant + " " + tx.note).toLowerCase().includes(String(args.query).toLowerCase()))).slice(0, 5);
+    const rows = data.transactions.filter((tx) => !tx.ownerFlow && !tx.movedToWorkspaceId && (!args.startDate || tx.date >= args.startDate) && (!args.endDate || tx.date <= args.endDate) && (!args.accountId || tx.accountId === args.accountId) && (!args.categoryId || tx.categoryId === args.categoryId) && (!args.type || tx.type === args.type) && (!args.query || (tx.merchant + " " + tx.note).toLowerCase().includes(String(args.query).toLowerCase()))).slice(0, 5);
     return { type: "data", kind: "transactions", payload: { transactions: rows, count: rows.length, filters: { from: args.startDate, to: args.endDate, category: args.categoryId, type: args.type, account: args.accountId, q: args.query } } } satisfies AssistantPart;
   }
   if (name === "get_period_summary") {

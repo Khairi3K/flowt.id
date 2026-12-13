@@ -215,6 +215,37 @@ test("audit seluruh route, layout, dan axe pada viewport utama", async ({ browse
       await auditRoute(page, target, viewport, report);
     }
   }
+  await page.goto("/biz/new");
+  await page.getByLabel("Nama usaha").fill("Bisnis Audit Responsif");
+  await page.getByRole("button", { name: "Lanjut" }).click();
+  await page.getByLabel("Freelancer").check();
+  await page.getByRole("button", { name: "Lanjut" }).click();
+  await page.getByLabel("Belum tahu").check();
+  await page.getByRole("button", { name: "Lanjut" }).click();
+  await page.getByLabel("Saldo awal kas").fill("0");
+  await page.getByRole("button", { name: "Lanjut" }).click();
+  await page.getByRole("button", { name: "Buat ruang kerja" }).click();
+  await expect(page).toHaveURL(/\/biz\/biz-/);
+  const auditWorkspaceId = new URL(page.url()).pathname.split("/")[2] ?? "";
+  await page.goto(`/biz/${auditWorkspaceId}/settings`);
+  await page.getByRole("button", { name: "Muat data demo bisnis" }).click();
+  await expect(page.getByRole("status")).toHaveText("Data demo dimuat.");
+  const businessId = "biz-studio-lentera";
+  const businessRoutes = [
+    "/biz/new", `/biz/${businessId}`, `/biz/${businessId}/sales`, `/biz/${businessId}/sales/new`, `/biz/${businessId}/sales/quick`,
+    `/biz/${businessId}/sales/${businessId}:overdue`, `/biz/${businessId}/sales/recurring`, `/biz/${businessId}/purchases`,
+    `/biz/${businessId}/purchases/new`, `/biz/${businessId}/purchases/${businessId}:bill-current`, `/biz/${businessId}/expenses/new`,
+    `/biz/${businessId}/cash`, `/biz/${businessId}/cash/reconcile`, `/biz/${businessId}/contacts`, `/biz/${businessId}/contacts/${businessId}:customer`,
+    `/biz/${businessId}/items`, `/biz/${businessId}/reports`, `/biz/${businessId}/reports/profit-loss`, `/biz/${businessId}/reports/position`,
+    `/biz/${businessId}/reports/cash-flow`, `/biz/${businessId}/reports/receivable-aging`, `/biz/${businessId}/reports/payable-aging`,
+    `/biz/${businessId}/reports/expenses`, `/biz/${businessId}/accounting/journal`, `/biz/${businessId}/accounting/journal/new`,
+    `/biz/${businessId}/accounting/coa`, `/biz/${businessId}/accounting/periods`, `/biz/${businessId}/tax`, `/biz/${businessId}/ai`,
+    `/biz/${businessId}/ai/review`, `/biz/${businessId}/team`, `/biz/${businessId}/plan`, `/biz/${businessId}/shared`,
+    `/biz/${businessId}/budget`, `/biz/${businessId}/owner-flow`, `/biz/${businessId}/move`, `/biz/${businessId}/settings`, `/biz/${businessId}/more`,
+  ];
+  for (const viewport of viewports) {
+    for (const route of businessRoutes) await auditRoute(page, route, viewport, report);
+  }
   await demoContext.close();
 
   const publicContext: BrowserContext = await browser.newContext({ viewport: viewports[1] });
@@ -238,6 +269,6 @@ test("audit seluruh route, layout, dan axe pada viewport utama", async ({ browse
   await publicContext.close();
   await mkdir(resolve("docs/design/audit"), { recursive: true });
   await writeFile(output, JSON.stringify({ generatedAt: "2026-12-09T05:00:00.000Z", routes: report }, null, 2));
-  expect(report).toHaveLength((privateRoutes.length + publicRoutes.length) * viewports.length);
+  expect(report).toHaveLength((privateRoutes.length + publicRoutes.length + businessRoutes.length) * viewports.length);
   console.log(`Audit tersimpan: ${output} (${report.length} pasangan route/viewport)`);
 });

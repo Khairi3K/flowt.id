@@ -17,6 +17,9 @@ export const transactionSchema = z.object({
       billId: z.string().optional(),
       billDueDate: z.iso.date().optional(),
   relatedTransactionId: z.string().optional(),
+  ownerFlow: z.enum(["contribution", "withdrawal"]).optional(),
+  ownerFlowId: z.string().optional(),
+  movedToWorkspaceId: z.string().optional(),
   source: z.enum(["manual", "assistant", "upload"]).optional(),
   importBatchId: z.string().optional(),
 });

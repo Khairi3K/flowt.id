@@ -10,6 +10,7 @@ describe("financial report", () => {
       { id: "report-income", accountId: "acc-bca", type: "income", amountMinor: 250_000, currency: "IDR", date: "2026-12-03", createdAt: "2026-12-03T00:00:00.000Z", merchant: "Gaji", categoryId: "inc-salary", note: "" },
       { id: "report-expense", accountId: "acc-bca", type: "expense", amountMinor: 30_000, currency: "IDR", date: "2026-12-04", createdAt: "2026-12-04T00:00:00.000Z", merchant: "Admin", categoryId: "exp-other", note: "" },
       { id: "report-transfer", accountId: "acc-bca", type: "transfer", amountMinor: 100_000, currency: "IDR", date: "2026-12-04", createdAt: "2026-12-04T00:00:00.000Z", merchant: "Transfer", categoryId: null, note: "", fromAccountId: "acc-bca", toAccountId: "acc-mandiri" },
+      { id: "owner-flow", accountId: "acc-bca", type: "expense", amountMinor: 50_000, currency: "IDR", date: "2026-12-05", createdAt: "2026-12-05T00:00:00.000Z", merchant: "Setoran modal", categoryId: null, note: "", ownerFlow: "contribution", ownerFlowId: "owner-event" },
     );
     const report = financialReport(data, { month: "2026-12", accountId: "acc-bca" });
     expect(report.incomeMinor).toBe(250_000);

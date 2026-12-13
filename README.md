@@ -146,6 +146,7 @@ Skill agent pihak ketiga yang dipakai saat pengembangan, dengan lisensinya masin
 - [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) oleh Next Level Builder, MIT.
 - [REA](https://github.com/morluto/rea) oleh morluto, MIT.
 - Skill dari Vercel Labs, Anthropic, Google Gemini, dan obra/superpowers.
+- Skill pembukuan bisnis BIZ-1: [knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) (Apache-2.0), [Open Accountant skills](https://github.com/openaccountant/skills) (MIT), [bookkeeping-skills](https://github.com/folioflux/bookkeeping-skills) (MIT), [Receiptor bookkeeping-skills](https://github.com/Receiptor-AI/bookkeeping-skills) (MIT), [Finance Skills](https://github.com/GAJETOso/financeskills) (MIT), [Designskills](https://github.com/ArnavPuri/designskills) (MIT), dan [skills-and-agents-library](https://github.com/skills-agents-co/skills-and-agents-library) (MIT).
 
 Daftar final beserta lisensi dan commit yang dipasang ada di `docs/skills.md`.
 

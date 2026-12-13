@@ -37,6 +37,8 @@ import { FlowPattern } from "@/components/illustrations/flow-pattern";
 import { Logo } from "@/components/layout/logo";
 import { MenuIllustration } from "@/components/illustrations/menu-illustration";
 import { ResponsiveDialog } from "@/components/ui/responsive-dialog";
+import { PersonalBusinessCard, PersonalWorkspaceChip } from "./personal-workspace";
+import type { BusinessDataset } from "@/domain/business/types";
 
 const t = (key: Parameters<typeof translate>[1], values?: Record<string, string | number>) => translate("id", key, values);
 
@@ -49,6 +51,7 @@ interface HomeScreenProps {
   onLoadDemo?: () => void;
   isLoadingDemo?: boolean;
   onLogout?: () => void;
+  businessData?: BusinessDataset;
 }
 
 export interface HomeAccount extends Account {
@@ -377,6 +380,7 @@ export function HomeScreen({
   onLoadDemo,
   isLoadingDemo = false,
   onLogout,
+  businessData,
 }: HomeScreenProps) {
   const [logoutOpen, setLogoutOpen] = useState(false);
   if (status === "loading") return <HomeLoading />;
@@ -405,7 +409,8 @@ export function HomeScreen({
       <section className="home-brand-hero">
         <FlowPattern className="home-brand-hero__pattern" />
         <div className="home-brand-hero__top">
-          <Link href="/home" aria-label="Flowt" className="inline-flex min-h-11 items-center"><Logo variant="horizontal" tone="light" className="h-8 w-[94px]" alt="" /></Link>
+          <Link href="/home" aria-label="Flowt" className="inline-flex min-h-11 items-center"><Logo variant="horizontal" tone="light" className="h-8 w-auto" alt="" /></Link>
+          <PersonalWorkspaceChip businessData={businessData} />
           <nav aria-label={localizedText("Akun dan bantuan")} className="flex gap-1">
             <Link href="/help" title={localizedText("Hubungi bantuan")} aria-label={localizedText("Hubungi bantuan")} className="grid size-11 place-items-center rounded-control text-on-primary hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary"><Headset size={20} aria-hidden="true" /></Link>
             <Link href="/settings" title={localizedText("Pengaturan")} aria-label={localizedText("Pengaturan")} className="grid size-11 place-items-center rounded-control text-on-primary hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary"><Settings size={20} aria-hidden="true" /></Link>
@@ -417,6 +422,7 @@ export function HomeScreen({
       <div className="home-overlap-card"><BalanceSummary data={displayUser} today={today} /></div>
       <div className="flowt-home-content">
         <PromoCarousel data={data} today={today} />
+        {businessData && <PersonalBusinessCard data={businessData} />}
         <HomeShortcuts />
         <AccountList accounts={accounts} />
         {isEmpty ? (

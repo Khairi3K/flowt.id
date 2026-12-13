@@ -23,6 +23,8 @@ describe("account activity", () => {
         fromAccountId: account.id,
         toAccountId: "acc-mandiri",
       },
+      { ...transaction, id: "owner-flow", type: "expense", ownerFlow: "contribution", amountMinor: 80_000 },
+      { ...transaction, id: "moved-source", type: "expense", movedToWorkspaceId: "biz-demo", amountMinor: 70_000 },
     ]);
     expect(summary).toEqual({ incomeMinor: 50_000, expenseMinor: 15_000 });
   });

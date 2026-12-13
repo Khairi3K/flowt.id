@@ -17,6 +17,14 @@ vi.mock("next/link", () => ({
   ),
 }));
 
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: vi.fn() }),
+}));
+
+vi.mock("@/data/repositories/business-hooks", () => ({
+  useSetActiveBusiness: () => ({ mutate: vi.fn() }),
+}));
+
 afterEach(cleanup);
 
 describe("home components", () => {

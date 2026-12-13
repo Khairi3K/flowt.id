@@ -1,5 +1,53 @@
 {
   "skills": {
+    "ai-anomaly-detection": {
+      "commit": "65409fb186ef530ae84e27411f5be67d47d66100",
+      "computedHash": "b1a0dc6f9ebbdb6331cb64772ae70060868f9f8f5250ce0e8bbaaf51b3599a27",
+      "installMode": "copy",
+      "skillPath": "skills/ai-anomaly-detection/SKILL.md",
+      "source": "GAJETOso/financeskills",
+      "sourceType": "github"
+    },
+    "bookkeeping-setup": {
+      "commit": "4499ddeb2dee6c77880aeb24387a92df32d55f90",
+      "computedHash": "7d6b3c67a8b6f9adf15e2808bb2d1ebd4a43400d2884a39e26f37088a8796ff2",
+      "installMode": "copy",
+      "skillPath": "skills/bookkeeping-setup/SKILL.md",
+      "source": "Receiptor-AI/bookkeeping-skills",
+      "sourceType": "github"
+    },
+    "cash-flow-forecast": {
+      "commit": "f5abe381f24b5b7d59f1d0b4a825b14494ff2034",
+      "computedHash": "cc2cc99cd63333818295d1f591920853909e8ef612dacbf218aacbcbd43c1491",
+      "installMode": "copy",
+      "skillPath": "business/cash-flow-forecast/SKILL.md",
+      "source": "openaccountant/skills",
+      "sourceType": "github"
+    },
+    "cite-source-rows": {
+      "commit": "e64404a9b33171995cf2e3c9a6efed0a49fbad9d",
+      "computedHash": "1ca816d9695fe5341e66193d591214537d6efa3d84440a1c6e94a35063f03c6a",
+      "installMode": "copy",
+      "skillPath": "skills/cite-source-rows/SKILL.md",
+      "source": "folioflux/bookkeeping-skills",
+      "sourceType": "github"
+    },
+    "dashboard-design": {
+      "commit": "a2196abf00ec9a2ef149b745fb74025ddd64fc6e",
+      "computedHash": "4be8080c392bd25afd56bd52d29f12e5e10b7eeb8e60e20d8a76516e9674ddcf",
+      "installMode": "copy",
+      "skillPath": "skills/dashboard-design/SKILL.md",
+      "source": "ArnavPuri/designskills",
+      "sourceType": "github"
+    },
+    "financial-statements": {
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "computedHash": "2dfb0e45821fc35806a9c0ed4c1d1918ba2be950bde3e764c38da6b3d8c96e91",
+      "installMode": "copy",
+      "skillPath": "finance/skills/financial-statements/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
     "find-skills": {
       "commit": "fc1cc73bceaeba2ffa1d1d8f8a0096663f504c6b",
       "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f",
@@ -32,6 +80,22 @@
       "source": "blader/humanizer",
       "sourceType": "github"
     },
+    "invoice-aging": {
+      "commit": "f5abe381f24b5b7d59f1d0b4a825b14494ff2034",
+      "computedHash": "3c8edcbd0d74c364c935166074e9a74d37bef576497f82c6f50e7774391f4522",
+      "installMode": "copy",
+      "skillPath": "business/invoice-aging/SKILL.md",
+      "source": "openaccountant/skills",
+      "sourceType": "github"
+    },
+    "invoice-generation": {
+      "commit": "d0c34c09789480c1561e7960e2448ca40f8ba4a2",
+      "computedHash": "3389c8f6c52333835e1a0c0d42ef248808b845c0eddfa784840be4cd95007b0c",
+      "installMode": "copy",
+      "skillPath": "invoice-generation/SKILL.md",
+      "source": "skills-agents-co/skills-and-agents-library",
+      "sourceType": "github"
+    },
     "last30days": {
       "commit": "7b4eb89f74979945734c6c8601ef25f78e5ce476",
       "computedHash": "c7a8f4128398e3a6184bd43a8e383fb2fdf8e8016d69878d559a2ca32bcd0f1e",
@@ -40,12 +104,44 @@
       "source": "mvanhorn/last30days-skill",
       "sourceType": "github"
     },
+    "month-end-close": {
+      "commit": "f5abe381f24b5b7d59f1d0b4a825b14494ff2034",
+      "computedHash": "a9c53bd57ab406ff12866bb270888dd7cbc9016dc601e4e9f444ac8f2862e355",
+      "installMode": "copy",
+      "skillPath": "business/month-end-close/SKILL.md",
+      "source": "openaccountant/skills",
+      "sourceType": "github"
+    },
     "next-best-practices": {
       "commit": "672deb21e70e471e0536d5ad7a67c14b8359e97e",
       "computedHash": "9ea546a01ce0f1e93a6d3895b8f1d81177ec08257457d6a3848060b50b203191",
       "installMode": "copy",
       "skillPath": ".agents/skills/next-best-practices/SKILL.md",
       "source": "vercel-labs/openreview",
+      "sourceType": "github"
+    },
+    "profit-loss": {
+      "commit": "f5abe381f24b5b7d59f1d0b4a825b14494ff2034",
+      "computedHash": "a1271b1335dd71fb372bacc2bb8f0837719d93cdd6fe67a5cbacd7ac90f04ebc",
+      "installMode": "copy",
+      "skillPath": "business/profit-loss/SKILL.md",
+      "source": "openaccountant/skills",
+      "sourceType": "github"
+    },
+    "read-bank-csv": {
+      "commit": "e64404a9b33171995cf2e3c9a6efed0a49fbad9d",
+      "computedHash": "20112676ffd63e98e54dc8cb1d5921af45614ff2949693aeef543c09a62c9a0b",
+      "installMode": "copy",
+      "skillPath": "skills/read-bank-csv/SKILL.md",
+      "source": "folioflux/bookkeeping-skills",
+      "sourceType": "github"
+    },
+    "reconciliation": {
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "computedHash": "940db43d654b59fe6196bcd629bdc24c8a227a4aa2040ffeaacc7a3b76305e99",
+      "installMode": "copy",
+      "skillPath": "finance/skills/reconciliation/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
       "sourceType": "github"
     },
     "replica-architect": {

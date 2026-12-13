@@ -212,6 +212,21 @@ export function createDemoData(now = jakartaDate()): AppData {
       note: "Kopi sore",
     });
   }
+  const recapUtilityDate = new Date(`${now}T12:00:00.000Z`);
+  recapUtilityDate.setUTCDate(recapUtilityDate.getUTCDate() - 7);
+  const recapUtilityIso = recapUtilityDate.toISOString().slice(0, 10);
+  transactions.push({
+    id: `demo-recap-utility-${recapUtilityIso}`,
+    accountId: "acc-bca",
+    type: "expense",
+    amountMinor: 750_000,
+    currency: "IDR",
+    date: recapUtilityIso,
+    createdAt: `${recapUtilityIso}T10:00:00.000+07:00`,
+    merchant: "PLN",
+    categoryId: "exp-utilities",
+    note: "Tagihan listrik dan air",
+  });
   transactions.push({
     id: `demo-uncategorized-${currentMonth}`,
     accountId: "acc-cash",

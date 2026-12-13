@@ -14,7 +14,7 @@ export function summarizeMonth(
   return transactions.reduce<MonthlySummary>(
     (summary, transaction) => {
       if (
-        transaction.type === "transfer" ||
+        transaction.type === "transfer" || transaction.ownerFlow || transaction.movedToWorkspaceId ||
         !transaction.date.startsWith(`${month}-`)
       ) {
         return summary;

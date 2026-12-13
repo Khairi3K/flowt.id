@@ -57,6 +57,9 @@ export interface Transaction {
   billId?: string;
   billDueDate?: string;
   relatedTransactionId?: string;
+  ownerFlow?: "contribution" | "withdrawal";
+  ownerFlowId?: string;
+  movedToWorkspaceId?: string;
   source?: "manual" | "assistant" | "upload";
   importBatchId?: string;
 }

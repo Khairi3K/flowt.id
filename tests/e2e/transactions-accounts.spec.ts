@@ -169,8 +169,9 @@ test("akun baru muncul di Home dan dapat dipakai untuk transaksi", async ({ page
   await page.goto("/add");
   await chooseSelectOption(page, "Akun", accountId);
   await fillAmount(page, "Rp50.000");
+  await expect(page.getByRole("textbox", { name: "Nominal transaksi" })).not.toHaveValue("Rp0");
   await page.getByLabel("Merchant").fill("Toko baru");
-  await page.getByRole("button", { name: "Simpan" }).click();
+  await page.getByRole("button", { name: "Simpan transaksi" }).click();
   await expect(page).toHaveURL(/\/home$/);
   await expectAccountBalance(page, accountId);
   for (const width of [360, 390, 768, 1024, 1440]) {

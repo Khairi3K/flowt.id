@@ -7,7 +7,7 @@ export interface FinancialCategoryTotal { categoryId: string | null; name: strin
 export interface FinancialReport { currency: Currency; incomeMinor: number; expenseMinor: number; netMinor: number; incomeByCategory: FinancialCategoryTotal[]; expenseByCategory: FinancialCategoryTotal[]; trend: { month: string; incomeMinor: number; expenseMinor: number }[]; assetsIdr: number; liabilitiesIdr: number; netWorthIdr: number; rateDate: string }
 
 function inRange(tx: Transaction, start: string, end: string, accountId?: string): boolean {
-  return tx.type !== "transfer" && tx.date >= start && tx.date <= end && (!accountId || tx.accountId === accountId);
+  return tx.type !== "transfer" && !tx.ownerFlow && !tx.movedToWorkspaceId && tx.date >= start && tx.date <= end && (!accountId || tx.accountId === accountId);
 }
 function amount(data: AppData, tx: Transaction, currency: Currency): number {
   if (tx.currency === currency) return tx.amountMinor;

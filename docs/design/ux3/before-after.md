@@ -4,7 +4,7 @@ Sumber sebelum: `docs/design/ux3/before/` (capture audit dari UX-2). Hasil sesud
 
 | Area | Sebelum | Sesudah |
 |---|---|---|
-| Home | Header hijau pendek dan kartu saldo datar; sapaan lama | Kanvas hero beralur, salam “Halo, Dita”, kartu saldo menimpa hero, banner tagihan, pintasan ilustratif dan nav tambah menonjol |
+| Home | Header hijau pendek dan kartu saldo datar; sapaan lama | Kanvas hero beralur, salam “Halo, Ninutt”, kartu saldo menimpa hero, banner tagihan, pintasan ilustratif dan nav tambah menonjol |
 | Tambah | Selector tanggal/akun tampak seperti kontrol browser; tombol simpan jauh di akhir form | SelectSheet dan DateField bertema, nominal mendapat panggung sendiri, tombol aksi tetap terlihat di safe area bawah |
 | Flowt AI | Menu percakapan terlihat menumpuk di state tertentu; subjudul tidak menunjukkan model | Menu hanya muncul saat diminta; subjudul nama model; 4.5 gratis, 5.0/5.1 terkunci dan menawarkan Premium; ID akun/kategori diganti nama tampilan |
 | Transaksi dan akun | Daftar serta nominal terasa generik; nama merchant panjang sulit dibaca | Kelompok transaksi dan ringkasan akun memakai header bermerek, baris berhierarki, Money tabular dan monogram |

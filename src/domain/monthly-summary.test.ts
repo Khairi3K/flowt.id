@@ -53,4 +53,13 @@ describe("monthly summary", () => {
       ),
     ).toEqual({ incomeMinor: 0, expenseMinor: 19_875 });
   });
+
+  it("excludes owner contributions and withdrawals from income and expenses", () => {
+    expect(summarizeMonth([
+      { ...base, id: "contribution", ownerFlow: "contribution", amountMinor: 500_000 },
+      { ...base, id: "withdrawal", type: "income", ownerFlow: "withdrawal", amountMinor: 250_000 },
+      { ...base, id: "moved", movedToWorkspaceId: "biz-test", amountMinor: 75_000 },
+      base,
+    ], "2026-12", [])).toEqual({ incomeMinor: 0, expenseMinor: 100_000 });
+  });
 });

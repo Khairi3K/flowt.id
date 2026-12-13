@@ -36,8 +36,8 @@ export function weeklyRecap(data: AppData, start: string, weekStartsOn: "monday"
   const previousStart = previousStartDate.toISOString().slice(0, 10);
   const previousEnd = weekBounds(previousStart, "monday").end;
   const rates = new Map(data.rates.map((rate) => [rate.currency, rate.idrPerUnit]));
-  const transactions = data.transactions.filter((item) => item.date >= start && item.date <= end && item.type !== "transfer");
-  const previous = data.transactions.filter((item) => item.date >= previousStart && item.date <= previousEnd && item.type === "expense");
+  const transactions = data.transactions.filter((item) => item.date >= start && item.date <= end && item.type !== "transfer" && !item.ownerFlow && !item.movedToWorkspaceId);
+  const previous = data.transactions.filter((item) => item.date >= previousStart && item.date <= previousEnd && item.type === "expense" && !item.ownerFlow && !item.movedToWorkspaceId);
   const idr = (item: (typeof transactions)[number]) => convertToIdr(item.amountMinor, item.currency, rates.get(item.currency) ?? 1);
   const expenseMinor = transactions.filter((item) => item.type === "expense").reduce((sum, item) => sum + idr(item), 0);
   const incomeMinor = transactions.filter((item) => item.type === "income").reduce((sum, item) => sum + idr(item), 0);

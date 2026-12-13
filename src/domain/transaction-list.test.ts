@@ -41,7 +41,9 @@ describe("transaction list domain", () => {
     const nearMidnight = { ...data.transactions[0]!, id: "near-midnight", date: "2026-12-31", createdAt: "2027-01-01T00:05:00.000Z", amountMinor: 100_000, currency: "IDR" as const, type: "expense" as const };
     const income = { ...nearMidnight, id: "income", type: "income" as const, amountMinor: 150_000 };
     const transfer = { ...nearMidnight, id: "transfer", createdAt: "2027-01-01T00:06:00.000Z", type: "transfer" as const, fromAccountId: "acc-bca", toAccountId: "acc-mandiri", amountMinor: 2_000_000 };
-    const groups = groupTransactionsByDay([nearMidnight, income, transfer], data.rates, "2027-01-01");
+    const ownerFlow = { ...nearMidnight, id: "owner-flow", ownerFlow: "contribution" as const, amountMinor: 80_000 };
+    const moved = { ...nearMidnight, id: "moved", movedToWorkspaceId: "biz-demo", amountMinor: 70_000 };
+    const groups = groupTransactionsByDay([nearMidnight, income, transfer, ownerFlow, moved], data.rates, "2027-01-01");
     expect(groups).toHaveLength(1);
     expect(groups[0]).toMatchObject({ date: "2026-12-31", label: "Kemarin", netMinor: 50_000 });
     expect(groups[0]?.transactions[0]?.id).toBe("transfer");

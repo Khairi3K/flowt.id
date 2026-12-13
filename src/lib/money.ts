@@ -20,6 +20,17 @@ export function formatMoney(
     .replace(/\s/g, "");
 }
 
+export function formatMoneyAccounting(amountMinor: number): string {
+  if (!Number.isSafeInteger(amountMinor)) {
+    throw new RangeError("Nominal laporan harus berupa integer rupiah aman.");
+  }
+  if (amountMinor >= 0) return formatMoney(amountMinor, "IDR");
+  const formatted = formatMoney(-amountMinor, "IDR");
+  return formatted.startsWith("Rp")
+    ? `Rp(${formatted.slice(2)})`
+    : `(${formatted})`;
+}
+
 export function parseMoneyInput(
   input: string,
   currency: Currency = "IDR",

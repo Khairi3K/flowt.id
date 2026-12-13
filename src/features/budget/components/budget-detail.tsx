@@ -41,7 +41,7 @@ export function BudgetDetail({ budgetId }: { budgetId: string }) {
   const category = data.categories.find((item) => item.id === line.categoryId);
   const label = isUncategorized ? t("budgetUncategorized") : category?.name ?? t("budgetUncategorized");
   const allocatedIds = new Set(summary.allocations.map((item) => item.categoryId));
-  const transactions = data.transactions.filter((item) => item.type === "expense" && item.date.startsWith(month) && (isUncategorized ? !item.categoryId || !allocatedIds.has(item.categoryId) : item.categoryId === line.categoryId)).toSorted((a, b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt));
+  const transactions = data.transactions.filter((item) => item.type === "expense" && !item.ownerFlow && !item.movedToWorkspaceId && item.date.startsWith(month) && (isUncategorized ? !item.categoryId || !allocatedIds.has(item.categoryId) : item.categoryId === line.categoryId)).toSorted((a, b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt));
   return <main className="mx-auto grid w-full grid-cols-[minmax(0,1fr)] max-w-3xl gap-5 p-4 pb-28 sm:p-6">
     <Button variant="ghost" className="justify-self-start" onClick={() => router.push(`/budget?month=${month}`)}>{t("budgetBack")}</Button>
     <Card className="grid min-w-0 gap-4">

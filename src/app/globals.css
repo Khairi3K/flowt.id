@@ -107,6 +107,20 @@
   --container-focus: var(--layout-focus-max);
 }
 
+.business-shell-grid { min-height: 100dvh; }
+.business-workspace-name { max-width: min(55vw, 22rem); }
+@media (min-width: 1024px) {
+  .business-shell-grid { display: grid; grid-template-columns: 16rem minmax(0, 1fr); }
+  .business-workspace-name { max-width: none; }
+}
+
+@media print {
+  body { background: var(--color-surface) !important; color: var(--color-ink) !important; }
+  aside, header.sticky, nav[aria-label="Business navigation"], nav[aria-label="Navigasi bisnis"], nav[aria-label="Business main navigation"], nav[aria-label="Navigasi utama bisnis"] { display: none !important; }
+  .print\:hidden { display: none !important; }
+  #biz-main { padding: 0 !important; }
+}
+
 * {
   box-sizing: border-box;
 }
@@ -599,3 +613,5 @@ body:has(.assistant-page--embedded) .side-nav,
 }
 
 @media (max-width: 359px) { .assistant-composer__grid { grid-template-columns: 44px minmax(44px, 1fr) 44px 44px; } .assistant-model-trigger { width: 44px; padding-inline: 0; } .assistant-model-trigger > :not(.assistant-model-glyph) { display: none; } }
+
+

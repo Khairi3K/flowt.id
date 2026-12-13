@@ -51,8 +51,8 @@ src/
   data/
     auth/                 interface AuthClient dan adapter local
     repositories/        interface dan local adapter
-    seed/                institutions, categories, demo
-  domain/               types, schemas, perhitungan murni
+    seed/                institutions, categories, demo, business demo
+  domain/               types, schemas, perhitungan murni; `business/` berisi jurnal dan laporan usaha
   features/              UI, hooks, dan logika per fitur
     auth/                 form login/daftar, lupa kata sandi, hooks
     home/                 ringkasan saldo, akun, shortcut, transaksi terbaru
@@ -61,6 +61,7 @@ src/
     expenses/             tren dan breakdown pengeluaran per kategori/akun/merchant
     budget/                total bulanan, alokasi kategori, saran, dan detail pengeluaran
     onboarding/           alur perkenalan produk
+    business/             shell, workspace, form dan laporan Flowt Bisnis
   i18n/                  pesan id/en, terjemahan inline, hydrator locale, dan nama kategori
   lib/                   format uang, tanggal, random
   providers/             provider React Query dan repository
@@ -98,6 +99,8 @@ Bahasa Indonesia (`id`) adalah default SSR. `LocaleHydrator` membaca cookie `flo
 - `/dev/home-preview` hanya untuk memeriksa state loading/error/empty Home selama development.
 - `/dev/transactions-preview` hanya untuk memeriksa state loading/error/empty daftar transaksi selama development.
 - `/dev/expenses-preview` hanya untuk memeriksa state loading/error/empty pengeluaran selama development.
+- `/biz/new` membuat workspace bisnis; `/biz/[bizId]/*` membaca repository local bisnis terpisah. `src/data/repositories/business.ts` memakai key `flowt:biz:v1`; tidak berbagi saldo, transaksi, atau API dengan Pribadi kecuali alur owner-flow dan pindah transaksi yang dikonfirmasi.
+- Jurnal dan laporan bisnis berada di `src/domain/business/`; setiap jurnal disimpan sebagai baris debit/kredit integer seimbang dan mutasi finansial menggunakan adapter bisnis terpisah. Integrasi bersama Pribadi berada di `src/data/repositories/business-hooks.ts`.
 
 ## PWA dan offline
 

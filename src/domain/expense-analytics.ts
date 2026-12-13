@@ -87,7 +87,7 @@ function reportAmount(transaction: Transaction, currency: Currency, rates: reado
 
 function filteredExpenses(data: AppData, period: ExpensePeriod, accountId?: string): Transaction[] {
   return data.transactions.filter((transaction) =>
-    transaction.type === "expense" &&
+    transaction.type === "expense" && !transaction.ownerFlow && !transaction.movedToWorkspaceId &&
     transaction.date >= period.startDate &&
     transaction.date <= period.endDate &&
     (!accountId || transaction.accountId === accountId),

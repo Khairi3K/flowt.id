@@ -12,5 +12,6 @@ export function Logo({ className, variant = "mark", tone = "dark", alt = "Flowt"
     ? `/brand/flowt-mark${tone === "light" ? "-white" : ""}.svg`
     : `/brand/flowt-logo-horizontal${tone === "light" ? "-reversed" : ""}.svg`;
 
-  return <Image src={src} alt={alt} width={variant === "mark" ? 256 : 692} height={variant === "mark" ? 256 : 236} className={className} unoptimized />;
+  if (variant === "horizontal") return <span className={`relative inline-block ${className ?? ""}`} style={{ aspectRatio: "691.8 / 236" }}><Image src={src} alt={alt} fill className="object-contain" unoptimized /></span>;
+  return <Image src={src} alt={alt} width={256} height={256} className={className} unoptimized />;
 }

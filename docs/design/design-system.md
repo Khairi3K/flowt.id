@@ -71,3 +71,9 @@ Logo institusi memakai aset lokal hanya bila lisensi per ikon tercatat dan diset
 - Capture awal dan akhir: `audit/before/` dan `audit/after/`.
 - Pasangan utama: [`audit/before-after.md`](audit/before-after.md) dan [`audit/after-contact-sheet.png`](audit/after-contact-sheet.png).
 - Alternatif generator desain mentah disimpan di `audit/ui-ux-pro-max-recommendation.md`; pilihannya tidak menimpa preferensi hijau atau batas visual Flowt.
+
+## Flowt Bisnis
+
+Flowt Bisnis memakai token, tipografi, shell, kontrol, radius, dan hierarki elevasi yang sama. Konteks usaha ditunjukkan oleh label workspace yang selalu tampil, nama usaha pada ringkasan, susunan tindakan akuntansi, dan empat KPI maksimum sebelum konten lanjutan; tidak ada palet `--biz-*` tambahan.
+
+Galeri hasil BIZ-1 tersimpan di `screens/biz/coverage/`: 20 route memiliki screenshot 390px; Home, penjualan, faktur baru, kas, laporan, jurnal, owner-flow, dan pindah transaksi juga dicapture pada 360/768/1280px. Route coverage lulus pemeriksaan axe untuk dampak critical/serious dan pemeriksaan overflow pada lebar tersebut. Route baru tidak memiliki screenshot “before” karena belum tersedia sebelum BIZ-1.

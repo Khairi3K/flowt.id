@@ -14,4 +14,9 @@ describe("weekly recap", () => {
     expect(recap.transactionCount).toBe(data.transactions.filter((item) => item.date >= "2026-06-01" && item.date <= "2026-06-07" && item.type !== "transfer").length);
     expect(recap.expenseChangePercent).toBeNull();
   });
+
+  it("keeps the demo recap's previous week highlights deterministic", () => {
+    const recap = weeklyRecap(createDemoData("2026-12-14"), "2026-12-07");
+    expect(recap.topCategory?.id).toBe("exp-utilities");
+  });
 });

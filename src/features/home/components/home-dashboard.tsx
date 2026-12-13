@@ -11,6 +11,7 @@ import {
   useRepositoryData,
 } from "@/data/repositories/hooks";
 import { jakartaDate } from "@/lib/dates";
+import { useBusinessDataset } from "@/data/repositories/business-hooks";
 
 export function HomeDashboard() {
   const router = useRouter();
@@ -19,6 +20,7 @@ export function HomeDashboard() {
   const logout = useLogout();
   const query = useRepositoryData();
   const loadDemo = useLoadDemoData();
+  const businessQuery = useBusinessDataset();
 
   return (
     <HomeScreen
@@ -29,6 +31,7 @@ export function HomeDashboard() {
       onRetry={() => void query.refetch()}
       onLoadDemo={() => loadDemo.mutate()}
       isLoadingDemo={loadDemo.isPending}
+      businessData={businessQuery.data}
       onLogout={() => { void logout.mutateAsync().then(() => { toast.success(localizedText("Kamu sudah keluar.")); router.replace("/masuk"); }); }}
     />
   );

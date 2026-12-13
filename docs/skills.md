@@ -1,6 +1,6 @@
 # Skill agent flowt.id
 
-Catatan penggunaan UX-3 dan UX-4 terdapat di [`design/ux3/skill-log.md`](design/ux3/skill-log.md) serta temuan UX-4 di [`design/ux4/findings.md`](design/ux4/findings.md). UX-4 memakai `ponytail`, `next-best-practices`, `vercel-react-best-practices`, `vercel-composition-patterns`, `frontend-design`, `unslop`, `humanizer`, `web-design-guidelines`, `webapp-testing`, `replica-diff` untuk menjaga batas trade dress, `systematic-debugging`, dan `verification-before-completion`. Tidak ada skill tambahan yang dipasang.
+Catatan penggunaan UX-3 dan UX-4 terdapat di [`design/ux3/skill-log.md`](design/ux3/skill-log.md) serta temuan UX-4 di [`design/ux4/findings.md`](design/ux4/findings.md). UX-4 memakai `ponytail`, `next-best-practices`, `vercel-react-best-practices`, `vercel-composition-patterns`, `frontend-design`, `unslop`, `humanizer`, `web-design-guidelines`, `webapp-testing`, `replica-diff` untuk menjaga batas trade dress, `systematic-debugging`, dan `verification-before-completion`. BIZ-1 menambah 12 skill pihak ketiga dan 3 skill kustom Flowt.
 
 Skill di bawah disalin ke `.agents/skills/` untuk Codex. Commit adalah SHA sumber yang ditinjau. Lisensi disimpan di folder skill bila disediakan repositori; dua repositori Vercel tidak mengirim file LICENSE pada checkout ini dan README menyatakan MIT.
 
@@ -33,6 +33,26 @@ Skill di bawah disalin ke `.agents/skills/` untuk Codex. Commit adalah SHA sumbe
 | vercel-react-best-practices | vercel-labs/agent-skills | `5a37a6329fbad3666c3207392a6a7c0110e92efb` | MIT | `.agents/skills/vercel-react-best-practices/` | Performa React/Next.js | Aman |
 | web-design-guidelines | vercel-labs/agent-skills | `5a37a6329fbad3666c3207392a6a7c0110e92efb` | MIT | `.agents/skills/web-design-guidelines/` | Review UI dan aksesibilitas | Aman |
 | vercel-composition-patterns | vercel-labs/agent-skills | `5a37a6329fbad3666c3207392a6a7c0110e92efb` | MIT | `.agents/skills/vercel-composition-patterns/` | Komposisi komponen React | Aman |
+| reconciliation | anthropics/knowledge-work-plugins | `ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25` | Apache-2.0 | `.agents/skills/reconciliation/` | Rekonsiliasi mutasi dan item belum cocok | Aman; alur generik saja, istilah enterprise disisihkan. |
+| financial-statements | anthropics/knowledge-work-plugins | `ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25` | Apache-2.0 | `.agents/skills/financial-statements/` | Struktur laporan dan varians | Aman; rujukan GAAP AS diabaikan. |
+| month-end-close | openaccountant/skills | `f5abe381f24b5b7d59f1d0b4a825b14494ff2034` | MIT | `.agents/skills/month-end-close/` | Checklist tutup bulan | Aman; workflow saja, contoh USD/cash basis tidak dipakai. |
+| invoice-aging | openaccountant/skills | `f5abe381f24b5b7d59f1d0b4a825b14494ff2034` | MIT | `.agents/skills/invoice-aging/` | Aging piutang dan utang | Aman; memakai angka domain Flowt. |
+| profit-loss | openaccountant/skills | `f5abe381f24b5b7d59f1d0b4a825b14494ff2034` | MIT | `.agents/skills/profit-loss/` | Ringkasan laba rugi | Aman; akrual IDR Flowt menang atas contoh sumber. |
+| cash-flow-forecast | openaccountant/skills | `f5abe381f24b5b7d59f1d0b4a825b14494ff2034` | MIT | `.agents/skills/cash-flow-forecast/` | Ringkasan kas dan skenario | Aman; tanpa estimasi buatan AI. |
+| read-bank-csv | folioflux/bookkeeping-skills | `e64404a9b33171995cf2e3c9a6efed0a49fbad9d` | MIT | `.agents/skills/read-bank-csv/` | Rencana import CSV lokal | Aman; parsing deterministik, tanpa koneksi bank. |
+| cite-source-rows | folioflux/bookkeeping-skills | `e64404a9b33171995cf2e3c9a6efed0a49fbad9d` | MIT | `.agents/skills/cite-source-rows/` | Jejak sumber angka AI | Aman; AI hanya menjelaskan hasil hitung domain. |
+| invoice-generation | skills-agents-co/skills-and-agents-library | `d0c34c09789480c1561e7960e2448ca40f8ba4a2` | MIT | `.agents/skills/invoice-generation/` | Prinsip faktur draf yang tidak mengarang angka | Aman; tidak mengirim atau memposting faktur. Repositori lama `uristocrat/skills` berpindah organisasi. |
+| bookkeeping-setup | Receiptor-AI/bookkeeping-skills | `4499ddeb2dee6c77880aeb24387a92df32d55f90` | MIT | `.agents/skills/bookkeeping-setup/` | Wizard profil dan batas persetujuan | Aman; aturan IRS/AS diabaikan. |
+| ai-anomaly-detection | GAJETOso/financeskills | `65409fb186ef530ae84e27411f5be67d47d66100` | MIT | `.agents/skills/ai-anomaly-detection/` | Kotak tinjau duplikat/anomali | Aman; skrip dibaca, tidak dijalankan; z-score float tidak dipakai menghitung uang. Audit CLI Safe/Socket 0/Snyk Low. |
+| dashboard-design | ArnavPuri/designskills | `a2196abf00ec9a2ef149b745fb74025ddd64fc6e` | MIT | `.agents/skills/dashboard-design/` | Hierarki dashboard dan tabel | Prinsip struktur saja; palet, kelas Tailwind, dan design-context diabaikan. Audit Snyk Medium; hanya SKILL.md statis dipakai. |
+
+## Skill kustom Flowt
+
+| Nama | Pemilik | Lokasi | Trigger |
+|---|---|---|---|
+| flowt-biz-domain | Flowt | `.agents/skills/flowt-biz-domain/` | Domain bisnis, jurnal, laporan, seed, repository |
+| id-tax-guardrails | Flowt | `.agents/skills/id-tax-guardrails/` | Pajak dan standar Indonesia; verifikasi sumber resmi |
+| flowt-biz-ux | Flowt | `.agents/skills/flowt-biz-ux/` | UI Flowt Bisnis, mode, workspace, tabel, AI draf |
 | next-best-practices | vercel-labs/openreview | `672deb21e70e471e0536d5ad7a67c14b8359e97e` | MIT | `.agents/skills/next-best-practices/` | Konvensi Next.js App Router | Aman; README sumber menyatakan MIT. |
 | frontend-design | anthropics/skills | `c82f95bc9d46711013adb11f692bcd915f559ce0` | Apache-2.0 | `.agents/skills/frontend-design/` | Arah visual orisinal | Aman; file lisensi disertakan. |
 | webapp-testing | anthropics/skills | `c82f95bc9d46711013adb11f692bcd915f559ce0` | Apache-2.0 | `.agents/skills/webapp-testing/` | Browser testing dan screenshot | Aman; script helper tidak dijalankan pada fase ini. |
@@ -42,7 +62,9 @@ Skill di bawah disalin ke `.agents/skills/` untuk Codex. Commit adalah SHA sumbe
 
 ## Ditolak
 
-Tidak ada skill yang ditolak. Versi terbaru repo anti-yapping (sekarang token-maxxing) tidak dipasang karena installer menghasilkan telemetri dan file tambahan yang tidak diperlukan; paket kompatibilitas npm 0.2.18 dipakai lalu aturan ringkas ditulis ulang agar mengikuti hierarki repo. `next-best-practices` tidak ada di repo `vercel-labs/agent-skills`; dipasang dari `vercel-labs/openreview`, sumber Vercel Labs dengan README berlisensi MIT.
+`harden` dan `onboard` tidak tersedia sebagai skill mandiri: `npx skills add pbakaus/impeccable --list` mendeteksi satu skill `impeccable`. Percobaan seleksi `--skill harden onboard` berakhir `SKILLS_NO_MATCHING_SKILLS`; paket monolitik memuat puluhan reference, helper, dan executable serta mengarahkan penggunaan CLI yang menulis konteks, sehingga tidak dipasang. Pola hardening state dan wizard ditangani dengan skill kustom Flowt serta review lokal. Tier 2 `client-profitability` dan `break-even-calc` dipasang lalu dilepas untuk memprioritaskan dua pola tersebut jika kelak tersedia mandiri. Saat ini ada 12 skill pihak ketiga baru (di bawah batas 14) dan 3 skill kustom; skenario AI tetap dibatasi ke hitungan sumber Flowt.
+
+Versi terbaru repo anti-yapping (sekarang token-maxxing) tidak dipasang karena installer menghasilkan telemetri dan file tambahan yang tidak diperlukan; paket kompatibilitas npm 0.2.18 dipakai lalu aturan ringkas ditulis ulang agar mengikuti hierarki repo. `next-best-practices` tidak ada di repo `vercel-labs/agent-skills`; dipasang dari `vercel-labs/openreview`, sumber Vercel Labs dengan README berlisensi MIT.
 
 ## Perubahan di luar repo
 

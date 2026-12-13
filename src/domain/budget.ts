@@ -159,7 +159,7 @@ export function getMonthBudget({
   let spentMinor = 0;
   let uncategorizedSpent = 0;
   for (const transaction of transactions) {
-    if (transaction.type !== "expense" || !transaction.date.startsWith(month)) continue;
+    if (transaction.type !== "expense" || transaction.ownerFlow || transaction.movedToWorkspaceId || !transaction.date.startsWith(month)) continue;
     const amount = convertToCurrency(transaction.amountMinor, transaction.currency, baseCurrency, rates);
     spentMinor += amount;
     if (transaction.categoryId && allocated.has(transaction.categoryId)) {
