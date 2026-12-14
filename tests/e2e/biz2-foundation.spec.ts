@@ -374,3 +374,67 @@ test("BIZ-2 composers share formatted money input and specific save outcomes", a
   await page.getByRole("button", { name: "Catat arus pemilik" }).click();
   await expect(page.getByRole("status")).toHaveText("Arus pemilik tersimpan di kedua workspace.");
 });
+
+test("BIZ-2 reports lead with totals, cash flow, and relevant journal detail", async ({ page }) => {
+  test.setTimeout(90_000);
+  const reportEvidence = resolve("docs/design/biz2/after/step6");
+  await mkdir(reportEvidence, { recursive: true });
+  await page.clock.install({ time: new Date("2026-12-14T04:00:00.000Z") });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Lewati" }).click();
+  await page.getByRole("button", { name: "Coba akun demo" }).click();
+  await page.goto("/biz/new");
+  await page.getByLabel("Nama usaha").fill("Kedai Laporan");
+  await page.getByRole("button", { name: "Lanjut" }).click();
+  await page.getByLabel("Freelancer").check();
+  await page.getByRole("button", { name: "Lanjut" }).click();
+  await page.getByRole("button", { name: "Lanjut" }).click();
+  await page.getByLabel("Saldo awal kas").fill("2.000.000");
+  await page.getByRole("button", { name: "Lanjut" }).click();
+  await page.getByRole("button", { name: "Buat ruang kerja" }).click();
+  const workspaceHref = await page.getByRole("navigation", { name: /Navigasi utama bisnis|Business main navigation/ }).locator("a").first().getAttribute("href");
+  if (!workspaceHref) throw new Error("Business overview link is missing.");
+  await page.goto(`${workspaceHref}/settings`);
+  await page.getByRole("button", { name: "Muat data demo bisnis" }).click();
+  await expect(page.getByRole("status")).toHaveText("Data demo dimuat.");
+  await page.goto(`${workspaceHref}/sales/quick`);
+  await page.getByLabel("Nominal").fill("125000");
+  await page.getByRole("button", { name: "Simpan", exact: true }).click();
+  await page.goto(`${workspaceHref}/expenses/new`);
+  await page.getByLabel("Nominal").fill("35000");
+  await page.getByRole("button", { name: "Simpan", exact: true }).click();
+  await page.goto(`${workspaceHref}/reports`);
+  await expect(page.getByText("Laba bersih periode ini")).toBeVisible();
+  await expect(page.locator(".biz-chart")).toBeVisible();
+  await expect(page.locator(".biz-report-card")).toHaveCount(6);
+  const audit = await new AxeBuilder({ page }).analyze();
+  expect(audit.violations.filter(({ impact }) => impact === "serious" || impact === "critical")).toEqual([]);
+  for (const viewport of [{ width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }]) {
+    await page.setViewportSize(viewport);
+    const dimensions = await page.evaluate(() => ({ width: window.innerWidth, scrollWidth: document.documentElement.scrollWidth }));
+    expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.width);
+    await page.screenshot({ path: resolve(reportEvidence, `index-id-${viewport.width}.png`), animations: "disabled" });
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("link", { name: /Laba rugi/ }).click();
+  await expect(page.getByText("Laba bersih · seluruh periode")).toBeVisible();
+  await expect(page.getByText("Rincian terposting")).toBeVisible();
+  await page.screenshot({ path: resolve(reportEvidence, "profit-loss-id-390.png"), animations: "disabled" });
+  await page.goto(`${workspaceHref}/reports/cash-flow`);
+  await expect(page.getByText("Arus kas bersih · seluruh periode")).toBeVisible();
+  await expect(page.getByRole("region", { name: "Tabel Arus kas" })).toBeVisible();
+  const detailAudit = await new AxeBuilder({ page }).analyze();
+  expect(detailAudit.violations.filter(({ impact }) => impact === "serious" || impact === "critical")).toEqual([]);
+  for (const viewport of [{ width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }]) {
+    await page.setViewportSize(viewport);
+    const dimensions = await page.evaluate(() => ({ width: window.innerWidth, scrollWidth: document.documentElement.scrollWidth }));
+    expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.width);
+    await page.screenshot({ path: resolve(reportEvidence, `cash-flow-id-${viewport.width}.png`), animations: "disabled" });
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => { document.cookie = "flowt-locale=en; path=/"; });
+  await page.goto(`${workspaceHref}/reports`);
+  await expect(page.getByText("Net profit this period")).toBeVisible();
+  await page.screenshot({ path: resolve(reportEvidence, "index-en-390.png"), animations: "disabled" });
+});

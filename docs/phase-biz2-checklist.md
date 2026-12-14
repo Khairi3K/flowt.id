@@ -1,4 +1,4 @@
-Berikutnya: tahap 6 — rombak indeks dan detail laporan.
+Berikutnya: tahap 7 — rapikan layar Kas/Bank, Bagan Akun, Jurnal, Kontak, Produk/Jasa, Periode/Pajak, Flowt AI, Menu/Tim/Pengaturan.
 
 # Fase BIZ-2
 
@@ -26,7 +26,8 @@ Checkpoint awal: `a1480ba` pada `feat/biz-ui`.
 - Bukti: `docs/design/biz2/after/step5/`; E2E composer 1/1 dan pindah dana legacy 1/1, Axe serious/critical 0, tanpa overflow 360/390/768.
 
 ## 6. Laporan
-- [ ] Indeks dan detail laporan memakai angka headline, pembanding yang tersedia, grafik dan rincian.
+- [x] Indeks dan detail laporan memakai angka headline, pembanding yang tersedia, grafik dan rincian.
+- Bukti: `docs/design/biz2/after/step6/`; E2E laporan 1/1, Axe serious/critical 0, tanpa overflow 360/390/768.
 
 ## 7. Layar lain
 - [ ] Kas/Bank, Bagan Akun, Jurnal, Kontak, Produk/Jasa, Periode/Pajak, Flowt AI, Menu/Tim/Pengaturan.

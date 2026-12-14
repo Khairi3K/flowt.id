@@ -7,7 +7,7 @@
 | R3 | Fixed | Filter faktur dan tagihan memakai chip dengan hitungan Semua/Belum dibayar/Terlambat/Lunas. | 39d831d | `after/step4/sales-running-id-390.png`; filter dan pencarian E2E. |
 | R4 | Fixed | Daftar kosong menjelaskan langkah awal dan menyediakan tindakan yang sesuai. | 39d831d | `after/step4/sales-empty-id-390.png`, `purchases-empty-id-390.png`; E2E. |
 | R5 | Fixed | Composer memakai lebar fokus, AppBar tunggal, input uang format langsung, dan CTA penuh. | tahap 5 | `after/step5/`; E2E memeriksa 360/390/768 dan id/en. |
-| R6 | Todo | Indeks laporan berupa teks ringkasan tanpa grafik. | — | Audit route laporan menyusul. |
+| R6 | Fixed | Indeks laporan kini memprioritaskan laba periode, saldo terbuka dan chart enam bulan; detail tiap jenis laporan menampilkan headline serta sumber yang relevan. | tahap 6 | `after/step6/`; E2E index/detail 360/390/768, Axe serious/critical 0, CSV tetap tersedia. |
 | R7 | Fixed | Nav kini memakai tinggi 64px ditambah safe area, ruang konten bawah, dan label tambah terpisah 6px dari tombol. | BIZ-2 tahap 1 | `after/step1/personal-home-390.png`; tes mengukur kotak glyph/label dan gutter. |
 | R8 | Fixed | Shell Home tidak mengulang AppBar; nama usaha dan hero saldo menjadi satu susunan. | 6a9ea8a | `after/step3/running-id-390.png`; 360/768/1280 juga dicek. |
 | R9 | Fixed | Saldo kas & bank menjadi kesimpulan utama dan tautan menuju aktivitas kas. | 6a9ea8a | `after/step3/new-id-390.png`; E2E menghitung satu headline saldo. |
