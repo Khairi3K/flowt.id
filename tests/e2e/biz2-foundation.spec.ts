@@ -59,3 +59,22 @@ test("BIZ-2 mode switcher and shared navigation fit private Home", async ({ page
     }
   }
 });
+
+test("BIZ-2 reusable business components are visible, responsive, and accessible", async ({ page }) => {
+  const components = resolve("docs/design/biz2/after/step2");
+  await mkdir(components, { recursive: true });
+  for (const viewport of [{ width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto("/dev/components");
+    await expect(page.getByRole("heading", { name: "Flowt for Business" })).toBeVisible();
+    await expect(page.getByText("Terlambat", { exact: true }).first()).toBeVisible();
+    await expect(page.getByText("Ruang Karya", { exact: false }).first()).toBeVisible();
+    const dimensions = await page.evaluate(() => ({ width: window.innerWidth, scrollWidth: document.documentElement.scrollWidth }));
+    expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.width);
+    if (viewport.width === 390) {
+      const audit = await new AxeBuilder({ page }).include('section[aria-labelledby="biz-components-title"]').analyze();
+      expect(audit.violations.filter(({ impact }) => impact === "serious" || impact === "critical")).toEqual([]);
+    }
+    await page.screenshot({ path: resolve(components, `components-${viewport.width}.png`), fullPage: true, animations: "disabled" });
+  }
+});

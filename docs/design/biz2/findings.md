@@ -18,7 +18,7 @@
 | R14 | Fixed | Pemilih mode sekarang menu dua item di bawah wordmark, mendukung keyboard/Escape dan mengingat rute terakhir per mode. | BIZ-2 tahap 1 | `after/step1/mode-menu-390.png`; Playwright memeriksa posisi, item, Escape, dan fokus. |
 | R15 | Todo | Nilai nol di ringkasan belum punya state awal yang disengaja. | — | Audit Home menyusul. |
 | R16 | Todo | Label mode akuntansi tampil di hero. | — | Capture Home tersimpan di biz1/after/home-390.png. |
-| R17 | Todo | Komponen entitas/status/grafik belum konsisten di semua layar. | — | Audit komponen menyusul. |
+| R17 | Fixed | Komponen status, ikon entitas, avatar, KPI, aging, grafik, dan baris aktivitas kini memakai satu set token dan pola bersama. | BIZ-2 tahap 2 | `after/step2/components-{360,390,768}.png`; 4 unit test dan Axe showcase lulus. |
 | P1 | Todo | Kesimpulan utama perlu mendahului rincian pada tiap layar. | — | Matriks prinsip menyusul. |
 | P2 | Todo | Home perlu maksimal enam blok dengan jalur ke detail. | — | Matriks prinsip menyusul. |
 | P3 | Todo | Tugas yang perlu ditindak belum mendahului grafik. | — | Matriks prinsip menyusul. |

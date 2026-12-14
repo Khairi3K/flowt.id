@@ -1,4 +1,4 @@
-Berikutnya: tahap 2 — bangun komponen Bisnis dan verifikasi tampilannya pada 360/390/768px.
+Berikutnya: tahap 3 — rombak Home Bisnis dengan saldo utama, tugas, aging, arus kas, dan aktivitas.
 
 # Fase BIZ-2
 
@@ -9,8 +9,8 @@ Checkpoint awal: `a1480ba` pada `feat/biz-ui`.
 - [x] Bukti 360/390/768/1280px dan tes fokus keyboard; cek layar Pribadi sebelum/sesudah.
 
 ## 2. Komponen
-- [ ] StatusChip, Avatar, EntityIcon, KpiCard, AgingBar, baris daftar, checklist, report row, empty/loading state, composer dan chart.
-- [ ] Pratinjau komponen 360/390/768px.
+- [x] StatusChip, Avatar, EntityIcon, KpiCard, AgingBar, baris daftar, checklist, report row, empty/loading state, composer dan chart.
+- [x] Pratinjau komponen 360/390/768px; 4 unit test, Axe tanpa serious/critical pada showcase, dan nol overflow.
 
 ## 3. Beranda
 - [ ] Maksimal enam blok, kesimpulan saldo, tugas, piutang/tagihan, arus kas, aktivitas.

@@ -3,6 +3,7 @@ import { ComponentGallery } from "@/components/dev/component-gallery";
 import { createDemoData } from "@/data/seed/demo";
 import { institutions } from "@/data/seed/institutions";
 import { jakartaDate } from "@/lib/dates";
+import { BusinessComponentShowcase } from "@/features/business/components/business-component-showcase";
 
 export const dynamic = "force-dynamic";
 
@@ -23,6 +24,7 @@ export default function ComponentGalleryPage() {
         <div id="gallery">
           <ComponentGallery data={createDemoData(today)} today={today} institutions={institutions}/>
         </div>
+        <BusinessComponentShowcase />
       </div>
     </main>
   );
