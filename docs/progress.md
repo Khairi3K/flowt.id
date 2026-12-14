@@ -278,3 +278,13 @@
 - Hasil capture: 38 route × 2 locale × 4 viewport = 304 screenshot matrix; axe critical/serious 0 dan overflow 0. Perbandingan before/after route yang sudah ada dan overview route disimpan di `docs/design/biz1/montage/`; rubric, findings, dan checklist diperbarui.
 - Gate lengkap pertama: `typecheck`, `lint`, unit 230/230, `build`, `design:check`, brand sweep bersih, dan E2E 109 lulus/1 capture baseline UX-4 dilewati. Build exit 0; log prerender masih mencetak peringatan inisialisasi PGlite dan `localStorage` yang sudah ada. Putaran verifikasi terakhir dijalankan lagi setelah semua dokumen ini diperbarui.
 - BIZ-1 UI/UX selesai. Cakupan di luar brief visual tetap seperti semula: F5 menyimpan nama berkas nota saja; rekonsiliasi kas, faktur berulang, laporan per tipe, jurnal manual, invite, dan peran masih placeholder/demo. Screenshot owner untuk feedback visual tidak ditemukan; tidak ada feedback yang direka.
+
+## Sisipan BIZ-2 — rombak UI/UX Flowt Bisnis (selesai; 2026-12-14)
+
+- UI Bisnis dibangun ulang mengikuti pola visual Pribadi, dengan navigasi bersama, home usaha berstate, daftar penjualan/pembelian, composer, laporan, serta layar pendukung. Model domain, repository, API, pajak dan efek simpan/hapus tidak diubah.
+- Pemilih workspace tersedia pada nama usaha saat terdapat lebih dari satu bisnis; kontak dan produk/jasa kini mendukung pencarian, filter dan dialog pembuatan.
+- Bukti visual: 38 route × 2 locale × 4 viewport menghasilkan 304 screenshot di `docs/design/biz2/after/matrix/`; artefak tiap langkah dan audit prinsip, five-second, grayscale, rubric, montage, serta slop ada di `docs/design/biz2/`.
+- Dua putaran verifikasi lengkap lulus: `pnpm typecheck`, `pnpm lint`, `pnpm test` (235/235), `pnpm build` (exit 0), `pnpm test:e2e` (masing-masing 117 lulus, 1 capture baseline UX-4 dilewati, 0 gagal), `pnpm design:check`, dan replica-brand sweep bersih. Verifikasi kedua mengikuti skill `verification-before-completion`.
+- E2E mencakup Axe pada layar yang berubah, regresi Pribadi, seluruh alur bisnis, dan matriks 38 route × 2 locale × 4 viewport; masing-masing putaran menghasilkan 304 screenshot. Peringatan PGlite saat prerender build tidak menggagalkan build; PGlite tidak terinisialisasi di konteks static generation.
+- Keputusan: enam screenshot feedback owner yang dirujuk brief tidak tersedia, jadi tidak diklaim sebagai bahan yang diperiksa. Bahasa antarmuka tetap mematuhi label "Muat data contoh" yang diwajibkan oleh BIZ-2 §6.10 dan AGENTS.md §7.
+- Checklist tahap 8 selesai di `docs/phase-biz2-checklist.md`; R18–R19 ditambahkan pada ledger temuan. Perubahan UI, bukti, dan dokumentasi menunggu commit final lokal.

@@ -1,4 +1,4 @@
-Berikutnya: tahap 8 — hapus UI lama yang tergantikan, audit prinsip, lalu jalankan gerbang verifikasi akhir.
+BIZ-2 selesai; semua tahap dan gerbang verifikasi tercatat di bawah.
 
 # Fase BIZ-2
 
@@ -34,7 +34,7 @@ Checkpoint awal: `a1480ba` pada `feat/biz-ui`.
 - Bukti: `docs/design/biz2/after/step7/`; 11 route id 360/390/768 + en 390, Axe serious/critical 0 di id 390, tanpa overflow seluruh viewport.
 
 ## 8. Hapus kode lama dan verifikasi
-- [ ] Hapus komponen Bisnis lama yang tergantikan tanpa mengubah domain, model, repository atau perilaku simpan/hapus.
-- [ ] Screenshot sebelum/sesudah, prinsip, five-second, blur/grayscale, rubric, montage, slop register.
-- [ ] `typecheck`, `lint`, `test`, `build`, E2E lengkap, Axe, regresi Pribadi, `design:check`, brand sweep.
-- [ ] Perbarui `docs/progress.md` dan `docs/release-checklist.md`; commit akhir.
+- [x] Hapus komponen Bisnis lama yang tergantikan tanpa mengubah domain, model, repository atau perilaku simpan/hapus; UI composer legacy dibersihkan.
+- [x] Screenshot sebelum/sesudah; audit prinsip, five-second, grayscale, rubric, montage dan slop register tersedia di `docs/design/biz2/`.
+- [x] Dua putaran penuh `typecheck`, `lint`, `test` (235/235), `build`, E2E (117 lulus, 1 baseline capture dilewati, 0 gagal), Axe, regresi Pribadi, `design:check`, dan brand sweep lulus.
+- [x] `docs/progress.md`, `docs/release-checklist.md`, `docs/architecture.md`, `docs/design/design-system.md` diperbarui; aturan logo institusi di `AGENTS.md` §9 sudah berlaku; commit akhir menyusul.

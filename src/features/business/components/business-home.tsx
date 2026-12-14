@@ -2,10 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowDownLeft, ArrowRight } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowDownLeft, ArrowRight, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ResponsiveDialog } from "@/components/ui/responsive-dialog";
 import { FlowPattern } from "@/components/illustrations/flow-pattern";
-import { useBusinessWorkspace } from "@/data/repositories/business-hooks";
+import { useBusinessWorkspace, useSetActiveBusiness } from "@/data/repositories/business-hooks";
+import { useBusinessWorkspaceStore } from "@/stores/business-workspace";
 import { buildAging, buildIncomeStatement, deriveInvoiceStatus } from "@/domain/business/accounting";
 import { formatLocalDate } from "@/lib/dates";
 import { formatMoney } from "@/lib/money";
@@ -46,8 +49,12 @@ function daysLate(dueDate: string, today: string): number {
 
 export function BusinessHome({ workspaceId }: { workspaceId: string }) {
   const locale = useLocale();
+  const router = useRouter();
+  const setActiveBusiness = useSetActiveBusiness();
+  const setStoreId = useBusinessWorkspaceStore((state) => state.setActiveWorkspaceId);
   const query = useBusinessWorkspace(workspaceId);
   const [cashRange, setCashRange] = useState<7 | 30 | 90>(30);
+  const [workspacePickerOpen, setWorkspacePickerOpen] = useState(false);
   const [saveNotice, setSaveNotice] = useState<{ message: string; journalId: string } | null>(null);
   useEffect(() => {
     let timer = 0;
@@ -68,9 +75,9 @@ export function BusinessHome({ workspaceId }: { workspaceId: string }) {
     return () => { window.cancelAnimationFrame(frame); window.clearTimeout(timer); };
   }, []);
   const today = jakartaToday();
-  if (query.isPending) return <div className="biz-home-content"><section aria-busy="true" className="biz-setup"><p className="animate-pulse text-body-sm text-muted">{locale === "id" ? "Memuat ringkasan usaha…" : "Loading business summary…"}</p></section></div>;
-  if (query.isError) return <div className="biz-home-content"><section role="alert" className="biz-setup"><p>{locale === "id" ? "Ringkasan usaha belum dapat dimuat." : "Could not load the business overview."}</p><Button variant="outline" onClick={() => void query.refetch()}>{locale === "id" ? "Coba lagi" : "Try again"}</Button></section></div>;
-  if (!query.data) return <div className="biz-home-content"><section className="biz-setup"><h1>{t(locale, "noBusiness")}</h1><Link className="text-primary" href="/home">{t(locale, "backPersonal")}</Link></section></div>;
+  if (query.isPending) return <main className="biz-home-content"><section aria-busy="true" className="biz-setup"><p className="animate-pulse text-body-sm text-muted">{locale === "id" ? "Memuat ringkasan usaha…" : "Loading business summary…"}</p></section></main>;
+  if (query.isError) return <main className="biz-home-content"><section role="alert" className="biz-setup"><p>{locale === "id" ? "Ringkasan usaha belum dapat dimuat." : "Could not load the business overview."}</p><Button variant="outline" onClick={() => void query.refetch()}>{locale === "id" ? "Coba lagi" : "Try again"}</Button></section></main>;
+  if (!query.data) return <main className="biz-home-content"><section className="biz-setup"><h1>{t(locale, "noBusiness")}</h1><Link className="text-primary" href="/home">{t(locale, "backPersonal")}</Link></section></main>;
 
   const { workspace, dataset } = query.data;
   const journals = (dataset.journalsByWorkspace[workspaceId] ?? []).filter((journal) => journal.posted);
@@ -151,10 +158,10 @@ export function BusinessHome({ workspaceId }: { workspaceId: string }) {
   const recent = journals.toSorted((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
   const periodLabel = new Intl.DateTimeFormat(locale === "id" ? "id-ID" : "en-US", { month: "long", year: "numeric", timeZone: "Asia/Jakarta" }).format(new Date());
 
-  return <>
+  return <main className="biz-home-content">
     <section className="biz-home-hero" aria-label={locale === "id" ? "Ringkasan usaha" : "Business overview"}>
       <FlowPattern className="biz-home-hero__pattern" />
-      <div className="biz-home-hero__content"><h1>{workspace.name}</h1><p>{periodLabel}</p></div>
+      <div className="biz-home-hero__content"><h1>{dataset.workspaces.length > 1 ? <button type="button" className="biz-home-workspace-trigger" aria-haspopup="dialog" aria-expanded={workspacePickerOpen} onClick={() => setWorkspacePickerOpen(true)}>{workspace.name}<ChevronDown aria-hidden="true" /></button> : workspace.name}</h1><p>{periodLabel}</p></div>
     </section>
     <div className="biz-home-overlap">
       <section className="biz-home-balance" data-headline="business-cash-balance">
@@ -199,5 +206,8 @@ export function BusinessHome({ workspaceId }: { workspaceId: string }) {
         }) : <div className="biz-setup">{locale === "id" ? "Aktivitas usaha akan muncul di sini." : "Business activity will appear here."}</div>}</div>
       </section>
     </div>
-  </>;
+    <ResponsiveDialog open={workspacePickerOpen} onOpenChange={setWorkspacePickerOpen} title={t(locale, "selectBusiness")}>
+      <ul className="grid gap-2">{dataset.workspaces.map((item) => <li key={item.id}><button type="button" aria-current={item.id === workspaceId ? "page" : undefined} className="flex min-h-control-lg w-full items-center justify-between rounded-control border border-line px-3 text-left" onClick={async () => { if (item.id === workspaceId) { setWorkspacePickerOpen(false); return; } await setActiveBusiness.mutateAsync(item.id); setStoreId(item.id); setWorkspacePickerOpen(false); router.push(`/biz/${item.id}`); }}><span className="truncate">{item.name}</span>{item.id === workspaceId && <span className="text-caption text-muted">{t(locale, "activeBusiness")}</span>}</button></li>)}</ul>
+    </ResponsiveDialog>
+  </main>;
 }

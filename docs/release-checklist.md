@@ -26,3 +26,13 @@ Sebelum mengaktifkan Gemini atau Premium untuk pengguna:
 - [ ] Tampilkan batas layanan dan kebijakan privasi dengan copy yang sudah ditinjau.
 
 UX-3 memakai adapter lokal. Tombol aktivasi Premium yang ada hanya untuk pratinjau lokal; belum ada pembayaran atau entitlement server.
+
+## Flowt Bisnis
+
+- [ ] Sebelum rilis backend, ganti repository bisnis lokal dengan implementasi API dan tegakkan otorisasi workspace/role di server.
+- [ ] Adapter jawaban Flowt AI Bisnis saat ini berupa skrip lokal dari jurnal workspace aktif; integrasikan model server hanya setelah akses, kuota, dan batas data tervalidasi di server.
+- [ ] Pertahankan pemisahan Pribadi/Bisnis untuk query, laporan, dan AI; hanya owner-flow dan pindah transaksi berkonfirmasi yang menghubungkan catatan.
+- [ ] Tinjau ulang semua copy estimasi pajak terhadap sumber resmi dan konteks pengguna sebelum menampilkan angka final.
+- [ ] Uji ekspor laporan, pembatasan role server, workspace ganda, dan pemulihan error repository sebelum membuka akses bisnis produksi.
+
+BIZ-2 merombak UI dan tidak mengubah model, repository, kontrak API, aturan pajak, atau efek simpan/hapus. Tim, undangan, dan paket yang saat ini berupa pratinjau tetap harus diberi implementasi server sebelum rilis.

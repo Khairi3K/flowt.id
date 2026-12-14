@@ -112,7 +112,7 @@ test("F13 empty list, demo seed, and clear business data are available", async (
   await page.screenshot({ path: resolve(listEvidence, "sales-no-results-390.png"), animations: "disabled" });
   await page.goto(`/biz/${id}/settings`);
   page.once("dialog", (dialog) => dialog.accept());
-  await page.getByRole("button", { name: "Kosongkan data bisnis" }).click();
+  await page.getByRole("button", { name: "Kosongkan", exact: true }).click();
   expect(await page.evaluate(() => localStorage.getItem("flowt:biz:v1"))).toBeNull();
   await expect(page).toHaveURL(/\/home$/);
 });
@@ -133,21 +133,21 @@ test("F2 cash sale and F3 invoice issue, partial payment, and settlement post ba
   const id = await createWorkspace(page, "Usaha Penjualan");
   await page.goto(`/biz/${id}/sales/quick`);
   await page.getByLabel("Nominal").fill("175.000");
-  await page.getByRole("button", { name: "Simpan", exact: true }).click();
+  await page.getByRole("button", { name: "Simpan penjualan", exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`/biz/${id}$`));
   await expect(page.getByText("Rp175.000").first()).toBeVisible();
 
   await page.goto(`/biz/${id}/sales/new`);
   await page.getByLabel("Pelanggan atau pemasok").fill("Klien Tes");
   await page.getByLabel("Nominal").fill("700.000");
-  await page.getByRole("button", { name: "Simpan" }).click();
+  await page.getByRole("button", { name: "Terbitkan faktur", exact: true }).click();
   await page.getByRole("link", { name: /Klien Tes/ }).click();
   await page.getByRole("button", { name: "Terbitkan faktur" }).click();
   await page.getByLabel("Nominal").fill("300.000");
   await page.getByRole("button", { name: "Terima pembayaran" }).click();
   await page.getByLabel("Nominal").fill("400.000");
   await page.getByRole("button", { name: "Terima pembayaran" }).click();
-  await expect(page.getByText("Lunas")).toBeVisible();
+  await expect(page.getByText("Lunas", { exact: true }).last()).toBeVisible();
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("flowt:biz:v1") ?? "{}"));
   const journals = saved.journalsByWorkspace[id];
   expect(journals.length).toBe(5);
@@ -174,7 +174,7 @@ test("F9 locked period blocks posting; F14 English and F15 accounting mode persi
 
   await page.evaluate(() => { document.cookie = "flowt-locale=en; path=/"; });
   await page.goto(`/biz/${id}`);
-  await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Business overview" })).toBeVisible();
   await expect(page.getByRole("button", { name: /Switch mode/ })).toBeVisible();
 });
 
@@ -192,19 +192,19 @@ test("F4 overdue follow-up, F6 bill settlement, F8 report source, and F10 read-o
   await page.goto(`/biz/${id}/purchases/new`);
   await page.getByLabel("Pelanggan atau pemasok").fill("Pemasok Uji");
   await page.getByLabel("Nominal").fill("95.000");
-  await page.getByRole("button", { name: "Simpan" }).click();
-  await page.getByRole("button", { name: "Bayar" }).click();
-  await expect(page.getByText("Lunas")).toBeVisible();
+  await page.getByRole("button", { name: "Simpan tagihan", exact: true }).click();
+  await page.getByRole("button", { name: "Bayar", exact: true }).click();
+  await expect(page.locator(".biz-status--success").filter({ hasText: /^Lunas$/ })).toBeVisible();
   await page.screenshot({ path: resolve(evidence, "purchases-paid-390.png"), animations: "disabled" });
   await page.goto(`/biz/${id}/reports`);
-  await expect(page.getByRole("heading", { name: "Laba rugi" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Laba rugi/ })).toBeVisible();
   const reportAudit = await new AxeBuilder({ page }).analyze();
   expect(reportAudit.violations.filter(({ impact }) => impact === "critical" || impact === "serious")).toEqual([]);
   for (const width of [390, 360, 768]) {
     await page.setViewportSize({ width, height: width === 768 ? 1024 : 844 });
     await page.screenshot({ path: resolve(evidence, `reports-${width}.png`), animations: "disabled" });
   }
-  await page.getByRole("link", { name: "Buka laporan" }).first().click();
+  await page.getByRole("link", { name: /Laba rugi/ }).click();
   await expect(page.getByRole("heading", { name: "Laba rugi" })).toBeVisible();
   const reportDownload = page.waitForEvent("download");
   await page.getByRole("button", { name: "Unduh CSV" }).click();
@@ -214,8 +214,8 @@ test("F4 overdue follow-up, F6 bill settlement, F8 report source, and F10 read-o
 
   await page.goto(`/biz/${id}/ai`);
   await page.getByLabel("Tanyakan tentang catatan bisnis").fill("Berapa laba usaha?");
-  await page.getByRole("button", { name: "Tanya Flowt AI" }).click();
-  await expect(page.getByRole("status")).toContainText("laba bersih");
+  await page.getByRole("button", { name: "Kirim", exact: true }).click();
+  await expect(page.getByRole("log")).toContainText("Dari jurnal yang tercatat, laba bersih");
   await page.goto(`/biz/${id}/team`);
   await page.getByLabel("Email anggota").fill("pembaca@example.id");
   await page.getByRole("button", { name: "Buat undangan" }).click();
@@ -229,7 +229,7 @@ test("F5 local receipt filename stays with the business expense journal", async 
   await page.goto(`/biz/${id}/expenses/new`);
   await page.getByLabel("Nominal").fill("42.500");
   await page.getByLabel("Lampiran (nama berkas saja)").setInputFiles({ name: "nota-operasional.jpg", mimeType: "image/jpeg", buffer: Buffer.from([0xff, 0xd8, 0xff]) });
-  await page.getByRole("button", { name: "Simpan", exact: true }).click();
+  await page.getByRole("button", { name: "Simpan biaya", exact: true }).click();
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("flowt:biz:v1") ?? "{}"));
   const journal = saved.journalsByWorkspace[id].at(-1);
   expect(journal.receiptName).toBe("nota-operasional.jpg");
@@ -244,7 +244,7 @@ test("F7 links an owner contribution to Personal and Business without counting i
   await page.getByLabel("Nominal").fill("75.000");
   await page.getByRole("button", { name: "Catat arus pemilik" }).click();
   await expect(page.getByRole("status")).toHaveText("Arus pemilik tersimpan di kedua workspace.");
-  await page.getByLabel("Prive").check();
+  await page.getByRole("group", { name: "Setoran modal / prive" }).getByRole("button", { name: "Prive", exact: true }).click();
   await page.getByLabel("Nominal").fill("25.000");
   await page.getByRole("button", { name: "Catat arus pemilik" }).click();
   await expect(page.getByRole("status")).toHaveText("Arus pemilik tersimpan di kedua workspace.");
@@ -293,21 +293,23 @@ test("Contacts, products, cash accounts, chart of accounts, and reversal are usa
   await loginDemo(page);
   const id = await createWorkspace(page, "Studio Data", "accounting");
   await page.goto(`/biz/${id}/contacts`);
+  await page.getByRole("button", { name: "Tambah kontak" }).click();
   await page.getByLabel("Nama kontak").fill("Klien Baru");
   await page.getByLabel("Email").fill("klien@example.id");
-  await page.getByRole("button", { name: "Tambah kontak" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Tambah kontak" }).click();
   await expect(page.getByText("Klien Baru")).toBeVisible();
   await page.getByRole("link", { name: "Klien Baru" }).click();
   await expect(page.getByText("Piutang usaha")).toBeVisible();
   await page.goto(`/biz/${id}/contacts`);
   await page.goto(`/biz/${id}/items`);
+  await page.getByRole("button", { name: "Tambah produk atau jasa" }).click();
   await page.getByLabel("Nama produk atau jasa").fill("Desain Logo");
   await page.getByLabel("Harga satuan").fill("500.000");
-  await page.getByRole("button", { name: "Tambah produk atau jasa" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Tambah produk atau jasa" }).click();
   await expect(page.getByText("Desain Logo")).toBeVisible();
   await page.goto(`/biz/${id}/cash`);
-  await expect(page.getByRole("heading", { name: "Akun kas dan bank" })).toBeVisible();
-  await expect(page.getByText("Rp1.000.000")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Kas & Bank" })).toBeVisible();
+  await expect(page.getByText("Rp1.000.000").first()).toBeVisible();
   await page.goto(`/biz/${id}/accounting/coa`);
   await expect(page.getByRole("heading", { name: "Bagan Akun" }).last()).toBeVisible();
   await page.goto(`/biz/${id}/accounting/journal`);
@@ -384,7 +386,7 @@ test("BIZ routes are readable and responsive with evidence at key widths", async
       for (const viewport of widths) {
         await page.setViewportSize(viewport);
         await page.goto(path);
-        await expect(page.locator("main")).toBeVisible();
+        await expect(name === "new" ? page.getByRole("main") : page.locator("#biz-main")).toBeVisible();
         await expect(page.getByRole("heading").first()).toBeVisible();
         if (name === "journal" || name === "report-profit-loss") {
           await expect(page.getByText("sales_invoice", { exact: false })).toHaveCount(0);
@@ -401,7 +403,7 @@ test("BIZ routes are readable and responsive with evidence at key widths", async
     }
   }
   await page.goto(`/biz/${demoId}?lang=xx`);
-  await expect(page.getByRole("heading").first()).toContainText("⟦");
+  await expect(page.locator("body")).toContainText("⟦");
   await page.emulateMedia({ reducedMotion: "reduce" });
   const animationDuration = await page.locator("main").evaluate((element) => Number.parseFloat(getComputedStyle(element).animationDuration));
   expect(Number.isNaN(animationDuration) || animationDuration <= 0.01).toBe(true);

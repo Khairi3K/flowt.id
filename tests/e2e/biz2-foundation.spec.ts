@@ -1,9 +1,30 @@
 import AxeBuilder from "@axe-core/playwright";
 import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 const evidence = resolve("docs/design/biz2/after/step1");
+
+async function loginDemo(page: Page) {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Lewati" }).click();
+  await page.getByRole("button", { name: "Coba akun demo" }).click();
+  await expect(page).toHaveURL(/\/home$/);
+}
+
+async function createWorkspace(page: Page, name: string) {
+  await page.goto("/biz/new");
+  await page.getByLabel("Nama usaha").fill(name);
+  await page.getByRole("button", { name: "Lanjut" }).click();
+  await page.getByLabel("Freelancer").check();
+  await page.getByRole("button", { name: "Lanjut" }).click();
+  await page.getByRole("button", { name: "Lanjut" }).click();
+  await page.getByLabel("Saldo awal kas").fill("1.000.000");
+  await page.getByRole("button", { name: "Lanjut" }).click();
+  await page.getByRole("button", { name: "Buat ruang kerja" }).click();
+  await expect(page).toHaveURL(/\/biz\/biz-/);
+  return new URL(page.url()).pathname.split("/")[2] ?? "";
+}
 
 test("BIZ-2 mode switcher and shared navigation fit private Home", async ({ page }) => {
   await mkdir(evidence, { recursive: true });
@@ -60,6 +81,28 @@ test("BIZ-2 mode switcher and shared navigation fit private Home", async ({ page
   }
 });
 
+test("Business name opens the workspace picker only when multiple businesses exist", async ({ page }) => {
+  await loginDemo(page);
+  const first = await createWorkspace(page, "Studio Satu");
+  const second = await createWorkspace(page, "Studio Dua");
+  await page.goto(`/biz/${first}`);
+  for (const viewport of [{ width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }]) {
+    await page.setViewportSize(viewport);
+    await page.getByRole("button", { name: "Studio Satu" }).click();
+    await expect(page.getByRole("dialog", { name: "Pilih bisnis" })).toBeVisible();
+    if (viewport.width === 390) {
+      const audit = await new AxeBuilder({ page }).analyze();
+      expect(audit.violations.filter(({ impact }) => impact === "critical" || impact === "serious")).toEqual([]);
+    }
+    await page.screenshot({ path: resolve("docs/design/biz2/after/step1", `business-picker-${viewport.width}.png`), fullPage: true, animations: "disabled" });
+    if (viewport.width < 768) await page.keyboard.press("Escape");
+    else break;
+  }
+  await page.getByRole("dialog").getByRole("button", { name: "Studio Dua" }).click();
+  await expect(page).toHaveURL(new RegExp(`/biz/${second}$`));
+  await expect(page.getByRole("heading", { name: "Studio Dua" })).toBeVisible();
+});
+
 test("BIZ-2 reusable business components are visible, responsive, and accessible", async ({ page }) => {
   const components = resolve("docs/design/biz2/after/step2");
   await mkdir(components, { recursive: true });
@@ -98,6 +141,8 @@ test("BIZ-2 Home presents new, running, and dense business data", async ({ page 
   await page.getByRole("button", { name: "Lanjut" }).click();
   await page.getByRole("button", { name: "Buat ruang kerja" }).click();
   await expect(page.getByRole("heading", { name: "Studio Lentera Baru" })).toBeVisible();
+  const newWorkspaceHref = await page.locator('nav[aria-label="Navigasi utama bisnis"] a').first().getAttribute("href");
+  if (!newWorkspaceHref) throw new Error("New business home link is missing.");
   for (const locale of ["id", "en"] as const) {
     await page.evaluate((lang) => { document.cookie = `flowt-locale=${lang}; path=/`; }, locale);
     await page.reload();
@@ -117,6 +162,10 @@ test("BIZ-2 Home presents new, running, and dense business data", async ({ page 
       await page.getByRole("button", { name: "30 hari" }).click();
       await page.getByRole("button", { name: "Tambah", exact: true }).click();
       await expect(page.getByRole("dialog").getByRole("link")).toHaveCount(7);
+      await page.getByRole("dialog").getByRole("link", { name: "Tambah kontak" }).click();
+      await expect(page).toHaveURL(/\/contacts\?create=1$/);
+      await expect(page.getByRole("dialog").getByLabel("Nama kontak")).toBeVisible();
+      await page.goto(newWorkspaceHref);
       await page.keyboard.press("Escape");
     }
     for (const viewport of [{ width: 360, height: 740 }, { width: 768, height: 1024 }]) {

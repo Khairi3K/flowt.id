@@ -10,8 +10,10 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { SelectField } from "@/components/ui/select-field";
 import { DateField } from "@/components/ui/date-field";
+import { ResponsiveDialog } from "@/components/ui/responsive-dialog";
 import { ModelPicker } from "@/features/assistant/components/model-picker";
 import { Money } from "@/components/patterns/money";
+import { ChatMessage } from "@/components/patterns/chat-message";
 import { BusinessAmountInput, BusinessBillForm, BusinessInvoiceForm, BusinessQuickForm } from "@/features/business/components/business-forms";
 import { AgingBar, Avatar, CashFlowChart, EmptyState, EntityIcon, StatusChip } from "./business-ui";
 import { useBusinessWorkspace, useClearBusinessData, useConfirmBusinessMoveDraft, useCreateBusinessMoveDraft, useLoadBusinessDemo, useRecordOwnerFlow, useSaveBusinessDataset } from "@/data/repositories/business-hooks";
@@ -499,7 +501,7 @@ function BusinessAssistant({ workspaceId, dataset }: { workspaceId: string; data
     setQuestion("");
   }
   const suggestions = locale === "id" ? ["Siapa yang belum bayar?", "Ringkas laba bulan ini", "Catat biaya listrik", "Cek faktur jatuh tempo"] : ["Who has not paid?", "Summarize this month’s profit", "Record an electricity expense", "Check overdue invoices"];
-  return <div data-assistant-mode="scripted" className="biz-assistant-chat"><div className="biz-assistant-model"><ModelPicker modelId={modelId} premium={premium} disabled={false} onSelect={setModelId} /></div><div className="biz-assistant-thread" role="log" aria-label={locale === "id" ? "Percakapan Flowt AI" : "Flowt AI conversation"}>{messages.length ? messages.map((message, index) => <p key={`${index}-${message.role}`} className={message.role === "user" ? "biz-assistant-message biz-assistant-message--user" : "biz-assistant-message biz-assistant-message--assistant"}>{message.text}</p>) : <div className="biz-assistant-prompts">{suggestions.map((suggestion) => <button key={suggestion} type="button" onClick={() => setQuestion(suggestion)}>{suggestion}</button>)}</div>}{messages.length > 0 && <Link className="biz-assistant-source" href={source}>{t(locale, "sourceEntries")} · {t(locale, "journal")}</Link>}</div><form className="biz-assistant-composer" onSubmit={ask}><label className="sr-only" htmlFor="biz-ai-input">{t(locale, "askAssistant")}</label><textarea id="biz-ai-input" required value={question} onChange={(event) => setQuestion(event.target.value)} rows={1} placeholder={t(locale, "askAssistant")} /><Button type="submit" disabled={!question.trim()}>{t(locale, "send")}</Button></form></div>;
+  return <div data-assistant-mode="scripted" className="biz-assistant-chat"><div className="biz-assistant-model"><ModelPicker modelId={modelId} premium={premium} disabled={false} onSelect={setModelId} /></div><div className="biz-assistant-thread" role="log" aria-label={locale === "id" ? "Percakapan Flowt AI" : "Flowt AI conversation"}>{messages.length ? <ol className="grid list-none gap-3">{messages.map((message, index) => <ChatMessage key={`${index}-${message.role}`} role={message.role} className={message.role === "user" ? "biz-assistant-message biz-assistant-message--user" : "biz-assistant-message biz-assistant-message--assistant"}><p>{message.text}</p></ChatMessage>)}</ol> : <div className="biz-assistant-prompts">{suggestions.map((suggestion) => <button key={suggestion} type="button" onClick={() => setQuestion(suggestion)}>{suggestion}</button>)}</div>}{messages.length > 0 && <Link className="biz-assistant-source" href={source}>{t(locale, "sourceEntries")} · {t(locale, "journal")}</Link>}</div><form className="biz-assistant-composer" onSubmit={ask}><label className="sr-only" htmlFor="biz-ai-input">{t(locale, "askAssistant")}</label><textarea id="biz-ai-input" required value={question} onChange={(event) => setQuestion(event.target.value)} rows={1} placeholder={t(locale, "askAssistant")} /><Button type="submit" disabled={!question.trim()}>{t(locale, "send")}</Button></form></div>;
 }
 
 function BusinessPeriods({ workspaceId, dataset, lockedThrough }: { workspaceId: string; dataset: NonNullable<ReturnType<typeof useBusinessWorkspace>["data"]>["dataset"]; lockedThrough: string | null }) {
@@ -576,27 +578,36 @@ function BusinessChartOfAccounts({ dataset, workspaceId }: { dataset: NonNullabl
   })}</div>;
 }
 
-function BusinessContacts({ workspaceId, dataset }: { workspaceId: string; dataset: NonNullable<ReturnType<typeof useBusinessWorkspace>["data"]>["dataset"] }) {
+function BusinessContacts({ workspaceId, dataset, createInitial = false }: { workspaceId: string; dataset: NonNullable<ReturnType<typeof useBusinessWorkspace>["data"]>["dataset"]; createInitial?: boolean }) {
   const locale = useLocale();
   const save = useSaveBusinessDataset();
+  const [open, setOpen] = useState(createInitial);
+  const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState<"all" | "customer" | "supplier">("all");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [type, setType] = useState<"customer" | "supplier" | "both">("customer");
   const [error, setError] = useState("");
   const contacts = dataset.contactsByWorkspace?.[workspaceId] ?? [];
+  const filtered = contacts.filter((contact) => [contact.name, contact.email, contact.phone].join(" ").toLocaleLowerCase().includes(search.toLocaleLowerCase())).filter((contact) => filter === "all" || contact.type === filter || contact.type === "both");
   async function add(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!name.trim()) { setError(t(locale, "requiredName")); return; }
     const next = structuredClone(dataset);
     next.contactsByWorkspace ??= {};
     next.contactsByWorkspace[workspaceId] = [...contacts, { id: crypto.randomUUID(), name: name.trim(), type, email: email.trim(), phone: phone.trim() }];
-    try { await save.mutateAsync(next); setName(""); setEmail(""); setPhone(""); setError(""); }
+    try { await save.mutateAsync(next); setName(""); setEmail(""); setPhone(""); setError(""); setOpen(false); }
     catch { setError(locale === "id" ? "Kontak belum tersimpan." : "Could not save this contact."); }
   }
-  return <div className="grid gap-4"><Card><form className="grid gap-3 sm:grid-cols-2" onSubmit={(event) => void add(event)}><Input label={t(locale, "contactName")} value={name} onChange={(event) => setName(event.target.value)} maxLength={120} autoComplete="organization" required /><SelectField label={t(locale, "contact")} value={type} onChange={(event) => setType(event.target.value as typeof type)}><option value="customer">{t(locale, "typeCustomer")}</option><option value="supplier">{t(locale, "typeSupplier")}</option><option value="both">{t(locale, "typeBoth")}</option></SelectField><Input label={t(locale, "email")} type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" /><Input label={t(locale, "phone")} type="tel" value={phone} onChange={(event) => setPhone(event.target.value)} autoComplete="tel" /><div className="sm:col-span-2">{error && <p role="alert" className="mb-3 text-body-sm text-danger">{error}</p>}<Button type="submit" loading={save.isPending}>{t(locale, "addContact")}</Button></div></form></Card><Card padding="sm">{contacts.length ? <ul className="grid">{contacts.map((contact) => <li key={contact.id} className="flex min-h-control-lg items-center gap-3 border-b border-line py-3 last:border-0"><Avatar name={contact.name} /><span className="min-w-0 flex-1"><Link className="block truncate font-title text-primary underline-offset-4 hover:underline" href={`/biz/${workspaceId}/contacts/${contact.id}`}>{contact.name}</Link><span className="block truncate text-caption text-muted">{t(locale, contact.type === "customer" ? "typeCustomer" : contact.type === "supplier" ? "typeSupplier" : "typeBoth")} {contact.email && `· ${contact.email}`} {contact.phone && `· ${contact.phone}`}</span></span><ArrowRight className="size-icon-sm text-muted" aria-hidden="true" /></li>)}</ul> : <p className="p-3 text-body-sm text-muted">{t(locale, "noRecords")}</p>}</Card></div>;
+  return <div className="grid gap-4">
+    <div className="flex justify-end"><Button onClick={() => setOpen(true)}>{t(locale, "addContact")}</Button></div>
+    <Input label={t(locale, "searchContacts")} value={search} onChange={(event) => setSearch(event.target.value)} />
+    <div className="biz-list-filter-group" role="group" aria-label={t(locale, "contactType")}>{(["all", "customer", "supplier"] as const).map((value) => <button key={value} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)}>{value === "all" ? t(locale, "allItems") : t(locale, value === "customer" ? "typeCustomer" : "typeSupplier")}</button>)}</div>
+    <Card padding="sm">{filtered.length ? <ul className="grid">{filtered.map((contact) => <li key={contact.id} className="flex min-h-control-lg items-center gap-3 border-b border-line py-3 last:border-0"><Avatar name={contact.name} /><span className="min-w-0 flex-1"><Link className="block truncate font-title text-primary underline-offset-4 hover:underline" href={`/biz/${workspaceId}/contacts/${contact.id}`}>{contact.name}</Link><span className="block truncate text-caption text-muted">{t(locale, contact.type === "customer" ? "typeCustomer" : contact.type === "supplier" ? "typeSupplier" : "typeBoth")} {contact.email && `· ${contact.email}`} {contact.phone && `· ${contact.phone}`}</span></span><ArrowRight className="size-icon-sm text-muted" aria-hidden="true" /></li>)}</ul> : <p className="p-3 text-body-sm text-muted">{contacts.length ? t(locale, "noMatchingContacts") : t(locale, "noRecords")}</p>}</Card>
+    <ResponsiveDialog open={open} onOpenChange={setOpen} title={t(locale, "addContact")}><form className="grid gap-3" onSubmit={(event) => void add(event)}><Input label={t(locale, "contactName")} value={name} onChange={(event) => setName(event.target.value)} maxLength={120} autoComplete="organization" required /><SelectField label={t(locale, "contact")} value={type} onChange={(event) => setType(event.target.value as typeof type)}><option value="customer">{t(locale, "typeCustomer")}</option><option value="supplier">{t(locale, "typeSupplier")}</option><option value="both">{t(locale, "typeBoth")}</option></SelectField><Input label={t(locale, "email")} type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" /><Input label={t(locale, "phone")} type="tel" value={phone} onChange={(event) => setPhone(event.target.value)} autoComplete="tel" />{error && <p role="alert" className="text-body-sm text-danger">{error}</p>}<Button type="submit" loading={save.isPending}>{t(locale, "addContact")}</Button></form></ResponsiveDialog>
+  </div>;
 }
-
 function BusinessContactDetail({ workspaceId, dataset, contactId }: { workspaceId: string; dataset: NonNullable<ReturnType<typeof useBusinessWorkspace>["data"]>["dataset"]; contactId: string }) {
   const locale = useLocale();
   const contact = (dataset.contactsByWorkspace?.[workspaceId] ?? []).find((item) => item.id === contactId);
@@ -608,15 +619,19 @@ function BusinessContactDetail({ workspaceId, dataset, contactId }: { workspaceI
   return <div className="grid gap-4"><Card><h2 className="text-h2 font-h2">{contact.name}</h2><p className="mt-2 text-body-sm text-muted">{t(locale, contact.type === "customer" ? "typeCustomer" : contact.type === "supplier" ? "typeSupplier" : "typeBoth")} {contact.email && `· ${contact.email}`} {contact.phone && `· ${contact.phone}`}</p><dl className="mt-4 grid grid-cols-2 gap-3"><div><dt className="text-caption text-muted">{t(locale, "receivable")}</dt><dd className="font-title tabular-nums"><Money amountMinor={openReceivable} size="body-sm" /></dd></div><div><dt className="text-caption text-muted">{t(locale, "payable")}</dt><dd className="font-title tabular-nums"><Money amountMinor={openPayable} size="body-sm" /></dd></div></dl></Card><Card><h3 className="font-title">{t(locale, "invoices")}</h3>{invoices.length ? <ul className="mt-2 grid">{invoices.map((invoice) => <li key={invoice.id} className="flex min-h-control-md items-center justify-between gap-3 border-b border-line py-2"><span>{formatLocalDate(invoice.issueDate, "d MMM yyyy", locale)} · {t(locale, statusKey(deriveInvoiceStatus(invoice, new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(new Date()), invoice.sent ?? true)))}</span><span className="tabular-nums"><Money amountMinor={amountRemaining(invoice)} size="body-sm" /></span></li>)}</ul> : <p className="mt-2 text-body-sm text-muted">{t(locale, "noRecords")}</p>}</Card><Card><h3 className="font-title">{t(locale, "bills")}</h3>{bills.length ? <ul className="mt-2 grid">{bills.map((bill) => <li key={bill.id} className="flex min-h-control-md items-center justify-between gap-3 border-b border-line py-2"><span>{formatLocalDate(bill.dueDate, "d MMM yyyy", locale)}</span><span className="tabular-nums"><Money amountMinor={amountRemaining(bill)} size="body-sm" /></span></li>)}</ul> : <p className="mt-2 text-body-sm text-muted">{t(locale, "noRecords")}</p>}</Card></div>;
 }
 
-function BusinessItems({ workspaceId, dataset }: { workspaceId: string; dataset: NonNullable<ReturnType<typeof useBusinessWorkspace>["data"]>["dataset"] }) {
+function BusinessItems({ workspaceId, dataset, createInitial = false }: { workspaceId: string; dataset: NonNullable<ReturnType<typeof useBusinessWorkspace>["data"]>["dataset"]; createInitial?: boolean }) {
   const locale = useLocale();
   const save = useSaveBusinessDataset();
+  const [open, setOpen] = useState(createInitial);
+  const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState<"all" | BusinessItem["type"]>("all");
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
   const [quantity, setQuantity] = useState("");
   const [type, setType] = useState<BusinessItem["type"]>("service");
   const [error, setError] = useState("");
   const items = dataset.itemsByWorkspace?.[workspaceId] ?? [];
+  const filtered = items.filter((item) => item.name.toLocaleLowerCase().includes(search.toLocaleLowerCase())).filter((item) => filter === "all" || item.type === filter);
   const priceMinor = parseMoneyInput(price, "IDR");
   async function add(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -625,12 +640,17 @@ function BusinessItems({ workspaceId, dataset }: { workspaceId: string; dataset:
     const next = structuredClone(dataset);
     next.itemsByWorkspace ??= {};
     next.itemsByWorkspace[workspaceId] = [...items, { id: crypto.randomUUID(), name: name.trim(), type, priceMinor, quantity: parsedQuantity }];
-    try { await save.mutateAsync(next); setName(""); setPrice(""); setQuantity(""); setError(""); }
+    try { await save.mutateAsync(next); setName(""); setPrice(""); setQuantity(""); setError(""); setOpen(false); }
     catch { setError(locale === "id" ? "Produk atau jasa belum tersimpan." : "Could not save this item."); }
   }
-  return <div className="grid gap-4"><Card><form className="grid gap-3 sm:grid-cols-2" onSubmit={(event) => void add(event)}><Input label={t(locale, "itemName")} value={name} onChange={(event) => setName(event.target.value)} maxLength={120} required /><SelectField label={t(locale, "items")} value={type} onChange={(event) => setType(event.target.value as BusinessItem["type"])}><option value="service">{t(locale, "service")}</option><option value="product">{t(locale, "product")}</option></SelectField><Input label={t(locale, "price")} inputMode="numeric" value={price} onChange={(event) => setPrice(event.target.value)} required />{type === "product" && <Input label={t(locale, "quantity")} type="number" min="0" step="1" value={quantity} onChange={(event) => setQuantity(event.target.value)} />}{error && <p role="alert" className="text-body-sm text-danger">{error}</p>}<div className="sm:col-span-2"><Button type="submit" loading={save.isPending}>{t(locale, "addItem")}</Button></div></form></Card><Card padding="sm"><ul className="grid">{items.length ? items.map((item) => <li key={item.id} className="flex min-h-control-lg items-center gap-3 border-b border-line py-3 last:border-0"><EntityIcon kind="item" /><span className="min-w-0 flex-1"><span className="block truncate font-title">{item.name}</span><span className="text-caption text-muted">{t(locale, item.type)}{item.quantity === null ? "" : ` · ${t(locale, "quantity")}: ${item.quantity}`}</span></span><span className="shrink-0 tabular-nums"><Money amountMinor={item.priceMinor} size="body-sm" /></span></li>) : <li className="p-3 text-body-sm text-muted">{t(locale, "noRecords")}</li>}</ul></Card></div>;
+  return <div className="grid gap-4">
+    <div className="flex justify-end"><Button onClick={() => setOpen(true)}>{t(locale, "addItem")}</Button></div>
+    <Input label={t(locale, "searchItems")} value={search} onChange={(event) => setSearch(event.target.value)} />
+    <div className="biz-list-filter-group" role="group" aria-label={t(locale, "itemType")}>{(["all", "product", "service"] as const).map((value) => <button key={value} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)}>{value === "all" ? t(locale, "allItems") : t(locale, value)}</button>)}</div>
+    <Card padding="sm"><ul className="grid">{filtered.length ? filtered.map((item) => <li key={item.id} className="flex min-h-control-lg items-center gap-3 border-b border-line py-3 last:border-0"><EntityIcon kind="item" /><span className="min-w-0 flex-1"><span className="block truncate font-title">{item.name}</span><span className="text-caption text-muted">{t(locale, item.type)}{item.quantity === null ? "" : ` · ${t(locale, "quantity")}: ${item.quantity}`}</span></span><span className="shrink-0 tabular-nums"><Money amountMinor={item.priceMinor} size="body-sm" /></span></li>) : <li className="p-3 text-body-sm text-muted">{items.length ? t(locale, "noMatchingItems") : t(locale, "noRecords")}</li>}</ul></Card>
+    <ResponsiveDialog open={open} onOpenChange={setOpen} title={t(locale, "addItem")}><form className="grid gap-3" onSubmit={(event) => void add(event)}><Input label={t(locale, "itemName")} value={name} onChange={(event) => setName(event.target.value)} maxLength={120} required /><SelectField label={t(locale, "items")} value={type} onChange={(event) => setType(event.target.value as BusinessItem["type"])}><option value="service">{t(locale, "service")}</option><option value="product">{t(locale, "product")}</option></SelectField><Input label={t(locale, "price")} inputMode="numeric" value={price} onChange={(event) => setPrice(event.target.value)} required />{type === "product" && <Input label={t(locale, "quantity")} type="number" min="0" step="1" value={quantity} onChange={(event) => setQuantity(event.target.value)} />}{error && <p role="alert" className="text-body-sm text-danger">{error}</p>}<Button type="submit" loading={save.isPending}>{t(locale, "addItem")}</Button></form></ResponsiveDialog>
+  </div>;
 }
-
 function BusinessOwnerFlow({ workspaceId }: { workspaceId: string }) {
   const locale = useLocale();
   const personal = useRepositoryData();
@@ -692,7 +712,7 @@ function BusinessMoreLinks({ workspaceId, accounting, locale }: { workspaceId: s
   })}</div>;
 }
 
-export function BusinessFeaturePage({ workspaceId, slug }: { workspaceId: string; slug: string[] }) {
+export function BusinessFeaturePage({ workspaceId, slug, createInitial = false }: { workspaceId: string; slug: string[]; createInitial?: boolean }) {
   const locale = useLocale();
   const query = useBusinessWorkspace(workspaceId);
   const data = query.data?.dataset;
@@ -721,9 +741,9 @@ export function BusinessFeaturePage({ workspaceId, slug }: { workspaceId: string
   if (path === "settings") return <Page><Section><BusinessSettings workspaceId={workspaceId} /></Section></Page>;
   if (path === "cash") return <Page><Section><BusinessCashAndAccounts workspaceId={workspaceId} dataset={data} accounting={workspace.profile.mode === "accounting"} /></Section></Page>;
   if (path === "accounting/coa") return <Page><Section><BusinessChartOfAccounts workspaceId={workspaceId} dataset={data} /></Section></Page>;
-  if (path === "contacts") return <Page><Section><BusinessContacts workspaceId={workspaceId} dataset={data} /></Section></Page>;
+  if (path === "contacts") return <Page><Section><BusinessContacts workspaceId={workspaceId} dataset={data} createInitial={createInitial} /></Section></Page>;
   if (path.startsWith("contacts/")) return <Page><Section title={t(locale, "contacts")}><BusinessContactDetail workspaceId={workspaceId} dataset={data} contactId={path.slice("contacts/".length)} /></Section></Page>;
-  if (path === "items") return <Page><Section><BusinessItems workspaceId={workspaceId} dataset={data} /></Section></Page>;
+  if (path === "items") return <Page><Section><BusinessItems workspaceId={workspaceId} dataset={data} createInitial={createInitial} /></Section></Page>;
   if (path === "more") return <Page><Section title={title}><BusinessMoreLinks workspaceId={workspaceId} accounting={workspace.profile.mode === "accounting"} locale={locale} /></Section></Page>;
   if (path === "reports") return <Page><Section title={title} description={locale === "id" ? "Ringkasan usaha dari catatan yang terposting." : "Business summary from posted records."}><BusinessReports workspaceId={workspaceId} dataset={data} /></Section></Page>;
   if (path.startsWith("reports/")) return <Page><Section title={title}><BusinessReportDetail workspaceId={workspaceId} dataset={data} reportType={path.slice("reports/".length)} /></Section></Page>;
