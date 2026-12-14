@@ -3,7 +3,7 @@ import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 
-const evidence = resolve("docs/design/biz2/after/existing-flows");
+const evidence = resolve("docs/design/biz2/after/step7/regression");
 
 async function loginDemo(page: Page) {
   await page.goto("/");

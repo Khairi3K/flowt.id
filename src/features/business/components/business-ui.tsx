@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { AlertCircle, ArrowDownLeft, ArrowUpRight, BriefcaseBusiness, Check, CircleHelp, Clock3, FileText, LockKeyhole, ReceiptText, ShoppingBag, UserRound, type LucideIcon } from "lucide-react";
+import { AlertCircle, ArrowDownLeft, ArrowUpRight, BriefcaseBusiness, Check, CircleHelp, Clock3, FileText, LockKeyhole, ReceiptText, ShoppingBag, UserRound, WalletCards, type LucideIcon } from "lucide-react";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis } from "recharts";
 import { formatMoney } from "@/lib/money";
 import { useLocale } from "@/i18n/use-locale";
@@ -22,7 +22,7 @@ export function StatusChip({ status }: { status: keyof typeof statusConfig }) {
 }
 
 export function EntityIcon({ kind, className = "" }: { kind: string; className?: string }) {
-  const iconMap: Record<string, LucideIcon> = { invoice: ReceiptText, bill: ShoppingBag, sale: ArrowDownLeft, expense: ArrowUpRight, transfer: BriefcaseBusiness, owner: UserRound, contact: UserRound, item: BriefcaseBusiness, journal: FileText, team: UserRound };
+  const iconMap: Record<string, LucideIcon> = { invoice: ReceiptText, bill: ShoppingBag, sale: ArrowDownLeft, expense: ArrowUpRight, transfer: BriefcaseBusiness, owner: UserRound, contact: UserRound, item: BriefcaseBusiness, journal: FileText, team: UserRound, cash: WalletCards };
   const Icon = iconMap[kind] ?? CircleHelp;
   return <span className={`biz-entity-icon ${className}`}><Icon size={20} strokeWidth={1.8} aria-hidden="true" /></span>;
 }

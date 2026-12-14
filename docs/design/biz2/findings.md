@@ -2,7 +2,7 @@
 
 | ID | Status | Alasan/temuan | Commit | Bukti |
 |---|---|---|---|---|
-| R1 | Todo | Gutter halaman belum konsisten. | — | Capture aktual menyusul. |
+| R1 | Fixed | Halaman fitur kini memakai gutter dari Page bersama pada layar pendukung; cek rute memastikan konten tidak meluber. | tahap 7 | `after/step7/`; 11 route pada 360/390/768, Axe id 390 lulus. |
 | R2 | Fixed | CTA faktur ganda di header/ujung daftar dihapus; pembuatan tersedia dari sheet tambah dan empty state kontekstual. | 39d831d | `after/step4/sales-empty-id-390.png`; E2E alur kosong. |
 | R3 | Fixed | Filter faktur dan tagihan memakai chip dengan hitungan Semua/Belum dibayar/Terlambat/Lunas. | 39d831d | `after/step4/sales-running-id-390.png`; filter dan pencarian E2E. |
 | R4 | Fixed | Daftar kosong menjelaskan langkah awal dan menyediakan tindakan yang sesuai. | 39d831d | `after/step4/sales-empty-id-390.png`, `purchases-empty-id-390.png`; E2E. |

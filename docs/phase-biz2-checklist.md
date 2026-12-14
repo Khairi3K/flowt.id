@@ -1,4 +1,4 @@
-Berikutnya: tahap 7 — rapikan layar Kas/Bank, Bagan Akun, Jurnal, Kontak, Produk/Jasa, Periode/Pajak, Flowt AI, Menu/Tim/Pengaturan.
+Berikutnya: tahap 8 — hapus UI lama yang tergantikan, audit prinsip, lalu jalankan gerbang verifikasi akhir.
 
 # Fase BIZ-2
 
@@ -30,7 +30,8 @@ Checkpoint awal: `a1480ba` pada `feat/biz-ui`.
 - Bukti: `docs/design/biz2/after/step6/`; E2E laporan 1/1, Axe serious/critical 0, tanpa overflow 360/390/768.
 
 ## 7. Layar lain
-- [ ] Kas/Bank, Bagan Akun, Jurnal, Kontak, Produk/Jasa, Periode/Pajak, Flowt AI, Menu/Tim/Pengaturan.
+- [x] Kas/Bank, Bagan Akun, Jurnal, Kontak, Produk/Jasa, Periode/Pajak, Flowt AI, Menu/Tim/Pengaturan.
+- Bukti: `docs/design/biz2/after/step7/`; 11 route id 360/390/768 + en 390, Axe serious/critical 0 di id 390, tanpa overflow seluruh viewport.
 
 ## 8. Hapus kode lama dan verifikasi
 - [ ] Hapus komponen Bisnis lama yang tergantikan tanpa mengubah domain, model, repository atau perilaku simpan/hapus.
