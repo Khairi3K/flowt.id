@@ -132,8 +132,8 @@ test("BIZ-2 Home presents new, running, and dense business data", async ({ page 
   expect(overviewHref).toMatch(/^\/biz\/[^/]+$/);
   const workspaceHref = overviewHref!;
   await page.goto(`${workspaceHref}/settings`);
-  await page.getByRole("button", { name: /Muat data demo bisnis|Load business demo data/ }).click();
-  await expect(page.getByRole("status")).toHaveText(/Data demo dimuat\.|Demo data loaded\./);
+  await page.getByRole("button", { name: /Muat data contoh|Load sample data/ }).click();
+  await expect(page.getByRole("status")).toHaveText(/Data contoh dimuat\.|Sample data loaded\./);
   await page.evaluate(() => { document.cookie = "flowt-locale=id; path=/"; });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.reload();
@@ -201,8 +201,8 @@ test("BIZ-2 sales and purchases lists support search, counted filters, empty gui
   await expect(page.getByRole("link", { name: "Catat biaya" })).toBeVisible();
   await page.screenshot({ path: resolve(listEvidence, "purchases-empty-id-390.png"), fullPage: true, animations: "disabled" });
   await page.goto(`${workspaceHref}/settings`);
-  await page.getByRole("button", { name: "Muat data demo bisnis" }).click();
-  await expect(page.getByRole("status")).toHaveText("Data demo dimuat.");
+  await page.getByRole("button", { name: "Muat data contoh" }).click();
+  await expect(page.getByRole("status")).toHaveText("Data contoh dimuat.");
 
   await page.goto("/biz/biz-studio-lentera/sales");
   await expect(page.getByRole("group", { name: "Filter faktur" }).getByRole("button", { name: /Terlambat/ })).toBeVisible();
@@ -280,8 +280,8 @@ test("BIZ-2 composers share formatted money input and specific save outcomes", a
   expect(workspaceHref).toMatch(/^\/biz\/[^/]+$/);
   if (!workspaceHref) throw new Error("Business overview link is missing.");
   await page.goto(`${workspaceHref}/settings`);
-  await page.getByRole("button", { name: "Muat data demo bisnis" }).click();
-  await expect(page.getByRole("status")).toHaveText("Data demo dimuat.");
+  await page.getByRole("button", { name: "Muat data contoh" }).click();
+  await expect(page.getByRole("status")).toHaveText("Data contoh dimuat.");
 
   const screens = [
     { path: "sales/quick", name: "Penjualan tunai", file: "cash-sale", configure: async () => { await page.getByLabel("Nominal").fill("125000"); } },
@@ -334,15 +334,16 @@ test("BIZ-2 composers share formatted money input and specific save outcomes", a
   await page.goto(`${workspaceHref}/sales/quick`);
   await page.getByLabel("Nominal").fill("125000");
   await expect(page.getByLabel("Nominal")).toHaveValue("125.000");
-  await page.getByRole("button", { name: "Simpan", exact: true }).click();
+  await page.getByRole("button", { name: "Simpan penjualan", exact: true }).click();
   await expect(page).toHaveURL(workspaceHref);
+  await expect(page.getByRole("status")).toHaveText("Penjualan Rp125.000 tersimpan di Kas Usaha.");
   await expect(page.getByText("Rp125.000").first()).toBeVisible();
 
   await page.goto(`${workspaceHref}/sales/new`);
   await page.getByLabel("Pelanggan atau pemasok").fill("Klien Composer");
   await page.getByLabel("Nominal").fill("850000");
   await expect(page.getByLabel("Nominal")).toHaveValue("850.000");
-  await page.getByRole("button", { name: "Simpan", exact: true }).click();
+  await page.getByRole("button", { name: "Terbitkan faktur", exact: true }).click();
   await page.getByRole("link", { name: /Klien Composer/ }).click();
   await page.getByRole("button", { name: "Terbitkan faktur" }).click();
   await expect(page.getByRole("status")).toHaveText("Faktur berhasil diterbitkan.");
@@ -353,7 +354,7 @@ test("BIZ-2 composers share formatted money input and specific save outcomes", a
 
   await page.goto(`${workspaceHref}/expenses/new`);
   await page.getByLabel("Nominal").fill("245000");
-  await page.getByRole("button", { name: "Simpan", exact: true }).click();
+  await page.getByRole("button", { name: "Simpan biaya", exact: true }).click();
   await expect(page).toHaveURL(workspaceHref);
   await expect(page.getByText("Rp245.000").first()).toBeVisible();
 
@@ -361,7 +362,7 @@ test("BIZ-2 composers share formatted money input and specific save outcomes", a
   await page.getByLabel("Pelanggan atau pemasok").fill("Pemasok Composer");
   await page.getByLabel("Nominal").fill("350000");
   await expect(page.getByLabel("Nominal")).toHaveValue("350.000");
-  await page.getByRole("button", { name: "Simpan", exact: true }).click();
+  await page.getByRole("button", { name: "Simpan tagihan", exact: true }).click();
   const composerBill = page.locator(".biz-bill-row").filter({ hasText: "Pemasok Composer" });
   await composerBill.getByRole("button", { name: "Bayar" }).click();
   await expect(composerBill.getByText("Lunas")).toBeVisible();
@@ -396,18 +397,18 @@ test("BIZ-2 reports lead with totals, cash flow, and relevant journal detail", a
   const workspaceHref = await page.getByRole("navigation", { name: /Navigasi utama bisnis|Business main navigation/ }).locator("a").first().getAttribute("href");
   if (!workspaceHref) throw new Error("Business overview link is missing.");
   await page.goto(`${workspaceHref}/settings`);
-  await page.getByRole("button", { name: "Muat data demo bisnis" }).click();
-  await expect(page.getByRole("status")).toHaveText("Data demo dimuat.");
+  await page.getByRole("button", { name: "Muat data contoh" }).click();
+  await expect(page.getByRole("status")).toHaveText("Data contoh dimuat.");
   await page.goto(`${workspaceHref}/sales/quick`);
   await page.getByLabel("Nominal").fill("125000");
-  await page.getByRole("button", { name: "Simpan", exact: true }).click();
+  await page.getByRole("button", { name: "Simpan penjualan", exact: true }).click();
   await page.goto(`${workspaceHref}/expenses/new`);
   await page.getByLabel("Nominal").fill("35000");
-  await page.getByRole("button", { name: "Simpan", exact: true }).click();
+  await page.getByRole("button", { name: "Simpan biaya", exact: true }).click();
   await page.goto(`${workspaceHref}/reports`);
   await expect(page.getByText("Laba bersih periode ini")).toBeVisible();
   await expect(page.locator(".biz-chart")).toBeVisible();
-  await expect(page.locator(".biz-report-card")).toHaveCount(6);
+  await expect(page.locator(".biz-report-card")).toHaveCount(5);
   const audit = await new AxeBuilder({ page }).analyze();
   expect(audit.violations.filter(({ impact }) => impact === "serious" || impact === "critical")).toEqual([]);
   for (const viewport of [{ width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }]) {
@@ -423,6 +424,7 @@ test("BIZ-2 reports lead with totals, cash flow, and relevant journal detail", a
   await page.screenshot({ path: resolve(reportEvidence, "profit-loss-id-390.png"), animations: "disabled" });
   await page.goto(`${workspaceHref}/reports/cash-flow`);
   await expect(page.getByText("Arus kas bersih · seluruh periode")).toBeVisible();
+  await expect(page.locator(".biz-chart")).toBeVisible();
   await expect(page.getByRole("region", { name: "Tabel Arus kas" })).toBeVisible();
   const detailAudit = await new AxeBuilder({ page }).analyze();
   expect(detailAudit.violations.filter(({ impact }) => impact === "serious" || impact === "critical")).toEqual([]);
@@ -437,6 +439,13 @@ test("BIZ-2 reports lead with totals, cash flow, and relevant journal detail", a
   await page.goto(`${workspaceHref}/reports`);
   await expect(page.getByText("Net profit this period")).toBeVisible();
   await page.screenshot({ path: resolve(reportEvidence, "index-en-390.png"), animations: "disabled" });
+  for (const report of ["position", "receivable-aging", "expenses"]) {
+    await page.goto(`${workspaceHref}/reports/${report}`);
+    await expect(page.getByText("Method: accrual · IDR")).toBeVisible();
+    if (report === "position" || report === "expenses") await expect(page.locator(".biz-report-bars")).toBeVisible();
+    else await expect(page.locator(".biz-report-aging")).toBeVisible();
+    await page.screenshot({ path: resolve(reportEvidence, `${report}-en-390.png`), animations: "disabled" });
+  }
 });
 
 test("BIZ-2 business supporting screens use consistent responsive layouts in id and en", async ({ page }) => {
@@ -460,17 +469,21 @@ test("BIZ-2 business supporting screens use consistent responsive layouts in id 
   const workspaceHref = await page.getByRole("navigation", { name: /Navigasi utama bisnis|Business main navigation/ }).locator("a").first().getAttribute("href");
   if (!workspaceHref) throw new Error("Business overview link is missing.");
   await page.goto(`${workspaceHref}/settings`);
-  await page.getByLabel("Mode tampilan").click();
-  await page.getByRole("option", { name: "Akuntansi", exact: true }).click();
+  await page.getByRole("group", { name: "Mode tampilan" }).getByRole("button", { name: "Akuntansi", exact: true }).click();
   await page.getByRole("button", { name: "Simpan mode" }).click();
-  await page.getByRole("button", { name: "Muat data demo bisnis" }).click();
-  await expect(page.getByRole("status")).toHaveText("Data demo dimuat.");
+  await page.getByRole("button", { name: "Muat data contoh" }).click();
+  await expect(page.getByRole("status")).toHaveText("Data contoh dimuat.");
   const routes = ["cash", "accounting/coa", "accounting/journal", "accounting/periods", "contacts", "items", "tax", "ai", "more", "team", "settings"];
   for (const route of routes) {
     for (const viewport of [{ width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }]) {
       await page.setViewportSize(viewport);
       await page.goto(`${workspaceHref}/${route}`);
       await expect(page.locator("h1")).toHaveCount(1);
+      if (route === "ai" && viewport.width === 390) {
+        await page.getByLabel("Tanyakan tentang catatan bisnis").fill("laba");
+        await page.getByRole("button", { name: "Kirim", exact: true }).click();
+        await expect(page.getByRole("log")).toContainText("laba bersih");
+      }
       const dimensions = await page.evaluate(() => ({ width: window.innerWidth, scrollWidth: document.documentElement.scrollWidth }));
       expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.width);
       if (viewport.width === 390) {

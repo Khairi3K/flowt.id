@@ -26,16 +26,11 @@ async function createWorkspace(page: Page, name = "Studio Contoh", mode: "simple
   const id = new URL(page.url()).pathname.split("/")[2] ?? "";
   if (mode === "accounting") {
     await page.goto(`/biz/${id}/settings`);
-    await chooseOption(page, "Mode tampilan", "Akuntansi");
+    await page.getByRole("group", { name: "Mode tampilan" }).getByRole("button", { name: "Akuntansi", exact: true }).click();
     await page.getByRole("button", { name: "Simpan mode" }).click();
     await expect(page.getByRole("status")).toHaveText("Pengaturan bisnis disimpan.");
   }
   return id;
-}
-
-async function chooseOption(page: Page, label: string, option: string) {
-  await page.getByRole("button", { name: label }).click();
-  await page.getByRole("option", { name: option, exact: true }).click();
 }
 
 async function chooseOptionAt(page: Page, label: string, index: number) {
@@ -108,8 +103,8 @@ test("F13 empty list, demo seed, and clear business data are available", async (
   await expect(page.getByRole("heading", { name: "Belum ada faktur" })).toBeVisible();
   await page.screenshot({ path: resolve(listEvidence, "sales-empty-390.png"), animations: "disabled" });
   await page.goto(`/biz/${id}/settings`);
-  await page.getByRole("button", { name: "Muat data demo bisnis" }).click();
-  await expect(page.getByRole("status")).toHaveText("Data demo dimuat.");
+  await page.getByRole("button", { name: "Muat data contoh" }).click();
+  await expect(page.getByRole("status")).toHaveText("Data contoh dimuat.");
   await page.goto("/biz/biz-kopi-senja/sales");
   await expect(page.getByText("Pesanan Catering").first()).toBeVisible();
   await page.getByLabel("Cari pelanggan").fill("Tidak ditemukan");
@@ -163,7 +158,7 @@ test("F9 locked period blocks posting; F14 English and F15 accounting mode persi
   await loginDemo(page);
   const id = await createWorkspace(page, "Usaha Mode");
   await page.goto(`/biz/${id}/settings`);
-  await chooseOption(page, "Mode tampilan", "Akuntansi");
+  await page.getByRole("group", { name: "Mode tampilan" }).getByRole("button", { name: "Akuntansi", exact: true }).click();
   const today = await page.evaluate(() => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()));
   await page.getByRole("button", { name: "Periode dikunci sampai" }).click();
   await page.getByRole("button", { name: "Hari ini" }).click();
@@ -187,10 +182,10 @@ test("F4 overdue follow-up, F6 bill settlement, F8 report source, and F10 read-o
   await loginDemo(page);
   const id = await createWorkspace(page, "Usaha Layanan");
   await page.goto(`/biz/${id}/settings`);
-  await chooseOption(page, "Mode tampilan", "Akuntansi");
+  await page.getByRole("group", { name: "Mode tampilan" }).getByRole("button", { name: "Akuntansi", exact: true }).click();
   await page.getByRole("button", { name: "Simpan mode" }).click();
   await page.goto(`/biz/${id}/settings`);
-  await page.getByRole("button", { name: "Muat data demo bisnis" }).click();
+  await page.getByRole("button", { name: "Muat data contoh" }).click();
   await page.goto("/biz/biz-studio-lentera/sales");
   await expect(page.locator("li").filter({ hasText: "PT Ruang Karya" }).getByText("Terlambat")).toBeVisible();
 
@@ -233,7 +228,7 @@ test("F5 local receipt filename stays with the business expense journal", async 
   const id = await createWorkspace(page, "Usaha Nota");
   await page.goto(`/biz/${id}/expenses/new`);
   await page.getByLabel("Nominal").fill("42.500");
-  await page.getByLabel("Nota (demo, nama berkas saja)").setInputFiles({ name: "nota-operasional.jpg", mimeType: "image/jpeg", buffer: Buffer.from([0xff, 0xd8, 0xff]) });
+  await page.getByLabel("Lampiran (nama berkas saja)").setInputFiles({ name: "nota-operasional.jpg", mimeType: "image/jpeg", buffer: Buffer.from([0xff, 0xd8, 0xff]) });
   await page.getByRole("button", { name: "Simpan", exact: true }).click();
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("flowt:biz:v1") ?? "{}"));
   const journal = saved.journalsByWorkspace[id].at(-1);
@@ -328,7 +323,7 @@ test("Manual journal stays disabled until debit and credit balance", async ({ pa
   await loginDemo(page);
   const id = await createWorkspace(page, "Studio Jurnal Manual");
   await page.goto(`/biz/${id}/settings`);
-  await chooseOption(page, "Mode tampilan", "Akuntansi");
+  await page.getByRole("group", { name: "Mode tampilan" }).getByRole("button", { name: "Akuntansi", exact: true }).click();
   await page.getByRole("button", { name: "Simpan mode" }).click();
   await page.goto(`/biz/${id}/accounting/journal/new`);
   await page.getByLabel("Keterangan").fill("Penyesuaian saldo awal");
@@ -346,8 +341,8 @@ test("Business expense form fits a 360px viewport", async ({ page }) => {
   await loginDemo(page);
   const id = await createWorkspace(page, "Studio Audit Tampilan");
   await page.goto(`/biz/${id}/settings`);
-  await page.getByRole("button", { name: "Muat data demo bisnis" }).click();
-  await expect(page.getByRole("status")).toHaveText("Data demo dimuat.");
+  await page.getByRole("button", { name: "Muat data contoh" }).click();
+  await expect(page.getByRole("status")).toHaveText("Data contoh dimuat.");
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto("/biz/biz-studio-lentera/expenses/new");
   const overflow = await page.evaluate(() => ({ innerWidth: window.innerWidth, visualWidth: window.visualViewport?.width, root: document.documentElement.scrollWidth, body: document.body.scrollWidth, elements: [...document.querySelectorAll<HTMLElement>("body,body *,#biz-main,.business-shell-grid,.business-shell-grid > div,main.flowt-page")]
@@ -364,8 +359,8 @@ test("BIZ routes are readable and responsive with evidence at key widths", async
   await loginDemo(page);
   const id = await createWorkspace(page, "Studio Audit Tampilan");
   await page.goto(`/biz/${id}/settings`);
-  await page.getByRole("button", { name: "Muat data demo bisnis" }).click();
-  await expect(page.getByRole("status")).toHaveText("Data demo dimuat.");
+  await page.getByRole("button", { name: "Muat data contoh" }).click();
+  await expect(page.getByRole("status")).toHaveText("Data contoh dimuat.");
   const demoId = "biz-studio-lentera";
   const routes = [
     ["new", "/biz/new"], ["home", `/biz/${demoId}`], ["sales", `/biz/${demoId}/sales`], ["invoice-new", `/biz/${demoId}/sales/new`],

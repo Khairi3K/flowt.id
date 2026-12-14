@@ -1,15 +1,15 @@
 ﻿"use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Page } from "@/components/layout/page";
 import { Money } from "@/components/patterns/money";
 import { useBusinessWorkspace, useSaveBusinessDataset } from "@/data/repositories/business-hooks";
 import { lockedPeriodGuard, postFromEvent } from "@/domain/business/accounting";
 import { formatMoney, parseMoneyInput } from "@/lib/money";
+import { formatLocalDate } from "@/lib/dates";
 import { useLocale } from "@/i18n/use-locale";
 import { translateBusiness as t } from "@/i18n/business";
 
@@ -30,8 +30,10 @@ function formatRupiahInput(value: string): string {
   return digits ? rupiahInputFormatter.format(BigInt(digits)) : "";
 }
 
-export function BusinessAmountInput({ value, onChange, locale, placeholder = "125.000", preview = true }: { value: string; onChange: (value: string) => void; locale: "id" | "en"; placeholder?: string; preview?: boolean }) {
+export function BusinessAmountInput({ value, onChange, locale, placeholder = "125.000", preview = true, display = "standard" }: { value: string; onChange: (value: string) => void; locale: "id" | "en"; placeholder?: string; preview?: boolean; display?: "standard" | "hero" }) {
   const amountMinor = parseMoneyInput(value, "IDR");
+  const inputId = useId();
+  if (display === "hero") return <div className="biz-amount-field biz-amount-field--hero"><label htmlFor={inputId}>{t(locale, "amount")}</label><div className="biz-money-input"><span aria-hidden="true">Rp</span><input id={inputId} aria-label={t(locale, "amount")} inputMode="decimal" autoFocus value={value} onChange={(event) => onChange(formatRupiahInput(event.target.value))} placeholder={placeholder} /></div></div>;
   return <div className="biz-amount-field"><Input label={t(locale, "amount")} inputMode="numeric" value={value} onChange={(event) => onChange(formatRupiahInput(event.target.value))} placeholder={placeholder} />{preview && amountMinor !== null && amountMinor > 0 && <p aria-live="polite" className="biz-amount-field__preview">{formatMoney(amountMinor, "IDR")}</p>}</div>;
 }
 
@@ -44,6 +46,8 @@ export function BusinessQuickForm({ workspaceId, kind }: { workspaceId: string; 
   const [receiptName, setReceiptName] = useState("");
   const [error, setError] = useState("");
   const amountMinor = parseMoneyInput(amount, "IDR");
+  const defaultAccount = query.data?.dataset.accountsByWorkspace[workspaceId]?.find((account) => account.code === "1-1000");
+  const today = todayJakarta();
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!query.data || amountMinor === null || amountMinor <= 0) {
@@ -64,19 +68,24 @@ export function BusinessQuickForm({ workspaceId, kind }: { workspaceId: string; 
     data.journalsByWorkspace[workspaceId] = rows;
     try {
       await save.mutateAsync(data);
+      const savedLabel = kind === "sale"
+        ? locale === "id" ? `Penjualan ${formatMoney(amountMinor, "IDR")} tersimpan di ${defaultAccount?.name ?? "Kas utama"}.` : `Sale ${formatMoney(amountMinor, "IDR")} saved to ${defaultAccount?.name ?? "Main cash"}.`
+        : locale === "id" ? `Biaya ${formatMoney(amountMinor, "IDR")} tersimpan.` : `Expense ${formatMoney(amountMinor, "IDR")} saved.`;
+      window.sessionStorage.setItem("flowt:biz:save-notice", JSON.stringify({ message: savedLabel, journalId: id }));
       router.push(`/biz/${workspaceId}`);
     } catch {
       setError(locale === "id" ? "Transaksi belum tersimpan. Coba lagi." : "Could not save this transaction. Try again.");
     }
   }
 
-  return <Page width="focus" className="biz-composer-page">
-    <Card className="biz-composer-card"><form onSubmit={(event) => void submit(event)} className="grid gap-5">
-      <BusinessAmountInput locale={locale} value={amount} onChange={setAmount} />
-      {kind === "expense" && <label className="grid min-w-0 gap-2 text-body-sm font-title">{locale === "id" ? "Nota (demo, nama berkas saja)" : "Receipt (demo, filename only)"}<input type="file" accept="image/*,application/pdf" onChange={(event) => setReceiptName(event.target.files?.[0]?.name ?? "")} className="min-h-control-md w-full min-w-0 rounded-control border border-border-input bg-surface px-3 py-2 text-body-sm" /><span className="text-caption text-muted">{locale === "id" ? "Berkas tidak disimpan atau diunggah." : "The file is not stored or uploaded."}</span></label>}
+  return <Page width="focus" className="biz-composer-page biz-composer-page--money">
+    <form onSubmit={(event) => void submit(event)} className="biz-composer-form">
+      <BusinessAmountInput locale={locale} value={amount} onChange={setAmount} display="hero" />
+      <div className="biz-composer-defaults"><span>{locale === "id" ? (kind === "sale" ? "Masuk ke" : "Keluar dari") : (kind === "sale" ? "To account" : "From account")}<strong>{defaultAccount?.name ?? (locale === "id" ? "Kas utama" : "Main cash")}</strong></span><span>{locale === "id" ? "Tanggal" : "Date"}<strong>{formatLocalDate(today, "d MMM yyyy", locale)}</strong></span></div>
+      {kind === "expense" && <label className="grid min-w-0 gap-2 text-body-sm font-title">{locale === "id" ? "Lampiran (nama berkas saja)" : "Attachment (filename only)"}<input type="file" accept="image/*,application/pdf" onChange={(event) => setReceiptName(event.target.files?.[0]?.name ?? "")} className="min-h-control-md w-full min-w-0 rounded-control border border-border-input bg-surface px-3 py-2 text-body-sm" /><span className="text-caption text-muted">{locale === "id" ? "Berkas tidak disimpan atau diunggah." : "The file is not stored or uploaded."}</span></label>}
       {error && <p role="alert" className="text-body-sm text-danger">{error}</p>}
-      <Button type="submit" loading={save.isPending}>{t(locale, "save")}</Button>
-    </form></Card>
+      <div className="biz-composer-actions"><Button type="submit" disabled={!query.data || amountMinor === null || amountMinor <= 0 || save.isPending} loading={save.isPending}>{locale === "id" ? (kind === "sale" ? "Simpan penjualan" : "Simpan biaya") : (kind === "sale" ? "Save sale" : "Save expense")}</Button></div>
+    </form>
   </Page>;
 }
 
@@ -109,15 +118,7 @@ export function BusinessInvoiceForm({ workspaceId }: { workspaceId: string }) {
     }
   }
 
-  return <Page width="focus" className="biz-composer-page">
-    <Card className="biz-composer-card"><form onSubmit={(event) => void submit(event)} className="grid gap-5">
-      <Input label={t(locale, "contact")} value={contact} onChange={(event) => setContact(event.target.value)} maxLength={120} autoComplete="organization" />
-      <BusinessAmountInput locale={locale} value={amount} onChange={setAmount} placeholder="850.000" preview={false} />
-      {amountMinor !== null && amountMinor > 0 && <p className="biz-composer-summary">{locale === "id" ? "Total faktur" : "Invoice total"}: <Money amountMinor={amountMinor} size="body-sm" /> · {t(locale, "estimate")}</p>}
-      {error && <p role="alert" className="text-body-sm text-danger">{error}</p>}
-      <Button type="submit" loading={save.isPending}>{t(locale, "save")}</Button>
-    </form></Card>
-  </Page>;
+  return <Page width="focus" className="biz-composer-page biz-composer-page--money"><form onSubmit={(event) => void submit(event)} className="biz-composer-form"><BusinessAmountInput locale={locale} value={amount} onChange={setAmount} placeholder="850.000" preview={false} display="hero" /><Input label={t(locale, "contact")} value={contact} onChange={(event) => setContact(event.target.value)} maxLength={120} autoComplete="organization" />{amountMinor !== null && amountMinor > 0 && <p className="biz-composer-summary">{locale === "id" ? "Total faktur" : "Invoice total"}: <Money amountMinor={amountMinor} size="body-sm" /></p>}{error && <p role="alert" className="text-body-sm text-danger">{error}</p>}<div className="biz-composer-actions"><Button type="submit" disabled={!query.data || !contact.trim() || amountMinor === null || amountMinor <= 0 || save.isPending} loading={save.isPending}>{locale === "id" ? "Terbitkan faktur" : "Issue invoice"}</Button></div></form></Page>;
 }
 
 export function BusinessBillForm({ workspaceId }: { workspaceId: string }) {
@@ -148,5 +149,5 @@ export function BusinessBillForm({ workspaceId }: { workspaceId: string }) {
       setError(locale === "id" ? "Tagihan belum tersimpan. Coba lagi." : "Could not save this bill. Try again.");
     }
   }
-  return <Page width="focus" className="biz-composer-page"><Card className="biz-composer-card"><form className="grid gap-5" onSubmit={(event) => void submit(event)}><Input label={t(locale, "contact")} value={vendor} onChange={(event) => setVendor(event.target.value)} maxLength={120} autoComplete="organization" /><BusinessAmountInput locale={locale} value={amount} onChange={setAmount} /><p className="biz-composer-summary">{amountMinor !== null && amountMinor > 0 ? <><Money amountMinor={amountMinor} size="body-sm" /> · {t(locale, "payable")}</> : (locale === "id" ? "Nominal dibayar ke pemasok" : "Amount payable to supplier")}</p>{error && <p role="alert" className="text-body-sm text-danger">{error}</p>}<Button type="submit" loading={save.isPending}>{t(locale, "save")}</Button></form></Card></Page>;
+  return <Page width="focus" className="biz-composer-page biz-composer-page--money"><form className="biz-composer-form" onSubmit={(event) => void submit(event)}><BusinessAmountInput locale={locale} value={amount} onChange={setAmount} display="hero" /><Input label={t(locale, "contact")} value={vendor} onChange={(event) => setVendor(event.target.value)} maxLength={120} autoComplete="organization" /><p className="biz-composer-summary">{amountMinor !== null && amountMinor > 0 ? <><Money amountMinor={amountMinor} size="body-sm" /> · {t(locale, "payable")}</> : (locale === "id" ? "Nominal dibayar ke pemasok" : "Amount payable to supplier")}</p>{error && <p role="alert" className="text-body-sm text-danger">{error}</p>}<div className="biz-composer-actions"><Button type="submit" disabled={!query.data || !vendor.trim() || amountMinor === null || amountMinor <= 0 || save.isPending} loading={save.isPending}>{locale === "id" ? "Simpan tagihan" : "Save bill"}</Button></div></form></Page>;
 }

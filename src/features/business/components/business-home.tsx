@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowDownLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FlowPattern } from "@/components/illustrations/flow-pattern";
@@ -48,6 +48,25 @@ export function BusinessHome({ workspaceId }: { workspaceId: string }) {
   const locale = useLocale();
   const query = useBusinessWorkspace(workspaceId);
   const [cashRange, setCashRange] = useState<7 | 30 | 90>(30);
+  const [saveNotice, setSaveNotice] = useState<{ message: string; journalId: string } | null>(null);
+  useEffect(() => {
+    let timer = 0;
+    const frame = window.requestAnimationFrame(() => {
+      const raw = window.sessionStorage.getItem("flowt:biz:save-notice");
+      if (!raw) return;
+      window.sessionStorage.removeItem("flowt:biz:save-notice");
+      try {
+        const notice = JSON.parse(raw) as { message?: unknown; journalId?: unknown };
+        if (typeof notice.message === "string" && typeof notice.journalId === "string") {
+          setSaveNotice({ message: notice.message, journalId: notice.journalId });
+          timer = window.setTimeout(() => setSaveNotice(null), 4000);
+        }
+      } catch {
+        window.sessionStorage.removeItem("flowt:biz:save-notice");
+      }
+    });
+    return () => { window.cancelAnimationFrame(frame); window.clearTimeout(timer); };
+  }, []);
   const today = jakartaToday();
   if (query.isPending) return <div className="biz-home-content"><section aria-busy="true" className="biz-setup"><p className="animate-pulse text-body-sm text-muted">{locale === "id" ? "Memuat ringkasan usaha…" : "Loading business summary…"}</p></section></div>;
   if (query.isError) return <div className="biz-home-content"><section role="alert" className="biz-setup"><p>{locale === "id" ? "Ringkasan usaha belum dapat dimuat." : "Could not load the business overview."}</p><Button variant="outline" onClick={() => void query.refetch()}>{locale === "id" ? "Coba lagi" : "Try again"}</Button></section></div>;
@@ -147,6 +166,7 @@ export function BusinessHome({ workspaceId }: { workspaceId: string }) {
       </section>
     </div>
     <div className="biz-home-content">
+      {saveNotice && <p role="status" className="biz-save-notice">{saveNotice.message}</p>}
       <section className="biz-home-section">
         <SectionHeader title={locale === "id" ? "Perlu tindakan" : "Needs attention"} href={`/biz/${workspaceId}/sales`} actionLabel={t(locale, "viewAll")} />
         {tasks.length ? <div className="biz-task-list">{tasks.map((task) => <Link className="biz-task-row" key={task.key} href={task.href}><EntityIcon kind={task.icon} /><span className="biz-task-row__text"><strong>{task.label}</strong><small>{task.detail}</small></span><span className="biz-task-row__amount">{formatMoney(task.amount, "IDR")}</span><StatusChip status="overdue" /></Link>)}</div> : setupNeeded ? <div className="biz-setup"><div className="flex items-center justify-between gap-3"><strong>{locale === "id" ? "Selesaikan penyiapan" : "Complete setup"}</strong><span className="text-caption text-muted">{journals.length > 0 ? "2/4" : "1/4"}</span></div><div className="biz-setup__progress"><span style={{ width: journals.length > 0 ? "50%" : "25%" }} /></div><div className="biz-setup__item biz-setup__item--done"><span className="biz-setup__check"><ArrowDownLeft size={14} aria-hidden="true" /></span>{locale === "id" ? "Buat ruang kerja" : "Create a workspace"}</div><Link href={`/biz/${workspaceId}/sales/quick`} className="biz-setup__item"><span className="biz-setup__check" />{locale === "id" ? "Catat penjualan pertama" : "Record the first sale"}<ArrowRight className="ml-auto" size={16} aria-hidden="true" /></Link></div> : <div className="biz-setup biz-setup--ready">{locale === "id" ? "Semua beres. Tidak ada yang perlu ditindak." : "All clear. Nothing needs your attention."}</div>}
@@ -175,7 +195,7 @@ export function BusinessHome({ workspaceId }: { workspaceId: string }) {
           const amount = cashIn > 0 ? cashIn : -cashOut;
           const previous = recent[index - 1];
           const showDay = index === 0 || previous?.date !== journal.date;
-          return <div key={journal.id}>{showDay && <p className="biz-activity-day">{formatLocalDate(journal.date, "d MMM yyyy", locale)}</p>}<ListRow name={meta[locale]} detail={`${locale === "id" ? "Kas usaha" : "Business cash"} · ${formatLocalDate(journal.date, "d MMM", locale)}`} amount={amount || undefined} icon={meta.kind} href={`/biz/${workspaceId}/accounting/journal`} /></div>;
+          return <div key={journal.id} className={saveNotice?.journalId === journal.id ? "biz-activity-highlight" : undefined}>{showDay && <p className="biz-activity-day">{formatLocalDate(journal.date, "d MMM yyyy", locale)}</p>}<ListRow name={meta[locale]} detail={`${locale === "id" ? "Kas usaha" : "Business cash"} · ${formatLocalDate(journal.date, "d MMM", locale)}`} amount={amount || undefined} icon={meta.kind} href={`/biz/${workspaceId}/accounting/journal`} /></div>;
         }) : <div className="biz-setup">{locale === "id" ? "Aktivitas usaha akan muncul di sini." : "Business activity will appear here."}</div>}</div>
       </section>
     </div>
