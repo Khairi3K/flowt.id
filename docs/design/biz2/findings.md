@@ -3,9 +3,9 @@
 | ID | Status | Alasan/temuan | Commit | Bukti |
 |---|---|---|---|---|
 | R1 | Todo | Gutter halaman belum konsisten. | — | Capture aktual menyusul. |
-| R2 | Todo | Ada jalur buat faktur di daftar dan di navigasi. | — | Audit route Penjualan menyusul. |
-| R3 | Todo | Filter daftar faktur memakai select kustom, bukan chip hitungan. | — | Audit route Penjualan menyusul. |
-| R4 | Todo | Empty state belum memberi orientasi dan aksi yang jelas. | — | Audit route kosong menyusul. |
+| R2 | Fixed | CTA faktur ganda di header/ujung daftar dihapus; pembuatan tersedia dari sheet tambah dan empty state kontekstual. | 39d831d | `after/step4/sales-empty-id-390.png`; E2E alur kosong. |
+| R3 | Fixed | Filter faktur dan tagihan memakai chip dengan hitungan Semua/Belum dibayar/Terlambat/Lunas. | 39d831d | `after/step4/sales-running-id-390.png`; filter dan pencarian E2E. |
+| R4 | Fixed | Daftar kosong menjelaskan langkah awal dan menyediakan tindakan yang sesuai. | 39d831d | `after/step4/sales-empty-id-390.png`, `purchases-empty-id-390.png`; E2E. |
 | R5 | Todo | Composer belum menjadi fokus layar dan money input belum memformat langsung. | — | Audit composer menyusul. |
 | R6 | Todo | Indeks laporan berupa teks ringkasan tanpa grafik. | — | Audit route laporan menyusul. |
 | R7 | Fixed | Nav kini memakai tinggi 64px ditambah safe area, ruang konten bawah, dan label tambah terpisah 6px dari tombol. | BIZ-2 tahap 1 | `after/step1/personal-home-390.png`; tes mengukur kotak glyph/label dan gutter. |
@@ -25,7 +25,7 @@
 | P4 | Fixed | Aksi pembuatan berada pada sheet tombol tambah; shortcut kartu ganda di Home dihapus. | 6a9ea8a | E2E memastikan 7 tautan di sheet dan tak ada `.biz-quick-actions`. |
 | P5 | Fixed | Nilai pembanding periode tidak ditampilkan karena tidak tersedia dari sumber saat ini. | 6a9ea8a | State Baru/Berjalan pada `after/step3/`. |
 | P6 | Fixed | Garis pemasukan memakai hijau, arus keluar abu-abu, dan status piutang memakai warna semantik tersendiri. | 6a9ea8a | `after/step3/running-id-390.png`; design token check lulus. |
-| P7 | Todo | Daftar perlu dikelompokkan untuk menjawab kebutuhan pengguna. | — | Audit daftar menyusul. |
+| P7 | Fixed | Faktur dan tagihan dikelompokkan menurut Terlambat/Belum jatuh tempo/Lunas. | 39d831d | `after/step4/sales-running-id-390.png`; `after/step4/purchases-running-id-390.png`. |
 | P8 | Fixed | State usaha baru mengarahkan ke catat penjualan pertama. | 6a9ea8a | `after/step3/new-id-390.png`; E2E menguji akses sheet tambah. |
 | P9 | Todo | Lima tugas utama perlu mudah diselesaikan dari ponsel. | — | E2E alur menyusul. |
 | P10 | Todo | Form perlu format langsung dan konfirmasi simpan spesifik. | — | E2E alur menyusul. |

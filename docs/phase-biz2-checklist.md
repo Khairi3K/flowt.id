@@ -1,4 +1,4 @@
-Berikutnya: tahap 4 — rombak daftar Penjualan dan Pembelian, filter, pengelompokan, dan empty state.
+Berikutnya: tahap 5 — satukan composer penjualan tunai, biaya, faktur, pindah dana, dan setoran/prive.
 
 # Fase BIZ-2
 
@@ -18,7 +18,8 @@ Checkpoint awal: `a1480ba` pada `feat/biz-ui`.
 - Bukti: `docs/design/biz2/after/step3/`; E2E Home 1/1, Axe serious/critical 0, tanpa overflow 360/390/768/1280.
 
 ## 4. Penjualan dan Pembelian
-- [ ] Ringkasan, filter chip, pencarian, daftar dikelompokkan, empty state, aksi bayar yang ada.
+- [x] Ringkasan, filter chip dengan hitungan, pencarian, pengelompokan, empty state, aksi bayar yang ada.
+- Bukti: `docs/design/biz2/after/step4/`; E2E daftar 1/1 + empty legacy 1/1, Axe serious/critical 0, tanpa overflow 360/390/768.
 
 ## 5. Composer
 - [ ] Penjualan tunai, biaya, faktur, pindah dana, setoran/prive memakai alur simpan yang sama.
