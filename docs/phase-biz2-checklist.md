@@ -37,4 +37,4 @@ Checkpoint awal: `a1480ba` pada `feat/biz-ui`.
 - [x] Hapus komponen Bisnis lama yang tergantikan tanpa mengubah domain, model, repository atau perilaku simpan/hapus; UI composer legacy dibersihkan.
 - [x] Screenshot sebelum/sesudah; audit prinsip, five-second, grayscale, rubric, montage dan slop register tersedia di `docs/design/biz2/`.
 - [x] Dua putaran penuh `typecheck`, `lint`, `test` (235/235), `build`, E2E (117 lulus, 1 baseline capture dilewati, 0 gagal), Axe, regresi Pribadi, `design:check`, dan brand sweep lulus.
-- [x] `docs/progress.md`, `docs/release-checklist.md`, `docs/architecture.md`, `docs/design/design-system.md` diperbarui; aturan logo institusi di `AGENTS.md` §9 sudah berlaku; commit akhir menyusul.
+- [x] `docs/progress.md`, `docs/release-checklist.md`, `docs/architecture.md`, `docs/design/design-system.md` diperbarui; aturan logo institusi di `AGENTS.md` §9 sudah berlaku; implementasi dan bukti dicatat pada `5c4b02b`, checkpoint dokumentasi final menyusul.

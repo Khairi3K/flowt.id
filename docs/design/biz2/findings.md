@@ -19,8 +19,8 @@
 | R15 | Fixed | KPI kosong memakai pesan “Belum ada nilai” dan bar aging netral; angka nol aktivitas disembunyikan. | 6a9ea8a | `after/step3/new-id-390.png`; unit test memastikan bar zero tidak terisi. |
 | R16 | Fixed | Hero menampilkan nama usaha dan periode saja; mode akuntansi tidak ditempel di sana. | 6a9ea8a | `after/step3/running-id-390.png`. |
 | R17 | Fixed | Komponen status, ikon entitas, avatar, KPI, aging, grafik, dan baris aktivitas kini memakai satu set token dan pola bersama. | de08389 | `after/step2/components-{360,390,768}.png`; 4 unit test dan Axe showcase lulus. |
-| R18 | Fixed | Kontak dan produk/jasa kini punya pencarian, filter tipe, dialog tambah yang responsif, dan state hasil kosong yang jelas. | final BIZ-2 | `after/step7/contacts-*`, `items-*`; full E2E menguji pencarian, pembuatan, serta Axe/responsivitas. |
-| R19 | Fixed | Nama usaha di Home membuka pemilih workspace hanya jika ada beberapa bisnis; pilihan mengganti workspace aktif lewat repository yang ada. | final BIZ-2 | `after/step1/business-picker-{360,390,768}.png`; E2E memeriksa pergantian, Axe, dan tiga lebar. |
+| R18 | Fixed | Kontak dan produk/jasa kini punya pencarian, filter tipe, dialog tambah yang responsif, dan state hasil kosong yang jelas. | 5c4b02b | `after/step7/contacts-*`, `items-*`; full E2E menguji pencarian, pembuatan, serta Axe/responsivitas. |
+| R19 | Fixed | Nama usaha di Home membuka pemilih workspace hanya jika ada beberapa bisnis; pilihan mengganti workspace aktif lewat repository yang ada. | 5c4b02b | `after/step1/business-picker-{360,390,768}.png`; E2E memeriksa pergantian, Axe, dan tiga lebar. |
 | P1 | Fixed | Kesimpulan saldo berada sebelum rincian piutang, grafik, dan aktivitas. | 6a9ea8a | `after/step3/running-id-390.png`. |
 | P2 | Fixed | Home memakai satu hero dan empat seksi isi, dengan tautan ke halaman rincian. | 6a9ea8a | E2E memastikan empat seksi isi; `after/step3/`. |
 | P3 | Fixed | Tugas tertunggak muncul sebelum piutang dan chart. | 6a9ea8a | `after/step3/running-id-390.png`. |
