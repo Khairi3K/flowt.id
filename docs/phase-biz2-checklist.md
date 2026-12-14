@@ -1,4 +1,4 @@
-Berikutnya: tahap 3 — rombak Home Bisnis dengan saldo utama, tugas, aging, arus kas, dan aktivitas.
+Berikutnya: tahap 4 — rombak daftar Penjualan dan Pembelian, filter, pengelompokan, dan empty state.
 
 # Fase BIZ-2
 
@@ -13,8 +13,9 @@ Checkpoint awal: `a1480ba` pada `feat/biz-ui`.
 - [x] Pratinjau komponen 360/390/768px; 4 unit test, Axe tanpa serious/critical pada showcase, dan nol overflow.
 
 ## 3. Beranda
-- [ ] Maksimal enam blok, kesimpulan saldo, tugas, piutang/tagihan, arus kas, aktivitas.
-- [ ] Baru/Berjalan/Padat, id/en, loading/galat.
+- [x] Maksimal enam blok, kesimpulan saldo, tugas, piutang/tagihan, arus kas, aktivitas.
+- [x] Baru/Berjalan/Padat dan id/en; loading/galat tetap punya state yang jelas.
+- Bukti: `docs/design/biz2/after/step3/`; E2E Home 1/1, Axe serious/critical 0, tanpa overflow 360/390/768/1280.
 
 ## 4. Penjualan dan Pembelian
 - [ ] Ringkasan, filter chip, pencarian, daftar dikelompokkan, empty state, aksi bayar yang ada.

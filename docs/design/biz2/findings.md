@@ -9,24 +9,24 @@
 | R5 | Todo | Composer belum menjadi fokus layar dan money input belum memformat langsung. | — | Audit composer menyusul. |
 | R6 | Todo | Indeks laporan berupa teks ringkasan tanpa grafik. | — | Audit route laporan menyusul. |
 | R7 | Fixed | Nav kini memakai tinggi 64px ditambah safe area, ruang konten bawah, dan label tambah terpisah 6px dari tombol. | BIZ-2 tahap 1 | `after/step1/personal-home-390.png`; tes mengukur kotak glyph/label dan gutter. |
-| R8 | Todo | Shell menampilkan header berulang dan hero terpisah. | — | Capture Home tersimpan di biz1/after/home-390.png. |
-| R9 | Todo | Hero belum menampilkan angka kas utama. | — | Capture Home tersimpan di biz1/after/home-390.png. |
-| R10 | Todo | Ringkasan arus kas tidak memvisualisasikan arus. | — | Capture Home tersimpan di biz1/after/home-390.png. |
-| R11 | Todo | Copy penyiapan menyebut demo dan akses cepat tidak spesifik. | — | Audit Home menyusul. |
-| R12 | Todo | Hirarki judul seksi dan halaman terlalu dekat. | — | Audit Home menyusul. |
-| R13 | Todo | Aktivitas terbaru belum memberi konteks dan ikon entitas. | — | Capture Home tersimpan di biz1/after/home-390.png. |
+| R8 | Fixed | Shell Home tidak mengulang AppBar; nama usaha dan hero saldo menjadi satu susunan. | 6a9ea8a | `after/step3/running-id-390.png`; 360/768/1280 juga dicek. |
+| R9 | Fixed | Saldo kas & bank menjadi kesimpulan utama dan tautan menuju aktivitas kas. | 6a9ea8a | `after/step3/new-id-390.png`; E2E menghitung satu headline saldo. |
+| R10 | Fixed | Arus masuk/keluar divisualisasikan pada chart dengan pilihan 7/30/90 hari. | 6a9ea8a | `after/step3/running-id-390.png`; E2E menguji rentang, Axe lulus. |
+| R11 | Fixed | State baru memberi checklist tindakan usaha tanpa menyebut demo; pembuatan dipusatkan pada tombol tambah. | 6a9ea8a | `after/step3/new-id-390.png`; E2E cek shortcut ganda tidak ada dan sheet berisi 7 aksi. |
+| R12 | Fixed | Nama usaha, angka saldo, judul bagian, dan detail memakai tingkat ukuran berbeda. | 6a9ea8a | `after/step3/running-id-390.png`; Axe serious/critical 0. |
+| R13 | Fixed | Aktivitas dikelompokkan per tanggal, memakai ikon jenis transaksi, konteks kas, dan nominal kas tanpa status lunas palsu. | 6a9ea8a | `after/step3/running-id-390.png`; nominal Rp0 tidak dirender. |
 | R14 | Fixed | Pemilih mode sekarang menu dua item di bawah wordmark, mendukung keyboard/Escape dan mengingat rute terakhir per mode. | BIZ-2 tahap 1 | `after/step1/mode-menu-390.png`; Playwright memeriksa posisi, item, Escape, dan fokus. |
-| R15 | Todo | Nilai nol di ringkasan belum punya state awal yang disengaja. | — | Audit Home menyusul. |
-| R16 | Todo | Label mode akuntansi tampil di hero. | — | Capture Home tersimpan di biz1/after/home-390.png. |
+| R15 | Fixed | KPI kosong memakai pesan “Belum ada nilai” dan bar aging netral; angka nol aktivitas disembunyikan. | 6a9ea8a | `after/step3/new-id-390.png`; unit test memastikan bar zero tidak terisi. |
+| R16 | Fixed | Hero menampilkan nama usaha dan periode saja; mode akuntansi tidak ditempel di sana. | 6a9ea8a | `after/step3/running-id-390.png`. |
 | R17 | Fixed | Komponen status, ikon entitas, avatar, KPI, aging, grafik, dan baris aktivitas kini memakai satu set token dan pola bersama. | BIZ-2 tahap 2 | `after/step2/components-{360,390,768}.png`; 4 unit test dan Axe showcase lulus. |
-| P1 | Todo | Kesimpulan utama perlu mendahului rincian pada tiap layar. | — | Matriks prinsip menyusul. |
-| P2 | Todo | Home perlu maksimal enam blok dengan jalur ke detail. | — | Matriks prinsip menyusul. |
-| P3 | Todo | Tugas yang perlu ditindak belum mendahului grafik. | — | Matriks prinsip menyusul. |
-| P4 | Todo | Aksi pembuatan belum terpusat pada sheet tambah. | — | Tes navigasi menyusul. |
-| P5 | Todo | Pembanding periode perlu disembunyikan bila tidak tersedia. | — | Tes state menyusul. |
-| P6 | Todo | Warna tren perlu dibedakan dari warna status. | — | Audit token dan grafik menyusul. |
+| P1 | Fixed | Kesimpulan saldo berada sebelum rincian piutang, grafik, dan aktivitas. | 6a9ea8a | `after/step3/running-id-390.png`. |
+| P2 | Fixed | Home memakai satu hero dan empat seksi isi, dengan tautan ke halaman rincian. | 6a9ea8a | E2E memastikan empat seksi isi; `after/step3/`. |
+| P3 | Fixed | Tugas tertunggak muncul sebelum piutang dan chart. | 6a9ea8a | `after/step3/running-id-390.png`. |
+| P4 | Fixed | Aksi pembuatan berada pada sheet tombol tambah; shortcut kartu ganda di Home dihapus. | 6a9ea8a | E2E memastikan 7 tautan di sheet dan tak ada `.biz-quick-actions`. |
+| P5 | Fixed | Nilai pembanding periode tidak ditampilkan karena tidak tersedia dari sumber saat ini. | 6a9ea8a | State Baru/Berjalan pada `after/step3/`. |
+| P6 | Fixed | Garis pemasukan memakai hijau, arus keluar abu-abu, dan status piutang memakai warna semantik tersendiri. | 6a9ea8a | `after/step3/running-id-390.png`; design token check lulus. |
 | P7 | Todo | Daftar perlu dikelompokkan untuk menjawab kebutuhan pengguna. | — | Audit daftar menyusul. |
-| P8 | Todo | Empty state perlu menjelaskan langkah pertama. | — | Tes state menyusul. |
+| P8 | Fixed | State usaha baru mengarahkan ke catat penjualan pertama. | 6a9ea8a | `after/step3/new-id-390.png`; E2E menguji akses sheet tambah. |
 | P9 | Todo | Lima tugas utama perlu mudah diselesaikan dari ponsel. | — | E2E alur menyusul. |
 | P10 | Todo | Form perlu format langsung dan konfirmasi simpan spesifik. | — | E2E alur menyusul. |
-| P11 | Todo | Ruang antarbagian perlu konsisten dan tanpa pengisi. | — | Audit screenshot menyusul. |
+| P11 | Fixed | Jarak seksi mengikuti token dan pengisi statis di antara isi utama dihapus. | 6a9ea8a | Capture Home 360/390/768/1280px; `design:check` lulus. |
