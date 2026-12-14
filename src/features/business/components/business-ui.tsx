@@ -43,7 +43,7 @@ export function AgingBar({ values, labels }: { values: readonly number[]; labels
   const total = values.reduce((sum, value) => sum + Math.max(0, value), 0);
   const tones = ["biz-aging__segment--current", "biz-aging__segment--soon", "biz-aging__segment--late", "biz-aging__segment--old"];
   return <div className="biz-aging" role="img" aria-label={names.map((name, index) => `${name}: ${formatMoney(values[index] ?? 0, "IDR")}`).join("; ")}>
-    <div className="biz-aging__bar">{values.map((value, index) => <span key={names[index]} className={tones[index]} style={{ width: `${total === 0 ? (index === 0 ? 100 : 0) : (Math.max(0, value) / total) * 100}%` }} />)}</div>
+    <div className="biz-aging__bar">{values.map((value, index) => <span key={names[index]} className={tones[index]} style={{ width: `${total === 0 ? 0 : (Math.max(0, value) / total) * 100}%` }} />)}</div>
     <div className="biz-aging__legend">{names.map((name, index) => <span key={name}><i className={tones[index]} />{name}</span>)}</div>
   </div>;
 }
@@ -90,7 +90,7 @@ export function CashFlowChart({ data, summary, locale }: { data: readonly { labe
   </div>;
 }
 
-export function ListRow({ name, detail, amount, status, icon = "invoice", href }: { name: string; detail: string; amount: number; status?: keyof typeof statusConfig; icon?: string; href?: string }) {
-  const content = <><EntityIcon kind={icon} /><span className="biz-list-row__main"><strong title={name}>{name}</strong><small title={detail}>{detail}</small></span><span className="biz-list-row__amount"><strong>{formatMoney(amount, "IDR")}</strong>{status && <StatusChip status={status} />}</span></>;
+export function ListRow({ name, detail, amount, status, icon = "invoice", href }: { name: string; detail: string; amount?: number; status?: keyof typeof statusConfig; icon?: string; href?: string }) {
+  const content = <><EntityIcon kind={icon} /><span className="biz-list-row__main"><strong title={name}>{name}</strong><small title={detail}>{detail}</small></span>{amount !== undefined && <span className="biz-list-row__amount"><strong>{formatMoney(amount, "IDR")}</strong>{status && <StatusChip status={status} />}</span>}</>;
   return href ? <a href={href} className="biz-list-row">{content}</a> : <div className="biz-list-row">{content}</div>;
 }

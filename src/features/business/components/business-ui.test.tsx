@@ -24,6 +24,13 @@ describe("Business UI primitives", () => {
     expect(screen.getByRole("img", { name: /Belum jatuh tempo/ })).toBeInTheDocument();
   });
 
+  it("keeps empty aging neutral and omits an absent activity amount", () => {
+    render(<><AgingBar values={[0, 0, 0, 0]} /><ListRow name="Penjualan dengan faktur" detail="Kas usaha" href="/journal" /></>);
+    expect(document.querySelectorAll(".biz-aging__bar span")).toHaveLength(4);
+    expect([...document.querySelectorAll<HTMLElement>(".biz-aging__bar span")].every((segment) => segment.style.width === "0%")).toBe(true);
+    expect(screen.queryByText(/Rp0/)).not.toBeInTheDocument();
+  });
+
   it("shows a next step in the empty state and preserves row semantics", () => {
     render(<><EmptyState title="Mulai" description="Catat penjualan pertama." /><ListRow name="Ruang Karya" detail="INV-0012" amount={850000} status="sent" href="/invoice" /></>);
     expect(screen.getByText("Mulai")).toBeInTheDocument();
