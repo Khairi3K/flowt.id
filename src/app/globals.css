@@ -572,6 +572,19 @@ body:has(.assistant-page--embedded) .side-nav,
 .biz-list-row__main small { overflow: hidden; color: var(--color-muted); font-size: 13px; line-height: 18px; text-overflow: ellipsis; white-space: nowrap; }
 .biz-list-row__amount { display: grid; justify-items: end; gap: 3px; white-space: nowrap; }
 .biz-list-row__amount > strong { font-size: var(--type-body-sm-size); font-weight: 600; font-variant-numeric: tabular-nums; }
+.biz-list-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.biz-list-filter { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 8px; border: 1px solid var(--color-line); border-radius: var(--radius-control); background: var(--color-surface); padding: 0 12px; color: var(--color-ink); font-size: var(--type-body-sm-size); text-align: left; }
+.biz-list-filter[aria-pressed="true"] { border-color: var(--color-primary); background: var(--color-surface-tint); color: var(--color-primary); font-weight: 600; }
+.biz-list-filter:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.biz-list-filter__count { color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.biz-list-groups { display: grid; gap: 20px; }
+.biz-list-group { display: grid; gap: 8px; }
+.biz-list-group > h2 { display: flex; align-items: center; justify-content: space-between; color: var(--color-ink); font-size: var(--type-title-size); font-weight: 600; line-height: var(--type-title-line); }
+.biz-list-group > h2 > span { color: var(--color-muted); font-size: var(--type-body-sm-size); font-variant-numeric: tabular-nums; }
+.biz-list-card { overflow: hidden; border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-surface); }
+.biz-list-card > li + li { border-top: 1px solid var(--color-line); }
+.biz-bill-row { display: flex; min-height: 64px; align-items: center; gap: 10px; padding: 10px 12px; }
+@media (min-width: 640px) { .biz-list-filters { grid-template-columns: repeat(4, minmax(0, max-content)); } }
 .biz-entity-icon, .biz-avatar { display: grid; width: 36px; height: 36px; flex: 0 0 36px; place-items: center; border: 1px solid var(--color-line); border-radius: var(--radius-control); background: var(--color-surface-muted); color: var(--color-primary); }
 .biz-avatar { border-radius: 50%; font-size: var(--type-caption-size); font-weight: 600; }
 .biz-status { display: inline-flex; min-height: 22px; align-items: center; gap: 4px; padding: 2px 6px; border: 1px solid currentColor; border-radius: var(--radius-row); font-size: 10px; line-height: 14px; }

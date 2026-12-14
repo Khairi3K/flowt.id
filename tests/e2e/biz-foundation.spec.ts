@@ -100,20 +100,21 @@ test("F12 workspace switch persists and deep links resolve after reload", async 
 });
 
 test("F13 empty list, demo seed, and clear business data are available", async ({ page }) => {
+  const listEvidence = resolve("docs/design/biz2/after/step4");
+  await mkdir(listEvidence, { recursive: true });
   await loginDemo(page);
   const id = await createWorkspace(page, "Bisnis Kosong");
   await page.goto(`/biz/${id}/sales`);
-  await expect(page.getByText("Belum ada catatan.")).toBeVisible();
-  await chooseOption(page, "Filter status", "Terlambat");
-  await expect(page.getByText("Tidak ada hasil untuk filter ini.")).toBeVisible();
-  await page.screenshot({ path: resolve(evidence, "sales-no-results-390.png"), animations: "disabled" });
-  await chooseOption(page, "Filter status", "Semua");
-  await page.screenshot({ path: resolve(evidence, "sales-empty-390.png"), animations: "disabled" });
+  await expect(page.getByRole("heading", { name: "Belum ada faktur" })).toBeVisible();
+  await page.screenshot({ path: resolve(listEvidence, "sales-empty-390.png"), animations: "disabled" });
   await page.goto(`/biz/${id}/settings`);
   await page.getByRole("button", { name: "Muat data demo bisnis" }).click();
   await expect(page.getByRole("status")).toHaveText("Data demo dimuat.");
   await page.goto("/biz/biz-kopi-senja/sales");
   await expect(page.getByText("Pesanan Catering").first()).toBeVisible();
+  await page.getByLabel("Cari pelanggan").fill("Tidak ditemukan");
+  await expect(page.getByRole("heading", { name: "Tidak ada faktur yang cocok" })).toBeVisible();
+  await page.screenshot({ path: resolve(listEvidence, "sales-no-results-390.png"), animations: "disabled" });
   await page.goto(`/biz/${id}/settings`);
   page.once("dialog", (dialog) => dialog.accept());
   await page.getByRole("button", { name: "Kosongkan data bisnis" }).click();

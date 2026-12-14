@@ -1,19 +1,19 @@
 ﻿"use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeftRight, ArrowRight, BriefcaseBusiness, CircleAlert, FilePlus2, Landmark, Package, ReceiptText, UsersRound } from "lucide-react";
 import { Page, Section } from "@/components/layout/page";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { SelectField } from "@/components/ui/select-field";
 import { DateField } from "@/components/ui/date-field";
 import { ModelPicker } from "@/features/assistant/components/model-picker";
 import { Money } from "@/components/patterns/money";
 import { BusinessBillForm, BusinessInvoiceForm, BusinessQuickForm } from "@/features/business/components/business-forms";
+import { EmptyState, EntityIcon, StatusChip } from "./business-ui";
 import { useBusinessWorkspace, useClearBusinessData, useConfirmBusinessMoveDraft, useCreateBusinessMoveDraft, useLoadBusinessDemo, useRecordOwnerFlow, useSaveBusinessDataset } from "@/data/repositories/business-hooks";
 import { useRepositoryData } from "@/data/repositories/hooks";
 import { applyPayment, buildAging, buildBalanceSheet, buildCashFlowSummary, buildIncomeStatement, buildTrialBalance, deriveInvoiceStatus, lockedPeriodGuard, permissionFor, postFromEvent, reverseJournal, validateJournal } from "@/domain/business/accounting";
@@ -107,20 +107,55 @@ function BusinessSettings({ workspaceId }: { workspaceId: string }) {
   </div>;
 }
 
+type BusinessListFilter = "all" | "open" | "overdue" | "paid";
+
+function ListFilterChips({ label, selected, options, onChange }: { label: string; selected: BusinessListFilter; options: readonly { value: BusinessListFilter; label: string; count: number }[]; onChange: (value: BusinessListFilter) => void }) {
+  return <div className="biz-list-filters" role="group" aria-label={label}>{options.map((option) => <button className="biz-list-filter" type="button" key={option.value} aria-pressed={selected === option.value} onClick={() => onChange(option.value)}><span>{option.label}</span><span className="biz-list-filter__count">{option.count}</span></button>)}</div>;
+}
+
+function ListGroups({ groups, children }: { groups: readonly { key: string; label: string; count: number }[]; children: (key: string) => ReactNode }) {
+  return <div className="biz-list-groups">{groups.map((group) => <section key={group.key} aria-label={group.label} className="biz-list-group"><h2>{group.label}<span>{group.count}</span></h2>{children(group.key)}</section>)}</div>;
+}
+
 function InvoiceList({ workspaceId }: { workspaceId: string }) {
   const locale = useLocale();
   const query = useBusinessWorkspace(workspaceId);
-  const [filter, setFilter] = useState("all");
+  const [filter, setFilter] = useState<BusinessListFilter>("all");
+  const [search, setSearch] = useState("");
   if (query.isPending) return <Card aria-busy="true"><p className="animate-pulse text-body-sm text-muted">{locale === "id" ? "Memuat…" : "Loading…"}</p></Card>;
   if (query.isError || !query.data) return <Card><p role="alert" className="text-body-sm text-danger">{locale === "id" ? "Faktur belum dapat dimuat." : "Could not load invoices."}</p><Button className="mt-3" variant="outline" onClick={() => void query.refetch()}>{locale === "id" ? "Coba lagi" : "Try again"}</Button></Card>;
   const invoices = query.data.dataset.invoicesByWorkspace[workspaceId] ?? [];
+  if (invoices.length === 0) return <EmptyState title={locale === "id" ? "Belum ada faktur" : "No invoices yet"} description={locale === "id" ? "Buat faktur pertama untuk mencatat penjualan yang belum dibayar." : "Create your first invoice to track an unpaid sale."} action={<Button asChild><Link href={`/biz/${workspaceId}/sales/new`}>{t(locale, "salesNew")}</Link></Button>} />;
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-  const filtered = invoices.filter((invoice) => filter === "all" || deriveInvoiceStatus(invoice, today, invoice.sent ?? true) === filter);
-  const options = [{ value: "all", label: locale === "id" ? "Semua" : "All" }, { value: "terlambat", label: t(locale, "overdue") }, { value: "lunas", label: t(locale, "paid") }];
+  const statusOf = (invoice: BusinessInvoice) => deriveInvoiceStatus(invoice, today, invoice.sent ?? true);
+  const openInvoices = invoices.filter((invoice) => !["lunas", "batal"].includes(statusOf(invoice)));
+  const overdueInvoices = invoices.filter((invoice) => statusOf(invoice) === "terlambat");
+  const paidInvoices = invoices.filter((invoice) => statusOf(invoice) === "lunas");
+  const counts: Record<BusinessListFilter, number> = { all: invoices.length, open: openInvoices.length, overdue: overdueInvoices.length, paid: paidInvoices.length };
+  const options = [
+    { value: "all", label: locale === "id" ? "Semua" : "All" },
+    { value: "open", label: locale === "id" ? "Belum dibayar" : "Unpaid" },
+    { value: "overdue", label: t(locale, "overdue") },
+    { value: "paid", label: t(locale, "paid") },
+  ] as const;
+  const selected = filter === "all" ? invoices : filter === "open" ? openInvoices : filter === "overdue" ? overdueInvoices : paidInvoices;
+  const matching = selected.filter((invoice) => invoice.contactName.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase())).toSorted((a, b) => a.dueDate.localeCompare(b.dueDate));
+  const groups = [
+    { key: "overdue", label: locale === "id" ? "Terlambat" : "Overdue", rows: matching.filter((invoice) => statusOf(invoice) === "terlambat") },
+    { key: "upcoming", label: locale === "id" ? "Belum jatuh tempo" : "Not yet due", rows: matching.filter((invoice) => !["terlambat", "lunas", "batal"].includes(statusOf(invoice))) },
+    { key: "paid", label: locale === "id" ? "Lunas" : "Paid", rows: matching.filter((invoice) => statusOf(invoice) === "lunas") },
+  ].filter((group) => group.rows.length > 0);
   return <div className="grid gap-4">
-    <SelectField className="max-w-sm" label={locale === "id" ? "Filter status" : "Filter status"} value={filter} onChange={(event) => setFilter(event.target.value)}>{options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</SelectField>
-    {filtered.length === 0 ? <Card><p className="text-body text-muted">{filter === "all" ? t(locale, "noRecords") : (locale === "id" ? "Tidak ada hasil untuk filter ini." : "No results for this filter.")}</p></Card> : <Card padding="sm"><ul className="grid">{filtered.map((invoice) => { const status = deriveInvoiceStatus(invoice, today, invoice.sent ?? true); return <li key={invoice.id} className="border-b border-line last:border-0"><Link href={`/biz/${workspaceId}/sales/${invoice.id}`} className="flex min-h-control-lg items-center justify-between gap-3 py-3"><span className="min-w-0"><span className="block truncate font-title">{invoice.contactName}</span><span className="mt-1 flex flex-wrap items-center gap-2"><time dateTime={invoice.dueDate} className="text-caption text-muted">{formatLocalDate(invoice.dueDate, "d MMM yyyy", locale)}</time><Badge tone={status === "terlambat" ? "danger" : "default"}>{t(locale, statusKey(status))}</Badge></span></span><Money amountMinor={amountRemaining(invoice)} size="body-sm" className="shrink-0" /></Link></li>; })}</ul></Card>}
-    <Button asChild><Link href={`/biz/${workspaceId}/sales/new`}>{t(locale, "salesNew")}</Link></Button>
+    <Input label={locale === "id" ? "Cari pelanggan" : "Search customers"} value={search} onChange={(event) => setSearch(event.target.value)} />
+    <ListFilterChips label={locale === "id" ? "Filter faktur" : "Invoice filters"} selected={filter} options={options.map((option) => ({ ...option, count: counts[option.value] }))} onChange={setFilter} />
+    {matching.length === 0 ? <EmptyState title={locale === "id" ? "Tidak ada faktur yang cocok" : "No matching invoices"} description={locale === "id" ? "Coba kata kunci lain atau hapus filter." : "Try another search or clear the filter."} action={<Button variant="outline" onClick={() => { setSearch(""); setFilter("all"); }}>{locale === "id" ? "Hapus filter" : "Clear filters"}</Button>} /> : <ListGroups groups={groups.map(({ key, label, rows }) => ({ key, label, count: rows.length }))}>{(groupKey) => {
+      const group = groups.find((item) => item.key === groupKey);
+      return <ul className="biz-list-card">{group?.rows.map((invoice) => {
+        const status = statusOf(invoice);
+        const chipStatus = status === "terlambat" ? "overdue" : status === "lunas" ? "paid" : status === "draft" ? "draft" : status === "sebagian" || status === "terkirim" ? "sent" : "due";
+        return <li key={invoice.id}><Link href={`/biz/${workspaceId}/sales/${invoice.id}`} className="biz-list-row"><EntityIcon kind="invoice" /><span className="biz-list-row__main"><strong title={invoice.contactName}>{invoice.contactName}</strong><small>{locale === "id" ? "Jatuh tempo" : "Due"} · {formatLocalDate(invoice.dueDate, "d MMM yyyy", locale)}</small></span><span className="biz-list-row__amount">{status !== "lunas" && <strong><Money amountMinor={amountRemaining(invoice)} size="body-sm" /></strong>}<StatusChip status={chipStatus} /></span></Link></li>;
+      })}</ul>;
+    }}</ListGroups>}
   </div>;
 }
 
@@ -184,7 +219,23 @@ function BillList({ workspaceId }: { workspaceId: string }) {
   const query = useBusinessWorkspace(workspaceId);
   const save = useSaveBusinessDataset();
   const [error, setError] = useState("");
+  const [filter, setFilter] = useState<BusinessListFilter>("all");
+  const [search, setSearch] = useState("");
+  if (query.isPending) return <Card aria-busy="true"><p className="animate-pulse text-body-sm text-muted">{locale === "id" ? "Memuat tagihan…" : "Loading bills…"}</p></Card>;
+  if (query.isError || !query.data) return <Card><p role="alert" className="text-body-sm text-danger">{locale === "id" ? "Tagihan belum dapat dimuat." : "Could not load bills."}</p><Button className="mt-3" variant="outline" onClick={() => void query.refetch()}>{locale === "id" ? "Coba lagi" : "Try again"}</Button></Card>;
   const bills: BusinessBill[] = query.data?.dataset.billsByWorkspace[workspaceId] ?? [];
+  if (bills.length === 0) return <EmptyState title={locale === "id" ? "Belum ada tagihan" : "No bills yet"} description={locale === "id" ? "Catat biaya usaha atau buat tagihan pembelian pertama." : "Record a business expense or create your first purchase bill."} action={<Button asChild><Link href={`/biz/${workspaceId}/purchases/new`}>{t(locale, "expenseNew")}</Link></Button>} />;
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  const openBills = bills.filter((bill) => amountRemaining(bill) > 0);
+  const overdueBills = openBills.filter((bill) => bill.dueDate < today);
+  const paidBills = bills.filter((bill) => amountRemaining(bill) <= 0);
+  const counts: Record<BusinessListFilter, number> = { all: bills.length, open: openBills.length, overdue: overdueBills.length, paid: paidBills.length };
+  const options = [
+    { value: "all", label: locale === "id" ? "Semua" : "All" },
+    { value: "open", label: locale === "id" ? "Belum dibayar" : "Unpaid" },
+    { value: "overdue", label: t(locale, "overdue") },
+    { value: "paid", label: t(locale, "paid") },
+  ] as const;
   async function payBill(bill: BusinessBill) {
     if (!query.data) return;
     const date = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
@@ -196,7 +247,22 @@ function BillList({ workspaceId }: { workspaceId: string }) {
     data.journalsByWorkspace[workspaceId] = [...(data.journalsByWorkspace[workspaceId] ?? []), postFromEvent({ kind: "bill_payment", id: `${bill.id}:payment:${crypto.randomUUID()}`, date, amountMinor })];
     try { await save.mutateAsync(data); setError(""); } catch { setError(locale === "id" ? "Pembayaran tagihan belum tersimpan." : "Could not save this bill payment."); }
   }
-  return <div className="grid gap-4"><Card padding="sm"><ul className="grid">{bills.length ? bills.map((bill) => <li key={bill.id} className="flex min-h-control-lg flex-wrap items-center justify-between gap-3 border-b border-line py-3 last:border-0"><span><span className="block font-title">{bill.contactName}</span><span className="text-caption text-muted">{t(locale, "dueDate")}: {formatLocalDate(bill.dueDate, "d MMM yyyy", locale)} · {bill.paidMinor >= bill.totalMinor ? t(locale, "paid") : t(locale, "payable")}</span></span><span className="tabular-nums"><Money amountMinor={amountRemaining(bill)} size="body-sm" /></span>{bill.paidMinor < bill.totalMinor && <Button size="sm" variant="outline" onClick={() => void payBill(bill)} loading={save.isPending}>{locale === "id" ? "Bayar" : "Pay"}</Button>}</li>) : <li className="p-3 text-body-sm text-muted">{t(locale, "noRecords")}</li>}</ul></Card>{error && <p role="alert" className="text-body-sm text-danger">{error}</p>}<Button asChild><Link href={`/biz/${workspaceId}/purchases/new`}>{t(locale, "expenseNew")}</Link></Button></div>;
+  const selected = filter === "all" ? bills : filter === "open" ? openBills : filter === "overdue" ? overdueBills : paidBills;
+  const matching = selected.filter((bill) => bill.contactName.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase())).toSorted((a, b) => a.dueDate.localeCompare(b.dueDate));
+  const groups = [
+    { key: "overdue", label: locale === "id" ? "Terlambat" : "Overdue", rows: matching.filter((bill) => bill.dueDate < today && amountRemaining(bill) > 0) },
+    { key: "upcoming", label: locale === "id" ? "Belum jatuh tempo" : "Not yet due", rows: matching.filter((bill) => bill.dueDate >= today && amountRemaining(bill) > 0) },
+    { key: "paid", label: locale === "id" ? "Lunas" : "Paid", rows: matching.filter((bill) => amountRemaining(bill) <= 0) },
+  ].filter((group) => group.rows.length > 0);
+  return <div className="grid gap-4">
+    <Input label={locale === "id" ? "Cari pemasok" : "Search suppliers"} value={search} onChange={(event) => setSearch(event.target.value)} />
+    <ListFilterChips label={locale === "id" ? "Filter tagihan" : "Bill filters"} selected={filter} options={options.map((option) => ({ ...option, count: counts[option.value] }))} onChange={setFilter} />
+    {matching.length === 0 ? <EmptyState title={locale === "id" ? "Tidak ada tagihan yang cocok" : "No matching bills"} description={locale === "id" ? "Coba kata kunci lain atau hapus filter." : "Try another search or clear the filter."} action={<Button variant="outline" onClick={() => { setSearch(""); setFilter("all"); }}>{locale === "id" ? "Hapus filter" : "Clear filters"}</Button>} /> : <ListGroups groups={groups.map(({ key, label, rows }) => ({ key, label, count: rows.length }))}>{(groupKey) => {
+      const group = groups.find((item) => item.key === groupKey);
+      return <ul className="biz-list-card">{group?.rows.map((bill) => <li key={bill.id} className="biz-bill-row"><EntityIcon kind="bill" /><span className="biz-list-row__main"><strong title={bill.contactName}>{bill.contactName}</strong><small>{locale === "id" ? "Jatuh tempo" : "Due"} · {formatLocalDate(bill.dueDate, "d MMM yyyy", locale)}</small></span><span className="biz-list-row__amount"><strong><Money amountMinor={amountRemaining(bill)} size="body-sm" /></strong><StatusChip status={amountRemaining(bill) <= 0 ? "paid" : bill.dueDate < today ? "overdue" : "due"} /></span>{amountRemaining(bill) > 0 && <Button size="sm" variant="outline" onClick={() => void payBill(bill)} loading={save.isPending}>{locale === "id" ? "Bayar" : "Pay"}</Button>}</li>)}</ul>;
+    }}</ListGroups>}
+    {error && <p role="alert" className="text-body-sm text-danger">{error}</p>}
+  </div>;
 }
 
 function BusinessReports({ workspaceId, dataset }: { workspaceId: string; dataset: NonNullable<ReturnType<typeof useBusinessWorkspace>["data"]>["dataset"] }) {
@@ -556,7 +622,7 @@ export function BusinessFeaturePage({ workspaceId, slug }: { workspaceId: string
   if (path === "sales/quick") return <BusinessQuickForm workspaceId={workspaceId} kind="sale" />;
   if (path === "purchases/new") return <BusinessBillForm workspaceId={workspaceId} />;
   if (path === "expenses/new") return <BusinessQuickForm workspaceId={workspaceId} kind="expense" />;
-  if (path === "sales") return <Page><Section title={title} action={<Button asChild size="sm"><Link href={`/biz/${workspaceId}/sales/new`}>{t(locale, "salesNew")}</Link></Button>}><InvoiceList workspaceId={workspaceId} /></Section></Page>;
+  if (path === "sales") return <Page><Section title={title}><InvoiceList workspaceId={workspaceId} /></Section></Page>;
   if (path === "sales/recurring") return <Page><Section title={title}><Card><p className="text-body-sm text-muted">{locale === "id" ? "Faktur berulang termasuk prioritas P2." : "Recurring invoices are a P2 feature."}</p></Card></Section></Page>;
   if (path.startsWith("sales/")) return <Page><Section title={title}><InvoiceDetail workspaceId={workspaceId} invoiceId={path.split("/")[1] ?? ""} /></Section></Page>;
   if (path === "purchases") return <Page><Section title={title}><BillList workspaceId={workspaceId} /></Section></Page>;

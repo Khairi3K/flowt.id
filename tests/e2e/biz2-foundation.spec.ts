@@ -169,3 +169,90 @@ test("BIZ-2 Home presents new, running, and dense business data", async ({ page 
   await page.screenshot({ path: resolve(homeEvidence, "dense-id-390.png"), fullPage: true, animations: "disabled" });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
+
+test("BIZ-2 sales and purchases lists support search, counted filters, empty guidance, and payment", async ({ page }) => {
+  test.setTimeout(90_000);
+  const listEvidence = resolve("docs/design/biz2/after/step4");
+  await mkdir(listEvidence, { recursive: true });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Lewati" }).click();
+  await page.getByRole("button", { name: "Coba akun demo" }).click();
+  await page.goto("/biz/new");
+  await page.getByLabel("Nama usaha").fill("Kedai Purnama");
+  await page.getByRole("button", { name: "Lanjut" }).click();
+  await page.getByLabel("Freelancer").check();
+  await page.getByRole("button", { name: "Lanjut" }).click();
+  await page.getByRole("button", { name: "Lanjut" }).click();
+  await page.getByLabel("Saldo awal kas").fill("2.000.000");
+  await page.getByRole("button", { name: "Lanjut" }).click();
+  await page.getByRole("button", { name: "Buat ruang kerja" }).click();
+  await expect(page.getByRole("heading", { name: "Kedai Purnama" })).toBeVisible();
+  const workspaceHref = await page.getByRole("navigation", { name: /Navigasi utama bisnis|Business main navigation/ }).locator("a").first().getAttribute("href");
+  expect(workspaceHref).toMatch(/^\/biz\/[^/]+$/);
+
+  await page.goto(`${workspaceHref}/sales`);
+  await expect(page.getByRole("heading", { name: "Belum ada faktur" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Faktur baru" })).toBeVisible();
+  await page.screenshot({ path: resolve(listEvidence, "sales-empty-id-390.png"), fullPage: true, animations: "disabled" });
+
+  await page.goto(`${workspaceHref}/purchases`);
+  await expect(page.getByRole("heading", { name: "Belum ada tagihan" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Catat biaya" })).toBeVisible();
+  await page.screenshot({ path: resolve(listEvidence, "purchases-empty-id-390.png"), fullPage: true, animations: "disabled" });
+  await page.goto(`${workspaceHref}/settings`);
+  await page.getByRole("button", { name: "Muat data demo bisnis" }).click();
+  await expect(page.getByRole("status")).toHaveText("Data demo dimuat.");
+
+  await page.goto("/biz/biz-studio-lentera/sales");
+  await expect(page.getByRole("group", { name: "Filter faktur" }).getByRole("button", { name: /Terlambat/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Terlambat" })).toBeVisible();
+  await page.getByLabel("Cari pelanggan").fill("PT Ruang Karya");
+  await expect(page.getByText("PT Ruang Karya").first()).toBeVisible();
+  await page.getByRole("button", { name: /Terlambat/ }).click();
+  await expect(page.getByRole("button", { name: /Terlambat/ })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByText("PT Ruang Karya").first()).toBeVisible();
+  await page.getByLabel("Cari pelanggan").fill("tidak ditemukan");
+  await expect(page.getByRole("heading", { name: "Tidak ada faktur yang cocok" })).toBeVisible();
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+  await page.screenshot({ path: resolve(listEvidence, "sales-no-results-id-390.png"), fullPage: true, animations: "disabled" });
+  await page.getByRole("button", { name: "Hapus filter" }).click();
+  await expect(page.getByText(/Rp0\b/)).toHaveCount(0);
+  const salesAudit = await new AxeBuilder({ page }).analyze();
+  expect(salesAudit.violations.filter(({ impact }) => impact === "serious" || impact === "critical")).toEqual([]);
+  for (const viewport of [{ width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }]) {
+    await page.setViewportSize(viewport);
+    const dimensions = await page.evaluate(() => ({ width: window.innerWidth, scrollWidth: document.documentElement.scrollWidth }));
+    expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.width);
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    await page.screenshot({ path: resolve(listEvidence, `sales-running-id-${viewport.width}.png`), fullPage: true, animations: "disabled" });
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/biz/biz-studio-lentera/purchases");
+  await expect(page.getByRole("group", { name: "Filter tagihan" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Bayar" }).first()).toBeVisible();
+  await page.getByLabel("Cari pemasok").fill("Pemasok");
+  await expect(page.getByText(/Pemasok/).first()).toBeVisible();
+  const purchasesAudit = await new AxeBuilder({ page }).analyze();
+  expect(purchasesAudit.violations.filter(({ impact }) => impact === "serious" || impact === "critical")).toEqual([]);
+  for (const viewport of [{ width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }]) {
+    await page.setViewportSize(viewport);
+    const dimensions = await page.evaluate(() => ({ width: window.innerWidth, scrollWidth: document.documentElement.scrollWidth }));
+    expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.width);
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    await page.screenshot({ path: resolve(listEvidence, `purchases-running-id-${viewport.width}.png`), fullPage: true, animations: "disabled" });
+  }
+  const billRow = page.locator(".biz-bill-row").filter({ has: page.getByRole("button", { name: "Bayar" }) }).first();
+  const billName = await billRow.locator(".biz-list-row__main strong").innerText();
+  await billRow.getByRole("button", { name: "Bayar" }).click();
+  await expect(page.locator(".biz-bill-row").filter({ hasText: billName }).getByText("Lunas").first()).toBeVisible();
+
+  await page.evaluate(() => { document.cookie = "flowt-locale=en; path=/"; });
+  await page.goto("/biz/biz-studio-lentera/sales");
+  await expect(page.getByLabel("Search customers")).toBeVisible();
+  await page.screenshot({ path: resolve(listEvidence, "sales-running-en-390.png"), fullPage: true, animations: "disabled" });
+  await page.goto("/biz/biz-studio-lentera/purchases");
+  await expect(page.getByLabel("Search suppliers")).toBeVisible();
+  await page.screenshot({ path: resolve(listEvidence, "purchases-running-en-390.png"), fullPage: true, animations: "disabled" });
+});
