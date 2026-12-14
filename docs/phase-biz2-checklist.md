@@ -1,0 +1,35 @@
+Berikutnya: tahap 2 — bangun komponen Bisnis dan verifikasi tampilannya pada 360/390/768px.
+
+# Fase BIZ-2
+
+Checkpoint awal: `a1480ba` pada `feat/biz-ui`.
+
+## 1. Fondasi
+- [x] Token tipografi dan spasi, nav bersama, shell bisnis, AppBar, pemindah mode.
+- [x] Bukti 360/390/768/1280px dan tes fokus keyboard; cek layar Pribadi sebelum/sesudah.
+
+## 2. Komponen
+- [ ] StatusChip, Avatar, EntityIcon, KpiCard, AgingBar, baris daftar, checklist, report row, empty/loading state, composer dan chart.
+- [ ] Pratinjau komponen 360/390/768px.
+
+## 3. Beranda
+- [ ] Maksimal enam blok, kesimpulan saldo, tugas, piutang/tagihan, arus kas, aktivitas.
+- [ ] Baru/Berjalan/Padat, id/en, loading/galat.
+
+## 4. Penjualan dan Pembelian
+- [ ] Ringkasan, filter chip, pencarian, daftar dikelompokkan, empty state, aksi bayar yang ada.
+
+## 5. Composer
+- [ ] Penjualan tunai, biaya, faktur, pindah dana, setoran/prive memakai alur simpan yang sama.
+
+## 6. Laporan
+- [ ] Indeks dan detail laporan memakai angka headline, pembanding yang tersedia, grafik dan rincian.
+
+## 7. Layar lain
+- [ ] Kas/Bank, Bagan Akun, Jurnal, Kontak, Produk/Jasa, Periode/Pajak, Flowt AI, Menu/Tim/Pengaturan.
+
+## 8. Hapus kode lama dan verifikasi
+- [ ] Hapus komponen Bisnis lama yang tergantikan tanpa mengubah domain, model, repository atau perilaku simpan/hapus.
+- [ ] Screenshot sebelum/sesudah, prinsip, five-second, blur/grayscale, rubric, montage, slop register.
+- [ ] `typecheck`, `lint`, `test`, `build`, E2E lengkap, Axe, regresi Pribadi, `design:check`, brand sweep.
+- [ ] Perbarui `docs/progress.md` dan `docs/release-checklist.md`; commit akhir.

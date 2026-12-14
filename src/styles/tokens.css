@@ -135,6 +135,13 @@
   --type-caption-line: 16px;
   --type-caption-weight: 500;
 
+  --type-business-page-size: 28px;
+  --type-business-page-line: 34px;
+  --type-business-section-size: 18px;
+  --type-business-section-line: 24px;
+  --type-nav-size: 11px;
+  --type-nav-line: 14px;
+
   --control-sm: 44px;
   --control-md: 48px;
   --control-lg: 56px;
@@ -168,6 +175,9 @@
   --layout-focus-max: 760px;
   --layout-gutter: 16px;
   --layout-gutter-wide: 24px;
+  --layout-business-gutter: 20px;
+  --layout-business-gutter-narrow: 16px;
+  --layout-bottom-nav: 64px;
   --layout-section-gap: 24px;
   --layout-dialog-width: min(92vw, 32rem);
   --layout-dialog-height: 85dvh;
