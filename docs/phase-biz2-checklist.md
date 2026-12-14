@@ -1,4 +1,4 @@
-Berikutnya: tahap 5 — satukan composer penjualan tunai, biaya, faktur, pindah dana, dan setoran/prive.
+Berikutnya: tahap 6 — rombak indeks dan detail laporan.
 
 # Fase BIZ-2
 
@@ -22,7 +22,8 @@ Checkpoint awal: `a1480ba` pada `feat/biz-ui`.
 - Bukti: `docs/design/biz2/after/step4/`; E2E daftar 1/1 + empty legacy 1/1, Axe serious/critical 0, tanpa overflow 360/390/768.
 
 ## 5. Composer
-- [ ] Penjualan tunai, biaya, faktur, pindah dana, setoran/prive memakai alur simpan yang sama.
+- [x] Penjualan tunai, biaya, faktur, pindah dana, setoran/prive memakai alur simpan yang sama.
+- Bukti: `docs/design/biz2/after/step5/`; E2E composer 1/1 dan pindah dana legacy 1/1, Axe serious/critical 0, tanpa overflow 360/390/768.
 
 ## 6. Laporan
 - [ ] Indeks dan detail laporan memakai angka headline, pembanding yang tersedia, grafik dan rincian.

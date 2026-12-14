@@ -12,7 +12,7 @@ import { SelectField } from "@/components/ui/select-field";
 import { DateField } from "@/components/ui/date-field";
 import { ModelPicker } from "@/features/assistant/components/model-picker";
 import { Money } from "@/components/patterns/money";
-import { BusinessBillForm, BusinessInvoiceForm, BusinessQuickForm } from "@/features/business/components/business-forms";
+import { BusinessAmountInput, BusinessBillForm, BusinessInvoiceForm, BusinessQuickForm } from "@/features/business/components/business-forms";
 import { EmptyState, EntityIcon, StatusChip } from "./business-ui";
 import { useBusinessWorkspace, useClearBusinessData, useConfirmBusinessMoveDraft, useCreateBusinessMoveDraft, useLoadBusinessDemo, useRecordOwnerFlow, useSaveBusinessDataset } from "@/data/repositories/business-hooks";
 import { useRepositoryData } from "@/data/repositories/hooks";
@@ -165,6 +165,7 @@ function InvoiceDetail({ workspaceId, invoiceId }: { workspaceId: string; invoic
   const save = useSaveBusinessDataset();
   const [paymentInput, setPaymentInput] = useState("");
   const [error, setError] = useState("");
+  const [statusMessage, setStatusMessage] = useState("");
   if (!query.data) return <Card><p className="text-body-sm text-muted">{t(locale, "noRecords")}</p></Card>;
   const invoice = (query.data.dataset.invoicesByWorkspace[workspaceId] ?? []).find((item) => item.id === invoiceId);
   if (!invoice) return <Card><p className="text-body-sm text-muted">{t(locale, "noRecords")}</p></Card>;
@@ -183,7 +184,7 @@ function InvoiceDetail({ workspaceId, invoiceId }: { workspaceId: string; invoic
     invoices[index] = sentInvoice;
     data.journalsByWorkspace[workspaceId] = [...(data.journalsByWorkspace[workspaceId] ?? []), postFromEvent({ kind: "sales_invoice", id: `${invoiceId}:posted`, date: row.issueDate, amountMinor: row.totalMinor })];
     data.invoicesByWorkspace[workspaceId] = invoices;
-    try { await save.mutateAsync(data); } catch { setError(locale === "id" ? "Faktur belum dapat diterbitkan." : "Could not issue this invoice."); }
+    try { await save.mutateAsync(data); setError(""); setStatusMessage(locale === "id" ? "Faktur berhasil diterbitkan." : "Invoice issued."); } catch { setStatusMessage(""); setError(locale === "id" ? "Faktur belum dapat diterbitkan." : "Could not issue this invoice."); }
   }
 
   async function applyInvoicePayment() {
@@ -205,12 +206,13 @@ function InvoiceDetail({ workspaceId, invoiceId }: { workspaceId: string; invoic
       await save.mutateAsync(data);
       setPaymentInput("");
       setError("");
-    } catch { setError(locale === "id" ? "Pembayaran melebihi sisa faktur." : "Payment exceeds the open invoice balance."); }
+      setStatusMessage(locale === "id" ? "Pembayaran faktur berhasil dicatat." : "Invoice payment recorded.");
+    } catch { setStatusMessage(""); setError(locale === "id" ? "Pembayaran melebihi sisa faktur." : "Payment exceeds the open invoice balance."); }
   }
 
   return <div className="grid gap-4"><Card className="grid gap-3"><p className="text-body-sm text-muted">{t(locale, "contact")}</p><h2 className="text-h2 font-h2">{invoice.contactName}</h2><p>{t(locale, statusKey(status))}</p><p className="text-title font-title tabular-nums"><Money amountMinor={invoice.totalMinor} size="title" /></p><p className="text-body-sm text-muted">{t(locale, "receivable")}: <Money amountMinor={remaining} size="body-sm" /> · {t(locale, "dueDate")}: {formatLocalDate(invoice.dueDate, "d MMM yyyy", locale)}</p>
-    {invoice.sent === false ? <Button onClick={() => void sendInvoice()} loading={save.isPending}>{locale === "id" ? "Terbitkan faktur" : "Issue invoice"}</Button> : <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end"><Input label={t(locale, "amount")} inputMode="numeric" value={paymentInput} onChange={(event) => setPaymentInput(event.target.value)} /><Button variant="outline" onClick={() => void applyInvoicePayment()} loading={save.isPending}>{t(locale, "paymentNew")}</Button></div>}
-    {error && <p role="alert" className="text-body-sm text-danger">{error}</p>}
+    {invoice.sent === false ? <Button onClick={() => void sendInvoice()} loading={save.isPending}>{locale === "id" ? "Terbitkan faktur" : "Issue invoice"}</Button> : <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end"><BusinessAmountInput locale={locale} value={paymentInput} onChange={(value) => { setPaymentInput(value); setStatusMessage(""); }} /><Button variant="outline" onClick={() => void applyInvoicePayment()} loading={save.isPending}>{t(locale, "paymentNew")}</Button></div>}
+    {statusMessage && <p role="status" className="text-body-sm text-success">{statusMessage}</p>}{error && <p role="alert" className="text-body-sm text-danger">{error}</p>}
     </Card><Card><details><summary className="min-h-control-md cursor-pointer font-title">{locale === "id" ? "Detail akuntansi" : "Accounting details"}</summary><p className="mt-3 text-body-sm text-muted">{locale === "id" ? "Jurnal terbentuk saat faktur diterbitkan." : "The journal is posted when the invoice is issued."}</p></details></Card></div>;
 }
 
@@ -561,7 +563,7 @@ function BusinessOwnerFlow({ workspaceId }: { workspaceId: string }) {
       setError(locale === "id" ? "Arus belum berhasil dicatat di kedua workspace." : "The owner flow could not be saved in both workspaces.");
     }
   }
-  return <div className="grid gap-4"><Card><p className="text-body-sm text-muted">{locale === "id" ? "Setoran modal dan prive ditautkan ke akun Pribadi dan jurnal bisnis. Keduanya tidak dihitung sebagai pemasukan atau biaya." : "Contributions and withdrawals link a Personal account with a business journal. Neither is counted as income or expense."}</p><form className="mt-4 grid gap-4" onSubmit={(event) => void submit(event)}><fieldset className="grid gap-2 sm:grid-cols-2"><legend className="mb-2 text-body-sm font-title">{t(locale, "ownerFlow")}</legend>{(["contribution", "withdrawal"] as const).map((value) => <label key={value} className="flex min-h-control-md items-center gap-2 rounded-control border border-line px-3"><input type="radio" name="owner-flow" value={value} checked={direction === value} onChange={() => setDirection(value)} />{t(locale, value === "contribution" ? "ownerContribution" : "ownerWithdrawal")}</label>)}</fieldset><SelectField label={t(locale, "personalAccount")} required value={accountId} onChange={(event) => setAccountId(event.target.value)}><option value="">{locale === "id" ? "Pilih akun" : "Select an account"}</option>{accounts.map((account) => <option key={account.id} value={account.id}>{account.name}</option>)}</SelectField><Input label={t(locale, "amount")} inputMode="numeric" value={amount} onChange={(event) => setAmount(event.target.value)} />{error && <p role="alert" className="text-body-sm text-danger">{error}</p>}{status && <p role="status" className="text-body-sm text-success">{status}</p>}<Button type="submit" loading={record.isPending}>{t(locale, "recordOwnerFlow")}</Button></form></Card></div>;
+  return <Page width="focus" className="biz-composer-page"><Card className="biz-composer-card"><p className="text-body-sm text-muted">{locale === "id" ? "Setoran modal dan prive ditautkan ke akun Pribadi dan jurnal bisnis. Keduanya tidak dihitung sebagai pemasukan atau biaya." : "Contributions and withdrawals link a Personal account with a business journal. Neither is counted as income or expense."}</p><form className="mt-4 grid gap-4" onSubmit={(event) => void submit(event)}><fieldset className="grid gap-2 sm:grid-cols-2"><legend className="mb-2 text-body-sm font-title">{t(locale, "ownerFlow")}</legend>{(["contribution", "withdrawal"] as const).map((value) => <label key={value} className="flex min-h-control-md items-center gap-2 rounded-control border border-line px-3"><input type="radio" name="owner-flow" value={value} checked={direction === value} onChange={() => setDirection(value)} />{t(locale, value === "contribution" ? "ownerContribution" : "ownerWithdrawal")}</label>)}</fieldset><SelectField label={t(locale, "personalAccount")} required value={accountId} onChange={(event) => setAccountId(event.target.value)}><option value="">{locale === "id" ? "Pilih akun" : "Select an account"}</option>{accounts.map((account) => <option key={account.id} value={account.id}>{account.name}</option>)}</SelectField><BusinessAmountInput locale={locale} value={amount} onChange={setAmount} />{error && <p role="alert" className="text-body-sm text-danger">{error}</p>}{status && <p role="status" className="text-body-sm text-success">{status}</p>}<Button type="submit" loading={record.isPending}>{t(locale, "recordOwnerFlow")}</Button></form></Card></Page>;
 }
 
 function BusinessMovePage({ workspaceId, dataset }: { workspaceId: string; dataset: NonNullable<ReturnType<typeof useBusinessWorkspace>["data"]>["dataset"] }) {
@@ -581,10 +583,10 @@ function BusinessMovePage({ workspaceId, dataset }: { workspaceId: string; datas
     try { await confirmDraft.mutateAsync({ workspaceId, draftId }); setMessage(t(locale, "moveDraftConfirmed")); setError(""); }
     catch { setError(locale === "id" ? "Draf belum dapat dikonfirmasi." : "Could not confirm this draft."); }
   }
-  return <div className="grid gap-4"><Card><p className="text-body-sm text-muted">{locale === "id" ? "Pilih transaksi IDR Pribadi. Salinan bisnis menjadi draf dan perlu konfirmasi; transaksi sumber ditandai agar tidak dihitung dua kali." : "Choose a Personal IDR transaction. The business copy stays a draft until confirmed; the source is marked to avoid double counting."}</p><ul className="mt-3 grid">{rows.length ? rows.toReversed().slice(0, 20).map((transaction) => <li key={transaction.id} className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-3 last:border-0"><span className="min-w-0"><span className="block truncate font-title">{transaction.merchant || (locale === "id" ? "Transaksi tanpa nama" : "Unnamed transaction")}</span><span className="text-caption text-muted">{formatLocalDate(transaction.date, "d MMM yyyy", locale)} · {t(locale, transaction.type === "income" ? "sales" : "expenseNew")}</span></span><span className="tabular-nums"><Money amountMinor={transaction.amountMinor} size="body-sm" /></span><Button size="sm" variant="outline" onClick={() => void move(transaction.id)} loading={createDraft.isPending}>{t(locale, "createMoveDraft")}</Button></li>) : <li className="py-3 text-body-sm text-muted">{t(locale, "noRecords")}</li>}</ul></Card>
+  return <Page className="grid gap-4"><Card><p className="text-body-sm text-muted">{locale === "id" ? "Pilih transaksi IDR Pribadi. Salinan bisnis menjadi draf dan perlu konfirmasi; transaksi sumber ditandai agar tidak dihitung dua kali." : "Choose a Personal IDR transaction. The business copy stays a draft until confirmed; the source is marked to avoid double counting."}</p><ul className="mt-3 grid">{rows.length ? rows.toReversed().slice(0, 20).map((transaction) => <li key={transaction.id} className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-3 last:border-0"><span className="min-w-0"><span className="block truncate font-title">{transaction.merchant || (locale === "id" ? "Transaksi tanpa nama" : "Unnamed transaction")}</span><span className="text-caption text-muted">{formatLocalDate(transaction.date, "d MMM yyyy", locale)} · {t(locale, transaction.type === "income" ? "sales" : "expenseNew")}</span></span><span className="tabular-nums"><Money amountMinor={transaction.amountMinor} size="body-sm" /></span><Button size="sm" variant="outline" onClick={() => void move(transaction.id)} loading={createDraft.isPending}>{t(locale, "createMoveDraft")}</Button></li>) : <li className="py-3 text-body-sm text-muted">{t(locale, "noRecords")}</li>}</ul></Card>
     {drafts.length > 0 && <Card><h2 className="font-title">{locale === "id" ? "Draf pindahan" : "Move drafts"}</h2><ul className="mt-2 grid">{drafts.toReversed().map((draft) => <li key={draft.id} className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-3 last:border-0"><span><span className="block font-title">{draft.merchant}</span><span className="text-caption text-muted">{formatLocalDate(draft.date, "d MMM yyyy", locale)} · {draft.sourceAccountName} · {t(locale, draft.status === "draft" ? "draft" : "confirmed")}</span></span><span className="tabular-nums"><Money amountMinor={draft.amountMinor} size="body-sm" /></span>{draft.status === "draft" && <Button size="sm" onClick={() => void confirm(draft.id)} loading={confirmDraft.isPending}>{t(locale, "confirmMove")}</Button>}</li>)}</ul></Card>}
     {error && <p role="alert" className="text-body-sm text-danger">{error}</p>}{message && <p role="status" className="text-body-sm text-success">{message}</p>}
-  </div>;
+  </Page>;
 }
 
 function BusinessMoreLinks({ workspaceId, accounting, locale }: { workspaceId: string; accounting: boolean; locale: "id" | "en" }) {
@@ -607,7 +609,7 @@ export function BusinessFeaturePage({ workspaceId, slug }: { workspaceId: string
   const workspace = query.data?.workspace;
   const path = slug.join("/");
   const titles: Record<string, BusinessMessageKey> = {
-    more: "quickActions", sales: "sales", "sales/new": "salesNew", "sales/quick": "quickSale", purchases: "purchases", "owner-flow": "ownerFlow", move: "moveTransaction",
+    more: "quickActions", sales: "sales", "sales/new": "salesNew", "sales/quick": "quickSale", expenses: "expenseNew", "expenses/new": "expenseNew", purchases: "purchases", "owner-flow": "ownerFlow", move: "moveTransaction",
     "purchases/new": "expenseNew", cash: "cashBank", contacts: "contacts", items: "items", reports: "reports",
     "accounting/journal": "journal", "accounting/journal/new": "journal", "accounting/coa": "chartOfAccounts", "accounting/periods": "periods", tax: "tax", ai: "assistant", "ai/review": "actionNeeded", team: "team", settings: "settings", plan: "plan",
     "reports/profit-loss": "reportProfit", "reports/position": "reportPosition", "reports/cash-flow": "reportCash", "reports/receivable-aging": "reportReceivable", "reports/payable-aging": "reportPayable", "reports/expenses": "reportExpenses",
@@ -641,8 +643,8 @@ export function BusinessFeaturePage({ workspaceId, slug }: { workspaceId: string
   if (path === "tax") return <Page><Section title={title}><BusinessTax workspaceName={workspace.name} /></Section></Page>;
   if (path === "ai" || path === "ai/review") return <Page><Section title={title}><BusinessAssistant workspaceId={workspaceId} dataset={data} /></Section></Page>;
   if (path === "team") return <Page><Section title={title}><BusinessTeam /></Section></Page>;
-  if (path === "owner-flow") return <Page><Section title={title}><BusinessOwnerFlow workspaceId={workspaceId} /></Section></Page>;
-  if (path === "move") return <Page><Section title={title}><BusinessMovePage workspaceId={workspaceId} dataset={data} /></Section></Page>;
+  if (path === "owner-flow") return <BusinessOwnerFlow workspaceId={workspaceId} />;
+  if (path === "move") return <BusinessMovePage workspaceId={workspaceId} dataset={data} />;
 
   return <Page className="grid gap-5"><h1 className="text-h1 font-h1">{title}</h1><Card><p className="text-body-sm text-muted">{t(locale, "setupHint")}</p><p className="mt-3 text-caption text-muted">{workspace.name} · {workspace.profile.mode === "simple" ? t(locale, "simpleMode") : t(locale, "accountingMode")}</p></Card></Page>;
 }

@@ -6,7 +6,7 @@
 | R2 | Fixed | CTA faktur ganda di header/ujung daftar dihapus; pembuatan tersedia dari sheet tambah dan empty state kontekstual. | 39d831d | `after/step4/sales-empty-id-390.png`; E2E alur kosong. |
 | R3 | Fixed | Filter faktur dan tagihan memakai chip dengan hitungan Semua/Belum dibayar/Terlambat/Lunas. | 39d831d | `after/step4/sales-running-id-390.png`; filter dan pencarian E2E. |
 | R4 | Fixed | Daftar kosong menjelaskan langkah awal dan menyediakan tindakan yang sesuai. | 39d831d | `after/step4/sales-empty-id-390.png`, `purchases-empty-id-390.png`; E2E. |
-| R5 | Todo | Composer belum menjadi fokus layar dan money input belum memformat langsung. | — | Audit composer menyusul. |
+| R5 | Fixed | Composer memakai lebar fokus, AppBar tunggal, input uang format langsung, dan CTA penuh. | tahap 5 | `after/step5/`; E2E memeriksa 360/390/768 dan id/en. |
 | R6 | Todo | Indeks laporan berupa teks ringkasan tanpa grafik. | — | Audit route laporan menyusul. |
 | R7 | Fixed | Nav kini memakai tinggi 64px ditambah safe area, ruang konten bawah, dan label tambah terpisah 6px dari tombol. | BIZ-2 tahap 1 | `after/step1/personal-home-390.png`; tes mengukur kotak glyph/label dan gutter. |
 | R8 | Fixed | Shell Home tidak mengulang AppBar; nama usaha dan hero saldo menjadi satu susunan. | 6a9ea8a | `after/step3/running-id-390.png`; 360/768/1280 juga dicek. |
@@ -27,6 +27,6 @@
 | P6 | Fixed | Garis pemasukan memakai hijau, arus keluar abu-abu, dan status piutang memakai warna semantik tersendiri. | 6a9ea8a | `after/step3/running-id-390.png`; design token check lulus. |
 | P7 | Fixed | Faktur dan tagihan dikelompokkan menurut Terlambat/Belum jatuh tempo/Lunas. | 39d831d | `after/step4/sales-running-id-390.png`; `after/step4/purchases-running-id-390.png`. |
 | P8 | Fixed | State usaha baru mengarahkan ke catat penjualan pertama. | 6a9ea8a | `after/step3/new-id-390.png`; E2E menguji akses sheet tambah. |
-| P9 | Todo | Lima tugas utama perlu mudah diselesaikan dari ponsel. | — | E2E alur menyusul. |
-| P10 | Todo | Form perlu format langsung dan konfirmasi simpan spesifik. | — | E2E alur menyusul. |
+| P9 | Fixed | Penjualan tunai, faktur dan pembayaran, biaya, tagihan/pembayaran, pindah dana, dan setoran/prive dapat diselesaikan dari composer ponsel. | tahap 5 | `after/step5/`; E2E menjalankan alur simpan faktur, bayar, biaya, owner flow, dan pindah dana. |
+| P10 | Fixed | Input nominal dikelompokkan langsung; penerbitan dan pembayaran faktur memberi konfirmasi spesifik. | tahap 5 | `after/step5/`; E2E mengecek pemformatan dan role=status pasca-simpan. |
 | P11 | Fixed | Jarak seksi mengikuti token dan pengisi statis di antara isi utama dihapus. | 6a9ea8a | Capture Home 360/390/768/1280px; `design:check` lulus. |

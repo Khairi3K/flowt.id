@@ -269,6 +269,8 @@ test("F7 links an owner contribution to Personal and Business without counting i
 });
 
 test("F11 moves a Personal transaction into a confirmed Business journal once", async ({ page }) => {
+  const moveEvidence = resolve("docs/design/biz2/after/step5");
+  await mkdir(moveEvidence, { recursive: true });
   await loginDemo(page);
   const id = await createWorkspace(page, "Usaha Pindahan");
   await page.setViewportSize({ width: 390, height: 844 });
@@ -277,7 +279,7 @@ test("F11 moves a Personal transaction into a confirmed Business journal once", 
   expect(audit.violations.filter(({ impact }) => impact === "critical" || impact === "serious")).toEqual([]);
   await page.getByRole("button", { name: "Pindahkan sebagai draf" }).first().click();
   await expect(page.getByRole("status")).toHaveText("Draf pindahan dibuat.");
-  await page.screenshot({ path: resolve(evidence, "move-draft-390.png"), animations: "disabled" });
+  await page.screenshot({ path: resolve(moveEvidence, "move-draft-390.png"), animations: "disabled" });
   await page.getByRole("button", { name: "Konfirmasi ke jurnal bisnis" }).click();
   await expect(page.getByRole("status")).toHaveText("Transaksi masuk ke jurnal bisnis.");
   const { personal, business } = await page.evaluate(() => ({
@@ -289,7 +291,7 @@ test("F11 moves a Personal transaction into a confirmed Business journal once", 
   expect(movedSource.movedToWorkspaceId).toBe(id);
   expect(moveDraft.status).toBe("confirmed");
   expect(business.journalsByWorkspace[id].filter((item: { sourceEvent: string }) => item.sourceEvent === "moved_personal_transaction")).toHaveLength(1);
-  await page.screenshot({ path: resolve(evidence, "move-confirmed-390.png"), animations: "disabled" });
+  await page.screenshot({ path: resolve(moveEvidence, "move-confirmed-390.png"), animations: "disabled" });
 });
 
 test("Contacts, products, cash accounts, chart of accounts, and reversal are usable", async ({ page }) => {

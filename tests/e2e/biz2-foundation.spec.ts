@@ -256,3 +256,121 @@ test("BIZ-2 sales and purchases lists support search, counted filters, empty gui
   await expect(page.getByLabel("Search suppliers")).toBeVisible();
   await page.screenshot({ path: resolve(listEvidence, "purchases-running-en-390.png"), fullPage: true, animations: "disabled" });
 });
+
+test("BIZ-2 composers share formatted money input and specific save outcomes", async ({ page }) => {
+  test.setTimeout(90_000);
+  const composerEvidence = resolve("docs/design/biz2/after/step5");
+  await mkdir(composerEvidence, { recursive: true });
+  await page.clock.install({ time: new Date("2026-12-14T04:00:00.000Z") });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Lewati" }).click();
+  await page.getByRole("button", { name: "Coba akun demo" }).click();
+  await page.goto("/biz/new");
+  await page.getByLabel("Nama usaha").fill("Kedai Purnama");
+  await page.getByRole("button", { name: "Lanjut" }).click();
+  await page.getByLabel("Freelancer").check();
+  await page.getByRole("button", { name: "Lanjut" }).click();
+  await page.getByRole("button", { name: "Lanjut" }).click();
+  await page.getByLabel("Saldo awal kas").fill("2.000.000");
+  await page.getByRole("button", { name: "Lanjut" }).click();
+  await page.getByRole("button", { name: "Buat ruang kerja" }).click();
+  await expect(page.getByRole("heading", { name: "Kedai Purnama" })).toBeVisible();
+  const workspaceHref = await page.getByRole("navigation", { name: /Navigasi utama bisnis|Business main navigation/ }).locator("a").first().getAttribute("href");
+  expect(workspaceHref).toMatch(/^\/biz\/[^/]+$/);
+  if (!workspaceHref) throw new Error("Business overview link is missing.");
+  await page.goto(`${workspaceHref}/settings`);
+  await page.getByRole("button", { name: "Muat data demo bisnis" }).click();
+  await expect(page.getByRole("status")).toHaveText("Data demo dimuat.");
+
+  const screens = [
+    { path: "sales/quick", name: "Penjualan tunai", file: "cash-sale", configure: async () => { await page.getByLabel("Nominal").fill("125000"); } },
+    { path: "sales/new", name: "Faktur baru", file: "invoice", configure: async () => { await page.getByLabel("Pelanggan atau pemasok").fill("Klien Composer"); await page.getByLabel("Nominal").fill("850000"); } },
+    { path: "expenses/new", name: "Catat biaya", file: "expense", configure: async () => { await page.getByLabel("Nominal").fill("245000"); } },
+    { path: "purchases/new", name: "Catat biaya", file: "purchase-bill", configure: async () => { await page.getByLabel("Pelanggan atau pemasok").fill("Pemasok Composer"); await page.getByLabel("Nominal").fill("350000"); } },
+    { path: "owner-flow", name: "Setoran modal / prive", file: "owner-flow", configure: async () => { await page.getByLabel("Akun Pribadi").click(); await page.getByRole("option").first().click(); await page.getByLabel("Nominal").fill("175000"); } },
+    { path: "move", name: "Pindah transaksi", file: "move", configure: async () => {} },
+  ];
+  for (const screen of screens) {
+    for (const viewport of [{ width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }]) {
+      await page.setViewportSize(viewport);
+      await page.goto(`${workspaceHref}/${screen.path}`);
+      await expect(page.getByRole("heading", { name: screen.name })).toBeVisible();
+      await expect(page.getByRole("heading", { name: screen.name, exact: true })).toHaveCount(1);
+      await expect(page.locator("h1")).toHaveCount(1);
+      if (viewport.width === 390) {
+        await screen.configure();
+        if (screen.path !== "move") await expect(page.getByLabel("Nominal")).toHaveValue(/\d{1,3}\.\d{3}/);
+        const audit = await new AxeBuilder({ page }).analyze();
+        expect(audit.violations.filter(({ impact }) => impact === "serious" || impact === "critical")).toEqual([]);
+      }
+      const dimensions = await page.evaluate(() => ({ width: window.innerWidth, scrollWidth: document.documentElement.scrollWidth }));
+      expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.width);
+      await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+      await page.screenshot({ path: resolve(composerEvidence, `${screen.file}-${viewport.width}.png`), fullPage: true, animations: "disabled" });
+    }
+  }
+
+  await page.evaluate(() => { document.cookie = "flowt-locale=en; path=/"; });
+  const englishScreens = [
+    { path: "sales/quick", name: "Cash sale", file: "cash-sale-en", configure: async () => { await page.getByLabel("Amount").fill("125000"); } },
+    { path: "sales/new", name: "New invoice", file: "invoice-en", configure: async () => { await page.getByLabel("Customer or supplier").fill("English customer"); await page.getByLabel("Amount").fill("850000"); } },
+    { path: "expenses/new", name: "Record expense", file: "expense-en", configure: async () => { await page.getByLabel("Amount").fill("245000"); } },
+    { path: "purchases/new", name: "Record expense", file: "purchase-bill-en", configure: async () => { await page.getByLabel("Customer or supplier").fill("English supplier"); await page.getByLabel("Amount").fill("350000"); } },
+    { path: "owner-flow", name: "Owner contribution / withdrawal", file: "owner-flow-en", configure: async () => { await page.getByLabel("Personal account").click(); await page.getByRole("option").first().click(); await page.getByLabel("Amount").fill("175000"); } },
+    { path: "move", name: "Move a transaction", file: "move-en", configure: async () => {} },
+  ];
+  for (const screen of englishScreens) {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${workspaceHref}/${screen.path}`);
+    await expect(page.getByRole("heading", { name: screen.name, exact: true })).toHaveCount(1);
+    await screen.configure();
+    if (screen.path !== "move") await expect(page.getByLabel("Amount")).toHaveValue(/\d{1,3}\.\d{3}/);
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    await page.screenshot({ path: resolve(composerEvidence, `${screen.file}-390.png`), fullPage: true, animations: "disabled" });
+  }
+  await page.evaluate(() => { document.cookie = "flowt-locale=id; path=/"; });
+
+  await page.goto(`${workspaceHref}/sales/quick`);
+  await page.getByLabel("Nominal").fill("125000");
+  await expect(page.getByLabel("Nominal")).toHaveValue("125.000");
+  await page.getByRole("button", { name: "Simpan", exact: true }).click();
+  await expect(page).toHaveURL(workspaceHref);
+  await expect(page.getByText("Rp125.000").first()).toBeVisible();
+
+  await page.goto(`${workspaceHref}/sales/new`);
+  await page.getByLabel("Pelanggan atau pemasok").fill("Klien Composer");
+  await page.getByLabel("Nominal").fill("850000");
+  await expect(page.getByLabel("Nominal")).toHaveValue("850.000");
+  await page.getByRole("button", { name: "Simpan", exact: true }).click();
+  await page.getByRole("link", { name: /Klien Composer/ }).click();
+  await page.getByRole("button", { name: "Terbitkan faktur" }).click();
+  await expect(page.getByRole("status")).toHaveText("Faktur berhasil diterbitkan.");
+  await page.getByLabel("Nominal").fill("150000");
+  await expect(page.getByLabel("Nominal")).toHaveValue("150.000");
+  await page.getByRole("button", { name: "Terima pembayaran" }).click();
+  await expect(page.getByRole("status")).toHaveText("Pembayaran faktur berhasil dicatat.");
+
+  await page.goto(`${workspaceHref}/expenses/new`);
+  await page.getByLabel("Nominal").fill("245000");
+  await page.getByRole("button", { name: "Simpan", exact: true }).click();
+  await expect(page).toHaveURL(workspaceHref);
+  await expect(page.getByText("Rp245.000").first()).toBeVisible();
+
+  await page.goto(`${workspaceHref}/purchases/new`);
+  await page.getByLabel("Pelanggan atau pemasok").fill("Pemasok Composer");
+  await page.getByLabel("Nominal").fill("350000");
+  await expect(page.getByLabel("Nominal")).toHaveValue("350.000");
+  await page.getByRole("button", { name: "Simpan", exact: true }).click();
+  const composerBill = page.locator(".biz-bill-row").filter({ hasText: "Pemasok Composer" });
+  await composerBill.getByRole("button", { name: "Bayar" }).click();
+  await expect(composerBill.getByText("Lunas")).toBeVisible();
+
+  await page.goto(`${workspaceHref}/owner-flow`);
+  await page.getByLabel("Akun Pribadi").click();
+  await page.getByRole("option").first().click();
+  await page.getByLabel("Nominal").fill("175000");
+  await expect(page.getByLabel("Nominal")).toHaveValue("175.000");
+  await page.getByRole("button", { name: "Catat arus pemilik" }).click();
+  await expect(page.getByRole("status")).toHaveText("Arus pemilik tersimpan di kedua workspace.");
+});

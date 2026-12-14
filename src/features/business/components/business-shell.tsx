@@ -82,7 +82,7 @@ export function BusinessShell({ children }: { children: React.ReactNode }) {
   }));
   const slug = pathname.split("/").slice(3).join("/");
   const appBarTitle: Partial<Record<string, BusinessMessageKey>> = {
-    "sales/quick": "quickSale", "sales/new": "salesNew", "purchases/new": "expenseNew", "accounting/journal/new": "journal",
+    "sales/quick": "quickSale", "sales/new": "salesNew", "purchases/new": "expenseNew", "expenses/new": "expenseNew", "accounting/journal/new": "journal",
     cash: "cashBank", contacts: "contacts", items: "items", more: "more", "accounting/journal": "journal", "accounting/coa": "chartOfAccounts",
     "accounting/periods": "periods", tax: "tax", ai: "assistant", team: "team", settings: "settings", "owner-flow": "ownerFlow", move: "moveTransaction",
   };

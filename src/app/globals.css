@@ -584,6 +584,11 @@ body:has(.assistant-page--embedded) .side-nav,
 .biz-list-card { overflow: hidden; border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-surface); }
 .biz-list-card > li + li { border-top: 1px solid var(--color-line); }
 .biz-bill-row { display: flex; min-height: 64px; align-items: center; gap: 10px; padding: 10px 12px; }
+.biz-composer-page { gap: 12px; }
+.biz-composer-card { padding: 24px; }
+.biz-composer-card form > button { width: 100%; }
+.biz-amount-field { display: grid; gap: 6px; }
+.biz-amount-field__preview, .biz-composer-summary { min-height: 20px; color: var(--color-muted); font-size: var(--type-body-sm-size); font-variant-numeric: tabular-nums; }
 @media (min-width: 640px) { .biz-list-filters { grid-template-columns: repeat(4, minmax(0, max-content)); } }
 .biz-entity-icon, .biz-avatar { display: grid; width: 36px; height: 36px; flex: 0 0 36px; place-items: center; border: 1px solid var(--color-line); border-radius: var(--radius-control); background: var(--color-surface-muted); color: var(--color-primary); }
 .biz-avatar { border-radius: 50%; font-size: var(--type-caption-size); font-weight: 600; }
