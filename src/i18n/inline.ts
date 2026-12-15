@@ -2,6 +2,8 @@ import { en } from "./en";
 import { id } from "./id";
 
 const inlineEnglish: Record<string, string> = {
+  "Catat, cek, dan ringkas lewat obrolan.": "Track, review, and summarize through chat.",
+  "Ringkas pengeluaran": "Summarize spending",
   "Paket Flowt": "Flowt plans",
   "Lebih banyak ruang untuk mengelola uang": "More room to manage your money",
   "Pilih kapasitas yang sesuai dengan caramu memakai Flowt.": "Choose a plan that fits how you use Flowt.",

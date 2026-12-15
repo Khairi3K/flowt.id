@@ -21,9 +21,10 @@ ROWS = [
 ]
 
 PAGE_W = 1200
-OUTER, GAP = 48, 36
+OUTER, GAP = 48, 56
 COL_W = (PAGE_W - OUTER * 2 - GAP) // 2
 IMAGE_W = 520
+FEATURE_GAP = 64
 FONT_PATH = "C:/Windows/Fonts/arial.ttf"
 FONT_LABEL = ImageFont.truetype(FONT_PATH, 42)
 
@@ -46,7 +47,7 @@ for title, home_path, ai_path, feature_path in ROWS:
     home = fit_width(home)
     ai = fit_width(ai)
     feature = fit_width(feature)
-    right_height = ai.height + 12 + feature.height
+    right_height = ai.height + FEATURE_GAP + feature.height
     prepared.append((title, home, ai, feature, max(home.height, right_height)))
 
 HEADER_H = 40
@@ -63,7 +64,7 @@ for title, home, ai, feature, row_height in prepared:
     canvas.paste(home, (OUTER, y))
     right_x = OUTER + COL_W + GAP
     canvas.paste(ai, (right_x, y))
-    canvas.paste(feature, (right_x, y + ai.height + 12))
+    canvas.paste(feature, (right_x, y + ai.height + FEATURE_GAP))
     y += row_height + ROW_GAP
 
 OUTPUT.parent.mkdir(parents=True, exist_ok=True)
