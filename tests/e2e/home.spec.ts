@@ -117,6 +117,42 @@ test("Home bisa dikosongkan lalu diisi kembali dengan data demo", async ({ page 
   await expect(page.getByRole("heading", { name: "Halo, Dita" })).toBeVisible();
 });
 
+test("Home Pribadi demo Ninutt menampilkan satu rekening bersaldo Rp10 juta", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await loginDemo(page);
+  await page.evaluate(() => {
+    const data = JSON.parse(localStorage.getItem("flowt:data:v2") ?? "{}") as {
+      profile: { name: string };
+      accounts: Array<{ id: string; name: string; openingBalanceMinor: number }>;
+      transactions: Array<{ accountId: string; type: string; amountMinor: number; fromAccountId?: string; toAccountId?: string }>;
+      bills: Array<{ accountId: string }>;
+    };
+    const account = data.accounts.find(({ id }) => id === "acc-bca");
+    if (!account) throw new Error("Demo BCA account missing");
+    const transactions = data.transactions.filter((item) => item.type !== "transfer" && item.accountId === account.id);
+    const netTransactions = transactions.reduce((total, item) => total + (item.type === "income" ? item.amountMinor : -item.amountMinor), 0);
+    account.name = "Tabungan utama";
+    account.openingBalanceMinor = 10_000_000 - netTransactions;
+    data.accounts = [account];
+    data.transactions = transactions;
+    data.profile.name = "Ninutt";
+    data.bills = data.bills.filter(({ accountId }) => accountId === account.id);
+    localStorage.setItem("flowt:data:v2", JSON.stringify(data));
+    const auth = JSON.parse(localStorage.getItem("flowt:auth:v1") ?? "{}") as { profile?: { name: string }; session?: { user?: { name: string } } };
+    if (auth.profile) auth.profile.name = "Ninutt";
+    if (auth.session?.user) auth.session.user.name = "Ninutt";
+    localStorage.setItem("flowt:auth:v1", JSON.stringify(auth));
+  });
+  await page.reload();
+  await expect(page.getByRole("heading", { name: /Halo, Ninutt/ })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Akun" }).getByRole("link", { name: /Tabungan utama/ })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Total saldo" })).toContainText("Rp10.000.000");
+  await expect(page.getByRole("heading", { name: "Transaksi terbaru" })).toBeVisible();
+  const fullHeight = await page.evaluate(() => Math.ceil(document.documentElement.scrollHeight));
+  await page.setViewportSize({ width: 390, height: fullHeight });
+  await page.screenshot({ path: resolve("docs/design/screens/phase-05/home-ninutt-demo-390.png"), fullPage: true, animations: "disabled" });
+});
+
 test("Home menampilkan loading, error, dan respons tombol coba lagi", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
 
