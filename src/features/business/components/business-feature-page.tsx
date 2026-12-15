@@ -764,7 +764,8 @@ export function BusinessFeaturePage({ workspaceId, slug, createInitial = false }
     "accounting/journal": "journal", "accounting/journal/new": "journal", "accounting/coa": "chartOfAccounts", "accounting/periods": "periods", tax: "tax", ai: "assistant", "ai/review": "actionNeeded", team: "team", settings: "settings", plan: "plan",
     "reports/profit-loss": "reportProfit", "reports/position": "reportPosition", "reports/cash-flow": "reportCash", "reports/receivable-aging": "reportReceivable", "reports/payable-aging": "reportPayable", "reports/expenses": "reportExpenses",
   };
-  const title = t(locale, titles[path] ?? "more");
+  const titleKey = titles[path] ?? (path.startsWith("sales/") ? "sales" : path.startsWith("purchases/") ? "purchases" : path.startsWith("contacts/") ? "contacts" : "more");
+  const title = t(locale, titleKey);
   if (query.isPending) return <Page><Card aria-busy="true"><p className="animate-pulse text-body-sm text-muted">{locale === "id" ? "Memuat…" : "Loading…"}</p></Card></Page>;
   if (query.isError) return <Page><Card><p role="alert" className="text-body-sm text-danger">{locale === "id" ? "Halaman belum dapat dimuat." : "Could not load this page."}</p><Button className="mt-3" variant="outline" onClick={() => void query.refetch()}>{locale === "id" ? "Coba lagi" : "Try again"}</Button></Card></Page>;
   if (!workspace || !data) return <Page><Card><h1 className="text-h1 font-h1">{t(locale, "noBusiness")}</h1><Button asChild className="mt-4"><Link href="/home">{t(locale, "backPersonal")}</Link></Button></Card></Page>;
@@ -776,13 +777,13 @@ export function BusinessFeaturePage({ workspaceId, slug, createInitial = false }
   if (path === "expenses/new") return <BusinessQuickForm workspaceId={workspaceId} kind="expense" />;
   if (path === "sales") return <Page><Section title={title}><div className="mb-3 flex justify-end"><LinkToSheetButton workspaceId={workspaceId} source="Penjualan" /></div><InvoiceList workspaceId={workspaceId} /></Section></Page>;
   if (path === "sales/recurring") return <Page><Section title={title}><Card><p className="text-body-sm text-muted">{locale === "id" ? "Faktur berulang termasuk prioritas P2." : "Recurring invoices are a P2 feature."}</p></Card></Section></Page>;
-  if (path.startsWith("sales/")) return <Page><Section title={title}><InvoiceDetail workspaceId={workspaceId} invoiceId={path.split("/")[1] ?? ""} /></Section></Page>;
+  if (path.startsWith("sales/")) return <Page><Section title={title}><InvoiceDetail workspaceId={workspaceId} invoiceId={decodeURIComponent(path.slice("sales/".length))} /></Section></Page>;
   if (path === "purchases") return <Page><Section title={title}><div className="mb-3 flex justify-end"><LinkToSheetButton workspaceId={workspaceId} source="Pembelian" /></div><BillList workspaceId={workspaceId} /></Section></Page>;
   if (path === "settings") return <Page><Section><BusinessSettings workspaceId={workspaceId} /></Section></Page>;
   if (path === "cash") return <Page><Section><BusinessCashAndAccounts workspaceId={workspaceId} dataset={data} accounting={workspace.profile.mode === "accounting"} /></Section></Page>;
   if (path === "accounting/coa") return <Page><Section><div className="mb-3 flex justify-end"><LinkToSheetButton workspaceId={workspaceId} source="Bagan Akun" accountCount={data.accountsByWorkspace[workspaceId]?.length ?? 0} /></div><BusinessChartOfAccounts workspaceId={workspaceId} dataset={data} /></Section></Page>;
   if (path === "contacts") return <Page><Section><BusinessContacts workspaceId={workspaceId} dataset={data} createInitial={createInitial} /></Section></Page>;
-  if (path.startsWith("contacts/")) return <Page><Section title={t(locale, "contacts")}><BusinessContactDetail workspaceId={workspaceId} dataset={data} contactId={path.slice("contacts/".length)} /></Section></Page>;
+  if (path.startsWith("contacts/")) return <Page><Section title={t(locale, "contacts")}><BusinessContactDetail workspaceId={workspaceId} dataset={data} contactId={decodeURIComponent(path.slice("contacts/".length))} /></Section></Page>;
   if (path === "items") return <Page><Section><BusinessItems workspaceId={workspaceId} dataset={data} createInitial={createInitial} /></Section></Page>;
   if (path === "more") return <Page><Section title={title}><BusinessMoreLinks workspaceId={workspaceId} accounting={workspace.profile.mode === "accounting"} locale={locale} /></Section></Page>;
   if (path === "reports") return <Page><Section title={title} description={locale === "id" ? "Ringkasan usaha dari catatan yang terposting." : "Business summary from posted records."}><div className="mb-3 flex justify-end"><LinkToSheetButton workspaceId={workspaceId} source="Laporan" /></div><BusinessReports workspaceId={workspaceId} dataset={data} /></Section></Page>;

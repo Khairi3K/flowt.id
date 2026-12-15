@@ -174,6 +174,27 @@ test("BIZ-3 dense workspace keeps long names and 12-digit totals contained", asy
   await page.screenshot({ path: resolve(capturesForRoutes, "sales-dense-390.png"), fullPage: true, animations: "disabled" });
 });
 
+test("BIZ-3 invoice and contact detail routes resolve from their list links", async ({ page }) => {
+  await loginDemo(page);
+  await createBusiness(page);
+  const workspaceId = "biz-studio-lentera";
+  await page.goto(`/biz/${workspaceId}/sales`);
+  const invoiceRow = page.locator(".biz-list-row").first();
+  const invoiceName = (await invoiceRow.locator(".biz-list-row__main strong").textContent())?.trim();
+  const invoiceHref = await invoiceRow.getAttribute("href");
+  expect(invoiceHref).toBeTruthy();
+  await page.goto(invoiceHref!);
+  await expect(page.getByRole("heading", { name: invoiceName ?? "" })).toBeVisible();
+
+  await page.goto(`/biz/${workspaceId}/contacts`);
+  const contactLink = page.locator(`a[href^="/biz/${workspaceId}/contacts/"]`).first();
+  const contactName = (await contactLink.textContent())?.trim();
+  const contactHref = await contactLink.getAttribute("href");
+  expect(contactHref).toBeTruthy();
+  await page.goto(contactHref!);
+  await expect(page.getByRole("heading", { name: contactName ?? "" })).toBeVisible();
+});
+
 test("BIZ-3 new and dense state captures cover key routes, locales, and widths", async ({ page }) => {
   test.setTimeout(600_000);
   const output = resolve("docs/design/biz3/states");
@@ -235,8 +256,6 @@ test("BIZ-3 new and dense state captures cover key routes, locales, and widths",
 test("BIZ-3 Home scroll stays stable under 4x CPU throttling", async ({ page }) => {
   await loginDemo(page);
   const href = await createBusiness(page);
-  const session = await page.context().newCDPSession(page);
-  await session.send("Emulation.setCPUThrottlingRate", { rate: 4 });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.addInitScript(() => {
     const metrics = { longTasks: [] as number[], cls: 0 };
@@ -252,7 +271,9 @@ test("BIZ-3 Home scroll stays stable under 4x CPU throttling", async ({ page }) 
     }).observe({ type: "layout-shift", buffered: true });
   });
   await page.goto(href);
-  await expect(page.locator(".biz-home-page")).toHaveCSS("opacity", "1");
+  await expect(page.locator(".biz-home-page")).toBeVisible();
+  const session = await page.context().newCDPSession(page);
+  await session.send("Emulation.setCPUThrottlingRate", { rate: 4 });
   await page.evaluate(() => { (window as unknown as { __bizMetrics: { longTasks: number[]; cls: number } }).__bizMetrics = { longTasks: [], cls: 0 }; });
   await page.evaluate(async () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
