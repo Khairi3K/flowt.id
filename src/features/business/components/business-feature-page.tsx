@@ -333,7 +333,7 @@ function BusinessReports({ workspaceId, dataset }: { workspaceId: string; datase
 
 function ReportBars({ items, locale }: { items: { label: string; amount: number }[]; locale: "id" | "en" }) {
   const max = Math.max(1, ...items.map((item) => item.amount));
-  const accessibleLabel = items.length ? items.map((item) => `${item.label}: ${formatMoneyAccounting(item.amount)}`).join("; ") : locale === "id" ? "Belum ada data untuk grafik." : "No chart data available.";
+  const accessibleLabel = items.length ? items.map((item) => `${item.label}: ${formatMoneyAccounting(item.amount)}`).join("; ") : t(locale, "reportNoChartData");
   return <div className="biz-report-bars" role="img" aria-label={accessibleLabel}>
     {items.map((item) => <div className="biz-report-bars__row" key={item.label}><span>{item.label}</span><div className="biz-report-bars__track"><span style={{ width: `${Math.max(item.amount > 0 ? 2 : 0, item.amount / max * 100)}%` }} /></div><strong>{formatMoneyAccounting(item.amount)}</strong></div>)}
     <p className="text-caption text-muted">{locale === "id" ? "Nilai dalam IDR" : "Values in IDR"}</p>
