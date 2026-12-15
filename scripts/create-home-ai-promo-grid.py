@@ -7,36 +7,28 @@ ROOT = Path("docs/design")
 OUTPUT = ROOT / "promo/home-ai-individual-business.png"
 ROWS = [
     (
-        "Pribadi",
-        "Ninutt · satu rekening · saldo Rp10.000.000",
+        "Flowt for Individual",
         ROOT / "screens/phase-05/home-ninutt-demo-390.png",
-        "Home",
         ROOT / "screens/phase-11/assistant-ninutt-model-picker-390.png",
-        "Flowt AI · pilih model",
     ),
     (
-        "Bisnis",
-        "Kanca Karya · data demo",
+        "Flowt for Business",
         ROOT / "biz3/routes/home-demo-390.png",
-        "Home",
         ROOT / "biz3/routes/ai-demo-en-390.png",
-        "Flowt AI · pratinjau dengan persetujuan",
     ),
 ]
 
 PAGE_W = 1440
-OUTER, GAP = 72, 72
+OUTER, GAP = 48, 36
 COL_W = (PAGE_W - OUTER * 2 - GAP) // 2
-IMAGE_W = 430
+IMAGE_W = 520
 FONT_PATH = "C:/Windows/Fonts/arial.ttf"
-FONT_SMALL = ImageFont.truetype(FONT_PATH, 18)
-FONT_LABEL = ImageFont.truetype(FONT_PATH, 23)
-FONT_TITLE = ImageFont.truetype(FONT_PATH, 54)
+FONT_LABEL = ImageFont.truetype(FONT_PATH, 42)
 
 prepared = []
-for title, subtitle, home_path, home_label, ai_path, ai_label in ROWS:
+for title, home_path, ai_path in ROWS:
     cells = []
-    for label, path in ((home_label, home_path), (ai_label, ai_path)):
+    for path in (home_path, ai_path):
         if not path.exists():
             raise SystemExit(f"Missing screenshot: {path}")
         with Image.open(path) as opened:
@@ -44,28 +36,23 @@ for title, subtitle, home_path, home_label, ai_path, ai_label in ROWS:
             width = IMAGE_W
             height = round(image.height * width / image.width)
             image = image.resize((width, height), Image.Resampling.LANCZOS)
-            cells.append((label, image))
-    prepared.append((title, subtitle, cells, max(image.height for _, image in cells)))
+            cells.append(image)
+    prepared.append((title, cells, max(image.height for image in cells)))
 
-HEADER_H = 170
-ROW_HEAD = 100
-ROW_GAP = 100
-PAGE_H = HEADER_H + sum(ROW_HEAD + height + ROW_GAP for _, _, _, height in prepared) + OUTER
-canvas = Image.new("RGB", (PAGE_W, PAGE_H), "#f5f7f5")
+HEADER_H = 40
+ROW_HEAD = 72
+ROW_GAP = 54
+PAGE_H = HEADER_H + sum(ROW_HEAD + height + ROW_GAP for _, _, height in prepared) + OUTER
+canvas = Image.new("RGB", (PAGE_W, PAGE_H), "#ffffff")
 draw = ImageDraw.Draw(canvas)
-draw.text((OUTER, 44), "FLOWT  /  PRIBADI + BISNIS", fill="#14553d", font=FONT_SMALL)
-draw.text((OUTER, 74), "Home & Flowt AI", fill="#17392d", font=FONT_TITLE)
 
 y = HEADER_H
-for title, subtitle, cells, row_height in prepared:
-    draw.line((OUTER, y, PAGE_W - OUTER, y), fill="#cbd6cf", width=2)
-    draw.text((OUTER, y + 24), title, fill="#14553d", font=FONT_LABEL)
-    draw.text((OUTER + 210, y + 27), subtitle, fill="#53645a", font=FONT_SMALL)
+for title, cells, row_height in prepared:
+    draw.text((OUTER, y), title, fill="#14553d", font=FONT_LABEL)
     y += ROW_HEAD
-    for col, (label, image) in enumerate(cells):
+    for col, image in enumerate(cells):
         x = OUTER + col * (COL_W + GAP)
-        draw.text((x, y), label, fill="#17392d", font=FONT_LABEL)
-        canvas.paste(image, (x, y + 38))
+        canvas.paste(image, (x, y))
     y += row_height + ROW_GAP
 
 OUTPUT.parent.mkdir(parents=True, exist_ok=True)
