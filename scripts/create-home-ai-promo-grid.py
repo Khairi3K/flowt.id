@@ -8,15 +8,15 @@ OUTPUT = ROOT / "promo/home-ai-individual-business.png"
 ROWS = [
     (
         "Flowt for Individual",
-        ROOT / "screens/phase-05/home-ninutt-demo-390.png",
-        ROOT / "screens/phase-11/assistant-ninutt-model-picker-390.png",
-        (0, 844, 390, 1609),
+        ROOT / "screens/phase-05/home-ninutt-demo-en-390.png",
+        ROOT / "screens/phase-11/assistant-ninutt-model-picker-en-390.png",
+        ROOT / "screens/phase-08/expenses-ninutt-demo-en-390.png",
     ),
     (
         "Flowt for Business",
         ROOT / "biz3/routes/home-demo-390.png",
         ROOT / "biz3/routes/ai-demo-en-390.png",
-        (0, 1060, 390, 2162),
+        ROOT / "biz3/routes/reports-demo-en-390.png",
     ),
 ]
 
@@ -28,15 +28,16 @@ FONT_PATH = "C:/Windows/Fonts/arial.ttf"
 FONT_LABEL = ImageFont.truetype(FONT_PATH, 42)
 
 prepared = []
-for title, home_path, ai_path, feature_crop in ROWS:
-    for path in (home_path, ai_path):
+for title, home_path, ai_path, feature_path in ROWS:
+    for path in (home_path, ai_path, feature_path):
         if not path.exists():
             raise SystemExit(f"Missing screenshot: {path}")
     with Image.open(home_path) as opened:
         home = opened.convert("RGB")
-        feature = home.crop(feature_crop)
     with Image.open(ai_path) as opened:
         ai = opened.convert("RGB")
+    with Image.open(feature_path) as opened:
+        feature = opened.convert("RGB")
 
     def fit_width(image):
         height = round(image.height * IMAGE_W / image.width)
