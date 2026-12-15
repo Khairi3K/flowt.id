@@ -22,7 +22,7 @@ async function send(page: Page, text: string) {
 
 test("chat membuat draf, konfirmasi mencatat transaksi sekali dan saldo GoPay berubah", async ({ page }) => {
   await setup(page); const before = await data(page); const beforeBalance = before.accounts.find((a) => a.id === "acc-gopay")!.openingBalanceMinor + before.transactions.filter((tx) => tx.accountId === "acc-gopay").reduce((n, tx) => n + (tx.type === "income" ? tx.amountMinor : tx.type === "expense" ? -tx.amountMinor : 0), 0);
-  await page.goto("/assistant?testNoDelay=1"); await expect(page.getByRole("status")).toContainText("Flowt 4.5"); await send(page, "beli kopi 25rb pakai gopay");
+  await page.goto("/assistant?testNoDelay=1"); await expect(page.getByRole("button", { name: /Pilih model Flowt, saat ini Flowt 4\.5/ })).toBeVisible(); await send(page, "beli kopi 25rb pakai gopay");
   await expect(page.getByText("Draf transaksi")).toBeVisible(); await shot(page, "chat-draft-390.png"); await page.getByRole("button", { name: "Simpan", exact: true }).click();
   await expect(page.getByRole("link", { name: "Lihat transaksi" })).toBeVisible();
   const after = await data(page); const transaction = after.transactions.find((tx) => tx.source === "assistant")!;

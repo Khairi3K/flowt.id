@@ -2,6 +2,7 @@ import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { createDemoBusinessData } from "@/data/seed/business/demo";
 
 const root = resolve("docs/design/ux5/after");
 const sizes = [
@@ -89,6 +90,37 @@ test("UX-5 alert confirmation uses a full-width mobile sheet and centered deskto
     await expectOverlayBounds(page, ".flowt-alert-dialog", width);
     if (width === 390) await page.screenshot({ path: resolve(root, "390/delete-confirm.png") });
     await page.keyboard.press("Escape");
+  }
+});
+
+test("UX-5 route templates and robot placement cover Personal and Business surfaces", async ({ page }) => {
+  await loginDemo(page);
+  await page.evaluate((seed) => localStorage.setItem("flowt:biz:v1", JSON.stringify(seed)), createDemoBusinessData("2026-12-11"));
+  await page.setViewportSize({ width: 390, height: 844 });
+  const routes = [
+    ["/home", "T1"], ["/transactions", "T2"], ["/budget", "T3"],
+    ["/add", "T4"], ["/assistant", "T5"], ["/settings", "T6"],
+    ["/biz/biz-kopi-senja", "T1"], ["/biz/biz-kopi-senja/sales", "T2"],
+    ["/biz/biz-kopi-senja/reports/profit-loss", "T3"], ["/biz/biz-kopi-senja/sales/new", "T4"],
+    ["/biz/biz-kopi-senja/ai", "T5"], ["/biz/biz-kopi-senja/settings", "T6"],
+    ["/biz/biz-kopi-senja/expenses/new", "T4"], ["/biz/biz-kopi-senja/reports", "T3"],
+    ["/dev/home-preview", "T1"], ["/dev/transactions-preview", "T2"], ["/dev/expenses-preview", "T3"],
+    ["/biz/new", "T7"],
+  ] as const;
+  for (const [route, template] of routes) {
+    await page.goto(route);
+    const templateTarget = route.startsWith("/biz/") && route !== "/biz/new" ? page.locator("#biz-main") : page.locator("main").first();
+    await expect(templateTarget).toHaveAttribute("data-template", template);
+    const audit = await page.evaluate(() => ({
+      busts: document.querySelectorAll('[data-robot^="bust"]').length,
+      robotOutsideAsset: [...document.querySelectorAll("[data-robot]")].some((element) => !(element instanceof HTMLImageElement) || !element.src.includes("/brand/robot/")),
+      overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    }));
+    expect(audit.busts, `${route} has at most one bust robot`).toBeLessThanOrEqual(1);
+    expect(audit.robotOutsideAsset, `${route} uses only the supplied robot assets`).toBe(false);
+    expect(audit.overflow, `${route} has no horizontal page overflow`).toBe(false);
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(violations.filter(({ impact }) => impact === "critical" || impact === "serious"), `${route} axe critical/serious violations`).toEqual([]);
   }
 });
 
@@ -236,12 +268,14 @@ test("UX-5 continuation keeps shared flow lines edge-to-edge and the balance str
     }
 
     await page.goto("/assistant");
-    await expectPatternFits(page, ".assistant-header", ".assistant-header__pattern");
+    await expect(page.locator(".assistant-header")).toBeVisible();
+    const headerOverflow = await page.locator(".assistant-header").evaluate((header) => header.scrollWidth - header.clientWidth);
+    expect(headerOverflow, `Assistant header overflow di ${size.width}px`).toBeLessThanOrEqual(0);
     await page.screenshot({ path: resolve(directory, "assistant.png"), animations: "disabled" });
     if ([390, 1280].includes(size.width)) {
       await page.goto("/home");
-      await expectPatternFits(page, ".home-promo", ".home-promo__pattern");
-      await page.locator(".home-promo").screenshot({ path: resolve("docs/design/ux5/after-b", `home-promo-${size.width}.png`) });
+      await expect(page.locator(".ask-flowt-card")).toBeVisible();
+      await page.locator(".ask-flowt-card").screenshot({ path: resolve("docs/design/ux5/after-b", `home-flowt-ai-${size.width}.png`) });
       await page.goto("/premium");
       await expectPatternFits(page, ".premium-hero", '.premium-hero > svg[viewBox="0 0 720 360"]');
       await page.locator(".premium-hero").screenshot({ path: resolve("docs/design/ux5/after-b", `premium-hero-${size.width}.png`) });

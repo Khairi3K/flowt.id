@@ -151,8 +151,8 @@ export function ExpensesDashboard() {
   const noExpenses = Boolean(report && report.totalMinor === 0);
 
   return (
-    <main className="flowt-page flowt-page--wide lg:grid-cols-2">
-      <header className="grid gap-3 sm:grid-cols-2 sm:items-end lg:col-span-2">
+    <main className="flowt-page flowt-page--wide">
+      <header className="grid gap-3 sm:grid-cols-2 sm:items-end">
         <h1 className="sr-only">{localizedText("Pengeluaran" )}</h1>
         <section aria-label={localizedText("Periode pengeluaran")} className="w-full min-w-0 max-w-sm">
           <MonthSwitcher compact month={month} currentMonth={today.slice(0, 7)} onMonthChange={(nextMonth) => updateUrl("month", nextMonth)} />
@@ -172,7 +172,7 @@ export function ExpensesDashboard() {
       </header>
 
       {query.isPending && (
-        <section role="status" aria-label={localizedText("Memuat pengeluaran")} className="grid gap-4 lg:col-span-2">
+        <section role="status" aria-label={localizedText("Memuat pengeluaran")} className="grid gap-4">
           <Skeleton className="h-28 w-full rounded-card" />
           <Skeleton className="h-60 w-full rounded-card" />
           <Skeleton className="h-80 w-full rounded-card" />
@@ -180,7 +180,7 @@ export function ExpensesDashboard() {
       )}
 
       {query.isError && (
-        <Card role="alert" className="grid justify-items-center gap-3 text-center lg:col-span-2">
+        <Card role="alert" className="grid justify-items-center gap-3 text-center">
           <h2 className="text-title font-title text-ink">{localizedText("Pengeluaran belum bisa dimuat" )}</h2>
           <p className="text-body-sm text-muted">{localizedText("Coba muat ulang ringkasan pengeluaran." )}</p>
           <Button onClick={() => void query.refetch()}>{localizedText("Coba lagi" )}</Button>
@@ -188,7 +188,7 @@ export function ExpensesDashboard() {
       )}
 
       {report && !query.isPending && !query.isError && noExpenses && (
-        <Card className="grid justify-items-center gap-2 py-10 text-center lg:col-span-2">
+        <Card className="grid justify-items-center gap-2 py-10 text-center">
           <h2 className="text-title font-title text-ink">{localizedText("Belum ada pengeluaran" )}</h2>
           <p className="text-body-sm text-muted">{localizedText("Pengeluaran pada periode ini akan muncul di sini." )}</p>
           <Button asChild><Link href="/add">{localizedText("Tambah pengeluaran" )}</Link></Button>

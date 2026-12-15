@@ -88,18 +88,19 @@ export function BusinessShell({ children }: { children: React.ReactNode }) {
     "accounting/periods": "periods", tax: "tax", ai: "assistant", team: "team", settings: "settings", "owner-flow": "ownerFlow", move: "moveTransaction",
   };
   const isPrimaryTab = ["sales", "purchases", "reports"].includes(slug);
-  const hasAppBar = !isHome && !isPrimaryTab;
+  const isAssistant = slug === "ai";
+  const hasAppBar = !isHome && !isPrimaryTab && !isAssistant;
   const appBarLabel = t(locale, appBarTitle[slug] ?? (slug.startsWith("reports/") ? "reports" : slug.startsWith("sales/") ? "sales" : "more"));
   const goBack = () => window.history.length > 1 ? router.back() : router.push(`/biz/${activeWorkspace?.id ?? routeWorkspaceId}`);
   const logoutNow = () => void logout.mutateAsync().then(() => router.replace("/masuk"));
-  return <div className={`business-shell min-h-dvh bg-canvas${isComposer ? " business-shell--composer" : ""}`}>
+  return <div className={`business-shell min-h-dvh bg-canvas${isComposer ? " business-shell--composer" : ""}${isAssistant ? " business-shell--assistant" : ""}`}>
     <a href="#biz-main" className="skip-link">{locale === "id" ? "Lewati ke isi utama" : "Skip to main content"}</a>
     <div id="biz-main" tabIndex={-1} className="business-main min-h-dvh min-w-0">
       {isHome && <div className="biz-home-bar"><BrandSwitch mode="business" tone="light" businessId={activeWorkspace?.id} /><nav className="flex gap-1" aria-label={locale === "id" ? "Akun dan bantuan" : "Account and help"}><Link href="/help" aria-label={locale === "id" ? "Hubungi bantuan" : "Contact support"} className="biz-home-bar__action"><Headset size={20} aria-hidden="true" /></Link><Link href={`/biz/${activeWorkspace?.id}/settings`} aria-label={t(locale, "settings")} className="biz-home-bar__action"><Settings size={20} aria-hidden="true" /></Link><button type="button" aria-label={locale === "id" ? "Keluar dari akun" : "Sign out"} onClick={() => setLogoutOpen(true)} className="biz-home-bar__action"><LogOut size={20} aria-hidden="true" /></button></nav></div>}
       {hasAppBar && <header className="biz-appbar"><button type="button" aria-label={locale === "id" ? "Kembali" : "Back"} onClick={goBack} className="biz-appbar__back"><ArrowLeft size={22} aria-hidden="true" /></button><h1>{appBarLabel}</h1></header>}
       {children}
     </div>
-    {!isComposer && <BottomNav items={links} label={locale === "id" ? "Navigasi utama bisnis" : "Business main navigation"} addActions={addActions} />}
+    {!isComposer && !isAssistant && <BottomNav items={links} label={locale === "id" ? "Navigasi utama bisnis" : "Business main navigation"} addActions={addActions} />}
     <ResponsiveDialog open={logoutOpen} onOpenChange={setLogoutOpen} title={locale === "id" ? "Keluar dari Flowt?" : "Sign out of Flowt?"} description={locale === "id" ? "Sesi di perangkat ini akan ditutup. Data tetap tersimpan." : "This device session will end. Your data will remain saved."}><div className="grid grid-cols-2 gap-2"><Button variant="outline" onClick={() => setLogoutOpen(false)}>{locale === "id" ? "Batal" : "Cancel"}</Button><Button loading={logout.isPending} onClick={logoutNow}>{locale === "id" ? "Keluar" : "Sign out"}</Button></div></ResponsiveDialog>
     <span className="sr-only" aria-hidden="true">{activeWorkspace?.name}</span>
   </div>;

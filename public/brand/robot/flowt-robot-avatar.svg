@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Flowt AI">
+<defs>
+  <linearGradient id="head" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DDF0E5"/></linearGradient>
+  <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#CFE8DA"/></linearGradient>
+  <linearGradient id="pod" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27B27C"/><stop offset="1" stop-color="#0E7B52"/></linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A4A33"/><stop offset="1" stop-color="#042B1E"/></linearGradient>
+  <linearGradient id="coin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7C65A"/><stop offset="1" stop-color="#E9A12A"/></linearGradient>
+  <radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#053B28" stop-opacity="0.28"/><stop offset="1" stop-color="#053B28" stop-opacity="0"/></radialGradient>
+</defs>
+  <circle cx="120" cy="120" r="120" fill="#0B5A3C"/>
+  <g transform="translate(-120 -30) scale(1)">
+  <g transform="translate(120 40) scale(0.0)"></g>
+  </g>
+  <g transform="translate(120 128) scale(0.62) translate(-240 -170)">
+  
+  <!-- antenna -->
+  <path d="M240 98 V70" stroke="#0B6B47" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="240" cy="48" r="22" fill="url(#coin)"/>
+  <circle cx="240" cy="48" r="14" fill="none" stroke="#C98414" stroke-width="3"/>
+  <path d="M232 44 Q240 38 248 44" fill="none" stroke="#FFF1C9" stroke-width="3" stroke-linecap="round"/>
+  <!-- ear pods -->
+  <rect x="98" y="156" width="32" height="72" rx="16" fill="url(#pod)"/>
+  <rect x="350" y="156" width="32" height="72" rx="16" fill="url(#pod)"/>
+  <!-- head -->
+  <rect x="120" y="96" width="240" height="190" rx="64" fill="url(#head)" stroke="#B9D9C8" stroke-width="2"/>
+  <rect x="148" y="124" width="184" height="134" rx="44" fill="url(#screen)"/>
+  <rect x="192" y="164" width="24" height="42" rx="12" fill="#9BE8BF"/>
+    <rect x="264" y="164" width="24" height="42" rx="12" fill="#9BE8BF"/>
+  <path d="M212 226 Q240 252 268 226" fill="none" stroke="#9BE8BF" stroke-width="8" stroke-linecap="round"/>
+
+  </g>
+</svg>

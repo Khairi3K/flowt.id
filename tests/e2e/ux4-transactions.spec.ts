@@ -15,8 +15,8 @@ test("UX-4 removes the second transactions header and keeps the center add contr
   await page.goto("/home");
   const add = page.locator(".bottom-nav__add");
   await expect(add).toBeVisible();
-  await expect(add.locator(".bottom-nav__add-glyph")).toHaveCSS("width", "56px");
-  await expect(add.getByText("Tambah")).toBeVisible();
+  await expect(add.locator(".bottom-nav__add-glyph")).toHaveCSS("width", "48px");
+  await expect(add.getByText("Tambah")).toHaveCount(0);
   await mkdir(resolve("docs/design/ux4/evidence/390"), { recursive: true });
   await page.screenshot({ path: resolve("docs/design/ux4/evidence/390/home-navigation.png"), animations: "disabled" });
 });

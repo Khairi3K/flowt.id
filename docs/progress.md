@@ -288,3 +288,13 @@
 - E2E mencakup Axe pada layar yang berubah, regresi Pribadi, seluruh alur bisnis, dan matriks 38 route × 2 locale × 4 viewport; masing-masing putaran menghasilkan 304 screenshot. Peringatan PGlite saat prerender build tidak menggagalkan build; PGlite tidak terinisialisasi di konteks static generation.
 - Keputusan: enam screenshot feedback owner yang dirujuk brief tidak tersedia, jadi tidak diklaim sebagai bahan yang diperiksa. Bahasa antarmuka tetap mematuhi label "Muat data contoh" yang diwajibkan oleh BIZ-2 §6.10 dan AGENTS.md §7.
 - Checklist tahap 8 selesai di `docs/phase-biz2-checklist.md`; R18–R19 ditambahkan pada ledger temuan. Implementasi, tes, dan bukti utama tercatat pada commit `5c4b02b`; checkpoint dokumentasi ini menjadi commit penutup.
+
+## Sisipan UX-5 — layout, Flowt AI, robot, dan perbaikan onboarding (selesai; 2026-12-15)
+
+- Sistem kanvas/permukaan, bingkai 480px, dock mengambang, templat route, Home Pribadi/Bisnis, daftar/laporan satu kolom, empty state, onboarding T7, dan halaman Flowt AI baru selesai mengikuti feedback UX-5. Asset robot di `public/brand/robot/` dipakai tanpa perubahan; arah Home A dipilih dan dicatat di `docs/design/l2/decisions.md`.
+- Screenshot sebelum/sesudah lengkap untuk 40 route × 3 viewport × 2 locale × 2 fase. Contact sheet, perbandingan, paritas, grayscale, blur, rubric, template map, temuan L1–L10, dan catatan 5 detik ada di `docs/design/l2/`.
+- Sapuan browser mengunjungi semua route aplikasi dan 30 state Bisnis dalam `id/en` untuk sesi aktif dan kosong. Tidak ada `pageerror`, `console.error`, request gagal, atau respons HTTP error tak terduga; 404 token Shared View invalid adalah perilaku yang disengaja.
+- Akar banner onboarding adalah request sesi opsional yang membuat mutation lokal gagal. Progres kini hanya disimpan lokal sebelum sesi; sinkronisasi terjadi setelah daftar/login. Alur API lengkap mencapai Home.
+- Database PGlite `.data/flowt` memiliki WAL rusak (`invalid checkpoint record`). Data lama disimpan utuh di `.data/flowt-corrupt-wal-20261215` (1.112 file; 62.167.916 byte), database standar dimigrasikan ulang, dan inisialisasi Drizzle/PGlite ditunda sampai query pertama agar worker build tidak beradu membuka direktori.
+- Verifikasi akhir: typecheck, lint, `design:check`, unit 236/236, E2E 118 lulus/1 baseline capture UX-4 dilewati/0 gagal, API onboarding 200 sampai `/home`, dan build exit 0. Build tidak lagi mencatat error PGlite; tersisa peringatan eksperimental Node terkait `localStorage` saat prerender.
+- Screenshot owner `02-onboarding-error.png` tidak ditemukan; error direproduksi dengan simulasi HTTP 500 untuk endpoint sesi. Catatan lengkap ada di `docs/fix-onboarding-error.md`.

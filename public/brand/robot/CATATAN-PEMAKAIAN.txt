@@ -1,0 +1,17 @@
+Robot Flowt AI - catatan pemakaian
+
+File
+- flowt-robot-bust.svg / -960.png          : badan atas, ekspresi senyum (Home, kartu sambutan Flowt AI)
+- flowt-robot-bust-thinking.svg / -960.png : ekspresi berpikir (tiga titik), untuk saat AI memproses
+- flowt-robot-avatar.svg / -256.png        : kepala dalam lingkaran, untuk avatar pesan chat
+- flowt-robot-avatar-thinking.svg / -256.png: avatar saat mengetik/menunggu
+
+Aturan
+- Latar transparan. Terbaca di hijau tua dan di latar terang. Tidak perlu bingkai atau glow.
+- Pakai lewat <img src> atau komponen gambar. Jangan inline kedua SVG dalam satu halaman
+  (id gradien sama; aman bila isinya sama, tapi lebih rapi lewat <img>).
+- Ukuran: bust minimal 96px tinggi; avatar minimal 28px.
+- Jangan diubah warna, jangan ditambah efek bayangan/neon, jangan dijadikan maskot di semua layar.
+  Pakai di: kartu sambutan Home, empty state chat Flowt AI, avatar pesan AI, indikator "berpikir".
+- Warna: hijau tua #064E36 / #0B6B47, hijau menengah #27B27C-#0E7B52, mint #9BE8BF / #BFEFD5,
+  putih-mint #FFFFFF-#DDF0E5, aksen koin #F7C65A-#E9A12A (hanya pada antena).

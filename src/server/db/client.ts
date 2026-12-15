@@ -11,6 +11,7 @@ import { schema } from "./schema";
 type FlowtDatabase = ReturnType<typeof drizzlePglite<typeof schema>>;
 type DatabaseState = { db: FlowtDatabase; close?: () => Promise<void> };
 const globalDatabase = globalThis as typeof globalThis & { __flowtDatabase?: DatabaseState };
+let localDatabase: DatabaseState | undefined;
 
 function createDatabase(): DatabaseState {
   const connection = serverEnv.DATABASE_URL;
@@ -28,8 +29,26 @@ function createDatabase(): DatabaseState {
   return { db: drizzlePostgres(client, { schema }) as unknown as FlowtDatabase, close: () => client.end() };
 }
 
-const state = globalDatabase.__flowtDatabase ?? createDatabase();
-if (process.env.NODE_ENV !== "production") globalDatabase.__flowtDatabase = state;
+function getDatabaseState(): DatabaseState {
+  if (globalDatabase.__flowtDatabase) return globalDatabase.__flowtDatabase;
+  localDatabase ??= createDatabase();
+  if (process.env.NODE_ENV !== "production") globalDatabase.__flowtDatabase = localDatabase;
+  return localDatabase;
+}
 
-export const db = state.db;
-export const closeDatabase = state.close;
+// Route modules are loaded during `next build`. Defer opening the local database
+// until a request actually queries it, so parallel prerender workers do not race
+// to start the same PGlite data directory.
+export const db = new Proxy({} as FlowtDatabase, {
+  get(_target, property) {
+    if (property === "then") return undefined;
+    const database = getDatabaseState().db;
+    const value = Reflect.get(database, property, database) as unknown;
+    return typeof value === "function" ? value.bind(database) : value;
+  },
+});
+
+export async function closeDatabase() {
+  const state = globalDatabase.__flowtDatabase ?? localDatabase;
+  await state?.close?.();
+}
