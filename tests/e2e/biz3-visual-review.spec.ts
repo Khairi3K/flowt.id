@@ -14,7 +14,7 @@ async function loginDemo(page: Page) {
 
 async function createBusiness(page: Page, seedData = true) {
   await page.goto("/biz/new");
-  await page.getByLabel("Nama usaha").fill("Studio Review BIZ-3");
+  await page.getByLabel("Nama usaha").fill("Kanca Karya");
   await page.getByRole("button", { name: "Lanjut" }).click();
   await page.getByLabel("Jasa").check();
   await page.getByRole("button", { name: "Lanjut" }).click();
