@@ -40,3 +40,11 @@ UX-5 menyimpan progres onboarding secara lokal sebelum akun dibuat. Jalankan alu
 - [ ] Uji ekspor laporan, pembatasan role server, workspace ganda, dan pemulihan error repository sebelum membuka akses bisnis produksi.
 
 BIZ-2 merombak UI dan tidak mengubah model, repository, kontrak API, aturan pajak, atau efek simpan/hapus. Tim, undangan, dan paket yang saat ini berupa pratinjau tetap harus diberi implementasi server sebelum rilis.
+
+
+## Copilot lembar kerja Business ? BIZ-4
+
+- [ ] Ganti seluruh fixture dan atribut `data-copilot-mode="mock"` / `data-workbook-mode="mock"` sebelum rilis; atribut tersebut menandai perilaku lokal yang belum terhubung ke layanan.
+- [ ] Implementasikan dan audit autentikasi penyedia secara server-side; token tidak boleh masuk browser atau log.
+- [ ] Pastikan setiap penulisan workbook melalui diff, persetujuan per pengguna, idempotensi, konflik/locking, serta audit yang dapat ditelusuri.
+- [ ] Tinjau izin, retensi, minimisasi data, kuota paket, serta opsi ekspor .xlsx tanpa koneksi sebelum mengaktifkan integrasi.

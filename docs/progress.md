@@ -298,3 +298,13 @@
 - Database PGlite `.data/flowt` memiliki WAL rusak (`invalid checkpoint record`). Data lama disimpan utuh di `.data/flowt-corrupt-wal-20261215` (1.112 file; 62.167.916 byte), database standar dimigrasikan ulang, dan inisialisasi Drizzle/PGlite ditunda sampai query pertama agar worker build tidak beradu membuka direktori.
 - Verifikasi akhir: typecheck, lint, `design:check`, unit 236/236, E2E 118 lulus/1 baseline capture UX-4 dilewati/0 gagal, API onboarding 200 sampai `/home`, dan build exit 0. Build tidak lagi mencatat error PGlite; tersisa peringatan eksperimental Node terkait `localStorage` saat prerender.
 - Screenshot owner `02-onboarding-error.png` tidak ditemukan; error direproduksi dengan simulasi HTTP 500 untuk endpoint sesi. Catatan lengkap ada di `docs/fix-onboarding-error.md`.
+
+
+## Sisipan BIZ-4 ? Copilot lembar kerja (selesai; 2026-12-15)
+
+- Menghadirkan chat Flowt AI Business dengan onboarding workbook, sumber, AgentSteps, DiffCard, jawaban tabel, chip sumber, konflik, persetujuan tulis eksplisit, perlindungan sel terisi, dan undo. Pusat serta detail workbook/link memuat SheetPreview dan tautan dari laporan/Bagan Akun.
+- State fixture deterministik dan persisten lokal, tanpa integrasi provider, jaringan eksternal, perubahan repository finansial, skema database, kontrak API, atau perubahan domain. Galeri `/dev/copilot-states` tersedia hanya di development.
+- Bukti visual, motion, grayscale/blur, keputusan, temuan C1?C10, prinsip CP1?CP9, rubrik, checklist, dan uji lima detik dicatat di `docs/design/copilot/`. Rilis mencatat penggantian fixture dan audit provider sebagai pekerjaan sebelum integrasi.
+- Verifikasi: `pnpm typecheck`, `pnpm lint`, `pnpm test` (243/243), `pnpm build` (47 route), `pnpm design:check`, E2E BIZ-4 (3/3), dan regresi terpilih F13/BIZ-2 (3/3) lulus.
+- E2E gabungan dihentikan saat memasuki audit matriks lama 38 route ? 4 viewport ? 2 locale karena menulis ulang bukti screenshot BIZ-1 yang sudah berubah di working tree; tidak dihitung sebagai suite penuh. Tidak ada temuan aksesibilitas serious/critical pada state Copilot yang diuji.
+- Follow-up sebelum backend: putuskan provider/integrasi dan izin organisasi, token server-side, locking/konflik, pemetaan COA tahan perubahan, kuota paket, retensi audit, dan opsi ekspor .xlsx offline.
