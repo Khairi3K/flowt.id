@@ -1,4 +1,4 @@
-﻿# Checklist rilis Flowt AI
+# Checklist rilis Flowt AI
 
 ## Bahasa dan konten
 
@@ -29,7 +29,7 @@ UX-3 memakai adapter lokal. Tombol aktivasi Premium yang ada hanya untuk pratinj
 
 UX-5 mempertahankan adapter mock Flowt AI. Mode ini ditandai pada halaman lewat `data-ai-mode="mock"` untuk audit, tidak ditampilkan sebagai teks pada chat. Pastikan server Gemini dan alur persetujuan draf diverifikasi sebelum menyalakan AI untuk pengguna.
 
-UX-5 menyimpan progres onboarding secara lokal sebelum akun dibuat. Jalankan alur onboarding â†’ daftar â†’ Home saat verifikasi rilis; sinkronisasi profil dilakukan setelah sesi tersedia.
+UX-5 menyimpan progres onboarding secara lokal sebelum akun dibuat. Jalankan alur onboarding → daftar → Home saat verifikasi rilis; sinkronisasi profil dilakukan setelah sesi tersedia.
 
 ## Flowt Bisnis
 
@@ -49,6 +49,7 @@ BIZ-2 merombak UI dan tidak mengubah model, repository, kontrak API, aturan paja
 - [ ] Pastikan setiap penulisan workbook melalui diff, persetujuan per pengguna, idempotensi, konflik/locking, serta audit yang dapat ditelusuri.
 - [ ] Tinjau izin, retensi, minimisasi data, kuota paket, serta opsi ekspor .xlsx tanpa koneksi sebelum mengaktifkan integrasi.
 
+
 ## BIZ-3 Visual Business
 
-- [ ] Selesaikan state Padat, audit visual penuh Copilot, regresi screenshot Personal, bundle delta, montage/motion review; lihat `docs/phase-biz3-checklist.md`.
+- [ ] Selesaikan state Padat, audit visual penuh Copilot, regresi pixel Personal, ukuran bundle, dan matriks route/viewport/locale; lihat `docs/phase-biz3-checklist.md`.
