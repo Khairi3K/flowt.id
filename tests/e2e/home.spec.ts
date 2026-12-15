@@ -153,6 +153,39 @@ test("Home Pribadi demo Ninutt menampilkan satu rekening bersaldo Rp10 juta", as
   await page.screenshot({ path: resolve("docs/design/screens/phase-05/home-ninutt-demo-390.png"), fullPage: true, animations: "disabled" });
 });
 
+test("Flowt AI Pribadi menjawab dengan ringkasan data Ninutt", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await loginDemo(page);
+  await page.evaluate(() => {
+    const data = JSON.parse(localStorage.getItem("flowt:data:v2") ?? "{}") as {
+      profile: { name: string };
+      accounts: Array<{ id: string; openingBalanceMinor: number }>;
+      transactions: Array<{ accountId: string; type: string; amountMinor: number }>;
+      bills: Array<{ accountId: string }>;
+    };
+    const account = data.accounts.find(({ id }) => id === "acc-bca");
+    if (!account) throw new Error("Demo BCA account missing");
+    const transactions = data.transactions.filter((item) => item.type !== "transfer" && item.accountId === "acc-bca");
+    const net = transactions.reduce((sum, item) => sum + (item.type === "income" ? item.amountMinor : -item.amountMinor), 0);
+    account.openingBalanceMinor = 10_000_000 - net;
+    data.accounts = [account];
+    data.transactions = transactions;
+    data.bills = data.bills.filter(({ accountId }) => accountId === "acc-bca");
+    data.profile.name = "Ninutt";
+    localStorage.setItem("flowt:data:v2", JSON.stringify(data));
+    const auth = JSON.parse(localStorage.getItem("flowt:auth:v1") ?? "{}") as { profile?: { name: string }; session?: { user?: { name: string } } };
+    if (auth.profile) auth.profile.name = "Ninutt";
+    if (auth.session?.user) auth.session.user.name = "Ninutt";
+    localStorage.setItem("flowt:auth:v1", JSON.stringify(auth));
+  });
+  await page.goto("/assistant");
+  await page.getByLabel("Pesan untuk Flowt AI").fill("pengeluaran bulan ini");
+  await page.getByRole("button", { name: "Kirim pesan" }).click();
+  await expect(page.getByRole("heading", { name: "Ringkasan periode" })).toBeVisible();
+  await expect(page.getByRole("log")).toContainText("Arus kas bersih");
+  await page.screenshot({ path: resolve("docs/design/screens/phase-11/assistant-ninutt-demo-390.png"), animations: "disabled" });
+});
+
 test("Home menampilkan loading, error, dan respons tombol coba lagi", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
 
