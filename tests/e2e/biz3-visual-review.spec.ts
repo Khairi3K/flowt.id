@@ -159,6 +159,35 @@ test("BIZ-3 demo Home shows Kanca Karya with the full page and bottom dock", asy
   await page.screenshot({ path: resolve(capturesForRoutes, "home-demo-390.png"), fullPage: true, animations: "disabled" });
 });
 
+test("BIZ-3 captures a promotional English Flowt AI workbook preview", async ({ page }) => {
+  test.setTimeout(90_000);
+  const capturesForRoutes = resolve("docs/design/biz3/routes");
+  await mkdir(capturesForRoutes, { recursive: true });
+  await loginDemo(page);
+  const href = await createBusiness(page);
+  await page.context().addCookies([{ name: "flowt-locale", value: "en", url: "http://localhost:3010" }]);
+  await page.evaluate(() => {
+    const dataset = JSON.parse(localStorage.getItem("flowt:biz:v1") ?? "{}") as { workspaces?: Array<{ id: string; name: string; profile?: { name: string } }> };
+    const workspace = dataset.workspaces?.find(({ id }) => id === "biz-studio-lentera");
+    if (!workspace) throw new Error("Seeded business workspace missing");
+    workspace.name = "Kanca Karya";
+    if (workspace.profile) workspace.profile.name = "Kanca Karya";
+    localStorage.setItem("flowt:biz:v1", JSON.stringify(dataset));
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(href.replace("/biz/biz-studio-lentera", "/biz/biz-studio-lentera/ai"));
+  await page.getByRole("button", { name: /Connect a workbook/ }).first().click();
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await page.getByRole("button", { name: /Connect.*workbook/ }).last().click();
+  await page.getByRole("button", { name: "Done", exact: true }).click();
+  await page.getByRole("button", { name: "Fill budget actuals from journals", exact: true }).click();
+  await expect(page.getByRole("button", { name: /Apply \d+ empty cells/ })).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 1040 });
+  await page.screenshot({ path: resolve(capturesForRoutes, "ai-demo-en-390.png"), animations: "disabled" });
+});
+
 test("BIZ-3 dense workspace keeps long names and 12-digit totals contained", async ({ page }) => {
   const capturesForRoutes = resolve("docs/design/biz3/routes");
   await mkdir(capturesForRoutes, { recursive: true });
