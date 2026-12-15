@@ -50,7 +50,6 @@ export class ApiAuthClient implements AuthClient {
   }
   async completeOnboarding() {
     window.localStorage.setItem(ONBOARDING_STORAGE_KEY, "true");
-    if (await this.getSession()) await request("/api/profile/onboarding", { method: "POST", body: "{}" });
   }
   async requestPasswordReset(email: string) {
     await request<void>("/api/auth/request-password-reset", { method: "POST", body: JSON.stringify({ email, redirectTo: "/lupa-password" }) });
