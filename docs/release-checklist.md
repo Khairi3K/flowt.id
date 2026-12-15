@@ -27,6 +27,10 @@ Sebelum mengaktifkan Gemini atau Premium untuk pengguna:
 
 UX-3 memakai adapter lokal. Tombol aktivasi Premium yang ada hanya untuk pratinjau lokal; belum ada pembayaran atau entitlement server.
 
+UX-5 mempertahankan adapter mock Flowt AI. Mode ini ditandai pada halaman lewat `data-ai-mode="mock"` untuk audit, tidak ditampilkan sebagai teks pada chat. Pastikan server Gemini dan alur persetujuan draf diverifikasi sebelum menyalakan AI untuk pengguna.
+
+UX-5 menyimpan progres onboarding secara lokal sebelum akun dibuat. Jalankan alur onboarding → daftar → Home saat verifikasi rilis; sinkronisasi profil dilakukan setelah sesi tersedia.
+
 ## Flowt Bisnis
 
 - [ ] Sebelum rilis backend, ganti repository bisnis lokal dengan implementasi API dan tegakkan otorisasi workspace/role di server.
