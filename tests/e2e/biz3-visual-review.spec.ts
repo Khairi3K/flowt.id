@@ -132,6 +132,48 @@ test("BIZ-3 new workspace has an intentional empty graph and starter state", asy
   await page.screenshot({ path: resolve(capturesForRoutes, "home-new-390.png"), fullPage: true, animations: "disabled" });
 });
 
+test("BIZ-3 dense workspace keeps long names and 12-digit totals contained", async ({ page }) => {
+  const capturesForRoutes = resolve("docs/design/biz3/routes");
+  await mkdir(capturesForRoutes, { recursive: true });
+  await loginDemo(page);
+  await createBusiness(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const workspaceId = "biz-studio-lentera";
+  await page.evaluate((id) => {
+    const storageKey = "flowt:biz:v1";
+    const dataset = JSON.parse(localStorage.getItem(storageKey) ?? "{}") as Record<string, unknown>;
+    const workspaces = dataset.workspaces as Array<{ id: string; name: string; profile: { name: string } }>;
+    const workspace = workspaces.find((item) => item.id === id);
+    if (!workspace) throw new Error("Dense test workspace missing");
+    workspace.name = "Studio Lentera Usaha Dengan Nama Sangat Panjang Untuk Uji Tata Letak";
+    workspace.profile.name = workspace.name;
+    const invoicesByWorkspace = dataset.invoicesByWorkspace as Record<string, Array<Record<string, unknown>>>;
+    const invoices = invoicesByWorkspace[id] ?? [];
+    invoicesByWorkspace[id] = Array.from({ length: invoices.length * 10 }, (_, index) => {
+      const original = invoices[index % invoices.length] ?? {};
+      return { ...original, id: `dense-invoice-${index}`, contactName: `Pelanggan Uji Nama Panjang ${String(index).padStart(3, "0")} Studio Sentosa Mandiri`, totalMinor: 999_999_999_999, paidMinor: 0 };
+    });
+    const billsByWorkspace = dataset.billsByWorkspace as Record<string, Array<Record<string, unknown>>>;
+    const bills = billsByWorkspace[id] ?? [];
+    billsByWorkspace[id] = Array.from({ length: bills.length * 10 }, (_, index) => {
+      const original = bills[index % bills.length] ?? {};
+      return { ...original, id: `dense-bill-${index}`, contactName: `Pemasok Uji Nama Panjang ${String(index).padStart(3, "0")} Karya Nusantara Sentosa`, totalMinor: 999_999_999_999, paidMinor: 0 };
+    });
+    localStorage.setItem(storageKey, JSON.stringify(dataset));
+  }, workspaceId);
+  await page.goto(`/biz/${workspaceId}`);
+  await expect(page.getByRole("heading", { name: /Studio Lentera Usaha Dengan Nama/ })).toBeVisible();
+  await expect(page.locator(".biz-home-hero h1 span").first()).toHaveCSS("text-overflow", "ellipsis");
+  const homeAudit = await new AxeBuilder({ page }).analyze();
+  expect(homeAudit.violations.filter(({ impact }) => impact === "critical" || impact === "serious")).toEqual([]);
+  await page.screenshot({ path: resolve(capturesForRoutes, "home-dense-390.png"), fullPage: true, animations: "disabled" });
+  await page.goto(`/biz/${workspaceId}/sales`);
+  await expect(page.locator(".biz-list-row")).toHaveCount(50);
+  const listAudit = await new AxeBuilder({ page }).analyze();
+  expect(listAudit.violations.filter(({ impact }) => impact === "critical" || impact === "serious")).toEqual([]);
+  await page.screenshot({ path: resolve(capturesForRoutes, "sales-dense-390.png"), fullPage: true, animations: "disabled" });
+});
+
 test("BIZ-3 Home scroll stays stable under 4x CPU throttling", async ({ page }) => {
   await loginDemo(page);
   const href = await createBusiness(page);

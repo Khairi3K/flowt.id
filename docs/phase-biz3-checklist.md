@@ -1,4 +1,4 @@
-﻿Berikutnya: lengkapi state Padat, regresi screenshot Pribadi, bundle-size delta, serta montase/motion review.
+﻿Berikutnya: lengkapi matriks visual seluruh route, audit Copilot detail, dan ukuran bundle dibanding baseline.
 
 # Checklist BIZ-3
 
@@ -26,11 +26,12 @@
 
 ## Bukti dan verifikasi
 
-- [ ] Cakupan Padat dan screenshot regresi Pribadi belum lengkap; Berjalan memakai Studio Lentera.
+- [x] State Padat direkam (240 faktur, 120 tagihan, nama panjang, nominal 12 digit); capture Home dan Penjualan tersedia.
+- [ ] Screenshot Personal ada, tetapi baseline UX-5 berbeda konten/tanggal sehingga pixel parity belum dapat dinilai.
 - [x] Axe Home state Baru/Berjalan dan 8 route utama id/en tanpa critical/serious; reduced-motion Home, hide, scrub, scroll, keypad diuji.
 - [ ] Leak/radius/border lintas semua route dan ukuran belum diaudit.
-- [x] CPU 4× pada scroll Home: satu long task 99ms, CLS 0; tidak ada long task berulang >50ms.
+- [x] CPU 4× pada scroll Home: satu long task 108ms, CLS 0; tidak ada long task berulang >50ms.
 - [ ] Ukuran bundle belum dibandingkan dengan baseline sebelum perubahan.
-- [ ] Rubrik seluruh route belum ≥4; stiffness/slop notes ada, motion video, before/after, montage, dan uji 5 detik belum lengkap.
+- [ ] Rubrik seluruh route belum ≥4; stiffness/slop notes, frame motion, dan before/after montage tersedia; uji 5 detik belum dibuat.
 - [x] Typecheck, lint, unit, E2E BIZ-3/BIZ-4, build, `design:check`, dan replica-brand source sweep lulus.
-- [ ] Progress, release checklist, dan findings perlu pembaruan final setelah komit dokumentasi.
+- [x] Progress, release checklist, dan findings diperbarui dalam commit dokumentasi.

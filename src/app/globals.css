@@ -1115,6 +1115,8 @@ body:has(.business-shell[data-app="business"]) { background: var(--biz-outside);
 .business-shell[data-app="business"] .biz-home-hero h1 { margin-top: 4px; color: var(--biz-surface); font-size: 24px; line-height: 32px; }
 .business-shell[data-app="business"] .biz-home-hero__content > p:not(.biz-home-hero__eyebrow) { margin-top: 4px; color: rgb(255 255 255 / 72%); font-size: 13px; }
 .business-shell[data-app="business"] .biz-home-workspace-trigger { display: inline-flex; max-width: 100%; align-items: center; gap: 8px; color: inherit; }
+.business-shell[data-app="business"] .biz-home-name, .business-shell[data-app="business"] .biz-home-workspace-trigger > span { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.business-shell[data-app="business"] .biz-home-workspace-trigger { width: fit-content; }
 .business-shell[data-app="business"] .biz-home-workspace-trigger svg { flex: none; }
 .business-shell[data-app="business"] .biz-home-balance { position: relative; z-index: 1; margin: 0; padding: 16px; border-radius: var(--biz-radius-card); background: rgb(255 255 255 / 10%); }
 .business-shell[data-app="business"] .biz-home-balance__label { display: flex; align-items: center; justify-content: space-between; color: rgb(255 255 255 / 78%); font-size: 14px; }
@@ -1251,6 +1253,7 @@ body:has(.business-shell[data-app="business"]) { background: var(--biz-outside);
 .business-shell[data-app="business"] .biz-report-breakdown { border-top: 0; }
 .business-shell[data-app="business"] .biz-list-filter, .business-shell[data-app="business"] .biz-list-filter-group > button { border-color: transparent; border-radius: var(--biz-radius-pill); background: var(--biz-surface); box-shadow: var(--biz-shadow-card); }
 .business-shell[data-app="business"] .biz-list-filter[aria-pressed="true"], .business-shell[data-app="business"] .biz-list-filter-group > button[aria-pressed="true"] { border-color: transparent; background: var(--biz-deep); color: var(--biz-surface); }
+.business-shell[data-app="business"] .biz-list-filter[aria-pressed="true"] .biz-list-filter__count { color: var(--biz-surface); }
 .business-shell[data-app="business"] .biz-invoice-summary { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 8px; }
 .business-shell[data-app="business"] .biz-invoice-summary > div { display: grid; min-width: 0; align-content: start; gap: 8px; padding: 12px; border-radius: var(--biz-radius-control); background: var(--biz-mint-soft); }
 .business-shell[data-app="business"] .biz-invoice-summary span { color: var(--biz-muted); font-size: 11px; line-height: 15px; }
