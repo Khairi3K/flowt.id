@@ -357,13 +357,36 @@ test("Business expense form fits a 360px viewport", async ({ page }) => {
 test("BIZ routes are readable and responsive with evidence at key widths", async ({ page }) => {
   test.setTimeout(600_000);
   const coverage = resolve(process.env.BIZ1_CAPTURE_DIR ?? "docs/design/biz1/after/matrix");
+  const matrixState = process.env.BIZ3_MATRIX_STATE ?? "running";
   await mkdir(coverage, { recursive: true });
   await loginDemo(page);
   const id = await createWorkspace(page, "Studio Audit Tampilan");
-  await page.goto(`/biz/${id}/settings`);
-  await page.getByRole("button", { name: "Isi data awal" }).click();
-  await expect(page.getByRole("status")).toHaveText("Data awal dimuat.");
-  const demoId = "biz-studio-lentera";
+  if (matrixState !== "new") {
+    await page.goto(`/biz/${id}/settings`);
+    await page.getByRole("button", { name: "Isi data awal" }).click();
+    await expect(page.getByRole("status")).toHaveText("Data awal dimuat.");
+  }
+  const demoId = matrixState === "new" ? id : "biz-studio-lentera";
+  if (matrixState === "dense") {
+    await page.goto(`/biz/${demoId}`);
+    await page.evaluate((workspaceId) => {
+      const dataset = JSON.parse(localStorage.getItem("flowt:biz:v1") ?? "{}") as Record<string, unknown>;
+      const workspaces = dataset.workspaces as Array<{ id: string; name: string; profile: { name: string } }>;
+      const workspace = workspaces.find((item) => item.id === workspaceId);
+      if (!workspace) throw new Error("Dense matrix workspace missing");
+      workspace.name = "Studio Lentera Usaha Dengan Nama Sangat Panjang Untuk Uji Tata Letak";
+      workspace.profile.name = workspace.name;
+      for (const key of ["invoicesByWorkspace", "billsByWorkspace"] as const) {
+        const recordsByWorkspace = dataset[key] as Record<string, Array<Record<string, unknown>>>;
+        const records = recordsByWorkspace[workspaceId] ?? [];
+        recordsByWorkspace[workspaceId] = Array.from({ length: records.length * 10 }, (_, index) => {
+          const original = records[index % records.length] ?? {};
+          return { ...original, id: `matrix-${key}-${index}`, contactName: `Nama Mitra Panjang ${String(index).padStart(3, "0")} Sentosa Nusantara`, totalMinor: 999_999_999_999, paidMinor: 0 };
+        });
+      }
+      localStorage.setItem("flowt:biz:v1", JSON.stringify(dataset));
+    }, demoId);
+  }
   const routes = [
     ["new", "/biz/new"], ["home", `/biz/${demoId}`], ["sales", `/biz/${demoId}/sales`], ["invoice-new", `/biz/${demoId}/sales/new`],
     ["quick-sale", `/biz/${demoId}/sales/quick`], ["invoice-detail", `/biz/${demoId}/sales/${demoId}:overdue`], ["recurring", `/biz/${demoId}/sales/recurring`],
@@ -388,7 +411,7 @@ test("BIZ routes are readable and responsive with evidence at key widths", async
         await page.goto(path);
         await expect(name === "new" ? page.getByRole("main") : name.startsWith("assistant") ? page.locator(".biz-assistant-chat") : page.locator("#biz-main")).toBeVisible();
         await expect(page.getByRole("heading").first()).toBeVisible();
-        if (name === "journal" || name === "report-profit-loss") {
+        if (matrixState !== "new" && (name === "journal" || name === "report-profit-loss")) {
           await expect(page.getByText("sales_invoice", { exact: false })).toHaveCount(0);
           await expect(page.getByText(locale === "id" ? "Penjualan dengan faktur" : "Invoice sale").first()).toBeVisible();
         }

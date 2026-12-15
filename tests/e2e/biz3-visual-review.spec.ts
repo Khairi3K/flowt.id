@@ -174,6 +174,64 @@ test("BIZ-3 dense workspace keeps long names and 12-digit totals contained", asy
   await page.screenshot({ path: resolve(capturesForRoutes, "sales-dense-390.png"), fullPage: true, animations: "disabled" });
 });
 
+test("BIZ-3 new and dense state captures cover key routes, locales, and widths", async ({ page }) => {
+  test.setTimeout(600_000);
+  const output = resolve("docs/design/biz3/states");
+  const widths = [{ width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 1280, height: 800 }];
+  await mkdir(output, { recursive: true });
+  await loginDemo(page);
+
+  const newWorkspace = await createBusiness(page, false);
+  const newId = newWorkspace.split("/")[2] ?? "";
+  for (const locale of ["id", "en"] as const) {
+    await page.context().addCookies([{ name: "flowt-locale", value: locale, url: "http://localhost:3010" }]);
+    for (const viewport of widths) {
+      await page.setViewportSize(viewport);
+      for (const [name, suffix] of [["home", ""], ["sales", "/sales"], ["purchases", "/purchases"]] as const) {
+        await page.goto(`/biz/${newId}${suffix}`);
+        await expect(page.locator("#biz-main")).toBeVisible();
+        await page.screenshot({ path: resolve(output, `new/${locale}/${name}-${viewport.width}.png`), fullPage: true, animations: "disabled" });
+      }
+    }
+  }
+
+  await page.context().addCookies([{ name: "flowt-locale", value: "id", url: "http://localhost:3010" }]);
+  await page.goto("/home");
+  await createBusiness(page);
+  const workspaceId = "biz-studio-lentera";
+  await page.evaluate((id) => {
+    const dataset = JSON.parse(localStorage.getItem("flowt:biz:v1") ?? "{}") as Record<string, unknown>;
+    const workspaces = dataset.workspaces as Array<{ id: string; name: string; profile: { name: string } }>;
+    const workspace = workspaces.find((item) => item.id === id);
+    if (!workspace) throw new Error("Dense test workspace missing");
+    workspace.name = "Studio Lentera Usaha Dengan Nama Sangat Panjang Untuk Uji Tata Letak";
+    workspace.profile.name = workspace.name;
+    for (const key of ["invoicesByWorkspace", "billsByWorkspace"] as const) {
+      const records = (dataset[key] as Record<string, Array<Record<string, unknown>>>)[id] ?? [];
+      (dataset[key] as Record<string, Array<Record<string, unknown>>>)[id] = Array.from({ length: records.length * 10 }, (_, index) => {
+        const original = records[index % records.length] ?? {};
+        return { ...original, id: `matrix-${key}-${index}`, contactName: `Nama Mitra Panjang ${String(index).padStart(3, "0")} Sentosa Nusantara`, totalMinor: 999_999_999_999, paidMinor: 0 };
+      });
+    }
+    localStorage.setItem("flowt:biz:v1", JSON.stringify(dataset));
+  }, workspaceId);
+  for (const locale of ["id", "en"] as const) {
+    await page.context().addCookies([{ name: "flowt-locale", value: locale, url: "http://localhost:3010" }]);
+    for (const viewport of widths) {
+      await page.setViewportSize(viewport);
+      for (const [name, suffix] of [["home", ""], ["sales", "/sales"], ["purchases", "/purchases"]] as const) {
+        await page.goto(`/biz/${workspaceId}${suffix}`);
+        await expect(page.locator("#biz-main")).toBeVisible();
+        if (viewport.width === 390) {
+          const audit = await new AxeBuilder({ page }).analyze();
+          expect(audit.violations.filter(({ impact }) => impact === "critical" || impact === "serious")).toEqual([]);
+        }
+        await page.screenshot({ path: resolve(output, `dense/${locale}/${name}-${viewport.width}.png`), fullPage: true, animations: "disabled" });
+      }
+    }
+  }
+});
+
 test("BIZ-3 Home scroll stays stable under 4x CPU throttling", async ({ page }) => {
   await loginDemo(page);
   const href = await createBusiness(page);
