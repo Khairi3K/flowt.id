@@ -5,6 +5,7 @@
 | Home putaran 1 | Ya | Ya | Ya | Tidak | Tidak | Ya | Ya | Tidak | Ya | Tidak | Struktur awal; direvisi di putaran berikut. |
 | Home putaran 2 | Tidak | Tidak | Tidak | Tidak | Tidak | Tidak | Tidak | Tidak | Tidak | Tidak | Affordance dan dock perlu validasi browser. |
 | Home putaran 3 | Tidak | Tidak | Tidak | Tidak | Tidak | Tidak | Tidak | Tidak | Tidak | Tidak | Grafik keyboard, scrub, rentang, collapse, dan keypad diuji; dock opak. |
+| Home, state Baru | Tidak | Tidak | Tidak | Tidak | Tidak | Tidak | Tidak | Tidak | Tidak | Tidak | Placeholder grafik dan langkah awal; screenshot route dan Axe. |
 | Sales/Purchases | Tidak | Tidak | Tidak | Tidak | Tidak | Tidak | Tidak | Tidak | Tidak | Tidak | Layout list/chips; audit visual penuh belum dijalankan. |
 | Composer | Tidak | Tidak | Tidak | Tidak | Tidak | Tidak | Tidak | Tidak | Tidak | Tidak | Keypad disediakan; interaksi keypad E2E. |
 | Reports | Tidak | Tidak | Tidak | Tidak | Tidak | Tidak | Tidak | Tidak | Tidak | Tidak | Menggunakan komponen laporan yang ada; matriks route belum dijalankan. |

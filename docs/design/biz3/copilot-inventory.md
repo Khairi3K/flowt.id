@@ -2,15 +2,15 @@
 
 | Komponen | File | Layar/pemakaian | Status BIZ-3 |
 |---|---|---|---|
-| `BusinessCopilotChat` | `src/features/business/copilot/copilot-ui.tsx` | `/biz/[id]/ai`, chat, saran, tray, kartu jawaban | Menunggu perapian |
-| `SourceTray`, `SourcesSheet`, `ConnectSheet` | file yang sama | baki sumber dan alur sambungkan 4 langkah | Menunggu perapian |
-| `AgentSteps`, `DiffCard`, `SourceChip`, `TableAnswer` | file yang sama | chat | Menunggu perapian |
-| `LinkCard`, `MappingCard`, `AttentionCard` | file yang sama | chat dan alur tautkan | Menunggu perapian |
-| `SheetPreview` | file yang sama | dialog pratinjau workbook dan sel sumber | Menunggu perapian |
-| `LinkToSheetButton`, `LinkChip`, `CopilotHomeStatus`, `WorkbookSettings` | file yang sama | laporan/COA/penjualan/pembelian, Home, Pengaturan | Menunggu perapian |
-| `WorkbookCenter`, `WorkbookCard` | file yang sama | `/biz/[id]/workbooks` | Menunggu perapian |
-| `WorkbookLinkDetail` | file yang sama | `/biz/[id]/workbooks/link/[linkId]` | Menunggu perapian |
-| `WorkbookDetailPage`, `WorkbookDetailSheet` | file yang sama | `/biz/[id]/workbooks/[workbookId]`, sheet detail | Menunggu perapian |
-| `CopilotStatesGallery` | file yang sama | `/dev/copilot-states` | Menunggu perapian |
+| `BusinessCopilotChat` | `src/features/business/copilot/copilot-ui.tsx` | `/biz/[id]/ai`, chat, saran, tray, kartu jawaban | Token shell dan surface diterapkan; E2E BIZ-4 3/3; audit visual detail belum lengkap |
+| `SourceTray`, `SourcesSheet`, `ConnectSheet` | file yang sama | baki sumber dan alur sambungkan 4 langkah | Token radius/permukaan diterapkan; alur BIZ-4 lulus |
+| `AgentSteps`, `DiffCard`, `SourceChip`, `TableAnswer` | file yang sama | chat | Surface/status visual disatukan; persetujuan BIZ-4 lulus |
+| `LinkCard`, `MappingCard`, `AttentionCard` | file yang sama | chat dan alur tautkan | Surface/status visual disatukan; alur mapping BIZ-4 lulus |
+| `SheetPreview` | file yang sama | dialog pratinjau workbook dan sel sumber | Dialog/sheet memakai token scoped; preview BIZ-4 lulus |
+| `LinkToSheetButton`, `LinkChip`, `CopilotHomeStatus`, `WorkbookSettings` | file yang sama | laporan/COA/penjualan/pembelian, Home, Pengaturan | Status/link memakai token scoped; visual embed tiap route belum diaudit |
+| `WorkbookCenter`, `WorkbookCard` | file yang sama | `/biz/[id]/workbooks` | Frame/tile mengikuti token scoped; route capture dan Axe lulus |
+| `WorkbookLinkDetail` | file yang sama | `/biz/[id]/workbooks/link/[linkId]` | Token scoped diwariskan; belum ada capture khusus |
+| `WorkbookDetailPage`, `WorkbookDetailSheet` | file yang sama | `/biz/[id]/workbooks/[workbookId]`, sheet detail | Token scoped diwariskan; belum ada capture khusus |
+| `CopilotStatesGallery` | file yang sama | `/dev/copilot-states` | Gallery memakai token scoped; tes state BIZ-4 lulus, audit visual belum lengkap |
 
-Perilaku state dan persetujuan dilindungi oleh `fixtures.test.ts` dan `tests/e2e/biz4-copilot.spec.ts`.
+Perilaku state dan persetujuan dilindungi oleh `fixtures.test.ts` dan `tests/e2e/biz4-copilot.spec.ts` (3/3 lulus). Catatan â€œbelum diauditâ€ berarti bukti visual untuk semua state dan subroute Copilot masih perlu ditambah; perilaku BIZ-4 tidak berubah.

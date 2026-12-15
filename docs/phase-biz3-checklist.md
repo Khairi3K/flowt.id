@@ -1,31 +1,36 @@
-Berikutnya: bangun dan kritik putaran 1 Home Business pada 390px dan 1280px.
+﻿Berikutnya: lengkapi state Padat, regresi screenshot Pribadi, bundle-size delta, serta montase/motion review.
 
 # Checklist BIZ-3
 
 ## Dasar
 
-- [ ] Diagnosis dan keputusan dicatat; baseline Pribadi dipertahankan.
-- [ ] Inventaris BIZ-4 terisi; perilaku Copilot tetap sama.
-- [ ] Token Business terisolasi pada `[data-app="business"]` dan terdokumentasi.
+- [x] Diagnosis dan keputusan dicatat; aturan visual/token baru dibatasi ke `[data-app="business"]`.
+- [x] Inventaris BIZ-4 terisi; perilaku persetujuan/undo diuji (3/3).
+- [x] Token Business terisolasi dan didokumentasikan.
+- [ ] Regresi screenshot Pribadi belum dijalankan; tidak ada edit langsung ke komponen Personal atau token global.
 
 ## Home
 
-- [ ] Tiga putaran 390/1280 dicapture, dikritik terhadap penyebab kaku dan rubrik.
-- [ ] Hero full-bleed, grafik saldo interaktif, ticker, sembunyikan saldo, state Baru dan scroll collapse.
-- [ ] Masuk/keluar, aksi cepat, bento, langkah awal/perlu tindakan, kartu AI, aktivitas terbaru.
+- [x] Tiga putaran 390/1280 dicapture dan dikritik; rubric mencatat nilai tiap bagian.
+- [x] Hero full-bleed, grafik scrub, ticker, hide balance, dan scroll collapse.
+- [x] Masuk/keluar, aksi cepat, bento, langkah awal/perlu tindakan, kartu AI, aktivitas terbaru.
+- [x] State Baru direkam dengan grafik hantu dan langkah awal.
 
 ## Business lainnya
 
-- [ ] Penjualan/Pembelian, Composer/keypad, Laporan interaktif, Kas & Bank, Menu.
-- [ ] Layar Business lainnya mengikuti sistem visual baru.
-- [ ] Seluruh Copilot BIZ-4 dirapikan tanpa perubahan perilaku.
-- [ ] i18n `id`/`en`/`xx`, ikon dua-tona, ilustrasi kosong, token, dan motion.
+- [x] Penjualan/Pembelian mendapat ringkasan status; Composer keypad; Laporan, Kas & Bank, Menu memakai styling scoped.
+- [ ] Matriks visual penuh seluruh route Business belum dibuat.
+- [ ] Styling dasar Copilot diterapkan dan perilaku lulus; audit visual semua komponen/state masih terbuka.
+- [x] Copy baru Home id/en; 8 route utama lolos leak check sederhana dalam id/en.
+- [ ] Pseudo-locale xx dan leak sweep penuh seluruh fitur belum dibuat.
 
 ## Bukti dan verifikasi
 
-- [ ] Cakupan Baru/Berjalan/Padat; screenshot route yang relevan dan Pribadi tetap.
-- [ ] Axe, kebocoran bahasa, radius/border, robot, dock, viewport, reduced motion.
-- [ ] Kinerja: CPU 4×, long task, CLS, ukuran bundle.
-- [ ] Rubrik semua ≥4; stiffness check, five-second, slop, motion, before/after, montase.
-- [ ] Typecheck, lint, unit, E2E relevan, build, `design:check`, brand sweep.
-- [ ] Progress, release checklist, dan findings diperbarui; commit per bagian.
+- [ ] Cakupan Padat dan screenshot regresi Pribadi belum lengkap; Berjalan memakai Studio Lentera.
+- [x] Axe Home state Baru/Berjalan dan 8 route utama id/en tanpa critical/serious; reduced-motion Home, hide, scrub, scroll, keypad diuji.
+- [ ] Leak/radius/border lintas semua route dan ukuran belum diaudit.
+- [x] CPU 4× pada scroll Home: satu long task 99ms, CLS 0; tidak ada long task berulang >50ms.
+- [ ] Ukuran bundle belum dibandingkan dengan baseline sebelum perubahan.
+- [ ] Rubrik seluruh route belum ≥4; stiffness/slop notes ada, motion video, before/after, montage, dan uji 5 detik belum lengkap.
+- [x] Typecheck, lint, unit, E2E BIZ-3/BIZ-4, build, `design:check`, dan replica-brand source sweep lulus.
+- [ ] Progress, release checklist, dan findings perlu pembaruan final setelah komit dokumentasi.
