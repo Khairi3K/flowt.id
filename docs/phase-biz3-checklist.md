@@ -1,4 +1,4 @@
-﻿Berikutnya: lengkapi matriks visual seluruh route, audit Copilot detail, dan ukuran bundle dibanding baseline.
+﻿Berikutnya: audit visual Copilot per komponen/state, matriks route untuk state Baru/Padat, lalu bandingkan ukuran bundle.
 
 # Checklist BIZ-3
 
@@ -19,7 +19,7 @@
 ## Business lainnya
 
 - [x] Penjualan/Pembelian mendapat ringkasan status; Composer keypad; Laporan, Kas & Bank, Menu memakai styling scoped.
-- [ ] Matriks visual penuh seluruh route Business belum dibuat.
+- [x] Matriks state Berjalan: 38 route ? 4 viewport ? 2 locale (304 capture) di `docs/design/biz3/routes-matrix/`; overflow 0 dan Axe critical/serious 0 pada 390px. Matriks state Baru/Padat lintas semua route belum dibuat.
 - [ ] Styling dasar Copilot diterapkan dan perilaku lulus; audit visual semua komponen/state masih terbuka.
 - [x] Copy baru Home id/en; 8 route utama lolos leak check sederhana dalam id/en.
 - [ ] Pseudo-locale xx dan leak sweep penuh seluruh fitur belum dibuat.
@@ -29,7 +29,7 @@
 - [x] State Padat direkam (240 faktur, 120 tagihan, nama panjang, nominal 12 digit); capture Home dan Penjualan tersedia.
 - [ ] Screenshot Personal ada, tetapi baseline UX-5 berbeda konten/tanggal sehingga pixel parity belum dapat dinilai.
 - [x] Axe Home state Baru/Berjalan dan 8 route utama id/en tanpa critical/serious; reduced-motion Home, hide, scrub, scroll, keypad diuji.
-- [ ] Leak/radius/border lintas semua route dan ukuran belum diaudit.
+- [ ] Leak/radius/border lintas semua route dan ukuran belum diaudit penuh; matriks Berjalan hanya menguji label mentah terpilih, overflow, dan Axe di 390px.
 - [x] CPU 4× pada scroll Home: satu long task 108ms, CLS 0; tidak ada long task berulang >50ms.
 - [ ] Ukuran bundle belum dibandingkan dengan baseline sebelum perubahan.
 - [ ] Rubrik seluruh route belum ≥4; stiffness/slop notes, frame motion, dan before/after montage tersedia; uji 5 detik belum dibuat.

@@ -14,3 +14,10 @@
 | `CopilotStatesGallery` | file yang sama | `/dev/copilot-states` | Gallery memakai token scoped; tes state BIZ-4 lulus, audit visual belum lengkap |
 
 Perilaku state dan persetujuan dilindungi oleh `fixtures.test.ts` dan `tests/e2e/biz4-copilot.spec.ts` (3/3 lulus). Catatan â€œbelum diauditâ€ berarti bukti visual untuk semua state dan subroute Copilot masih perlu ditambah; perilaku BIZ-4 tidak berubah.
+
+
+## Bukti audit visual BIZ-3
+
+- 21 capture state dan komponen saat ini diperbarui oleh E2E BIZ-4 setelah lapisan visual BIZ-3; ringkasannya ditinjau di `copilot-contact-sheet-390.png`. Tidak ditemukan overflow pada alur uji, dan Axe critical/serious 0 pada chat, workbook center, sheet preview, serta izin koneksi yang diuji.
+- Lapisan scoped menghapus border kartu utama, memakai surface/radius Business, dan mempertahankan penanda warna semantik. Perilaku persetujuan, hanya-baca, timpa, preview, undo, serta mock tetap lulus 3/3.
+- Belum dituntaskan: pemeriksaan computed radius/border tiap komponen, capture bahasa `en` untuk tiap state, serta matriks semua state Copilot di 1280px. Jadi status per komponen di atas tetap menyatakan audit penuh terbuka.
