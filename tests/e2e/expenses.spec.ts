@@ -59,8 +59,8 @@ test("pengeluaran menampilkan total bulan ini, tren enam bulan, dan kategori res
   const detailsBox = await page.getByRole("tabpanel", { name: "Kategori" }).boundingBox();
   expect(totalBox).not.toBeNull();
   expect(detailsBox).not.toBeNull();
-  expect(detailsBox!.x).toBeGreaterThan(totalBox!.x);
-  expect(detailsBox!.y).toBeLessThan(totalBox!.y + totalBox!.height);
+  expect(detailsBox!.x).toBe(totalBox!.x);
+  expect(detailsBox!.y).toBeGreaterThanOrEqual(totalBox!.y + totalBox!.height);
 });
 
 test("bulan dan akun mengubah total; akun USD memakai mata uangnya sendiri", async ({ page }) => {

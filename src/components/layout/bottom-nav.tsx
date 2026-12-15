@@ -27,15 +27,15 @@ export function BottomNav({ items, label, addActions }: { items?: readonly NavIt
           return (
             <li key={href} className="bottom-nav__item">
               {add && addActions ? <button type="button" aria-label={ariaLabel ?? itemLabel} aria-haspopup="dialog" aria-expanded={addOpen} onClick={() => setAddOpen(true)} className={`bottom-nav__link bottom-nav__add ${active ? "bottom-nav__active" : ""}`}>
-                <span className="bottom-nav__add-glyph" aria-hidden="true">+</span><span>{itemLabel}</span>
+                <span className="bottom-nav__add-glyph" aria-hidden="true">+</span>
               </button> : <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
                 aria-label={add ? ariaLabel ?? (items ? itemLabel : translate(locale, "transactionAddTitle")) : shortLabel ? `${itemLabel} ${shortLabel}` : undefined}
                 className={`bottom-nav__link ${add ? "bottom-nav__add" : ""} ${active ? "bottom-nav__active" : ""}`}
               >
-                {add ? <span className="bottom-nav__add-glyph" aria-hidden="true">+</span> : <Icon size={24} aria-hidden="true" />}
-                <span>{shortLabel ? <><span className={href === "/transactions" ? "bottom-nav__transactions-long" : "bottom-nav__expense-long"}>{itemLabel}</span><span className={href === "/transactions" ? "bottom-nav__transactions-short" : "bottom-nav__expense-short"}>{shortLabel}</span></> : itemLabel}</span>
+                {add ? <span className="bottom-nav__add-glyph" aria-hidden="true">+</span> : <Icon size={22} aria-hidden="true" />}
+                {!add && <span className="bottom-nav__label">{shortLabel ?? itemLabel}</span>}
               </Link>}
             </li>
           );

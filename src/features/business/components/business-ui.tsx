@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { AlertCircle, ArrowDownLeft, ArrowUpRight, BriefcaseBusiness, Check, CircleHelp, Clock3, FileText, LockKeyhole, ReceiptText, ShoppingBag, UserRound, WalletCards, type LucideIcon } from "lucide-react";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis } from "recharts";
 import { formatMoney } from "@/lib/money";
+import { EmptyIllustration, type EmptyIllustrationName } from "@/components/illustrations/empty-illustration";
 import { useLocale } from "@/i18n/use-locale";
 
 const statusConfig: Record<string, { id: string; en: string; tone: string; Icon: LucideIcon }> = {
@@ -68,8 +69,8 @@ export function InvoiceRow(props: Omit<Parameters<typeof ListRow>[0], "icon">) {
 export function BillRow(props: Omit<Parameters<typeof ListRow>[0], "icon">) { return <ListRow {...props} icon="bill" />; }
 export function ActivityRow(props: Omit<Parameters<typeof ListRow>[0], "icon"> & { icon?: string }) { return <ListRow {...props} />; }
 
-export function EmptyState({ title, description, action, children }: { title: string; description: string; action?: ReactNode; children?: ReactNode }) {
-  return <div className="biz-empty"><span aria-hidden="true" className="biz-empty__mark"><span /><span /><span /></span><h2>{title}</h2><p>{description}</p>{action}{children}</div>;
+export function EmptyState({ title, description, action, children, illustration = "folder" }: { title: string; description: string; action?: ReactNode; children?: ReactNode; illustration?: EmptyIllustrationName }) {
+  return <div className="biz-empty"><EmptyIllustration name={illustration} /><h2>{title}</h2><p>{description}</p>{action}{children}</div>;
 }
 
 export function CashFlowChart({ data, summary, locale }: { data: readonly { label: string; inMinor: number; outMinor: number }[]; summary: string; locale: "id" | "en" }) {

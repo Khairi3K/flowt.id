@@ -386,7 +386,7 @@ test("BIZ routes are readable and responsive with evidence at key widths", async
       for (const viewport of widths) {
         await page.setViewportSize(viewport);
         await page.goto(path);
-        await expect(name === "new" ? page.getByRole("main") : page.locator("#biz-main")).toBeVisible();
+        await expect(name === "new" ? page.getByRole("main") : name.startsWith("assistant") ? page.locator(".biz-assistant-chat") : page.locator("#biz-main")).toBeVisible();
         await expect(page.getByRole("heading").first()).toBeVisible();
         if (name === "journal" || name === "report-profit-loss") {
           await expect(page.getByText("sales_invoice", { exact: false })).toHaveCount(0);

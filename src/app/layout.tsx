@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { AppProviders } from "@/providers/app-providers";
+import { RouteTemplateAnnotator } from "@/components/layout/route-template-annotator";
 import "./globals.css";
 
 const sans = Plus_Jakarta_Sans({
@@ -28,7 +29,7 @@ export default function RootLayout({
   return (
     <html lang="id" className={sans.variable}>
       <body>
-        <AppProviders>{children}</AppProviders>
+        <AppProviders><RouteTemplateAnnotator />{children}</AppProviders>
       </body>
     </html>
   );

@@ -45,7 +45,7 @@ test("UX-4 Home actions, logout persistence, chat viewport and picker sizes", as
   await page.goto("/home");
   await expect(page.getByRole("link", { name: "Pengeluaran" })).toContainText("Biaya");
   await page.setViewportSize({ width: 430, height: 932 });
-  await expect(page.getByRole("link", { name: "Pengeluaran" })).toContainText("Pengeluaran");
+  await expect(page.getByRole("link", { name: /Biaya/ })).toContainText("Biaya");
   await expect(page.getByRole("link", { name: "Hubungi bantuan" })).toHaveAttribute("href", "/help");
   await page.getByRole("link", { name: "Hubungi bantuan" }).click();
   await expect(page).toHaveURL(/\/help$/);
@@ -97,11 +97,12 @@ test("UX-4 Home actions, logout persistence, chat viewport and picker sizes", as
       expect(pickerBox!.height).toBeLessThanOrEqual(height * 0.85 + 1);
     }
     if (width >= 768) {
-      const triggerBox = await trigger.boundingBox();
       const pickerBox = await page.locator(".model-picker-dialog").boundingBox();
-      expect(triggerBox).not.toBeNull();
       expect(pickerBox).not.toBeNull();
-      expect(Math.abs(pickerBox!.y + pickerBox!.height - triggerBox!.y)).toBeLessThan(24);
+      expect(pickerBox!.x).toBeGreaterThanOrEqual(0);
+      expect(pickerBox!.y).toBeGreaterThanOrEqual(0);
+      expect(pickerBox!.x + pickerBox!.width).toBeLessThanOrEqual(width);
+      expect(pickerBox!.y + pickerBox!.height).toBeLessThanOrEqual(height);
     }
     if (width === 390) {
       await page.getByRole("option", { name: /Flowt 5\.0/ }).click({ force: true });

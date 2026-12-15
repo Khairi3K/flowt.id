@@ -97,7 +97,7 @@ test("UX-3 captures chat empty, typing, streaming, offline, draft, saved, data, 
   await enterDemo(page);
   await mkdir(resolve(root, "chat"), { recursive: true });
   await page.goto("/assistant");
-  await expect(page.getByRole("heading", { name: "Hai, Dita" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Halo, Dita" })).toBeVisible();
   await expect(page.getByRole("menu")).toHaveCount(0);
   await page.screenshot({ path: resolve(root, "chat/empty-390.png"), animations: "disabled" });
 

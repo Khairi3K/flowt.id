@@ -7,6 +7,7 @@ import { translate } from "@/i18n/use-t";
 import { Button } from "@/components/ui/button";
 import { useCompleteOnboarding } from "@/features/auth/hooks";
 import { OnboardingIllustration } from "./onboarding-illustration";
+import { Logo } from "@/components/layout/logo";
 
 const t = (key: Parameters<typeof translate>[1]) => translate("id", key);
 const slides = [
@@ -28,12 +29,11 @@ export function OnboardingExperience() {
   }
 
   return (
-    <main id="main-content" className="bg-canvas grid min-h-dvh w-full min-w-0 place-items-center sm:p-6 lg:p-8">
+    <main id="main-content" data-template="T7" className="bg-canvas grid min-h-dvh w-full min-w-0 place-items-center sm:p-6 lg:p-8">
       <section className="onboarding-panel bg-surface flex min-h-dvh w-full min-w-0 flex-col px-5 pt-5 safe-top-padding safe-bottom-padding sm:rounded-panel sm:border sm:border-line sm:p-7 sm:shadow-card">
         <header className="flex min-h-control-md items-center justify-between">
-          <Link href="/" aria-label="Flowt" className="text-primary text-title font-title inline-flex min-h-control-sm items-center"><span translate="no">flowt.id</span></Link>
-          {!isLastStep && <Button variant="ghost" size="sm" onClick={() => finish("/masuk")} loading={complete.isPending}>{t("onboardingSkip")}</Button>}
-          {isLastStep && <span className="min-w-16" aria-hidden="true" />}
+          <Link href="/" aria-label="Flowt" className="inline-flex min-h-control-sm items-center"><Logo className="h-7 w-auto" alt="Flowt" /></Link>
+          <Button variant="ghost" size="sm" onClick={() => finish("/masuk")} loading={complete.isPending}>{t("onboardingSkip")}</Button>
         </header>
 
         <div className="flex flex-1 flex-col justify-center gap-4 py-4">

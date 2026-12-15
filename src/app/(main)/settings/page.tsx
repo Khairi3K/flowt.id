@@ -78,7 +78,7 @@ export default function SettingsPage() {
     await saveSettings.mutateAsync({ ...settingsQuery.data, locale });
   }
   return (
-    <div className="flowt-page flowt-page--wide">
+    <main className="flowt-page flowt-page--wide">
       <header className="grid gap-1">
         <h1 className="text-h1 font-h1 text-ink">{translate("id", "settingsTitle")}</h1>
         <p className="text-body-sm text-muted">{translate("id", "settingsProfileDescription")}</p>
@@ -132,6 +132,6 @@ export default function SettingsPage() {
           trigger={<Button variant="outline" loading={importLocal.isPending}>{translate("id", "settingsImportLocal")}</Button>}
         />
       </Card>}
-    </div>
+    </main>
   );
 }

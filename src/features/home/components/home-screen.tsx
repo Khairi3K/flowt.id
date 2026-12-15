@@ -30,7 +30,6 @@ import { accountBalance, totalBalanceIdr } from "@/domain/balances";
 import { summarizeMonth } from "@/domain/monthly-summary";
 import type { Account, AppData, AuthUser, Transaction } from "@/domain/types";
 import { formatLocalDate } from "@/lib/dates";
-import { formatMoney } from "@/lib/money";
 import { translate } from "@/i18n/use-t";
 import { useUiStore } from "@/stores/ui-store";
 import { FlowPattern } from "@/components/illustrations/flow-pattern";
@@ -38,6 +37,7 @@ import { Logo } from "@/components/layout/logo";
 import { MenuIllustration } from "@/components/illustrations/menu-illustration";
 import { ResponsiveDialog } from "@/components/ui/responsive-dialog";
 import { PersonalBusinessCard } from "./personal-workspace";
+import { AskFlowtCard } from "@/components/patterns/ask-flowt-card";
 import { BrandSwitch } from "@/components/layout/brand-switch";
 import type { BusinessDataset } from "@/domain/business/types";
 
@@ -148,10 +148,10 @@ export function AccountList({
       </div>
       <ul
         aria-label={t("homeAccounts")}
-        className="-mx-4 flex min-w-0 w-full snap-x gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0 lg:grid lg:grid-cols-3 lg:overflow-visible"
+        className="-mx-4 flex min-w-0 w-full snap-x gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0"
       >
         {accounts.map((account) => (
-          <li key={account.id} className="account-card-slide shrink-0 snap-start lg:w-auto">
+          <li key={account.id} className="account-card-slide shrink-0 snap-start">
             <Link
               href={`/accounts/${account.id}`}
               className="border-line bg-surface flex min-h-24 items-center gap-3 rounded-card border p-4 hover:bg-canvas focus-visible:outline-2 focus-visible:outline-focus"
@@ -232,17 +232,6 @@ export function HomeShortcuts() {
       </ul>
     </nav>
   );
-}
-
-function PromoCarousel({ data, today }: { data: AppData; today: string }) {
-  const month = today.slice(0, 7);
-  const late = data.bills.filter((bill) => bill.dueDate < today).length;
-  const upcoming = data.bills.filter((bill) => bill.dueDate >= today && bill.dueDate <= `${month}-28`).length;
-  const spent = summarizeMonth(data.transactions, month, data.rates).expenseMinor;
-  const title = late ? `${late} tagihan melewati jatuh tempo` : upcoming ? `${upcoming} tagihan perlu disiapkan` : "Lihat pola pengeluaranmu";
-  const description = late ? "Periksa jadwal dan tandai pembayaran yang sudah selesai." : spent ? `Pengeluaran bulan ini ${formatMoney(spent)}. Tinjau kategori yang paling banyak dipakai.` : localizedText("Mulai catat transaksi untuk melihat ringkasan bulanan.");
-  const href = late ? "/bills" : spent ? "/expenses" : "/assistant";
-  return <Link href={href} className="home-promo relative flex min-h-32 items-end overflow-hidden rounded-panel p-4 text-on-primary shadow-card"><FlowPattern className="home-promo__pattern"/><MenuIllustration name={late ? "bill" : "cashflow"} className="home-promo__illustration"/><span className="relative grid max-w-3/4 gap-1"><strong className="text-title">{title}</strong><span className="text-caption text-on-primary/85">{description}</span><span className="mt-1 inline-flex min-h-11 w-fit items-center rounded-pill bg-accent px-4 text-body-sm font-title text-on-accent">{late ? localizedText("Kelola tagihan") : localizedText("Lihat ringkasan")} <span className="ml-2" aria-hidden="true">→</span></span></span></Link>;
 }
 
 export function RecentTransactions({ data }: { data: AppData }) {
@@ -406,7 +395,7 @@ export function HomeScreen({
   const displayUser = user ? { ...data, profile: { ...data.profile, name: user.name } } : data;
 
   return (
-    <main className="flowt-page flowt-page--wide flowt-home-page">
+    <main data-template="T1" className="flowt-page flowt-page--wide flowt-home-page">
       <section className="home-brand-hero">
         <FlowPattern className="home-brand-hero__pattern" />
         <div className="home-brand-hero__top">
@@ -421,15 +410,16 @@ export function HomeScreen({
       </section>
       <div className="home-overlap-card"><BalanceSummary data={displayUser} today={today} /></div>
       <div className="flowt-home-content">
-        <PromoCarousel data={data} today={today} />
-        {businessData && <PersonalBusinessCard data={businessData} />}
+        <AskFlowtCard />
         <HomeShortcuts />
         <AccountList accounts={accounts} />
+        <MonthlySummaryCards {...summarizeMonth(data.transactions, today.slice(0, 7), data.rates)} />
         {isEmpty ? (
           <HomeEmptyState onLoadDemo={onLoadDemo} isLoadingDemo={isLoadingDemo} />
         ) : (
           <RecentTransactions data={data} />
         )}
+        {businessData && <PersonalBusinessCard data={businessData} />}
       </div>
       <ResponsiveDialog open={logoutOpen} onOpenChange={setLogoutOpen} title={localizedText("Keluar dari flowt?")} description={localizedText("Sesi di perangkat ini akan ditutup. Data demo tetap tersimpan.")}>
         <div className="grid grid-cols-2 gap-2"><Button variant="outline" onClick={() => setLogoutOpen(false)}>{localizedText("Batal" )}</Button><Button onClick={() => { setLogoutOpen(false); onLogout?.(); }}>{localizedText("Keluar" )}</Button></div>

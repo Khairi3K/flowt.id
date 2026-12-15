@@ -44,14 +44,14 @@ export function Button({
   ...props
 }: ButtonProps) {
   const state = disabled || loading;
-  const sharedClass = `flowt-button inline-flex shrink-0 items-center justify-center gap-2 rounded-control font-title transition-[background-color,color,border-color,opacity,transform] duration-fast ease-flowt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50 ${sizes[size]} ${variants[variant]} ${fullWidth ? "w-full" : ""} ${className}`;
+  const sharedClass = `flowt-button inline-flex shrink-0 items-center justify-center gap-2 rounded-control font-title transition-[background-color,color,border-color,opacity,transform] duration-fast ease-flowt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed ${sizes[size]} ${variants[variant]} ${fullWidth ? "w-full" : ""} ${className}`;
   if (asChild) {
     return (
       <Slot
         {...props}
         aria-disabled={state || undefined}
         aria-busy={loading || undefined}
-        className={`${sharedClass} ${state ? "pointer-events-none opacity-50" : ""}`}
+        className={`${sharedClass} ${state ? "pointer-events-none" : ""}`}
       >
         {loading ? (
           <LoaderCircle

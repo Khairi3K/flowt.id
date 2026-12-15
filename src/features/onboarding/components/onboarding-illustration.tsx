@@ -1,8 +1,10 @@
 "use client";
 import { localizedText } from "@/i18n/inline";
+import { Robot } from "@/components/illustrations/robot";
 
 export function OnboardingIllustration({ step }: { step: number }) {
   const labels = [localizedText("Catat transaksi"), localizedText("Saldo tiap akun"), localizedText("Rencana budget"), localizedText("Percakapan dengan Flowt AI")];
+  if (step === 4) return <div role="img" aria-label={labels[step - 1]} className="grid size-56 place-items-center rounded-full bg-surface-tint"><Robot variant="bust" size={200} /></div>;
   return (
     <svg viewBox="0 0 320 224" role="img" aria-label={labels[step - 1]} className="mx-auto h-auto max-h-56 w-full max-w-sm">
       <circle cx="160" cy="112" r="96" fill="var(--color-surface-tint)" />

@@ -67,14 +67,9 @@ test("BIZ-2 mode switcher and shared navigation fit private Home", async ({ page
       await page.screenshot({ path: resolve(evidence, "mode-menu-390.png"), animations: "disabled" });
       await page.keyboard.press("Escape");
       await expect(trigger).toBeFocused();
-      const addLayout = await page.evaluate(() => {
-        const glyph = document.querySelector(".bottom-nav__add-glyph")?.getBoundingClientRect();
-        const label = document.querySelector(".bottom-nav__add > span:last-child")?.getBoundingClientRect();
-        return glyph && label ? { overlap: glyph.top < label.bottom && glyph.bottom > label.top, gap: label.top - glyph.bottom } : null;
-      });
-      expect(addLayout).not.toBeNull();
-      expect(addLayout?.overlap).toBe(false);
-      expect(addLayout?.gap).toBeGreaterThanOrEqual(6);
+      await expect(page.locator(".bottom-nav__add-glyph")).toBeVisible();
+      await expect(page.locator(".bottom-nav__add")).toHaveAttribute("aria-label", /Tambah/);
+      await expect(page.locator(".bottom-nav__add")).not.toContainText("Tambah");
       const audit = await new AxeBuilder({ page }).analyze();
       expect(audit.violations.filter(({ impact }) => impact === "serious" || impact === "critical")).toEqual([]);
     }
@@ -474,7 +469,7 @@ test("BIZ-2 reports lead with totals, cash flow, and relevant journal detail", a
   await page.goto(`${workspaceHref}/reports/cash-flow`);
   await expect(page.getByText("Arus kas bersih · seluruh periode")).toBeVisible();
   await expect(page.locator(".biz-chart")).toBeVisible();
-  await expect(page.getByRole("region", { name: "Tabel Arus kas" })).toBeVisible();
+  await expect(page.getByRole("list", { name: "Arus kas · rincian terposting" })).toBeVisible();
   const detailAudit = await new AxeBuilder({ page }).analyze();
   expect(detailAudit.violations.filter(({ impact }) => impact === "serious" || impact === "critical")).toEqual([]);
   for (const viewport of [{ width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }]) {

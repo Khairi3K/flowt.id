@@ -1,0 +1,742 @@
+{
+  "generatedAt": "2026-12-15T05:27:12.623Z",
+  "routeCount": 40,
+  "requiredViewports": [
+    390,
+    768,
+    1280
+  ],
+  "requiredLocales": [
+    "id",
+    "en"
+  ],
+  "requiredPhases": [
+    "before",
+    "after"
+  ],
+  "missingScreenshotCells": 0,
+  "missing": [],
+  "complete": true,
+  "routes": [
+    {
+      "route": "/",
+      "file": "src/app/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/root.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/root.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/root.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/root.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/root.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/root.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/root.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/root.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/root.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/root.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/root.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/root.png"
+      }
+    },
+    {
+      "route": "/accounts",
+      "file": "src/app/(main)/accounts/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/accounts.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/accounts.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/accounts.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/accounts.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/accounts.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/accounts.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/accounts.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/accounts.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/accounts.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/accounts.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/accounts.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/accounts.png"
+      }
+    },
+    {
+      "route": "/accounts/:id",
+      "file": "src/app/(main)/accounts/[id]/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/accounts__id.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/accounts__id.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/accounts__id.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/accounts__id.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/accounts__id.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/accounts__id.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/accounts__id.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/accounts__id.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/accounts__id.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/accounts__id.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/accounts__id.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/accounts__id.png"
+      }
+    },
+    {
+      "route": "/accounts/new",
+      "file": "src/app/(focus)/accounts/new/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/accounts__new.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/accounts__new.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/accounts__new.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/accounts__new.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/accounts__new.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/accounts__new.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/accounts__new.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/accounts__new.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/accounts__new.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/accounts__new.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/accounts__new.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/accounts__new.png"
+      }
+    },
+    {
+      "route": "/add",
+      "file": "src/app/(focus)/add/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/add.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/add.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/add.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/add.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/add.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/add.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/add.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/add.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/add.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/add.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/add.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/add.png"
+      }
+    },
+    {
+      "route": "/add/review",
+      "file": "src/app/(focus)/add/review/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/add__review.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/add__review.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/add__review.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/add__review.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/add__review.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/add__review.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/add__review.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/add__review.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/add__review.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/add__review.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/add__review.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/add__review.png"
+      }
+    },
+    {
+      "route": "/assistant",
+      "file": "src/app/(focus)/assistant/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/assistant.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/assistant.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/assistant.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/assistant.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/assistant.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/assistant.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/assistant.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/assistant.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/assistant.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/assistant.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/assistant.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/assistant.png"
+      }
+    },
+    {
+      "route": "/bills",
+      "file": "src/app/(main)/bills/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/bills.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/bills.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/bills.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/bills.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/bills.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/bills.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/bills.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/bills.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/bills.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/bills.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/bills.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/bills.png"
+      }
+    },
+    {
+      "route": "/bills/:billId",
+      "file": "src/app/(main)/bills/[billId]/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/bills__billId.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/bills__billId.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/bills__billId.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/bills__billId.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/bills__billId.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/bills__billId.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/bills__billId.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/bills__billId.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/bills__billId.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/bills__billId.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/bills__billId.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/bills__billId.png"
+      }
+    },
+    {
+      "route": "/biz/:bizId",
+      "file": "src/app/biz/[bizId]/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/biz__bizId.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/biz__bizId.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/biz__bizId.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/biz__bizId.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/biz__bizId.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/biz__bizId.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/biz__bizId.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/biz__bizId.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/biz__bizId.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/biz__bizId.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/biz__bizId.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/biz__bizId.png"
+      }
+    },
+    {
+      "route": "/biz/:bizId/:slug*",
+      "file": "src/app/biz/[bizId]/[...slug]/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/biz__bizId__slugall.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/biz__bizId__slugall.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/biz__bizId__slugall.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/biz__bizId__slugall.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/biz__bizId__slugall.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/biz__bizId__slugall.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/biz__bizId__slugall.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/biz__bizId__slugall.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/biz__bizId__slugall.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/biz__bizId__slugall.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/biz__bizId__slugall.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/biz__bizId__slugall.png"
+      }
+    },
+    {
+      "route": "/biz/new",
+      "file": "src/app/biz/new/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/biz__new.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/biz__new.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/biz__new.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/biz__new.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/biz__new.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/biz__new.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/biz__new.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/biz__new.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/biz__new.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/biz__new.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/biz__new.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/biz__new.png"
+      }
+    },
+    {
+      "route": "/budget",
+      "file": "src/app/(main)/budget/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/budget.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/budget.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/budget.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/budget.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/budget.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/budget.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/budget.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/budget.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/budget.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/budget.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/budget.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/budget.png"
+      }
+    },
+    {
+      "route": "/budget/:budgetId",
+      "file": "src/app/(main)/budget/[budgetId]/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/budget__budgetId.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/budget__budgetId.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/budget__budgetId.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/budget__budgetId.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/budget__budgetId.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/budget__budgetId.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/budget__budgetId.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/budget__budgetId.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/budget__budgetId.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/budget__budgetId.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/budget__budgetId.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/budget__budgetId.png"
+      }
+    },
+    {
+      "route": "/daftar",
+      "file": "src/app/(onboarding)/daftar/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/daftar.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/daftar.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/daftar.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/daftar.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/daftar.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/daftar.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/daftar.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/daftar.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/daftar.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/daftar.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/daftar.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/daftar.png"
+      }
+    },
+    {
+      "route": "/dev/components",
+      "file": "src/app/(dev)/dev/components/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/dev__components.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/dev__components.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/dev__components.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/dev__components.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/dev__components.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/dev__components.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/dev__components.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/dev__components.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/dev__components.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/dev__components.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/dev__components.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/dev__components.png"
+      }
+    },
+    {
+      "route": "/dev/directions",
+      "file": "src/app/(dev)/dev/directions/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/dev__directions.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/dev__directions.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/dev__directions.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/dev__directions.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/dev__directions.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/dev__directions.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/dev__directions.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/dev__directions.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/dev__directions.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/dev__directions.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/dev__directions.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/dev__directions.png"
+      }
+    },
+    {
+      "route": "/dev/expenses-preview",
+      "file": "src/app/(dev)/dev/expenses-preview/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/dev__expenses-preview.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/dev__expenses-preview.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/dev__expenses-preview.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/dev__expenses-preview.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/dev__expenses-preview.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/dev__expenses-preview.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/dev__expenses-preview.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/dev__expenses-preview.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/dev__expenses-preview.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/dev__expenses-preview.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/dev__expenses-preview.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/dev__expenses-preview.png"
+      }
+    },
+    {
+      "route": "/dev/home-directions",
+      "file": "src/app/(dev)/dev/home-directions/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/dev__home-directions.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/dev__home-directions.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/dev__home-directions.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/dev__home-directions.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/dev__home-directions.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/dev__home-directions.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/dev__home-directions.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/dev__home-directions.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/dev__home-directions.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/dev__home-directions.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/dev__home-directions.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/dev__home-directions.png"
+      }
+    },
+    {
+      "route": "/dev/home-preview",
+      "file": "src/app/(dev)/dev/home-preview/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/dev__home-preview.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/dev__home-preview.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/dev__home-preview.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/dev__home-preview.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/dev__home-preview.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/dev__home-preview.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/dev__home-preview.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/dev__home-preview.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/dev__home-preview.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/dev__home-preview.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/dev__home-preview.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/dev__home-preview.png"
+      }
+    },
+    {
+      "route": "/dev/transactions-preview",
+      "file": "src/app/(dev)/dev/transactions-preview/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/dev__transactions-preview.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/dev__transactions-preview.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/dev__transactions-preview.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/dev__transactions-preview.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/dev__transactions-preview.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/dev__transactions-preview.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/dev__transactions-preview.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/dev__transactions-preview.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/dev__transactions-preview.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/dev__transactions-preview.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/dev__transactions-preview.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/dev__transactions-preview.png"
+      }
+    },
+    {
+      "route": "/expenses",
+      "file": "src/app/(main)/expenses/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/expenses.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/expenses.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/expenses.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/expenses.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/expenses.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/expenses.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/expenses.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/expenses.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/expenses.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/expenses.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/expenses.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/expenses.png"
+      }
+    },
+    {
+      "route": "/help",
+      "file": "src/app/(main)/help/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/help.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/help.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/help.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/help.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/help.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/help.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/help.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/help.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/help.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/help.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/help.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/help.png"
+      }
+    },
+    {
+      "route": "/home",
+      "file": "src/app/(main)/home/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/home.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/home.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/home.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/home.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/home.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/home.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/home.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/home.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/home.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/home.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/home.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/home.png"
+      }
+    },
+    {
+      "route": "/login",
+      "file": "src/app/(onboarding)/login/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/login.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/login.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/login.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/login.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/login.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/login.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/login.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/login.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/login.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/login.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/login.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/login.png"
+      }
+    },
+    {
+      "route": "/lupa-password",
+      "file": "src/app/(onboarding)/lupa-password/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/lupa-password.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/lupa-password.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/lupa-password.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/lupa-password.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/lupa-password.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/lupa-password.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/lupa-password.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/lupa-password.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/lupa-password.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/lupa-password.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/lupa-password.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/lupa-password.png"
+      }
+    },
+    {
+      "route": "/masuk",
+      "file": "src/app/(onboarding)/masuk/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/masuk.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/masuk.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/masuk.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/masuk.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/masuk.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/masuk.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/masuk.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/masuk.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/masuk.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/masuk.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/masuk.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/masuk.png"
+      }
+    },
+    {
+      "route": "/not-found",
+      "file": "src/app/not-found.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/not-found.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/not-found.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/not-found.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/not-found.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/not-found.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/not-found.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/not-found.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/not-found.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/not-found.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/not-found.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/not-found.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/not-found.png"
+      }
+    },
+    {
+      "route": "/onboarding",
+      "file": "src/app/(onboarding)/onboarding/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/onboarding.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/onboarding.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/onboarding.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/onboarding.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/onboarding.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/onboarding.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/onboarding.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/onboarding.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/onboarding.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/onboarding.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/onboarding.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/onboarding.png"
+      }
+    },
+    {
+      "route": "/premium",
+      "file": "src/app/(main)/premium/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/premium.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/premium.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/premium.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/premium.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/premium.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/premium.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/premium.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/premium.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/premium.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/premium.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/premium.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/premium.png"
+      }
+    },
+    {
+      "route": "/recap",
+      "file": "src/app/(main)/recap/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/recap.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/recap.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/recap.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/recap.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/recap.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/recap.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/recap.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/recap.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/recap.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/recap.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/recap.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/recap.png"
+      }
+    },
+    {
+      "route": "/reports",
+      "file": "src/app/(main)/reports/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/reports.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/reports.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/reports.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/reports.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/reports.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/reports.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/reports.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/reports.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/reports.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/reports.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/reports.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/reports.png"
+      }
+    },
+    {
+      "route": "/settings",
+      "file": "src/app/(main)/settings/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/settings.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/settings.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/settings.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/settings.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/settings.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/settings.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/settings.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/settings.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/settings.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/settings.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/settings.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/settings.png"
+      }
+    },
+    {
+      "route": "/settings/about",
+      "file": "src/app/(main)/settings/about/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/settings__about.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/settings__about.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/settings__about.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/settings__about.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/settings__about.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/settings__about.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/settings__about.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/settings__about.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/settings__about.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/settings__about.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/settings__about.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/settings__about.png"
+      }
+    },
+    {
+      "route": "/shared",
+      "file": "src/app/(main)/shared/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/shared.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/shared.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/shared.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/shared.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/shared.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/shared.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/shared.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/shared.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/shared.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/shared.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/shared.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/shared.png"
+      }
+    },
+    {
+      "route": "/shared/view/:token",
+      "file": "src/app/(main)/shared/view/[token]/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/shared__view__token.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/shared__view__token.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/shared__view__token.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/shared__view__token.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/shared__view__token.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/shared__view__token.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/shared__view__token.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/shared__view__token.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/shared__view__token.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/shared__view__token.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/shared__view__token.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/shared__view__token.png"
+      }
+    },
+    {
+      "route": "/targets",
+      "file": "src/app/(main)/targets/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/targets.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/targets.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/targets.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/targets.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/targets.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/targets.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/targets.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/targets.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/targets.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/targets.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/targets.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/targets.png"
+      }
+    },
+    {
+      "route": "/transactions",
+      "file": "src/app/(main)/transactions/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/transactions.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/transactions.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/transactions.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/transactions.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/transactions.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/transactions.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/transactions.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/transactions.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/transactions.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/transactions.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/transactions.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/transactions.png"
+      }
+    },
+    {
+      "route": "/transactions/:id",
+      "file": "src/app/(main)/transactions/[id]/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/transactions__id.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/transactions__id.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/transactions__id.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/transactions__id.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/transactions__id.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/transactions__id.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/transactions__id.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/transactions__id.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/transactions__id.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/transactions__id.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/transactions__id.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/transactions__id.png"
+      }
+    },
+    {
+      "route": "/welcome",
+      "file": "src/app/(onboarding)/welcome/page.tsx",
+      "screenshots": {
+        "390/id/before": "docs/design/l2/before/matrix/390/id/welcome.png",
+        "390/id/after": "docs/design/l2/after/matrix/390/id/welcome.png",
+        "390/en/before": "docs/design/l2/before/matrix/390/en/welcome.png",
+        "390/en/after": "docs/design/l2/after/matrix/390/en/welcome.png",
+        "768/id/before": "docs/design/l2/before/matrix/768/id/welcome.png",
+        "768/id/after": "docs/design/l2/after/matrix/768/id/welcome.png",
+        "768/en/before": "docs/design/l2/before/matrix/768/en/welcome.png",
+        "768/en/after": "docs/design/l2/after/matrix/768/en/welcome.png",
+        "1280/id/before": "docs/design/l2/before/matrix/1280/id/welcome.png",
+        "1280/id/after": "docs/design/l2/after/matrix/1280/id/welcome.png",
+        "1280/en/before": "docs/design/l2/before/matrix/1280/en/welcome.png",
+        "1280/en/after": "docs/design/l2/after/matrix/1280/en/welcome.png"
+      }
+    }
+  ]
+}

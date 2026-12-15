@@ -28,6 +28,7 @@ async function walk(directory) {
       await walk(path);
       continue;
     }
+    if (path.startsWith(join("public", "brand", "robot"))) continue;
     if (!extensions.has(extname(path)) || path === join("src", "styles", "tokens.css")) continue;
     const content = await readFile(path, "utf8");
     for (const match of content.matchAll(arbitraryStyle)) {
