@@ -134,6 +134,30 @@ test("BIZ-3 new workspace has an intentional empty graph and starter state", asy
   await page.screenshot({ path: resolve(capturesForRoutes, "home-new-390.png"), fullPage: true, animations: "disabled" });
 });
 
+test("BIZ-3 demo Home shows Kanca Karya with the full page and bottom dock", async ({ page }) => {
+  const capturesForRoutes = resolve("docs/design/biz3/routes");
+  await mkdir(capturesForRoutes, { recursive: true });
+  await loginDemo(page);
+  const href = await createBusiness(page);
+  await page.evaluate(() => {
+    const dataset = JSON.parse(localStorage.getItem("flowt:biz:v1") ?? "{}") as {
+      workspaces?: Array<{ id: string; name: string; profile?: { name: string } }>;
+    };
+    const workspace = dataset.workspaces?.find(({ id }) => id === "biz-studio-lentera");
+    if (!workspace) throw new Error("Seeded business workspace missing");
+    workspace.name = "Kanca Karya";
+    if (workspace.profile) workspace.profile.name = "Kanca Karya";
+    localStorage.setItem("flowt:biz:v1", JSON.stringify(dataset));
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(href);
+  await expect(page.getByRole("heading", { name: "Kanca Karya" })).toBeVisible();
+  await expect(page.getByText("Perlu perhatian")).toBeVisible();
+  const fullHomeHeight = await page.evaluate(() => Math.ceil(document.documentElement.scrollHeight));
+  await page.setViewportSize({ width: 390, height: fullHomeHeight });
+  await page.screenshot({ path: resolve(capturesForRoutes, "home-demo-390.png"), fullPage: true, animations: "disabled" });
+});
+
 test("BIZ-3 dense workspace keeps long names and 12-digit totals contained", async ({ page }) => {
   const capturesForRoutes = resolve("docs/design/biz3/routes");
   await mkdir(capturesForRoutes, { recursive: true });
