@@ -149,10 +149,11 @@ test("BIZ-3 demo Home shows Kanca Karya with the full page and bottom dock", asy
     if (workspace.profile) workspace.profile.name = "Kanca Karya";
     localStorage.setItem("flowt:biz:v1", JSON.stringify(dataset));
   });
+  await page.context().addCookies([{ name: "flowt-locale", value: "en", url: "http://localhost:3010" }]);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(href);
   await expect(page.getByRole("heading", { name: "Kanca Karya" })).toBeVisible();
-  await expect(page.getByText("Perlu perhatian")).toBeVisible();
+  await expect(page.getByText("Needs attention")).toBeVisible();
   const fullHomeHeight = await page.evaluate(() => Math.ceil(document.documentElement.scrollHeight));
   await page.setViewportSize({ width: 390, height: fullHomeHeight });
   await page.screenshot({ path: resolve(capturesForRoutes, "home-demo-390.png"), fullPage: true, animations: "disabled" });
