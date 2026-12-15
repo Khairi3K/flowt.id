@@ -12,3 +12,4 @@
 | K8 | Dock tidak memisahkan konten dengan jelas. | Fixed | Dock memakai permukaan hijau opak dan elevasi; ia tetap fixed sehingga sebagian carousel dapat berada di belakang saat viewport berada tepat pada posisinya. `36fcd7d`, `iterations/round-3/390.png`. |
 | K9 | Kolom desktop tidak dibingkai. | Fixed | Frame 480px terpusat pada kanvas bermotif; capture round-3 1280. `36fcd7d`. |
 | K10 | Hierarki angka dan judul terlalu datar. | Fixed | Hierarki saldo 48px, judul 24px, dan data bento; capture round-3 390/1280. `36fcd7d`. |
+| K11 | Grafik pada laporan kosong tidak memiliki nama aksesibel. | Fixed | Axe menemukan `role-img-alt` di state Baru; fallback label Bahasa Indonesia/Inggris ditambahkan dan seluruh matriks state diuji ulang. `f0a693d`, `3e05b81`, `tests/e2e/biz-foundation.spec.ts`, `business-feature-page.tsx`, `src/i18n/business.ts`. |

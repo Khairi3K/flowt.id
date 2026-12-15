@@ -52,4 +52,4 @@ BIZ-2 merombak UI dan tidak mengubah model, repository, kontrak API, aturan paja
 
 ## BIZ-3 Visual Business
 
-- [ ] Selesaikan matriks state Baru/Padat lintas route, audit visual penuh Copilot, regresi pixel Personal, dan ukuran bundle; matriks state Berjalan sudah 304 capture; lihat `docs/phase-biz3-checklist.md`.
+- [ ] Selesaikan audit visual penuh Copilot, regresi pixel Personal, dan ukuran bundle; matriks Business 3 state sudah 912 capture; lihat `docs/phase-biz3-checklist.md`.

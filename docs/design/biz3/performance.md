@@ -4,4 +4,4 @@ E2E Chromium dijalankan pada viewport 390×844 dengan `Emulation.setCPUThrottlin
 
 Pengukuran tidak mencakup bundle-size delta terhadap baseline karena build pembanding sebelum BIZ-3 tidak tersimpan sebagai artefak terukur. Ukuran JS produksi belum dibandingkan.
 
-Cakupan route Berjalan: 38 route ? 4 viewport (360/390/768/1280) ? 2 locale, 304 capture. Test `biz-foundation.spec.ts` selesai dalam 5,6 menit; overflow 0 dan Axe serious/critical 0 di 390px. Capture berada di `routes-matrix/{id,en}/`.
+Cakupan seluruh state: 38 route x 4 viewport (360/390/768/1280) x 2 locale x 3 state (Baru/Berjalan/Padat), 912 capture.
