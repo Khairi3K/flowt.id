@@ -5,43 +5,69 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path("docs/design")
 OUTPUT = ROOT / "promo/home-ai-individual-business.png"
-SOURCES = [
-    ("PRIBADI · NINUTT", "HOME", ROOT / "screens/phase-05/home-ninutt-demo-390.png"),
-    ("PRIBADI · NINUTT", "FLOWT AI", ROOT / "screens/phase-11/assistant-ninutt-demo-390.png"),
-    ("BISNIS · KANCA KARYA", "HOME", ROOT / "biz3/routes/home-demo-390.png"),
-    ("BISNIS · KANCA KARYA", "FLOWT AI", ROOT / "biz3/routes/ai-demo-en-390.png"),
+ROWS = [
+    (
+        "Pribadi",
+        "Ninutt · satu rekening · saldo Rp10.000.000",
+        ROOT / "screens/phase-05/home-ninutt-demo-390.png",
+        "Home",
+        ROOT / "screens/phase-11/assistant-ninutt-model-picker-390.png",
+        "Flowt AI · pilih model",
+    ),
+    (
+        "Bisnis",
+        "Kanca Karya · data demo",
+        ROOT / "biz3/routes/home-demo-390.png",
+        "Home",
+        ROOT / "biz3/routes/ai-demo-en-390.png",
+        "Flowt AI · pratinjau dengan persetujuan",
+    ),
 ]
 
-PAGE_W, PAGE_H = 1280, 1880
-GAP, OUTER = 28, 42
-CELL_W = (PAGE_W - OUTER * 2 - GAP) // 2
-CELL_H = 850
-IMAGE_BOX_W, IMAGE_BOX_H = 520, 760
-FONT = ImageFont.load_default()
+PAGE_W = 1440
+OUTER, GAP = 72, 72
+COL_W = (PAGE_W - OUTER * 2 - GAP) // 2
+IMAGE_W = 430
+FONT_PATH = "C:/Windows/Fonts/arial.ttf"
+FONT_SMALL = ImageFont.truetype(FONT_PATH, 18)
+FONT_LABEL = ImageFont.truetype(FONT_PATH, 23)
+FONT_TITLE = ImageFont.truetype(FONT_PATH, 54)
 
-canvas = Image.new("RGB", (PAGE_W, PAGE_H), "#edf3ef")
+prepared = []
+for title, subtitle, home_path, home_label, ai_path, ai_label in ROWS:
+    cells = []
+    for label, path in ((home_label, home_path), (ai_label, ai_path)):
+        if not path.exists():
+            raise SystemExit(f"Missing screenshot: {path}")
+        with Image.open(path) as opened:
+            image = opened.convert("RGB")
+            width = IMAGE_W
+            height = round(image.height * width / image.width)
+            image = image.resize((width, height), Image.Resampling.LANCZOS)
+            cells.append((label, image))
+    prepared.append((title, subtitle, cells, max(image.height for _, image in cells)))
+
+HEADER_H = 170
+ROW_HEAD = 100
+ROW_GAP = 100
+PAGE_H = HEADER_H + sum(ROW_HEAD + height + ROW_GAP for _, _, _, height in prepared) + OUTER
+canvas = Image.new("RGB", (PAGE_W, PAGE_H), "#f5f7f5")
 draw = ImageDraw.Draw(canvas)
-draw.text((OUTER, 26), "FLOWT · PERSONAL + BUSINESS", fill="#064c36", font=FONT)
-draw.text((OUTER, 48), "Home and AI", fill="#18372c", font=FONT)
+draw.text((OUTER, 44), "FLOWT  /  PRIBADI + BISNIS", fill="#14553d", font=FONT_SMALL)
+draw.text((OUTER, 74), "Home & Flowt AI", fill="#17392d", font=FONT_TITLE)
 
-for index, (workspace, feature, source_path) in enumerate(SOURCES):
-    if not source_path.exists():
-        raise SystemExit(f"Missing screenshot: {source_path}")
-    row, col = divmod(index, 2)
-    left = OUTER + col * (CELL_W + GAP)
-    top = 84 + row * (CELL_H + GAP)
-    draw.rounded_rectangle((left, top, left + CELL_W, top + CELL_H), radius=20, fill="#ffffff")
-    draw.text((left + 22, top + 18), workspace, fill="#52665d", font=FONT)
-    draw.text((left + 22, top + 40), feature, fill="#064c36", font=FONT)
-
-    with Image.open(source_path) as source:
-        source = source.convert("RGB")
-        source.thumbnail((IMAGE_BOX_W, IMAGE_BOX_H), Image.Resampling.LANCZOS)
-        x = left + (CELL_W - source.width) // 2
-        y = top + 72 + (IMAGE_BOX_H - source.height) // 2
-        draw.rounded_rectangle((x - 5, y - 5, x + source.width + 5, y + source.height + 5), radius=16, fill="#e5ece8")
-        canvas.paste(source, (x, y))
+y = HEADER_H
+for title, subtitle, cells, row_height in prepared:
+    draw.line((OUTER, y, PAGE_W - OUTER, y), fill="#cbd6cf", width=2)
+    draw.text((OUTER, y + 24), title, fill="#14553d", font=FONT_LABEL)
+    draw.text((OUTER + 210, y + 27), subtitle, fill="#53645a", font=FONT_SMALL)
+    y += ROW_HEAD
+    for col, (label, image) in enumerate(cells):
+        x = OUTER + col * (COL_W + GAP)
+        draw.text((x, y), label, fill="#17392d", font=FONT_LABEL)
+        canvas.paste(image, (x, y + 38))
+    y += row_height + ROW_GAP
 
 OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-canvas.save(OUTPUT, optimize=True)
-print(f"Created {OUTPUT} ({PAGE_W}x{PAGE_H})")
+canvas.crop((0, 0, PAGE_W, y - ROW_GAP + OUTER)).save(OUTPUT, optimize=True)
+print(f"Created {OUTPUT}: {PAGE_W}x{y - ROW_GAP + OUTER}")

@@ -186,6 +186,26 @@ test("Flowt AI Pribadi menjawab dengan ringkasan data Ninutt", async ({ page }) 
   await page.screenshot({ path: resolve("docs/design/screens/phase-11/assistant-ninutt-demo-390.png"), animations: "disabled" });
 });
 
+test("Flowt AI model picker capture starts without a conversation", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await loginDemo(page);
+  await page.evaluate(() => {
+    const auth = JSON.parse(localStorage.getItem("flowt:auth:v1") ?? "{}") as { profile?: { name: string }; session?: { user?: { name: string } } };
+    if (auth.profile) auth.profile.name = "Ninutt";
+    if (auth.session?.user) auth.session.user.name = "Ninutt";
+    localStorage.setItem("flowt:auth:v1", JSON.stringify(auth));
+    const data = JSON.parse(localStorage.getItem("flowt:data:v2") ?? "{}") as { profile?: { name: string } };
+    if (data.profile) data.profile.name = "Ninutt";
+    localStorage.setItem("flowt:data:v2", JSON.stringify(data));
+  });
+  await page.goto("/assistant");
+  await expect(page.locator(".assistant-welcome")).toBeVisible();
+  await expect(page.getByRole("log")).toContainText("Halo, Ninutt");
+  await page.locator(".assistant-model-trigger").click();
+  await expect(page.getByRole("listbox", { name: "Pilihan model Flowt" })).toBeVisible();
+  await page.screenshot({ path: resolve("docs/design/screens/phase-11/assistant-ninutt-model-picker-390.png"), animations: "disabled" });
+});
+
 test("Home menampilkan loading, error, dan respons tombol coba lagi", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
 
