@@ -129,6 +129,8 @@ test("BIZ-3 new workspace has an intentional empty graph and starter state", asy
   await expect(page.locator(".biz-home-page")).toHaveCSS("opacity", "1");
   const audit = await new AxeBuilder({ page }).analyze();
   expect(audit.violations.filter(({ impact }) => impact === "critical" || impact === "serious")).toEqual([]);
+  const fullHomeHeight = await page.evaluate(() => Math.ceil(document.documentElement.scrollHeight));
+  await page.setViewportSize({ width: 390, height: fullHomeHeight });
   await page.screenshot({ path: resolve(capturesForRoutes, "home-new-390.png"), fullPage: true, animations: "disabled" });
 });
 
