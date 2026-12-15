@@ -19,7 +19,7 @@ Berikutnya: tinjau bukti visual Copilot dan putuskan arah koneksi sebelum pekerj
 
 ## Bukti dan verifikasi
 
-- [x] Temuan C1?C10, CP1?CP9, rubrik, uji lima detik, montage, audit grayscale/blur, dan GIF gerak tersedia di `docs/design/copilot/`.
+- [x] Temuan C1–C10, CP1–CP9, rubrik, uji lima detik, montage, audit grayscale/blur, dan GIF gerak tersedia di `docs/design/copilot/`.
 - [x] Tes persetujuan, isolasi state, jaringan eksternal, aksesibilitas, i18n, serta alur id/en lulus.
 - [x] Typecheck, lint, unit, E2E BIZ-4, build, design tokens, dan brand sweep.
 - [x] `docs/progress.md` dan `docs/release-checklist.md` diperbarui; commit akhir dibuat.
