@@ -23,6 +23,7 @@ import { useRepositoryData } from "@/data/repositories/hooks";
 import { applyPayment, buildAging, buildBalanceSheet, buildCashFlowSummary, buildIncomeStatement, buildTrialBalance, deriveInvoiceStatus, lockedPeriodGuard, permissionFor, postFromEvent, reverseJournal, validateJournal } from "@/domain/business/accounting";
 import { formatMoney, formatMoneyAccounting, parseMoneyInput } from "@/lib/money";
 import { formatLocalDate } from "@/lib/dates";
+import { BusinessCopilotChat, LinkToSheetButton, WorkbookCenter, WorkbookDetailPage, WorkbookLinkDetail, WorkbookSettings } from "@/features/business/copilot/copilot-ui";
 
 const businessPromptIcons = [UsersRound, ChartNoAxesColumn, ReceiptText, List] as const;
 const journalSourceLabels: Record<string, { id: string; en: string }> = {
@@ -107,6 +108,7 @@ function BusinessSettings({ workspaceId }: { workspaceId: string }) {
       </div>
     </Card>
     <Card><h2 className="text-title font-title">{t(locale, "loadDemo")}</h2><div className="mt-3 flex flex-wrap gap-3"><Button onClick={() => void load()} loading={loadDemo.isPending}>{t(locale, "loadDemo")}</Button><Button variant="outline" onClick={() => void clear()} loading={clearData.isPending}>{t(locale, "clearDemo")}</Button></div>{status && <p role="status" className="mt-3 text-body-sm text-success">{status}</p>}</Card>
+    <WorkbookSettings workspaceId={workspaceId} />
     <Link className="text-body-sm text-primary underline-offset-4 hover:underline" href={`/biz/${workspaceId}/plan`}>{t(locale, "plan")}</Link>
   </div>;
 }
@@ -598,7 +600,7 @@ function BusinessChartOfAccounts({ dataset, workspaceId }: { dataset: NonNullabl
   return <div className="grid gap-4"><Card className="biz-cash-summary"><p className="text-body-sm text-muted">{locale === "id" ? "Akun terdaftar" : "Accounts listed"}</p><p className="mt-2 text-title font-title tabular-nums">{accounts.length}</p><p className="mt-2 text-body-sm text-muted">{locale === "id" ? "Dikelompokkan menurut jenis akun" : "Grouped by account type"}</p></Card>{groups.map((group) => {
     const rows = accounts.filter((account) => account.type === group);
     if (!rows.length) return null;
-    return <section key={group} className="grid gap-2"><div className="biz-section-heading"><h2>{labels[group]}</h2><span className="text-caption text-muted">{rows.length}</span></div><ul className="biz-list-card">{rows.map((account) => <li key={account.id} className="grid min-h-control-md grid-cols-[auto_minmax(0,1fr)] items-center gap-3 px-3 py-2"><span className="text-caption tabular-nums text-muted">{account.code}</span><span className="truncate text-body-sm">{account.name}</span></li>)}</ul></section>;
+    return <section key={group} className="grid gap-2"><div className="flex flex-wrap items-center justify-between gap-2"><div className="biz-section-heading"><h2>{labels[group]}</h2><span className="text-caption text-muted">{rows.length}</span></div><LinkToSheetButton workspaceId={workspaceId} source={`Bagan Akun · ${labels[group]}`} /></div><ul className="biz-list-card">{rows.map((account) => <li key={account.id} className="grid min-h-control-md grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-3 py-2"><span className="text-caption tabular-nums text-muted">{account.code}</span><span className="truncate text-body-sm">{account.name}</span><LinkToSheetButton workspaceId={workspaceId} source={`Bagan Akun · ${account.code}`} /></li>)}</ul></section>;
   })}</div>;
 }
 
@@ -729,7 +731,7 @@ function BusinessMoreLinks({ workspaceId, accounting, locale }: { workspaceId: s
     { label: locale === "id" ? "Catatan usaha" : "Business records", keys: ["journal", "chartOfAccounts", "periods", "tax"] },
     { label: locale === "id" ? "Workspace" : "Workspace", keys: ["ownerFlow", "assistant", "team", "settings"] },
   ] as const;
-  return <div className="grid gap-6">{groups.map((group) => {
+  return <div className="grid gap-6"><section className="grid gap-3"><h2 className="text-title font-title text-ink">{locale === "id" ? "Lembar kerja" : "Workbooks"}</h2><Link href={`/biz/${workspaceId}/workbooks`} className="flex min-h-control-lg items-center gap-3 rounded-card border border-line bg-surface p-4 text-body font-title text-ink hover:bg-surface-tint"><FilePlus2 className="size-icon-md text-primary" aria-hidden="true" />{locale === "id" ? "Pusat Lembar Kerja" : "Workbook center"}<ArrowRight className="ml-auto size-icon-sm" aria-hidden="true" /></Link></section>{groups.map((group) => {
     const items = group.keys.map((key) => moreLinks.find((item) => item.key === key)).filter((item) => item && (accounting || !item.accounting));
     if (!items.length) return null;
     return <section key={group.label} aria-label={group.label} className="grid gap-3"><h2 className="text-title font-title text-ink">{group.label}</h2><div className="grid gap-3 sm:grid-cols-2">{items.map((item) => item && <Link key={item.key} href={`/biz/${workspaceId}${item.path}`} className="flex min-h-control-lg items-center gap-3 rounded-card border border-line bg-surface p-4 text-body font-title text-ink hover:bg-surface-tint focus-visible:outline-2 focus-visible:outline-focus"><item.Icon className="size-icon-md text-primary" aria-hidden="true" />{t(locale, item.key)}<ArrowRight className="ml-auto size-icon-sm" aria-hidden="true" /></Link>)}</div></section>;
@@ -758,25 +760,28 @@ export function BusinessFeaturePage({ workspaceId, slug, createInitial = false }
   if (path === "sales/quick") return <BusinessQuickForm workspaceId={workspaceId} kind="sale" />;
   if (path === "purchases/new") return <BusinessBillForm workspaceId={workspaceId} />;
   if (path === "expenses/new") return <BusinessQuickForm workspaceId={workspaceId} kind="expense" />;
-  if (path === "sales") return <Page><Section title={title}><InvoiceList workspaceId={workspaceId} /></Section></Page>;
+  if (path === "sales") return <Page><Section title={title}><div className="mb-3 flex justify-end"><LinkToSheetButton workspaceId={workspaceId} source="Penjualan" /></div><InvoiceList workspaceId={workspaceId} /></Section></Page>;
   if (path === "sales/recurring") return <Page><Section title={title}><Card><p className="text-body-sm text-muted">{locale === "id" ? "Faktur berulang termasuk prioritas P2." : "Recurring invoices are a P2 feature."}</p></Card></Section></Page>;
   if (path.startsWith("sales/")) return <Page><Section title={title}><InvoiceDetail workspaceId={workspaceId} invoiceId={path.split("/")[1] ?? ""} /></Section></Page>;
-  if (path === "purchases") return <Page><Section title={title}><BillList workspaceId={workspaceId} /></Section></Page>;
+  if (path === "purchases") return <Page><Section title={title}><div className="mb-3 flex justify-end"><LinkToSheetButton workspaceId={workspaceId} source="Pembelian" /></div><BillList workspaceId={workspaceId} /></Section></Page>;
   if (path === "settings") return <Page><Section><BusinessSettings workspaceId={workspaceId} /></Section></Page>;
   if (path === "cash") return <Page><Section><BusinessCashAndAccounts workspaceId={workspaceId} dataset={data} accounting={workspace.profile.mode === "accounting"} /></Section></Page>;
-  if (path === "accounting/coa") return <Page><Section><BusinessChartOfAccounts workspaceId={workspaceId} dataset={data} /></Section></Page>;
+  if (path === "accounting/coa") return <Page><Section><div className="mb-3 flex justify-end"><LinkToSheetButton workspaceId={workspaceId} source="Bagan Akun" accountCount={data.accountsByWorkspace[workspaceId]?.length ?? 0} /></div><BusinessChartOfAccounts workspaceId={workspaceId} dataset={data} /></Section></Page>;
   if (path === "contacts") return <Page><Section><BusinessContacts workspaceId={workspaceId} dataset={data} createInitial={createInitial} /></Section></Page>;
   if (path.startsWith("contacts/")) return <Page><Section title={t(locale, "contacts")}><BusinessContactDetail workspaceId={workspaceId} dataset={data} contactId={path.slice("contacts/".length)} /></Section></Page>;
   if (path === "items") return <Page><Section><BusinessItems workspaceId={workspaceId} dataset={data} createInitial={createInitial} /></Section></Page>;
   if (path === "more") return <Page><Section title={title}><BusinessMoreLinks workspaceId={workspaceId} accounting={workspace.profile.mode === "accounting"} locale={locale} /></Section></Page>;
-  if (path === "reports") return <Page><Section title={title} description={locale === "id" ? "Ringkasan usaha dari catatan yang terposting." : "Business summary from posted records."}><BusinessReports workspaceId={workspaceId} dataset={data} /></Section></Page>;
-  if (path.startsWith("reports/")) return <Page><Section title={title}><BusinessReportDetail workspaceId={workspaceId} dataset={data} reportType={path.slice("reports/".length)} /></Section></Page>;
+  if (path === "reports") return <Page><Section title={title} description={locale === "id" ? "Ringkasan usaha dari catatan yang terposting." : "Business summary from posted records."}><div className="mb-3 flex justify-end"><LinkToSheetButton workspaceId={workspaceId} source="Laporan" /></div><BusinessReports workspaceId={workspaceId} dataset={data} /></Section></Page>;
+  if (path.startsWith("reports/")) return <Page><Section title={title}><div className="mb-3 flex justify-end"><LinkToSheetButton workspaceId={workspaceId} source={`Laporan · ${path.slice("reports/".length)}`} /></div><BusinessReportDetail workspaceId={workspaceId} dataset={data} reportType={path.slice("reports/".length)} /></Section></Page>;
   if (path === "accounting/journal") return <Page><Section><BusinessJournal workspaceId={workspaceId} dataset={data} /></Section></Page>;
   if (path === "accounting/journal/new") return <Page><Section title={title} description={locale === "id" ? "Jurnal manual hanya dapat disimpan jika debit dan kredit sama." : "Manual journals can only be saved when debit and credit match."}><ManualJournalForm workspaceId={workspaceId} dataset={data} /></Section></Page>;
   if (path === "accounting/periods") return <Page><Section><BusinessPeriods workspaceId={workspaceId} dataset={data} lockedThrough={workspace.profile.lockedThrough ?? null} /></Section></Page>;
   if (path === "tax") return <Page><Section><BusinessTax workspaceName={workspace.name} /></Section></Page>;
-  if (path === "ai") return <BusinessAssistant workspaceId={workspaceId} dataset={data} />;
+  if (path === "ai") return <BusinessCopilotChat workspaceId={workspaceId} workspaceName={workspace.name} dataset={data} />;
   if (path === "ai/review") return <Page><Section><BusinessAssistant workspaceId={workspaceId} dataset={data} /></Section></Page>;
+  if (path === "workbooks") return <Page><Section><WorkbookCenter workspaceId={workspaceId} workspaceName={workspace.name} /></Section></Page>;
+  if (path.startsWith("workbooks/link/")) return <Page><Section><WorkbookLinkDetail workspaceId={workspaceId} linkId={path.slice("workbooks/link/".length)} /></Section></Page>;
+  if (path.startsWith("workbooks/")) return <Page><Section><WorkbookDetailPage workspaceId={workspaceId} workbookId={path.slice("workbooks/".length)} /></Section></Page>;
   if (path === "team") return <Page><Section><BusinessTeam /></Section></Page>;
   if (path === "owner-flow") return <BusinessOwnerFlow workspaceId={workspaceId} />;
   if (path === "move") return <BusinessMovePage workspaceId={workspaceId} dataset={data} />;

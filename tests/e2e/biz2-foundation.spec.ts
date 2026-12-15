@@ -176,8 +176,8 @@ test("BIZ-2 Home presents new, running, and dense business data", async ({ page 
   expect(overviewHref).toMatch(/^\/biz\/[^/]+$/);
   const workspaceHref = overviewHref!;
   await page.goto(`${workspaceHref}/settings`);
-  await page.getByRole("button", { name: /Muat data contoh|Load sample data/ }).click();
-  await expect(page.getByRole("status")).toHaveText(/Data contoh dimuat\.|Sample data loaded\./);
+  await page.getByRole("button", { name: /Isi data awal|Load starter data/ }).click();
+  await expect(page.getByRole("status")).toHaveText(/Data awal dimuat\.|Starter data loaded\./);
   await page.evaluate(() => { document.cookie = "flowt-locale=id; path=/"; });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.reload();
@@ -245,8 +245,8 @@ test("BIZ-2 sales and purchases lists support search, counted filters, empty gui
   await expect(page.getByRole("link", { name: "Catat biaya" })).toBeVisible();
   await page.screenshot({ path: resolve(listEvidence, "purchases-empty-id-390.png"), fullPage: true, animations: "disabled" });
   await page.goto(`${workspaceHref}/settings`);
-  await page.getByRole("button", { name: "Muat data contoh" }).click();
-  await expect(page.getByRole("status")).toHaveText("Data contoh dimuat.");
+  await page.getByRole("button", { name: "Isi data awal" }).click();
+  await expect(page.getByRole("status")).toHaveText("Data awal dimuat.");
 
   await page.goto("/biz/biz-studio-lentera/sales");
   await expect(page.getByRole("group", { name: "Filter faktur" }).getByRole("button", { name: /Terlambat/ })).toBeVisible();
@@ -324,8 +324,8 @@ test("BIZ-2 composers share formatted money input and specific save outcomes", a
   expect(workspaceHref).toMatch(/^\/biz\/[^/]+$/);
   if (!workspaceHref) throw new Error("Business overview link is missing.");
   await page.goto(`${workspaceHref}/settings`);
-  await page.getByRole("button", { name: "Muat data contoh" }).click();
-  await expect(page.getByRole("status")).toHaveText("Data contoh dimuat.");
+  await page.getByRole("button", { name: "Isi data awal" }).click();
+  await expect(page.getByRole("status")).toHaveText("Data awal dimuat.");
 
   const screens = [
     { path: "sales/quick", name: "Penjualan tunai", file: "cash-sale", configure: async () => { await page.getByLabel("Nominal").fill("125000"); } },
@@ -441,8 +441,8 @@ test("BIZ-2 reports lead with totals, cash flow, and relevant journal detail", a
   const workspaceHref = await page.getByRole("navigation", { name: /Navigasi utama bisnis|Business main navigation/ }).locator("a").first().getAttribute("href");
   if (!workspaceHref) throw new Error("Business overview link is missing.");
   await page.goto(`${workspaceHref}/settings`);
-  await page.getByRole("button", { name: "Muat data contoh" }).click();
-  await expect(page.getByRole("status")).toHaveText("Data contoh dimuat.");
+  await page.getByRole("button", { name: "Isi data awal" }).click();
+  await expect(page.getByRole("status")).toHaveText("Data awal dimuat.");
   await page.goto(`${workspaceHref}/sales/quick`);
   await page.getByLabel("Nominal").fill("125000");
   await page.getByRole("button", { name: "Simpan penjualan", exact: true }).click();
@@ -515,8 +515,8 @@ test("BIZ-2 business supporting screens use consistent responsive layouts in id 
   await page.goto(`${workspaceHref}/settings`);
   await page.getByRole("group", { name: "Mode tampilan" }).getByRole("button", { name: "Akuntansi", exact: true }).click();
   await page.getByRole("button", { name: "Simpan mode" }).click();
-  await page.getByRole("button", { name: "Muat data contoh" }).click();
-  await expect(page.getByRole("status")).toHaveText("Data contoh dimuat.");
+  await page.getByRole("button", { name: "Isi data awal" }).click();
+  await expect(page.getByRole("status")).toHaveText("Data awal dimuat.");
   const routes = ["cash", "accounting/coa", "accounting/journal", "accounting/periods", "contacts", "items", "tax", "ai", "more", "team", "settings"];
   for (const route of routes) {
     for (const viewport of [{ width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }]) {

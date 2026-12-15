@@ -228,8 +228,8 @@ test("audit seluruh route, layout, dan axe pada viewport utama", async ({ browse
   await expect(page).toHaveURL(/\/biz\/biz-/);
   const auditWorkspaceId = new URL(page.url()).pathname.split("/")[2] ?? "";
   await page.goto(`/biz/${auditWorkspaceId}/settings`);
-  await page.getByRole("button", { name: "Muat data contoh" }).click();
-  await expect(page.getByRole("status")).toHaveText("Data contoh dimuat.");
+  await page.getByRole("button", { name: "Isi data awal" }).click();
+  await expect(page.getByRole("status")).toHaveText("Data awal dimuat.");
   const businessId = "biz-studio-lentera";
   const businessRoutes = [
     "/biz/new", `/biz/${businessId}`, `/biz/${businessId}/sales`, `/biz/${businessId}/sales/new`, `/biz/${businessId}/sales/quick`,

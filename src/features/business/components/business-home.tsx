@@ -16,6 +16,7 @@ import { useLocale } from "@/i18n/use-locale";
 import { translateBusiness as t } from "@/i18n/business";
 import { AgingBar, CashFlowChart, EntityIcon, KpiCard, ListRow, SectionHeader, StatusChip } from "./business-ui";
 import { AskFlowtCard } from "@/components/patterns/ask-flowt-card";
+import { CopilotHomeStatus } from "@/features/business/copilot/copilot-ui";
 
 const sourceLabels: Record<string, { id: string; en: string; kind: string }> = {
   sales_invoice: { id: "Penjualan dengan faktur", en: "Invoice sale", kind: "invoice" },
@@ -179,7 +180,7 @@ export function BusinessHome({ workspaceId }: { workspaceId: string }) {
         <SectionHeader title={locale === "id" ? "Perlu tindakan" : "Needs attention"} href={`/biz/${workspaceId}/sales`} actionLabel={t(locale, "viewAll")} />
         {tasks.length ? <div className="biz-task-list">{tasks.map((task) => <Link className="biz-task-row" key={task.key} href={task.href}><EntityIcon kind={task.icon} /><span className="biz-task-row__text"><strong>{task.label}</strong><small>{task.detail}</small></span><span className="biz-task-row__amount">{formatMoney(task.amount, "IDR")}</span><StatusChip status="overdue" /></Link>)}</div> : setupNeeded ? <div className="biz-setup"><div className="flex items-center justify-between gap-3"><strong>{locale === "id" ? "Selesaikan penyiapan" : "Complete setup"}</strong><span className="text-caption text-muted">{journals.length > 0 ? "2/4" : "1/4"}</span></div><div className="biz-setup__progress"><span style={{ width: journals.length > 0 ? "50%" : "25%" }} /></div><div className="biz-setup__item biz-setup__item--done"><span className="biz-setup__check"><ArrowDownLeft size={14} aria-hidden="true" /></span>{locale === "id" ? "Buat ruang kerja" : "Create a workspace"}</div><Link href={`/biz/${workspaceId}/sales/quick`} className="biz-setup__item"><span className="biz-setup__check" />{locale === "id" ? "Catat penjualan pertama" : "Record the first sale"}<ArrowRight className="ml-auto" size={16} aria-hidden="true" /></Link></div> : <div className="biz-setup biz-setup--ready">{locale === "id" ? "Semua beres. Tidak ada yang perlu ditindak." : "All clear. Nothing needs your attention."}</div>}
       </section>
-      <AskFlowtCard href={`/biz/${workspaceId}/ai`} business />
+      <div className="grid gap-2"><AskFlowtCard href={`/biz/${workspaceId}/ai`} business /><CopilotHomeStatus workspaceId={workspaceId} /></div>
 
       <section className="biz-home-section">
         <SectionHeader title={locale === "id" ? "Piutang & tagihan" : "Receivables & bills"} />

@@ -103,8 +103,8 @@ test("F13 empty list, demo seed, and clear business data are available", async (
   await expect(page.getByRole("heading", { name: "Belum ada faktur" })).toBeVisible();
   await page.screenshot({ path: resolve(listEvidence, "sales-empty-390.png"), animations: "disabled" });
   await page.goto(`/biz/${id}/settings`);
-  await page.getByRole("button", { name: "Muat data contoh" }).click();
-  await expect(page.getByRole("status")).toHaveText("Data contoh dimuat.");
+  await page.getByRole("button", { name: "Isi data awal" }).click();
+  await expect(page.getByRole("status")).toHaveText("Data awal dimuat.");
   await page.goto("/biz/biz-kopi-senja/sales");
   await expect(page.getByText("Pesanan Catering").first()).toBeVisible();
   await page.getByLabel("Cari pelanggan").fill("Tidak ditemukan");
@@ -185,7 +185,7 @@ test("F4 overdue follow-up, F6 bill settlement, F8 report source, and F10 read-o
   await page.getByRole("group", { name: "Mode tampilan" }).getByRole("button", { name: "Akuntansi", exact: true }).click();
   await page.getByRole("button", { name: "Simpan mode" }).click();
   await page.goto(`/biz/${id}/settings`);
-  await page.getByRole("button", { name: "Muat data contoh" }).click();
+  await page.getByRole("button", { name: "Isi data awal" }).click();
   await page.goto("/biz/biz-studio-lentera/sales");
   await expect(page.locator("li").filter({ hasText: "PT Ruang Karya" }).getByText("Terlambat")).toBeVisible();
 
@@ -343,8 +343,8 @@ test("Business expense form fits a 360px viewport", async ({ page }) => {
   await loginDemo(page);
   const id = await createWorkspace(page, "Studio Audit Tampilan");
   await page.goto(`/biz/${id}/settings`);
-  await page.getByRole("button", { name: "Muat data contoh" }).click();
-  await expect(page.getByRole("status")).toHaveText("Data contoh dimuat.");
+  await page.getByRole("button", { name: "Isi data awal" }).click();
+  await expect(page.getByRole("status")).toHaveText("Data awal dimuat.");
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto("/biz/biz-studio-lentera/expenses/new");
   const overflow = await page.evaluate(() => ({ innerWidth: window.innerWidth, visualWidth: window.visualViewport?.width, root: document.documentElement.scrollWidth, body: document.body.scrollWidth, elements: [...document.querySelectorAll<HTMLElement>("body,body *,#biz-main,.business-shell-grid,.business-shell-grid > div,main.flowt-page")]
@@ -361,8 +361,8 @@ test("BIZ routes are readable and responsive with evidence at key widths", async
   await loginDemo(page);
   const id = await createWorkspace(page, "Studio Audit Tampilan");
   await page.goto(`/biz/${id}/settings`);
-  await page.getByRole("button", { name: "Muat data contoh" }).click();
-  await expect(page.getByRole("status")).toHaveText("Data contoh dimuat.");
+  await page.getByRole("button", { name: "Isi data awal" }).click();
+  await expect(page.getByRole("status")).toHaveText("Data awal dimuat.");
   const demoId = "biz-studio-lentera";
   const routes = [
     ["new", "/biz/new"], ["home", `/biz/${demoId}`], ["sales", `/biz/${demoId}/sales`], ["invoice-new", `/biz/${demoId}/sales/new`],
