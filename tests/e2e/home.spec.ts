@@ -179,7 +179,7 @@ test("Flowt AI Pribadi menjawab dengan ringkasan data Ninutt", async ({ page }) 
     localStorage.setItem("flowt:auth:v1", JSON.stringify(auth));
   });
   await page.goto("/assistant");
-  await page.getByLabel("Pesan untuk Flowt AI").fill("pengeluaran bulan ini");
+  await page.getByLabel("Pesan untuk Flowt AI").fill("Bisa bantu cek pengeluaran bulan ini?");
   await page.getByRole("button", { name: "Kirim pesan" }).click();
   await expect(page.getByRole("heading", { name: "Ringkasan periode" })).toBeVisible();
   await expect(page.getByRole("log")).toContainText("Arus kas bersih");
