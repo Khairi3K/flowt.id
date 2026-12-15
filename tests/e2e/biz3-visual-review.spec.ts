@@ -12,7 +12,7 @@ async function loginDemo(page: Page) {
   await expect(page).toHaveURL(/\/home$/);
 }
 
-async function createBusiness(page: Page) {
+async function createBusiness(page: Page, seedData = true) {
   await page.goto("/biz/new");
   await page.getByLabel("Nama usaha").fill("Studio Review BIZ-3");
   await page.getByRole("button", { name: "Lanjut" }).click();
@@ -26,15 +26,19 @@ async function createBusiness(page: Page) {
   await expect(page).toHaveURL(/\/biz\/biz-/);
   const href = new URL(page.url()).pathname;
   const id = href.split("/")[2] ?? "";
-  await page.goto(`/biz/${id}/settings`);
-  await page.getByRole("button", { name: "Isi data awal" }).click();
-  await expect(page.getByRole("status")).toHaveText("Data awal dimuat.");
-  return "/biz/biz-studio-lentera";
+  if (seedData) {
+    await page.goto(`/biz/${id}/settings`);
+    await page.getByRole("button", { name: "Isi data awal" }).click();
+    await expect(page.getByRole("status")).toHaveText("Data awal dimuat.");
+  }
+  return seedData ? "/biz/biz-studio-lentera" : `/biz/${id}`;
 }
 
 test("BIZ-3 Home visual review, balance controls, and business keypad", async ({ page }) => {
   test.setTimeout(60_000);
   await mkdir(resolve(captures, "round-3"), { recursive: true });
+  const motionFrames = resolve("docs/design/biz3/motion");
+  await mkdir(motionFrames, { recursive: true });
   await loginDemo(page);
   const href = await createBusiness(page);
   for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 }]) {
@@ -44,6 +48,7 @@ test("BIZ-3 Home visual review, balance controls, and business keypad", async ({
     await expect(page.locator("[data-headline='business-cash-balance']")).toBeVisible();
     await expect(page.locator("[data-star='business-cash-balance']")).toHaveCSS("font-size", "48px");
     await expect(page.locator('[data-star="business-cash-balance"]')).toHaveCount(1);
+    if (viewport.width === 390) await page.screenshot({ path: resolve(motionFrames, "hero-expanded-390.png"), animations: "disabled" });
     const audit = await new AxeBuilder({ page }).analyze();
     expect(audit.violations.filter(({ impact }) => impact === "critical" || impact === "serious")).toEqual([]);
     await page.screenshot({ path: resolve(captures, `round-3/${viewport.width}.png`), fullPage: true, animations: "disabled" });
@@ -56,6 +61,7 @@ test("BIZ-3 Home visual review, balance controls, and business keypad", async ({
       const lastPoint = Number(await chart.getAttribute("aria-valuenow"));
       await page.keyboard.press("ArrowLeft");
       await expect(chart).toHaveAttribute("aria-valuenow", String(lastPoint - 1));
+      await page.screenshot({ path: resolve(motionFrames, "chart-scrubbed-390.png"), animations: "disabled" });
       await page.getByRole("button", { name: "7 hari" }).click();
       await expect(page.getByRole("button", { name: "7 hari" })).toHaveAttribute("aria-pressed", "true");
       await page.evaluate(() => window.scrollTo(0, 360));
@@ -64,6 +70,7 @@ test("BIZ-3 Home visual review, balance controls, and business keypad", async ({
       await expect.poll(() => page.locator(".biz-home-bar").evaluate((element) => element.getBoundingClientRect().height)).toBe(64);
       await expect(page.locator(".biz-home-bar__balance")).toBeVisible();
       await expect(page.locator(".biz-home-tools")).toBeHidden();
+      await page.screenshot({ path: resolve(motionFrames, "hero-compact-390.png"), animations: "disabled" });
       await page.evaluate(() => window.scrollTo(0, 0));
     }
   }
@@ -71,6 +78,7 @@ test("BIZ-3 Home visual review, balance controls, and business keypad", async ({
   await page.getByRole("button", { name: "1", exact: true }).click();
   await page.getByRole("button", { name: "2", exact: true }).click();
   await expect(page.getByRole("textbox", { name: "Nominal" })).toHaveValue("12");
+  await page.screenshot({ path: resolve("docs/design/biz3/motion/keypad-12-390.png"), animations: "disabled" });
   await page.getByRole("button", { name: "Hapus digit terakhir" }).click();
   await expect(page.getByRole("textbox", { name: "Nominal" })).toHaveValue("1");
   await page.getByRole("button", { name: "Kosongkan nominal" }).click();
@@ -84,15 +92,87 @@ test("BIZ-3 key business routes fit the new visual frame", async ({ page }) => {
   await loginDemo(page);
   await createBusiness(page);
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const route of ["sales", "purchases", "sales/quick", "reports", "cash", "more", "ai", "workbooks"]) {
-    await page.goto(`/biz/biz-studio-lentera/${route}`);
-    await expect(page.locator(".business-shell[data-app='business']")).toBeVisible();
-    const audit = await new AxeBuilder({ page }).analyze();
-    expect(audit.violations.filter(({ impact }) => impact === "critical" || impact === "serious"), route).toEqual([]);
-    await page.screenshot({ path: resolve(capturesForRoutes, `${route.replaceAll("/", "-")}-390.png`), fullPage: true, animations: "disabled" });
+  for (const locale of ["id", "en"] as const) {
+    if (locale === "en") await page.context().addCookies([{ name: "flowt-locale", value: "en", url: "http://localhost:3010" }]);
+    for (const route of ["sales", "purchases", "sales/quick", "reports", "cash", "more", "ai", "workbooks"]) {
+      await page.goto(`/biz/biz-studio-lentera/${route}`);
+      await expect(page.locator(".business-shell[data-app='business']")).toBeVisible();
+      await expect(page.locator("html")).toHaveAttribute("lang", locale);
+      if (locale === "en") await expect(page.locator("body")).not.toContainText(/\b(?:belum|dan|yang|catat|ringkas|bulan ini|lihat semua)\b/i);
+      const audit = await new AxeBuilder({ page }).analyze();
+      expect(audit.violations.filter(({ impact }) => impact === "critical" || impact === "serious"), `${locale}:${route}`).toEqual([]);
+      await page.screenshot({ path: resolve(capturesForRoutes, `${route.replaceAll("/", "-")}-${locale}-390.png`), fullPage: true, animations: "disabled" });
+      if (route === "sales" && locale === "id") {
+        const invoiceHref = await page.locator(".biz-list-row").first().getAttribute("href");
+        if (invoiceHref) {
+          await page.goto(invoiceHref);
+          await page.screenshot({ path: resolve("docs/design/biz3/motion/invoice-detail-390.png"), animations: "disabled" });
+        }
+      }
+    }
   }
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/biz/biz-studio-lentera");
   const duration = await page.locator(".biz-home-hero").evaluate((element) => Number.parseFloat(getComputedStyle(element).transitionDuration));
   expect(duration).toBeLessThanOrEqual(0.01);
+});
+
+test("BIZ-3 new workspace has an intentional empty graph and starter state", async ({ page }) => {
+  const capturesForRoutes = resolve("docs/design/biz3/routes");
+  await mkdir(capturesForRoutes, { recursive: true });
+  await loginDemo(page);
+  const href = await createBusiness(page, false);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(href);
+  await expect(page.getByText("Grafik saldo muncul setelah ada transaksi kas.")).toBeVisible();
+  await expect(page.getByText("Langkah awal")).toBeVisible();
+  await expect(page.locator(".biz-home-page")).toHaveCSS("opacity", "1");
+  const audit = await new AxeBuilder({ page }).analyze();
+  expect(audit.violations.filter(({ impact }) => impact === "critical" || impact === "serious")).toEqual([]);
+  await page.screenshot({ path: resolve(capturesForRoutes, "home-new-390.png"), fullPage: true, animations: "disabled" });
+});
+
+test("BIZ-3 Home scroll stays stable under 4x CPU throttling", async ({ page }) => {
+  await loginDemo(page);
+  const href = await createBusiness(page);
+  const session = await page.context().newCDPSession(page);
+  await session.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => {
+    const metrics = { longTasks: [] as number[], cls: 0 };
+    (window as unknown as { __bizMetrics: typeof metrics }).__bizMetrics = metrics;
+    new PerformanceObserver((list) => {
+      const target = (window as unknown as { __bizMetrics: typeof metrics }).__bizMetrics;
+      target.longTasks.push(...list.getEntries().map((entry) => entry.duration));
+    }).observe({ type: "longtask", buffered: true });
+    new PerformanceObserver((list) => {
+      const target = (window as unknown as { __bizMetrics: typeof metrics }).__bizMetrics;
+      type LayoutShiftEntry = PerformanceEntry & { hadRecentInput: boolean; value: number };
+      target.cls += list.getEntries().filter((entry) => !(entry as LayoutShiftEntry).hadRecentInput).reduce((sum, entry) => sum + (entry as LayoutShiftEntry).value, 0);
+    }).observe({ type: "layout-shift", buffered: true });
+  });
+  await page.goto(href);
+  await expect(page.locator(".biz-home-page")).toHaveCSS("opacity", "1");
+  await page.evaluate(() => { (window as unknown as { __bizMetrics: { longTasks: number[]; cls: number } }).__bizMetrics = { longTasks: [], cls: 0 }; });
+  await page.evaluate(async () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    for (let y = 0; y <= max; y += 140) {
+      window.scrollTo({ top: y, behavior: "instant" });
+      await new Promise<void>((resolveFrame) => requestAnimationFrame(() => resolveFrame()));
+    }
+    await new Promise((resolveTimer) => setTimeout(resolveTimer, 300));
+  });
+  const metrics = await page.evaluate(() => (window as unknown as { __bizMetrics: { longTasks: number[]; cls: number } }).__bizMetrics);
+  console.log("BIZ-3 4x scroll metrics", JSON.stringify(metrics));
+  expect(metrics.longTasks.filter((duration) => duration > 50).length).toBeLessThanOrEqual(2);
+  expect(metrics.cls).toBeLessThan(0.05);
+  await session.detach();
+});
+
+test("BIZ-3 Personal home remains outside the Business token scope", async ({ page }) => {
+  await loginDemo(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/home");
+  await expect(page.locator("[data-app='business']")).toHaveCount(0);
+  await page.screenshot({ path: resolve("docs/design/biz3/routes/personal-home-390.png"), animations: "disabled" });
 });

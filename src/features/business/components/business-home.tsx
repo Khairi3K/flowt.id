@@ -23,7 +23,7 @@ import { AgingBar, EntityIcon, ListRow } from "./business-ui";
 import { CopilotHomeStatus } from "@/features/business/copilot/copilot-ui";
 
 const homeMotionContainer = { hidden: {}, show: { transition: { staggerChildren: 0.04 } } } as const;
-const homeMotionBlock = { hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.28, ease: "easeOut" } } } as const;
+const homeMotionBlock = { hidden: { opacity: 0.92, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.28, ease: "easeOut" } } } as const;
 
 function TickerDigits({ amountMinor, hidden }: { amountMinor: number; hidden: boolean }) {
   const value = useMotionValue(0);
@@ -198,7 +198,7 @@ export function BusinessHome({ workspaceId }: { workspaceId: string }) {
     { key: "expense", label: locale === "id" ? "Catat biaya usaha" : "Record a business expense", done: postedEvents.has("cash_expense"), href: `/biz/${workspaceId}/expenses/new`, icon: "expense" },
   ];
   const completedSetup = setupSteps.filter((step) => step.done).length;
-  const hasHistoricalCashActivity = journals.some((journal) => journal.sourceEvent !== "owner_flow" && journal.lines.some((line) => cashCodes.has(line.accountCode)));
+  const hasHistoricalCashActivity = journals.some((journal) => !["owner_flow", "owner_contribution", "owner_withdrawal", "opening_balance"].includes(journal.sourceEvent) && journal.lines.some((line) => cashCodes.has(line.accountCode)));
   const cashHistory = hasHistoricalCashActivity ? buildCashBalanceHistory(cashAccounts, journals, today, cashRange) : [];
   const displayedBalance = scrubbedIndex === null ? cashTotal : cashHistory[scrubbedIndex]?.amountMinor ?? cashTotal;
   const todayDate = new Date(`${today}T00:00:00.000Z`);
