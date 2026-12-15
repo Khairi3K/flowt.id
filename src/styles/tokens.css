@@ -335,6 +335,92 @@
 [data-theme="leaf"] { --color-primary: #087b53; --color-primary: oklch(51% 0.12 158); --color-primary-strong: #065a3d; --color-primary-strong: oklch(40% 0.09 158); --color-accent: #d0f0d9; --color-accent: oklch(92% 0.06 151); --color-on-accent: #173a2b; --color-on-accent: oklch(32% 0.05 155); --color-canvas: #f1f7f3; --color-canvas: oklch(97% 0.012 155); --color-surface-muted: #eaf3ed; --color-surface-muted: oklch(95% 0.018 155); --color-surface-tint: #dff2e6; --color-surface-tint: oklch(94% 0.04 155); --color-ink: #172a20; --color-ink: oklch(25% 0.03 155); --color-muted: #52635a; --color-muted: oklch(48% 0.025 155); --color-line: #d6e2d9; --color-line: oklch(90% 0.018 155); --color-focus: #087b53; --color-focus: oklch(51% 0.12 158); --color-brand-deep: #07533a; --color-brand-deep: oklch(36% 0.09 157); --color-brand-mid: #087b53; --color-brand-mid: oklch(51% 0.12 158); --color-brand-mint: #42b980; --color-brand-mint: oklch(69% 0.14 157); }
 [data-theme="forest"] { --color-primary: #176947; --color-primary: oklch(45% 0.085 151); --color-primary-strong: #105237; --color-primary-strong: oklch(36% 0.07 151); --color-accent: #d8edc9; --color-accent: oklch(92% 0.06 135); --color-on-accent: #263c27; --color-on-accent: oklch(33% 0.04 145); --color-canvas: #f5f7f2; --color-canvas: oklch(97% 0.01 135); --color-surface-muted: #eef2e9; --color-surface-muted: oklch(95% 0.016 135); --color-surface-tint: #e4efd9; --color-surface-tint: oklch(93% 0.035 140); --color-ink: #232d22; --color-ink: oklch(25% 0.025 145); --color-muted: #5b6657; --color-muted: oklch(48% 0.022 145); --color-line: #dce3d4; --color-line: oklch(90% 0.018 140); --color-focus: #176947; --color-focus: oklch(45% 0.085 151); --color-brand-deep: #154d36; --color-brand-deep: oklch(34% 0.075 150); --color-brand-mid: #176947; --color-brand-mid: oklch(45% 0.085 151); --color-brand-mint: #77b881; --color-brand-mint: oklch(70% 0.1 145); }
 
+[data-app="business"] {
+  --biz-outside: #e9eeeb;
+  --biz-outside: oklch(94% 0.008 160);
+  --biz-canvas: #f5f7f5;
+  --biz-canvas: oklch(97.5% 0.004 160);
+  --biz-surface: #ffffff;
+  --biz-surface: oklch(100% 0 0);
+  --biz-deep: #073e2e;
+  --biz-deep: oklch(31% 0.07 160);
+  --biz-green: #08734e;
+  --biz-green: oklch(48% 0.115 157);
+  --biz-in: #08734e;
+  --biz-in: oklch(48% 0.115 157);
+  --biz-out: #1c2922;
+  --biz-out: oklch(26% 0.025 155);
+  --biz-mint: #9be4c3;
+  --biz-mint: oklch(85% 0.095 158);
+  --biz-mint-soft: #e6f4ec;
+  --biz-mint-soft: oklch(95% 0.025 155);
+  --biz-mint-card-glow: #d8f0e1;
+  --biz-mint-card-glow: oklch(94% 0.045 155);
+  --biz-ink: #1c2922;
+  --biz-ink: oklch(26% 0.025 155);
+  --biz-muted: #535f57;
+  --biz-muted: oklch(43% 0.025 155);
+  --biz-warning: #a45d17;
+  --biz-warning: oklch(52% 0.12 62);
+  --biz-warning-soft: #fff0df;
+  --biz-warning-soft: oklch(96% 0.025 70);
+  --biz-warn: #a45d17;
+  --biz-warn: oklch(52% 0.12 62);
+  --biz-danger: #a53e34;
+  --biz-danger: oklch(48% 0.13 28);
+  --biz-category-deep: #176947;
+  --biz-category-deep: oklch(45% 0.085 151);
+  --biz-category-green: #4c9a72;
+  --biz-category-green: oklch(62% 0.1 154);
+  --biz-category-mint: #9be4c3;
+  --biz-category-mint: oklch(85% 0.095 158);
+  --biz-category-slate: #687970;
+  --biz-category-slate: oklch(54% 0.025 160);
+  --biz-category-amber: #a45d17;
+  --biz-category-amber: oklch(52% 0.12 62);
+  --biz-category-amber-soft: #d8b47e;
+  --biz-category-amber-soft: oklch(77% 0.09 75);
+  --biz-account-surface-1: #e6f4ec;
+  --biz-account-surface-1: oklch(95% 0.025 155);
+  --biz-account-surface-2: #e6eeea;
+  --biz-account-surface-2: oklch(94% 0.012 160);
+  --biz-account-surface-3: #f2eee4;
+  --biz-account-surface-3: oklch(95% 0.018 90);
+  --biz-account-surface-4: #e4f1e8;
+  --biz-account-surface-4: oklch(94% 0.028 150);
+  --biz-radius-card: 24px;
+  --biz-radius-hero: 32px;
+  --biz-radius-control: 14px;
+  --biz-radius-pill: 999px;
+  --biz-shadow-frame: 0 12px 40px rgb(23 44 34 / 10%);
+  --biz-shadow-card: 0 1px 2px rgb(6 40 28 / 6%), 0 10px 28px rgb(6 40 28 / 7%);
+  --biz-shadow-hover: 0 10px 28px rgb(23 44 34 / 10%);
+  --biz-shadow-selected: inset 0 0 0 2px var(--biz-green);
+  --biz-motion: 180ms ease;
+  --color-canvas: var(--biz-canvas);
+  --color-surface: var(--biz-surface);
+  --color-surface-muted: var(--biz-outside);
+  --color-surface-tint: var(--biz-mint-soft);
+  --color-ink: var(--biz-ink);
+  --color-muted: var(--biz-muted);
+  --color-primary: var(--biz-green);
+  --color-primary-strong: var(--biz-deep);
+  --color-brand-deep: var(--biz-deep);
+  --color-brand-mid: var(--biz-green);
+  --color-brand-mint: var(--biz-mint);
+  --color-focus: var(--biz-green);
+  --color-success: var(--biz-green);
+  --color-success-ink: var(--biz-deep);
+  --color-success-soft: var(--biz-mint-soft);
+  --color-warning: var(--biz-warning);
+  --color-danger: var(--biz-danger);
+  --radius-row: var(--biz-radius-control);
+  --radius-control: var(--biz-radius-control);
+  --radius-card: var(--biz-radius-card);
+  --radius-panel: var(--biz-radius-hero);
+  --shadow-card: var(--biz-shadow-card);
+}
+
 :root,
 [data-theme="bank-green"] {
   --color-canvas: #f5f7f6;

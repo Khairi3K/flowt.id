@@ -42,7 +42,7 @@ async function walk(directory) {
     }
     if (path !== join("src", "styles", "tokens.css")) {
       for (const match of content.matchAll(directBoxShadow)) {
-        if (match[1].trim() === "none" || /var\(--shadow-[\w-]+\)/.test(match[1])) continue;
+        if (match[1].trim() === "none" || /var\(--(?:shadow|biz-shadow)-[\w-]+\)/.test(match[1])) continue;
         const line = content.slice(0, match.index).split("\n").length;
         violations.push(`${relative(process.cwd(), path)}:${line}: use a shadow token instead of ${match[1].trim()}`);
       }

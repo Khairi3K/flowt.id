@@ -48,6 +48,7 @@ import { canUsePlanFeature } from "@/domain/plan";
 import type { FlowtModelId } from "@/features/assistant/models";
 import { useLocale } from "@/i18n/use-locale";
 import { translateBusiness as t, type BusinessMessageKey } from "@/i18n/business";
+import { businessMenuCopy, type BusinessMenuKey } from "@/i18n/business-menu";
 import type { BusinessBill, BusinessInvoice, BusinessItem, BusinessMode, BusinessRole, Journal } from "@/domain/business/types";
 
 const moreLinks: { key: BusinessMessageKey; path: string; Icon: typeof ReceiptText; accounting?: boolean }[] = [
@@ -123,6 +124,14 @@ function ListGroups({ groups, children }: { groups: readonly { key: string; labe
   return <div className="biz-list-groups">{groups.map((group) => <section key={group.key} aria-label={group.label} className="biz-list-group"><h2>{group.label}<span>{group.count}</span></h2>{children(group.key)}</section>)}</div>;
 }
 
+function BusinessListSummary({ locale, amountMinor, openLabel, overdueCount, overdueLabel, paidCount, paidLabel }: { locale: "id" | "en"; amountMinor: number; openLabel: string; overdueCount: number; overdueLabel: string; paidCount: number; paidLabel: string }) {
+  return <section className="biz-invoice-summary" aria-label={locale === "id" ? "Ringkasan tagihan" : "Receivables summary"}>
+    <div><span>{openLabel}</span><strong><Money amountMinor={amountMinor} size="body-sm" /></strong></div>
+    <div><span>{overdueLabel}</span><strong>{overdueCount}</strong></div>
+    <div><span>{paidLabel}</span><strong>{paidCount}</strong></div>
+  </section>;
+}
+
 function InvoiceList({ workspaceId }: { workspaceId: string }) {
   const locale = useLocale();
   const query = useBusinessWorkspace(workspaceId);
@@ -152,6 +161,7 @@ function InvoiceList({ workspaceId }: { workspaceId: string }) {
     { key: "paid", label: locale === "id" ? "Lunas" : "Paid", rows: matching.filter((invoice) => statusOf(invoice) === "lunas") },
   ].filter((group) => group.rows.length > 0);
   return <div className="grid gap-4">
+    <BusinessListSummary locale={locale} amountMinor={openInvoices.reduce((sum, invoice) => sum + amountRemaining(invoice), 0)} openLabel={t(locale, "receivable")} overdueCount={overdueInvoices.length} overdueLabel={t(locale, "overdueReceivables")} paidCount={paidInvoices.length} paidLabel={t(locale, "paid")} />
     <Input label={locale === "id" ? "Cari pelanggan" : "Search customers"} value={search} onChange={(event) => setSearch(event.target.value)} />
     <ListFilterChips label={locale === "id" ? "Filter faktur" : "Invoice filters"} selected={filter} options={options.map((option) => ({ ...option, count: counts[option.value] }))} onChange={setFilter} />
     {matching.length === 0 ? <EmptyState title={locale === "id" ? "Tidak ada faktur yang cocok" : "No matching invoices"} description={locale === "id" ? "Coba kata kunci lain atau hapus filter." : "Try another search or clear the filter."} action={<Button variant="outline" onClick={() => { setSearch(""); setFilter("all"); }}>{locale === "id" ? "Hapus filter" : "Clear filters"}</Button>} /> : <ListGroups groups={groups.map(({ key, label, rows }) => ({ key, label, count: rows.length }))}>{(groupKey) => {
@@ -263,6 +273,7 @@ function BillList({ workspaceId }: { workspaceId: string }) {
     { key: "paid", label: locale === "id" ? "Lunas" : "Paid", rows: matching.filter((bill) => amountRemaining(bill) <= 0) },
   ].filter((group) => group.rows.length > 0);
   return <div className="grid gap-4">
+    <BusinessListSummary locale={locale} amountMinor={openBills.reduce((sum, bill) => sum + amountRemaining(bill), 0)} openLabel={t(locale, "payable")} overdueCount={overdueBills.length} overdueLabel={t(locale, "overdueBills")} paidCount={paidBills.length} paidLabel={t(locale, "paid")} />
     <Input label={locale === "id" ? "Cari pemasok" : "Search suppliers"} value={search} onChange={(event) => setSearch(event.target.value)} />
     <ListFilterChips label={locale === "id" ? "Filter tagihan" : "Bill filters"} selected={filter} options={options.map((option) => ({ ...option, count: counts[option.value] }))} onChange={setFilter} />
     {matching.length === 0 ? <EmptyState title={locale === "id" ? "Tidak ada tagihan yang cocok" : "No matching bills"} description={locale === "id" ? "Coba kata kunci lain atau hapus filter." : "Try another search or clear the filter."} action={<Button variant="outline" onClick={() => { setSearch(""); setFilter("all"); }}>{locale === "id" ? "Hapus filter" : "Clear filters"}</Button>} /> : <ListGroups groups={groups.map(({ key, label, rows }) => ({ key, label, count: rows.length }))}>{(groupKey) => {
@@ -588,7 +599,7 @@ function BusinessCashAndAccounts({ workspaceId, dataset, accounting }: { workspa
   }
   const totalCash = cash.reduce((total, account) => total + balance(account.code), 0);
   return <div className="grid gap-4"><Card className="biz-cash-summary"><p className="text-body-sm text-muted">{t(locale, "cashAccounts")}</p><p className="mt-2 text-title font-title tabular-nums"><Money amountMinor={totalCash} size="title" /></p><p className="mt-2 text-body-sm text-muted">{locale === "id" ? `${cash.length} akun kas dan bank` : `${cash.length} cash and bank accounts`}</p></Card>
-    <Card><div className="biz-section-heading"><h2>{locale === "id" ? "Saldo per akun" : "Balances by account"}</h2>{accounting && <Link href={`/biz/${workspaceId}/accounting/coa`}>{locale === "id" ? "Bagan akun" : "Chart of accounts"} <span aria-hidden="true">→</span></Link>}</div>{cash.length ? <ul className="biz-list-card mt-3">{cash.map((account) => <li key={account.id} className="flex min-h-control-lg items-center justify-between gap-3 px-3 py-3"><EntityIcon kind="cash" /><span className="min-w-0 flex-1"><span className="block truncate font-title">{account.name}</span><span className="text-caption text-muted">{account.code}</span></span><span className="shrink-0 text-right"><span className="block text-caption text-muted">{t(locale, "currentBalance")}</span><span className="font-title tabular-nums"><Money amountMinor={balance(account.code)} size="body-sm" /></span></span></li>)}</ul> : <p className="mt-3 text-body-sm text-muted">{t(locale, "noRecords")}</p>}</Card>
+    <section className="biz-cash-accounts"><div className="biz-section-heading"><h2>{locale === "id" ? "Saldo per akun" : "Balances by account"}</h2>{accounting && <Link href={`/biz/${workspaceId}/accounting/coa`}>{locale === "id" ? "Bagan akun" : "Chart of accounts"} <span aria-hidden="true">→</span></Link>}</div>{cash.length ? <ul className="biz-cash-account-list">{cash.map((account, index) => <li key={account.id} className={`biz-cash-account-card biz-cash-account-card--${index % 4}`}><EntityIcon kind="cash" /><span className="biz-cash-account-card__name"><strong>{account.name}</strong><small>{account.code}</small></span><span className="biz-cash-account-card__amount"><small>{t(locale, "currentBalance")}</small><strong><Money amountMinor={balance(account.code)} size="body-sm" /></strong></span></li>)}</ul> : <p className="mt-3 text-body-sm text-muted">{t(locale, "noRecords")}</p>}</section>
     {accounting && <Card><div className="biz-section-heading"><h2>{locale === "id" ? "Akun lainnya" : "Other accounts"}</h2><span className="text-caption text-muted">{all.filter((account) => !["1-1000", "1-1001"].includes(account.code)).length}</span></div><p className="mt-2 text-body-sm text-muted">{locale === "id" ? "Klasifikasi akun lengkap tersedia di Bagan Akun." : "See account classifications in the full chart of accounts."}</p><Link className="mt-2 inline-flex min-h-control-sm items-center text-body-sm text-primary underline-offset-4 hover:underline" href={`/biz/${workspaceId}/accounting/coa`}>{t(locale, "chartOfAccounts")}</Link></Card>}</div>;
 }
 
@@ -727,14 +738,16 @@ function BusinessMovePage({ workspaceId, dataset }: { workspaceId: string; datas
 
 function BusinessMoreLinks({ workspaceId, accounting, locale }: { workspaceId: string; accounting: boolean; locale: "id" | "en" }) {
   const groups = [
-    { label: locale === "id" ? "Operasional" : "Operations", keys: ["cashBank", "contacts", "items", "moveTransaction"] },
-    { label: locale === "id" ? "Catatan usaha" : "Business records", keys: ["journal", "chartOfAccounts", "periods", "tax"] },
-    { label: locale === "id" ? "Workspace" : "Workspace", keys: ["ownerFlow", "assistant", "team", "settings"] },
+    { key: "operations", keys: ["cashBank", "contacts", "items", "moveTransaction"] },
+    { key: "accounting", keys: ["journal", "chartOfAccounts", "periods", "tax"] },
+    { key: "owner", keys: ["ownerFlow"] },
+    { key: "other", keys: ["assistant", "team", "settings"] },
   ] as const;
-  return <div className="grid gap-6"><section className="grid gap-3"><h2 className="text-title font-title text-ink">{locale === "id" ? "Lembar kerja" : "Workbooks"}</h2><Link href={`/biz/${workspaceId}/workbooks`} className="flex min-h-control-lg items-center gap-3 rounded-card border border-line bg-surface p-4 text-body font-title text-ink hover:bg-surface-tint"><FilePlus2 className="size-icon-md text-primary" aria-hidden="true" />{locale === "id" ? "Pusat Lembar Kerja" : "Workbook center"}<ArrowRight className="ml-auto size-icon-sm" aria-hidden="true" /></Link></section>{groups.map((group) => {
+  const copy = businessMenuCopy[locale];
+  return <div className="biz-menu-page" key="business-menu">{groups.map((group) => {
     const items = group.keys.map((key) => moreLinks.find((item) => item.key === key)).filter((item) => item && (accounting || !item.accounting));
     if (!items.length) return null;
-    return <section key={group.label} aria-label={group.label} className="grid gap-3"><h2 className="text-title font-title text-ink">{group.label}</h2><div className="grid gap-3 sm:grid-cols-2">{items.map((item) => item && <Link key={item.key} href={`/biz/${workspaceId}${item.path}`} className="flex min-h-control-lg items-center gap-3 rounded-card border border-line bg-surface p-4 text-body font-title text-ink hover:bg-surface-tint focus-visible:outline-2 focus-visible:outline-focus"><item.Icon className="size-icon-md text-primary" aria-hidden="true" />{t(locale, item.key)}<ArrowRight className="ml-auto size-icon-sm" aria-hidden="true" /></Link>)}</div></section>;
+    return <section key={group.key} aria-label={copy.groups[group.key]} className="biz-menu-group"><h2>{copy.groups[group.key]}</h2><div className="biz-menu-grid">{group.key === "other" && <Link href={`/biz/${workspaceId}/workbooks`} className="biz-menu-tile"><span className="biz-menu-tile__icon"><FilePlus2 aria-hidden="true" /></span><strong>{copy.workbookTitle}</strong><small>{copy.workbookDescription}</small><ArrowRight className="biz-menu-tile__arrow" aria-hidden="true" /></Link>}{items.map((item) => item && <Link key={item.key} href={`/biz/${workspaceId}${item.path}`} className="biz-menu-tile"><span className="biz-menu-tile__icon"><item.Icon aria-hidden="true" /></span><strong>{t(locale, item.key)}</strong><small>{copy.descriptions[item.key as BusinessMenuKey]}</small><ArrowRight className="biz-menu-tile__arrow" aria-hidden="true" /></Link>)}</div></section>;
   })}</div>;
 }
 

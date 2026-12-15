@@ -80,4 +80,8 @@ Di layar kecil, bottom navigation tetap memakai lima slot bersama; konteks Bisni
 
 Audit visual BIZ-2, prinsip P1–P11, capture berbagai viewport, rubric, dan register temuan berada di `biz2/`.
 
+### BIZ-3 — permukaan Flowt Bisnis
+
+Business menerapkan lapisan visual terisolasi dari `[data-app="business"]` pada `src/styles/tokens.css`; nilai token global Pribadi tidak diubah. Kanvas frame `--biz-outside`, permukaan `--biz-surface`, hijau `--biz-deep`/`--biz-green`, mint `--biz-mint`, dan status `--biz-warning`/`--biz-danger` membentuk palet. Radius memakai `--biz-radius-control: 14px`, `--biz-radius-card: 24px`, `--biz-radius-hero: 32px`, dan `--biz-radius-pill: 999px`. Teks sekunder `--biz-muted` dijaga cukup gelap untuk kontras AA. Frame desktop selebar 480px memakai bayangan `--biz-shadow-frame`; kartu memakai `--biz-shadow-card` tanpa garis bingkai. Catatan keputusan, capture, dan batas verifikasi berada di `biz3/`.
+
 Capture baseline lama tersimpan di `screens/biz/coverage/`. Capture pembanding BIZ-1 dan montage tersimpan di `biz1/after/matrix/{id,en}/` dan `biz1/montage/`; 38 route ditangkap pada 360, 390, 768, dan 1280px dalam kedua bahasa. Matrix memeriksa overflow di semua ukuran dan Axe critical/serious pada 390px, serta memastikan kode sumber jurnal tidak tampil sebagai label. Route yang sudah ada memakai screenshot baseline pada 360/390/768/1280px untuk perbandingan; halaman baru hanya punya capture sesudah perubahan.

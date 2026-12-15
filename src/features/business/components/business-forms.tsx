@@ -12,6 +12,7 @@ import { formatMoney, parseMoneyInput } from "@/lib/money";
 import { formatLocalDate } from "@/lib/dates";
 import { useLocale } from "@/i18n/use-locale";
 import { translateBusiness as t } from "@/i18n/business";
+import { businessHomeCopy } from "@/i18n/business-home";
 
 function todayJakarta(): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
@@ -33,7 +34,17 @@ function formatRupiahInput(value: string): string {
 export function BusinessAmountInput({ value, onChange, locale, placeholder = "125.000", preview = true, display = "standard" }: { value: string; onChange: (value: string) => void; locale: "id" | "en"; placeholder?: string; preview?: boolean; display?: "standard" | "hero" }) {
   const amountMinor = parseMoneyInput(value, "IDR");
   const inputId = useId();
-  if (display === "hero") return <div className="biz-amount-field biz-amount-field--hero"><label htmlFor={inputId}>{t(locale, "amount")}</label><div className="biz-money-input"><span aria-hidden="true">Rp</span><input id={inputId} aria-label={t(locale, "amount")} inputMode="decimal" autoFocus value={value} onChange={(event) => onChange(formatRupiahInput(event.target.value))} placeholder={placeholder} /></div></div>;
+  if (display === "hero") {
+    const copy = businessHomeCopy[locale];
+    const pressKey = (key: string) => {
+      navigator.vibrate?.(6);
+      const digits = value.replace(/\D/g, "");
+      if (key === "clear") onChange("");
+      else if (key === "delete") onChange(formatRupiahInput(digits.slice(0, -1)));
+      else if (digits.length < 15) onChange(formatRupiahInput(`${digits}${key}`));
+    };
+    return <div className="biz-amount-field biz-amount-field--hero"><label htmlFor={inputId}>{t(locale, "amount")}</label><div className="biz-money-input"><span aria-hidden="true">Rp</span><input id={inputId} aria-label={t(locale, "amount")} inputMode="none" autoFocus value={value} onChange={(event) => onChange(formatRupiahInput(event.target.value))} placeholder={placeholder} /></div><div className="biz-amount-keypad" role="group" aria-label={copy.keypad}>{["1", "2", "3", "4", "5", "6", "7", "8", "9", "clear", "0", "delete"].map((key) => <button key={key} type="button" aria-label={key === "clear" ? copy.clearAmount : key === "delete" ? copy.deleteDigit : key} onClick={() => pressKey(key)}>{key === "clear" ? "C" : key === "delete" ? "⌫" : key}</button>)}</div></div>;
+  }
   return <div className="biz-amount-field"><Input label={t(locale, "amount")} inputMode="numeric" value={value} onChange={(event) => onChange(formatRupiahInput(event.target.value))} placeholder={placeholder} />{preview && amountMinor !== null && amountMinor > 0 && <p aria-live="polite" className="biz-amount-field__preview">{formatMoney(amountMinor, "IDR")}</p>}</div>;
 }
 
@@ -68,6 +79,7 @@ export function BusinessQuickForm({ workspaceId, kind }: { workspaceId: string; 
     data.journalsByWorkspace[workspaceId] = rows;
     try {
       await save.mutateAsync(data);
+      navigator.vibrate?.(6);
       const savedLabel = kind === "sale"
         ? locale === "id" ? `Penjualan ${formatMoney(amountMinor, "IDR")} tersimpan di ${defaultAccount?.name ?? "Kas utama"}.` : `Sale ${formatMoney(amountMinor, "IDR")} saved to ${defaultAccount?.name ?? "Main cash"}.`
         : locale === "id" ? `Biaya ${formatMoney(amountMinor, "IDR")} tersimpan.` : `Expense ${formatMoney(amountMinor, "IDR")} saved.`;

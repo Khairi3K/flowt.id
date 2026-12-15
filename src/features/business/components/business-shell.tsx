@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ArrowLeftRight, BriefcaseBusiness, ChartNoAxesCombined, FilePlus2, Headset, Landmark, LogOut, Package, Plus, ReceiptText, Settings, ShoppingBag, UsersRound } from "lucide-react";
 import { BottomNav } from "@/components/layout/bottom-nav";
+import { FlowPattern } from "@/components/illustrations/flow-pattern";
 import { BrandSwitch } from "@/components/layout/brand-switch";
 import { ResponsiveDialog } from "@/components/ui/responsive-dialog";
 import { Button } from "@/components/ui/button";
@@ -40,6 +41,7 @@ export function BusinessShell({ children }: { children: React.ReactNode }) {
   const locale = useLocale();
   const logout = useLogout();
   const [logoutOpen, setLogoutOpen] = useState(false);
+  const [homeBalance, setHomeBalance] = useState({ display: "", ariaLabel: "" });
   const datasetQuery = useBusinessDataset();
   const setActive = useSetActiveBusiness();
   const setStoreId = useBusinessWorkspaceStore((state) => state.setActiveWorkspaceId);
@@ -50,6 +52,15 @@ export function BusinessShell({ children }: { children: React.ReactNode }) {
   const isWizard = pathname === "/biz/new" || pathname.startsWith("/biz/new/");
   const isHome = routeWorkspaceId !== null && pathname === `/biz/${routeWorkspaceId}`;
   const setActiveWorkspace = setActive.mutate;
+
+  useEffect(() => {
+    const updateHomeBalance = (event: Event) => {
+      const detail = (event as CustomEvent<{ display: string; ariaLabel: string }>).detail;
+      if (detail && typeof detail.display === "string" && typeof detail.ariaLabel === "string") setHomeBalance(detail);
+    };
+    window.addEventListener("flowt:business-balance", updateHomeBalance);
+    return () => window.removeEventListener("flowt:business-balance", updateHomeBalance);
+  }, []);
 
   useEffect(() => {
     if (routeWorkspace && dataset?.activeWorkspaceId !== routeWorkspace.id) {
@@ -93,10 +104,11 @@ export function BusinessShell({ children }: { children: React.ReactNode }) {
   const appBarLabel = t(locale, appBarTitle[slug] ?? (slug.startsWith("reports/") ? "reports" : slug.startsWith("sales/") ? "sales" : "more"));
   const goBack = () => window.history.length > 1 ? router.back() : router.push(`/biz/${activeWorkspace?.id ?? routeWorkspaceId}`);
   const logoutNow = () => void logout.mutateAsync().then(() => router.replace("/masuk"));
-  return <div className={`business-shell min-h-dvh bg-canvas${isComposer ? " business-shell--composer" : ""}${isAssistant ? " business-shell--assistant" : ""}`}>
+  return <div data-app="business" className={`business-shell min-h-dvh bg-canvas${isComposer ? " business-shell--composer" : ""}${isAssistant ? " business-shell--assistant" : ""}`}>
+    <FlowPattern className="biz-frame-pattern" />
     <a href="#biz-main" className="skip-link">{locale === "id" ? "Lewati ke isi utama" : "Skip to main content"}</a>
     <div id="biz-main" tabIndex={-1} className="business-main min-h-dvh min-w-0">
-      {isHome && <div className="biz-home-bar"><BrandSwitch mode="business" tone="light" businessId={activeWorkspace?.id} /><nav className="flex gap-1" aria-label={locale === "id" ? "Akun dan bantuan" : "Account and help"}><Link href="/help" aria-label={locale === "id" ? "Hubungi bantuan" : "Contact support"} className="biz-home-bar__action"><Headset size={20} aria-hidden="true" /></Link><Link href={`/biz/${activeWorkspace?.id}/settings`} aria-label={t(locale, "settings")} className="biz-home-bar__action"><Settings size={20} aria-hidden="true" /></Link><button type="button" aria-label={locale === "id" ? "Keluar dari akun" : "Sign out"} onClick={() => setLogoutOpen(true)} className="biz-home-bar__action"><LogOut size={20} aria-hidden="true" /></button></nav></div>}
+      {isHome && <div className="biz-home-bar"><BrandSwitch mode="business" tone="light" businessId={activeWorkspace?.id} /><span className="biz-home-bar__balance" aria-label={homeBalance.ariaLabel}>{homeBalance.display}</span><nav className="biz-home-tools flex gap-1" aria-label={locale === "id" ? "Akun dan bantuan" : "Account and help"}><Link href="/help" aria-label={locale === "id" ? "Hubungi bantuan" : "Contact support"} className="biz-home-bar__action"><Headset size={20} aria-hidden="true" /></Link><Link href={`/biz/${activeWorkspace?.id}/settings`} aria-label={t(locale, "settings")} className="biz-home-bar__action"><Settings size={20} aria-hidden="true" /></Link><button type="button" aria-label={locale === "id" ? "Keluar dari akun" : "Sign out"} onClick={() => setLogoutOpen(true)} className="biz-home-bar__action"><LogOut size={20} aria-hidden="true" /></button></nav></div>}
       {hasAppBar && <header className="biz-appbar"><button type="button" aria-label={locale === "id" ? "Kembali" : "Back"} onClick={goBack} className="biz-appbar__back"><ArrowLeft size={22} aria-hidden="true" /></button><h1>{appBarLabel}</h1></header>}
       {children}
     </div>
