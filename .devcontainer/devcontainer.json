@@ -1,0 +1,13 @@
+{
+  "name": "Flowt web preview",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:1-26-bookworm",
+  "postCreateCommand": "corepack enable && corepack prepare pnpm@10.12.4 --activate && pnpm install --frozen-lockfile",
+  "postStartCommand": "pnpm dev -- --hostname 0.0.0.0",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "Flowt preview",
+      "onAutoForward": "openBrowser"
+    }
+  }
+}
