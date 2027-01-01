@@ -12,6 +12,7 @@ const locales = ["id", "en"];
 const captureLocales = locales;
 const publicRoutes = new Set(["/", "/welcome", "/onboarding", "/login", "/masuk", "/daftar", "/lupa-password"]);
 const routeFilter = process.env.FLOWT_UX4_ROUTE_FILTER;
+const personalOnly = process.env.FLOWT_PERSONAL_ONLY === "1";
 type RoutePage = { route: string; file: string };
 type DemoRouteIds = { account: string; transaction: string; bill: string; budget: string; biz: string; invoice: string; businessBill: string; contact: string };
 
@@ -139,7 +140,7 @@ for (const locale of captureLocales) {
         await page.screenshot({ path: resolve(outputRoot, imagePath(route, width, locale)), fullPage: true, animations: "disabled" });
       }
     }
-    for (const route of businessRoutes) {
+    for (const route of personalOnly ? [] : businessRoutes) {
       await page.goto(`${baseURL}${route}`);
       await page.waitForLoadState("networkidle");
       await page.locator("main").first().waitFor({ state: "visible" });
@@ -150,7 +151,7 @@ for (const locale of captureLocales) {
   }
 }
 
-if (!routeFilter) {
+if (!routeFilter && !personalOnly) {
   const signedOutBusinessRoutes = businessRoutes;
   for (const locale of captureLocales) {
     const signedOutContext = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
@@ -182,5 +183,5 @@ if (!routeFilter) {
 await context.close();
 await browser.close();
 if (runtimeErrors.length) throw new Error(`UX-5 error sweep found ${runtimeErrors.length} unexpected browser/network errors:\n${runtimeErrors.join("\n")}`);
-console.log(`Captured ${(captureRoutes.length + businessRoutes.length) * widths.length * captureLocales.length} ${phase} screenshots for ${captureRoutes.length} app routes plus ${businessRoutes.length} Business states.`);
-if (!routeFilter) console.log(`Error sweep passed for signed-out and signed-in routes in id/en; no pageerror, console.error, failed requests, or HTTP errors.`);
+console.log(`Captured ${(captureRoutes.length + (personalOnly ? 0 : businessRoutes.length)) * widths.length * captureLocales.length} ${phase} screenshots for ${captureRoutes.length} app routes${personalOnly ? " (Personal only)" : ` plus ${businessRoutes.length} Business states`}.`);
+if (!routeFilter && !personalOnly) console.log(`Error sweep passed for signed-out and signed-in routes in id/en; no pageerror, console.error, failed requests, or HTTP errors.`);
