@@ -387,12 +387,24 @@ test("BIZ routes are readable and responsive with evidence at key widths", async
       localStorage.setItem("flowt:biz:v1", JSON.stringify(dataset));
     }, demoId);
   }
+  const routeIds = await page.evaluate((workspaceId) => {
+    const dataset = JSON.parse(localStorage.getItem("flowt:biz:v1") ?? "{}") as {
+      invoicesByWorkspace?: Record<string, Array<{ id: string }>>;
+      billsByWorkspace?: Record<string, Array<{ id: string }>>;
+      contactsByWorkspace?: Record<string, Array<{ id: string }>>;
+    };
+    return {
+      invoice: dataset.invoicesByWorkspace?.[workspaceId]?.[0]?.id,
+      bill: dataset.billsByWorkspace?.[workspaceId]?.[0]?.id,
+      contact: dataset.contactsByWorkspace?.[workspaceId]?.[0]?.id,
+    };
+  }, demoId);
   const routes = [
     ["new", "/biz/new"], ["home", `/biz/${demoId}`], ["sales", `/biz/${demoId}/sales`], ["invoice-new", `/biz/${demoId}/sales/new`],
-    ["quick-sale", `/biz/${demoId}/sales/quick`], ["invoice-detail", `/biz/${demoId}/sales/${demoId}:overdue`], ["recurring", `/biz/${demoId}/sales/recurring`],
-    ["purchases", `/biz/${demoId}/purchases`], ["bill-new", `/biz/${demoId}/purchases/new`], ["bill-detail", `/biz/${demoId}/purchases/${demoId}:bill-current`],
+    ["quick-sale", `/biz/${demoId}/sales/quick`], ["invoice-detail", `/biz/${demoId}/sales/${routeIds.invoice ?? `${demoId}:overdue`}`], ["recurring", `/biz/${demoId}/sales/recurring`],
+    ["purchases", `/biz/${demoId}/purchases`], ["bill-new", `/biz/${demoId}/purchases/new`], ["bill-detail", `/biz/${demoId}/purchases/${routeIds.bill ?? `${demoId}:bill-current`}`],
     ["expense-new", `/biz/${demoId}/expenses/new`], ["cash", `/biz/${demoId}/cash`], ["cash-reconcile", `/biz/${demoId}/cash/reconcile`],
-    ["contacts", `/biz/${demoId}/contacts`], ["contact-detail", `/biz/${demoId}/contacts/${demoId}:customer`], ["items", `/biz/${demoId}/items`],
+    ["contacts", `/biz/${demoId}/contacts`], ["contact-detail", `/biz/${demoId}/contacts/${routeIds.contact ?? `${demoId}:customer`}`], ["items", `/biz/${demoId}/items`],
     ["reports", `/biz/${demoId}/reports`], ["report-profit-loss", `/biz/${demoId}/reports/profit-loss`], ["report-position", `/biz/${demoId}/reports/position`],
     ["report-cash-flow", `/biz/${demoId}/reports/cash-flow`], ["report-receivable", `/biz/${demoId}/reports/receivable-aging`], ["report-payable", `/biz/${demoId}/reports/payable-aging`],
     ["report-expenses", `/biz/${demoId}/reports/expenses`], ["journal", `/biz/${demoId}/accounting/journal`], ["journal-new", `/biz/${demoId}/accounting/journal/new`],
