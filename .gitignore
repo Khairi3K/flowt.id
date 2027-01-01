@@ -37,3 +37,7 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 .env.example
+.worktrees/
+.tmp-biz1-skill-review/
+docs/design/l2/docs/
+docs/design/l2/individual-*-complete-grid.png
