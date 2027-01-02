@@ -16,8 +16,11 @@
 
 # Environment
 .env*
-!.env.example
+!/.env.example
 /.data/
+
+# Rust
+/backend/target/
 
 # Deployment
 .vercel

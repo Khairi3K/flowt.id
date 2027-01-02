@@ -1,5 +1,15 @@
 # Progres flowt.id
 
+## Backend Rust (berjalan; mulai 2027-01-02)
+
+- Owner mengubah rencana Fase 14 dari Next.js/Drizzle/Better Auth ke backend Rust pada branch `feat/backend-rust`; frontend tetap Next.js.
+- Inventaris awal: 18 route handler di `src/app/api/` (assistant, auth, conversations, data, demo, imports, onboarding, settings, shared view, plan); tidak ada Server Actions. `proxy.ts` mengawal route halaman berdasarkan cookie. Env server ada di `src/server/env.ts`; layanan di `src/server/{auth,authz,db,ai}/`.
+- Adapter frontend yang teridentifikasi: `Repository` dengan `LocalRepository` dan `ApiRepository`; `BusinessRepository` hanya mempunyai `LocalBusinessRepository`; `AuthClient` mempunyai local/API; `AssistantClient` mempunyai mock/API. Pemilihan adapter memakai `NEXT_PUBLIC_REPOSITORY_MODE`.
+- Git sebelum perubahan: branch `feat/biz-ui`, remote `origin` mengarah ke GitHub; working tree memiliki `.tmp-biz1-skill-review/` dan `.worktrees/` untracked yang dibiarkan. Branch kerja dibuat `feat/backend-rust`.
+- Rust 1.100.1, Cargo 1.100.1, Docker 29.9.2 tersedia; `gh` belum terpasang. `.gitignore` mengabaikan `.env.example` karena pola allowlist lama tidak meng-root path; dibetulkan dan `backend/target/` ditambahkan.
+- ADR 0008 memilih axum 0.8.9, tokio 1.55.1, sqlx 0.9.1, serde 1.x, tracing 0.1, utoipa 6.0.0; versi diverifikasi dari docs.rs. SQLx 0.9.1 mensyaratkan Rust 1.94.0.
+- Tahap berikut: kerangka Cargo dan skema OpenAPI, lalu migrasi auth/data/business/assistant, adapter, test PostgreSQL, CI, commit/push, dan PR.
+
 ## Fase 0 — selesai (2026-12-08)
 
 - `AGENTS.md` dan `README.md` tersedia sebelum pekerjaan skill.
